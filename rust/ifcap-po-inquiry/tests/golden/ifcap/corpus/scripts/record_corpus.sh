@@ -40,10 +40,12 @@
 #          manifest.tsv, BASE.txt, tests/golden/ifcap/GC-0N/, tests/golden/ifcap/state/,
 #          tests/fixtures/ or scripts/kit/.
 #
-# The only M commands it runs are the README start command (twice per case) and the scope export
-# (twice in all). Readiness is a shell-only readiness probe (SPEC.md O-16), and the start command
-# is detected with shell tests only. No context probe runs, so meta.txt records the context as the
-# constant SPEC.md O-01 answer.
+# The only M commands it runs are the README start command (twice per case) and the scope export:
+# twice for the evidence pair, export before and export after, and repeated by the warm-up before
+# each run's first session, into scratch that is never compared. Readiness is a shell-only
+# readiness probe (SPEC.md O-16) followed by that warm-up, which repeats the scope export until it
+# succeeds 3 times in a row, and the start command is detected with shell tests only. No context
+# probe runs, so meta.txt records the context as the constant SPEC.md O-01 answer.
 #
 # Exit status: 0 when the two exports and the two runs are identical, whatever was quarantined by
 # the paging detector and whatever exit statuses the cases recorded; 1 on a failed prerequisite or
@@ -52,14 +54,17 @@
 # Deadlines: every Docker operation except the inquiry sessions runs under a wall-clock deadline,
 # checked once a second, and one still running at its deadline is stopped with every process it
 # started (TERM, then KILL after a 3-s grace) and ends the run with a FAIL: line naming the
-# operation and its deadline. Nothing is retried. The deadlines are 120 s for each docker image
-# inspect and for the start-command detection; 300 s for each container restore (docker rm -f,
-# then docker run -d) and for the final docker rm -f; 600 s for each readiness probe, which keeps
-# its own limit; and 1800 s for each of the two scope exports. The inquiry sessions, the README
-# Part B step 1 start command run twice per case, are not supervised: each runs as given, for as
-# long as the original takes. A FAIL or a signal stops an operation or probe still running the
-# same way, within about 5 s, before the lock is removed. Each docker ps -a of the container
-# checks (see NAME below) has the 120 s of a docker image inspect.
+# operation and its deadline. No case and no other operation is retried: only the warm-up repeats
+# its scope export, by design. The deadlines are 120 s for each docker image inspect and for the
+# start-command detection; 300 s for each container restore (docker rm -f, then docker run -d)
+# and for the final docker rm -f; 600 s for each readiness probe, which keeps its own limit; 60 s
+# for each warm-up attempt, within 300 s for each warm-up's attempts and pauses in all, so that
+# an attempt that could end past them does not begin and the run ends with a FAIL: line naming
+# the 300 s; and 1800 s for each of the two scope exports of the evidence pair. The inquiry
+# sessions, the README Part B step 1 start command run twice per case, are not supervised: each
+# runs as given, for as long as the original takes. A FAIL or a signal stops an operation or
+# probe still running the same way, within about 5 s, before the lock is removed. Each
+# docker ps -a of the container checks (see NAME below) has the 120 s of a docker image inspect.
 #
 # Environment (each optional):
 #   NAME=vehu                                                    container name
@@ -593,9 +598,9 @@ PROBE_PID=""
 # when those 594 s are up is stopped (TERM, then KILL after the 3-s grace) and reaped; one that
 # KILL has not ended 1 s later is stuck in the kernel and is left to the exit cleanup rather than
 # waited for. A probe that exits non-zero means not ready yet, and the pause after it is 5 s, or
-# what is left of the 594 s when less. It runs no M command, so it proves the shell and the
-# environment file, not the database: the export before run 1 and the two-run identity check
-# are the guard. 0 when ready, 1 on timeout.
+# what is left of the 594 s when less. It runs no M command, so it proves only the shell and the
+# environment file, not the database: warm_up, run straight after each probe, now covers the
+# database. 0 when ready, 1 on timeout.
 probe_ready() {
   local limit=600 grace=3 start="$SECONDS" window left rc spent
   window=$((limit - grace - 3))
@@ -652,6 +657,60 @@ check_export() {
   esac
   [ "$2" -eq 0 ] || fail "$W/$1.zwr: the export exited with status $2; see $W/$1.err"
   grep -q '^\^' "$W/$1.zwr" || fail "$W/$1.zwr: the export is empty; see $W/$1.err"
+}
+
+# warm_up: the database warm-up that follows each probe_ready (SPEC.md O-16). The database can
+# still fail an M command after the shell probe passes, so before the first session of each run
+# this runs export_scope, the scope export of steps 4 and 6 and no other M command, into
+# P/warm-up.zwr and P/warm-up.err until it succeeds 3 times in a row. A success is what
+# check_export requires, in its order: no M error, a zero exit status and at least one data line.
+# Any other outcome is no FAIL here but starts the count again; a grep that cannot scan the files
+# is fatal. Each attempt runs under run_bounded with a 60 s deadline, and one still running then
+# ends the run (check_deadline). Attempts are 5 s apart. Attempts and pauses take at most 300 s in
+# all by bash SECONDS, with 1 s by which SECONDS, counting whole seconds, can lag real time: a
+# pause and attempt that could end past the 300 s is not begun, and the run stops with a FAIL
+# naming them. After the third success in a row it waits 30 s. Its exports are scratch, never
+# compared.
+warm_up() {
+  local limit=60 budget=300 pause=5 need=3 settle=30 start="$SECONDS" gap=0 attempt=0 streak=0
+  local rc scan outcome
+  while [ "$streak" -lt "$need" ]; do
+    [ "$((SECONDS - start + 1 + gap + limit))" -le "$budget" ] \
+      || fail "warm-up: the scope export of container $NAME did not succeed $need times in a row within $budget s: $attempt attempts, and a further ${gap}-s pause and ${limit}-s attempt would end past the $budget s; see $P/warm-up.err"
+    sleep "$gap"
+    attempt=$((attempt + 1))
+    rm -f "$P/warm-up.zwr" "$P/warm-up.err" || fail "cannot remove $P/warm-up.zwr and $P/warm-up.err"
+    run_bounded "$limit" "warm-up attempt $attempt (the scope export of container $NAME)" \
+      export_scope "$P/warm-up.zwr" "$P/warm-up.err"
+    rc=$?
+    check_deadline
+    LC_ALL=C grep -qE '%YDB-E|%GTM-E' "$P/warm-up.zwr" "$P/warm-up.err"
+    scan=$?
+    [ "$scan" -le 1 ] || fail "cannot scan $P/warm-up.zwr and $P/warm-up.err for M errors (grep status $scan)"
+    if [ "$scan" -eq 0 ]; then
+      outcome="an M error"
+    elif [ "$rc" -ne 0 ]; then
+      outcome="exit status $rc"
+    else
+      grep -q '^\^' "$P/warm-up.zwr"
+      scan=$?
+      [ "$scan" -le 1 ] || fail "cannot scan $P/warm-up.zwr for data lines (grep status $scan)"
+      if [ "$scan" -eq 0 ]; then
+        outcome=success
+      else
+        outcome="no data line"
+      fi
+    fi
+    if [ "$outcome" = success ]; then
+      streak=$((streak + 1))
+    else
+      streak=0
+    fi
+    echo "warm-up attempt $attempt: $outcome, $streak of $need in a row"
+    gap="$pause"
+  done
+  echo "warm-up: $need successes in a row; waiting $settle s"
+  sleep "$settle"
 }
 
 # read_capped <file> <budget> <line bound> <handler> <remedy>: read <file> once, line by line, on
@@ -894,6 +953,7 @@ run_bounded "$DEADLINE_CONTAINER" "the restore of container $NAME from $CORPUS_S
 container_started "$SNAP_ID" "$CORPUS_SNAP"
 probe_ready || fail "container not ready after 600s (shell-only readiness probe, SPEC.md O-16; check: docker logs $NAME)"
 echo "container $NAME ready"
+warm_up
 
 step "3. Start command"
 # detect_start_command <file>: vc_detect_inquiry on container NAME, then INQUIRY_CMD and
@@ -996,6 +1056,7 @@ run_bounded "$DEADLINE_CONTAINER" "the restore of container $NAME from $CORPUS_S
 container_started "$SNAP_ID" "$CORPUS_SNAP"
 probe_ready || fail "container not ready after 600s (shell-only readiness probe, SPEC.md O-16; check: docker logs $NAME)"
 echo "container $NAME ready; start command as in step 3"
+warm_up
 : > "$W/run2/status.tsv" || fail "cannot write $W/run2/status.tsv"
 n=0
 RC2=()
@@ -1031,12 +1092,17 @@ done
 echo "runs=$RUNS"
 
 step "8. Paging detector"
-# A paging pause prints ENTER '^' TO HALT: on its own, and END OF DISPLAY--PRESS RETURN OR ENTER
-# '^' TO HALT: contains that text too, so a found order with no paging gives a = 2 and b = 1. Only
-# an extra pause makes a exceed 2b. BOUNDARY cases are exempt: CE-25 answers the first pause with
-# ^ and legitimately never reaches the second. A quarantine classifies, and never fails, the run.
+# Two rules quarantine a case. Rule 1, for classes IN, CP and CR: a paging pause prints ENTER '^'
+# TO HALT: on its own, and END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: contains that text
+# too, so a found order with no paging gives a = 2 and b = 1. Only an extra pause makes a exceed
+# 2b. BOUNDARY cases are exempt from rule 1 only: CE-25 answers the first pause with ^ and
+# legitimately never reaches the second. Rule 2, for every class, BOUNDARY included: a transcript
+# that holds FileMan's list pause prompt, Type <Enter> to continue or '^' to exit: , at least once.
+# A case either rule finds, or both, is quarantined and counted once. A quarantine classifies,
+# and never fails, the run.
 HALT_PROMPT="ENTER '^' TO HALT: "
 END_PROMPT="END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: "
+PAUSE_PROMPT="Type <Enter> to continue or '^' to exit: "
 # count_prompt <literal> <file>: set PROMPTS to the number of times <literal> occurs in <file>.
 # grep exits 1 when nothing matches, a valid count of 0. A grep that cannot read the file, a count
 # that cannot be written or read back, or one that is not a number, is fatal.
@@ -1069,6 +1135,16 @@ while [ "$i" -lt "$COUNT" ]; do
       fi
       ;;
   esac
+  count_prompt "$PAUSE_PROMPT" "$C/$id/transcript.txt"
+  if [ "$PROMPTS" -gt 0 ]; then
+    case "$QUARANTINED_IDS" in
+      *" $id "*) ;;
+      *)
+        QUARANTINED_IDS="$QUARANTINED_IDS$id "
+        QUARANTINED=$((QUARANTINED + 1));;
+    esac
+    echo "QUARANTINED: $id (list pause prompt)"
+  fi
 done
 echo "quarantined: $QUARANTINED of $COUNT"
 
