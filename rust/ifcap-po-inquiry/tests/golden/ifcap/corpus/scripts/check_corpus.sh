@@ -37,7 +37,9 @@
 #      read; a listed BASE.txt holds at most 65536 bytes and is UTF-8; a listed file is hashed
 #      only once a check has measured it within its own budget, and any other is reported as not
 #      hashed;
-#   9. every transcript.txt the walk of step 4 found is listed in SHA256SUMS.
+#   9. every transcript.txt the walk of step 4 found is listed in SHA256SUMS, and so are the run
+#      files meta.txt and run-summary.txt, and BASE.txt when an entry stands at its path, as the
+#      corpus reader requires; a BASE.txt that is absent need not be listed.
 # A PASS does not cover the corpus reader's input rules (input.txt is not empty, and its last line
 # begins with ^) or the equivalence harness's comparison of each committed input.txt with the
 # generated model; cargo test --offline --locked applies both.
@@ -564,7 +566,8 @@ check_root() {
   ROOT_OK=1
 }
 
-# check_transcripts_listed: step 9, from what the walk of step 4 recorded, with no second walk.
+# check_transcripts_listed: step 9's rule for the transcripts, from what the walk of step 4
+# recorded, with no second walk.
 # Every entry named transcript.txt under the corpus folder, of any kind and in any folder, a
 # manifest case's or not, must have its path relative to the corpus folder among the paths of
 # the SHA256SUMS lines that passed the line rules of step 8 (LISTED). A folder whose entries
@@ -590,6 +593,25 @@ check_transcripts_listed() {
   while [ "$i" -lt "$UNLISTED_COUNT" ]; do
     add_problem "${UNLISTED_CAUSES[$i]}, so not every transcript in it could be checked"
     i=$((i + 1))
+  done
+}
+
+# check_run_files_listed: step 9's rule for the run files, after the transcripts, the rule of
+# golden::load_corpus_run. meta.txt and run-summary.txt must each be among LISTED whether or not
+# they exist, as step 5 reports a missing one, and BASE.txt too when any entry stands at its path,
+# of any kind, a symbolic link included; a BASE.txt that is absent need not be listed. Each one
+# not listed is reported, in the order BASE.txt, meta.txt, run-summary.txt. The presence test
+# looks at the path only and opens nothing.
+check_run_files_listed() {
+  local name
+  for name in BASE.txt meta.txt run-summary.txt; do
+    if [ "$name" = BASE.txt ] && [ ! -e "$C/$name" ] && [ ! -L "$C/$name" ]; then
+      continue
+    fi
+    case "$LISTED" in
+      *"$NL$name$NL"*) continue ;;
+    esac
+    add_problem "$C/$name: not listed in SHA256SUMS"
   done
 }
 
@@ -1580,7 +1602,7 @@ else
 fi
 step_result
 
-step "9. Every transcript listed"
+step "9. Every transcript and run file listed"
 STEP_K=$K
 if [ "$ROOT_OK" -ne 1 ]; then
   echo "$ROOT_SKIP"
@@ -1594,6 +1616,7 @@ elif [ "$WALKED" -ne 1 ]; then
   echo "skipped: the corpus folder cannot be listed (counted in step 4)"
 else
   check_transcripts_listed
+  check_run_files_listed
   echo "transcripts found: $TRANSCRIPT_COUNT"
 fi
 step_result
