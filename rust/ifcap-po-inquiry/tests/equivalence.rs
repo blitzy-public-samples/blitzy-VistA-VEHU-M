@@ -2658,7 +2658,8 @@ fn world_of(verdict: &CorpusVerdict) -> &WorldLabel {
 /// A capture with no transcript is NOT COMPARED and a BOUNDARY case is
 /// BOUNDARY; with no run files the recording run is absent, as it is for a
 /// corpus folder that does not exist, an empty one and one holding only
-/// `BASE.txt`, while a missing case folder or `input.txt` is named. Each
+/// `BASE.txt`, which is then not read, so even one holding a `\r` leaves
+/// the run absent, while a missing case folder or `input.txt` is named. Each
 /// content rule of `input.txt` and `transcript.txt` (empty, `\r`, not
 /// UTF-8, over 1 MiB, last input not caret-prefixed) rejects its own row
 /// with the file's path and cause, each budget admits exactly 1 MiB, a
@@ -2747,6 +2748,18 @@ fn corpus_reader_no_capture_not_compared() {
         load_corpus_run(root_folder.path(), &ids),
         Ok(CorpusRun::Absent),
         "BASE.txt alone is no recording run"
+    );
+    // Alone, `BASE.txt` is not read, so even one holding a `\r` leaves the
+    // run absent: its rules apply once a recording exists.
+    root_folder.write(
+        "BASE.txt",
+        "synthetic=written by tests/equivalence.rs, not a snapshot\r\n\
+         snapshot_image=synthetic\nsnapshot_id=synthetic\n",
+    );
+    assert_eq!(
+        load_corpus_run(root_folder.path(), &ids),
+        Ok(CorpusRun::Absent),
+        "BASE.txt alone holding \\r is no recording run"
     );
     root_folder.transcript("CP-002", "SYNTHETIC CAPTURE\n");
     assert_eq!(
@@ -4056,7 +4069,10 @@ fn corpus_reader_mismatch_first_line() {
 /// the run, naming it, alone in its run or beside quarantined ones, and so
 /// does a `\r` beside a quarantined transcript in its `input.txt`,
 /// `meta.txt`, `run-summary.txt`, `BASE.txt` or `SHA256SUMS`, naming that
-/// file. Quarantine relaxes only the carriage-return check: a quarantined
+/// file. A `BASE.txt` the listing leaves out is still read: one holding a
+/// `\r`, not UTF-8 or over its 64 KiB budget fails the run, naming it, and
+/// a valid one loads. Quarantine relaxes only the carriage-return check:
+/// a quarantined
 /// transcript must still be non-empty, UTF-8, at most 1 MiB, which one
 /// holding a `\r` may fill exactly, and listed with a matching digest, and
 /// on Unix it must not be a symbolic link. Each of these checks fails the
@@ -4674,6 +4690,79 @@ fn corpus_reader_quarantined() {
             verdict_of(&judgement, "CE-18").verdict,
             BOUNDARY,
             "{file}: CE-18 verdict"
+        );
+    }
+
+    // A `BASE.txt` the digest list does not name is still read once a
+    // recording exists, as `check_corpus.sh` inventories it: beside the
+    // quarantined CE-18 transcript holding a `\r`, an unlisted `BASE.txt`
+    // holding a `\r`, not UTF-8 or over its 64 KiB budget fails the run,
+    // naming it, while CE-18 stays BOUNDARY, and a valid unlisted one loads
+    // with no integrity failure, since its listing is optional. Each row is
+    // a name, the bytes written as `BASE.txt` before the digest list, which
+    // leaves it out, and the cause (`None` for a run that loads).
+    let unlisted_base_rows = [
+        (
+            "carriage-return",
+            base_cr.as_bytes().to_vec(),
+            Some("carriage return"),
+        ),
+        (
+            "utf8",
+            b"synthetic=\xff not UTF-8\nsnapshot_id=synthetic\n".to_vec(),
+            Some("not UTF-8"),
+        ),
+        (
+            "over-budget",
+            "A".repeat(65_537).into_bytes(),
+            Some("larger than 65536 bytes"),
+        ),
+        (
+            "valid",
+            b"synthetic=written by tests/equivalence.rs, not a snapshot\n\
+              snapshot_image=synthetic\nsnapshot_id=synthetic\n"
+                .to_vec(),
+            None,
+        ),
+    ];
+    for (name, bytes, cause) in unlisted_base_rows {
+        let mut folder = TempCorpus::new(&format!("quarantined-unlisted-base-{name}"));
+        folder.input("CE-18", &boundary_inputs);
+        folder.write_bytes("CE-18/transcript.txt", &carriage);
+        folder.run_files(&[("CE-18", "QUARANTINED")]);
+        folder.write_bytes("BASE.txt", &bytes);
+        folder.written.retain(|(listed, _)| listed != "BASE.txt");
+        folder.sums();
+        let wanted =
+            cause.map(|cause| format!("{}: {cause}", folder.path().join("BASE.txt").display()));
+        let loaded = load_corpus_run(folder.path(), &["CE-18".to_string()]);
+        match (&loaded, &wanted) {
+            (Err(found), Some(expected)) => assert_eq!(found, expected, "{name} row"),
+            (Ok(CorpusRun::Recorded { quarantined, .. }), None) => {
+                assert_eq!(quarantined, &["CE-18"], "{name} row: quarantined")
+            }
+            _ => panic!("{name} row: {loaded:?}, expected {wanted:?}"),
+        }
+        let judgement = judge(
+            &folder,
+            &[entry("CE-18", CLASS_BOUNDARY, &boundary_inputs, None)],
+        );
+        match &wanted {
+            Some(cause) => assert_eq!(
+                judgement.run_line,
+                integrity_line(&crate_relative(cause)),
+                "{name} row: run line"
+            ),
+            None => assert!(
+                judgement.integrity.is_empty(),
+                "{name} row: integrity: {:?}",
+                judgement.integrity
+            ),
+        }
+        assert_eq!(
+            verdict_of(&judgement, "CE-18").verdict,
+            BOUNDARY,
+            "{name} row: CE-18 verdict"
         );
     }
 

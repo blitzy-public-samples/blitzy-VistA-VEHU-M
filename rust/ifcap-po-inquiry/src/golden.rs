@@ -1495,7 +1495,9 @@ pub fn default_dir() -> PathBuf {
 // `QUARANTINED`, which a reader admits with a `\r` only on that status as
 // read from the summary of the corpus folder it holds for the call, a case
 // loaded against a run read earlier included, every other rule still
-// applying), and a reader's
+// applying; and `BASE.txt`, never read while it is the only run file,
+// is held to these rules once a recording exists, whether or not the
+// listing names it), and a reader's
 // failure is `<path>: <cause>`, naming the file or folder at fault, or
 // `<id>: not a corpus case id` for an id outside the series. A cause may
 // quote a value read from a file as it stands, and `parse_corpus_meta`,
@@ -1526,12 +1528,17 @@ pub fn default_dir() -> PathBuf {
 // the corpus folder a reader is given are trusted and not inspected: what
 // they lead to is judged only by the corpus folder's identity at its hold
 // and at that final confirmation. The probes that decide only whether a
-// recording exists, or whether a link stands at a path, judge paths, not
-// the folder held, and read no file: they never admit a byte, since every
-// byte a call returns is read through its hold. The final confirmation
-// catches a corpus folder replaced during the probes and not put back
-// before it, while one swapped and restored during the probes goes unseen
-// and decides only whether a recording is read. The corpus generator,
+// recording exists, or whether a case is to be bound to a listing, read
+// no file and never admit a byte, since every byte a call returns is read
+// through its hold. They look through the hold too, so on Linux they
+// judge the very folder held: a corpus folder swapped for another and
+// restored while they run never makes a folder holding recording evidence
+// read as absent, nor a case read unbound beside a listing. The checks for
+// a link at the corpus folder or a case folder made before the hold judge
+// paths. The final confirmation catches a corpus folder replaced during
+// the probes and not put back before it. Elsewhere the hold is the
+// folder's path, so there a folder swapped and restored during the probes
+// still goes unseen. The corpus generator,
 // its gate and the equivalence harness read these case and run files only
 // through the items below, and nothing here writes.
 
@@ -2120,7 +2127,9 @@ pub struct CorpusCase {
 /// as `<corpus_dir>: changed while read`.
 ///
 /// When recording evidence exists, a present `transcript.txt` or anything
-/// standing as `SHA256SUMS` in `corpus_dir`, a dangling link included, the
+/// standing as `SHA256SUMS` in the corpus folder held for the call, a
+/// dangling link included, looked up on Linux through that hold and so in
+/// the very folder the case was read from, the
 /// very text returned is bound to that listing, so that a file replaced
 /// after [`load_corpus_run`] verified the run never reaches a verdict
 /// unhashed. `SHA256SUMS` is read once, within its 64 KiB budget, UTF-8
@@ -2148,7 +2157,7 @@ pub struct CorpusCase {
 pub fn load_corpus_case(corpus_dir: &Path, case_id: &str) -> Result<CorpusCase, String> {
     let root = hold_case_root(corpus_dir, case_id)?;
     let (input, transcript) = read_corpus_case_texts(&root, case_id, false)?;
-    if transcript.is_some() || stands(&corpus_dir.join(SHA256SUMS)) {
+    if transcript.is_some() || stands(&root.held.through.join(SHA256SUMS)) {
         bind_case_to_sums(&root, case_id, &input, transcript.as_deref())?;
     }
     root.confirm()?;
@@ -2287,10 +2296,10 @@ pub enum CorpusRun {
     /// no `transcript.txt` in a selected case folder, the folder of one of
     /// the `case_ids` given to [`load_corpus_run`], and none of `meta.txt`,
     /// `SHA256SUMS` and `run-summary.txt`. A `BASE.txt` alone, written
-    /// before any recording, is still absent. A link at the corpus folder
-    /// is an error. Links at a selected case folder, its transcript, or
-    /// `meta.txt`, `SHA256SUMS` or `run-summary.txt` count as recording
-    /// evidence.
+    /// before any recording, is still absent, and is not read. A link at
+    /// the corpus folder is an error. Links at a selected case folder, its
+    /// transcript, or `meta.txt`, `SHA256SUMS` or `run-summary.txt` count
+    /// as recording evidence.
     Absent,
     /// A recording run whose files all verified, as they stood when
     /// [`load_corpus_run`] read them. A case loaded afterwards is bound to
@@ -2598,9 +2607,12 @@ fn inputs_have_digest(inputs: &[String], digest: &str) -> bool {
 /// as found, so a folder swapped for a link during the read is never
 /// followed, and the summary whose `QUARANTINED` status admits a `\r`, the
 /// listing and every file hashed all come from that one folder, never from
-/// a tree renamed into its path meanwhile. Before the run, or
-/// [`CorpusRun::Absent`] once the folder is held, is returned, `corpus_dir`
-/// must still name the folder held, else it is `Err` as
+/// a tree renamed into its path meanwhile. Whether any recording evidence
+/// exists is judged through the same hold, in that one folder too, so a
+/// corpus folder swapped for another and restored while the evidence is
+/// probed never makes a folder holding evidence read as absent. Before the
+/// run, or [`CorpusRun::Absent`] once the folder is held, is returned,
+/// `corpus_dir` must still name the folder held, else it is `Err` as
 /// `<corpus_dir>: changed while read`.
 /// A missing corpus folder, or
 /// one holding no `transcript.txt` for any of `case_ids` and none of
@@ -2609,7 +2621,11 @@ fn inputs_have_digest(inputs: &[String], digest: &str) -> bool {
 /// that is a link, counts as holding a transcript, since its absence cannot
 /// be confirmed, and a link in place of a transcript or a run file counts
 /// as that file. Otherwise all three run files must exist, each readable
-/// within its 64 KiB budget, UTF-8 and free of `\r`, and:
+/// within its 64 KiB budget, UTF-8 and free of `\r`. `BASE.txt` may be
+/// absent, but when present it is read by the same rules, whether or not
+/// `SHA256SUMS` lists it, so a `BASE.txt` that is a link, over its budget,
+/// not UTF-8 or holding a `\r` is `Err` as `<path>: <cause>` even when
+/// unlisted. And:
 ///
 /// - `meta.txt` must pass [`parse_corpus_meta`];
 /// - `run-summary.txt` must hold exactly one `exports=IDENTICAL`, one
@@ -2635,10 +2651,10 @@ fn inputs_have_digest(inputs: &[String], digest: &str) -> bool {
 ///   parsed above marks `QUARANTINED`, which may hold a `\r` and must
 ///   pass every other rule here; every other listed file holding one is
 ///   `Err` as `<path>: carriage return`. A listed `meta.txt` or
-///   `run-summary.txt` is checked against the very bytes parsed above,
-///   which are read once, so the run returned comes from the bytes the
-///   listing covers. The listing need not name `BASE.txt`, `meta.txt` or
-///   `run-summary.txt`;
+///   `run-summary.txt` is checked against the very bytes parsed above, and
+///   a listed `BASE.txt` against the bytes read above, each read once, so
+///   the run returned comes from the bytes the listing covers. The listing
+///   need not name `BASE.txt`, `meta.txt` or `run-summary.txt`;
 /// - every `transcript.txt` of `case_ids` that exists must be listed. The
 ///   run returned carries the digest listed for each transcript as its
 ///   `transcripts`, and for each listed `input.txt` as its `inputs`: the
@@ -2661,21 +2677,23 @@ pub fn load_corpus_run(corpus_dir: &Path, case_ids: &[String]) -> Result<CorpusR
         Folder::Absent => return Ok(CorpusRun::Absent),
         Folder::Uninspectable(cause) => return Err(cause),
     }
-    // Held before the probes below, which judge paths and only decide
-    // whether a recording exists, admitting no byte: every file is read
-    // through the hold. The final confirmation catches a corpus folder
-    // replaced and not put back before it, but not one swapped and restored
-    // while the probes ran.
+    // Held before the probes below, which decide only whether a recording
+    // exists, admitting no byte: every file is read through the hold, and
+    // the probes look through it too, so on Linux they judge the very
+    // folder the files are read from, and a corpus folder swapped for
+    // another and restored while they run never makes a folder holding
+    // recording evidence read as absent. The final confirmation catches a
+    // corpus folder replaced and not put back before it.
     let root = CorpusRoot::hold(corpus_dir)?;
     let recorded: Vec<&str> = case_ids
         .iter()
         .map(String::as_str)
-        .filter(|id| corpus_transcript_exists(corpus_dir, id))
+        .filter(|id| case_transcript_stands(&root.held.through, id))
         .collect();
     if recorded.is_empty()
         && ![META, SHA256SUMS, RUN_SUMMARY]
             .into_iter()
-            .any(|name| stands(&corpus_dir.join(name)))
+            .any(|name| stands(&root.held.through.join(name)))
     {
         root.confirm()?;
         return Ok(CorpusRun::Absent);
@@ -2687,10 +2705,15 @@ pub fn load_corpus_run(corpus_dir: &Path, case_ids: &[String]) -> Result<CorpusR
         .map_err(|cause| format!("{}: {cause}", corpus_dir.join(META).display()))?;
     let known: HashSet<&str> = case_ids.iter().map(String::as_str).collect();
     let summary = parse_run_summary(&corpus_dir.join(RUN_SUMMARY), &summary_text, case_ids)?;
-    let retained = [
+    // A present `BASE.txt` is read under every rule, `\r` refused, whether
+    // or not the listing names it, and is hashed from these very bytes when
+    // it does; with a recording it may still be absent.
+    let base_text = read_corpus_text(&root, None, BASE_FILE, false)?;
+    let mut retained = vec![
         (META, meta_text.as_str()),
         (RUN_SUMMARY, summary_text.as_str()),
     ];
+    retained.extend(base_text.as_deref().map(|text| (BASE_FILE, text)));
     let listed = verify_sha256sums(&root, &sums_text, &known, &retained, &summary.quarantined)?;
     if let Some(id) = recorded.into_iter().find(|id| {
         !listed
@@ -2738,8 +2761,24 @@ pub fn corpus_transcript_exists(corpus_dir: &Path, case_id: &str) -> bool {
     if !corpus_case_known(case_id) {
         return false;
     }
-    let case_dir = corpus_dir.join(case_id);
-    if is_link(corpus_root(corpus_dir)) || is_link(&case_dir) {
+    is_link(corpus_root(corpus_dir)) || case_transcript_stands(corpus_dir, case_id)
+}
+
+/// Whether case `case_id`, one of [`corpus_case_ids`] as the caller has
+/// checked, holds a transcript ([`TRANSCRIPT`]) in the folder `folder`
+/// leads to, by the rules of [`corpus_transcript_exists`] for its case
+/// folder and file: `true` for a symbolic link at the case folder, dangling
+/// or not, which is not followed, and for a case folder whose metadata
+/// cannot be read; `false` when no folder stands there; else whether
+/// anything stands at its transcript's path ([`stands`]). It reads no file
+/// content. `folder` is the corpus folder's path for
+/// [`corpus_transcript_exists`], and the [`HeldFolder::through`] of the
+/// folder [`load_corpus_run`] holds, so that on Linux whether a recording
+/// exists is judged in the very folder its files are read from, whatever
+/// is renamed into or out of its path.
+fn case_transcript_stands(folder: &Path, case_id: &str) -> bool {
+    let case_dir = folder.join(case_id);
+    if is_link(&case_dir) {
         return true;
     }
     match probe_folder(&case_dir) {
@@ -3090,10 +3129,11 @@ struct ListedCaseFiles<'a> {
 /// case files it lists, each transcript and each input with the digest
 /// listed for it, in listing order ([`ListedCaseFiles`]). Its lines are
 /// walked by [`walk_sha256sums`] with the ids of `case_ids` allowed.
-/// `retained` pairs each run file the caller has already read and parsed
-/// with that text: a listed path equal to one of those names is hashed from
-/// that very text and never read again, so the digest covers the bytes the
-/// caller parsed. Every other listed file is read here through the corpus
+/// `retained` pairs each run file the caller has already read, and parsed
+/// when it is one the run is taken from, with that text: a listed path
+/// equal to one of those names is hashed from that very text and never
+/// read again, so the digest covers the bytes the caller read. Every other
+/// listed file is read here through the corpus
 /// folder held ([`read_corpus_text`]), a run file through the hold itself
 /// and a case file through its case folder reached through it, so on Linux
 /// every file hashed stands in the folder the caller's summary and listing
