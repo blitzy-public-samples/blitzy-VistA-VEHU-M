@@ -77,7 +77,8 @@
 # Every check runs, except those step 1 or a missing input leaves nothing to check, and each
 # problem is collected, never fatal: after the last check it prints one PROBLEM: line per
 # problem, then the result line. Each problem line shows a newline or carriage return as \n or
-# \r, and every other byte outside printable ASCII as \xNN.
+# \r, and every other byte outside printable ASCII as \xNN, but does not show a value quoted from
+# run-summary.txt that holds a NUL.
 #
 # Exit status: 0 with CORPUS CHECK PASS <n> CASES when no problem was found; 1 with
 # CORPUS CHECK FAIL <k> PROBLEMS when any was, or with a FAIL: line when the crate folder cannot be
@@ -171,7 +172,9 @@ NL=$'\n'
 CR=$'\r'
 TAB=$'\t'
 # The byte read_lines reads each NUL of a file as, and SUMMARY_TEXT shows each NUL of
-# run-summary.txt as.
+# run-summary.txt as. A problem text keeps printable ASCII as written, so no rendering of a NUL
+# could differ from every text the file may hold: a value of run-summary.txt that holds a NUL is
+# therefore named, not shown (summary_nul_line).
 NUL_MARK=$'\002'
 # The characters a blank line of meta.txt, run-summary.txt or SHA256SUMS may hold, which golden.rs
 # skips: str::trim removes each character char::is_whitespace accepts, the 25 of Unicode
@@ -743,6 +746,22 @@ summary_diag() {
   SUMMARY_DIAG_COUNT=$((SUMMARY_DIAG_COUNT + 1))
 }
 
+# summary_nul_line N: sets NUL_LINE to line N of run-summary.txt, counted from 1, with each NUL as
+# two NUL_MARKs: from SUMMARY_NUL_LINES when the read summary_snapshot made held a NUL, and from
+# SUMMARY_LINES when it held none, as the two lines are then the same. N is a line
+# check_run_summary reached, so the array it is taken from holds it. A value cut by the same rule
+# from line N of SUMMARY_LINES and from NUL_LINE is longer in NUL_LINE exactly when it holds a
+# NUL, since NUL_MARK is no tab, =, or newline, and every other byte is the same in both.
+# NUL_LINE only tests a value and is never shown: a value holding a NUL is named, not shown, as
+# no rendering of a NUL could differ from every text the file may hold (NUL_MARK).
+summary_nul_line() {
+  if [ "$SUMMARY_CHUNK_COUNT" -gt 1 ] || [ "$SUMMARY_LAST_NUL" -eq 1 ]; then
+    NUL_LINE="${SUMMARY_NUL_LINES[$1 - 1]}"
+  else
+    NUL_LINE="${SUMMARY_LINES[$1 - 1]}"
+  fi
+}
+
 # check_run_summary FILE: the rules of golden.rs parse_run_summary for run-summary.txt, with the
 # manifest's valid ids (VALID) as the cases, each breach collected rather than the first only. It
 # runs once, straight after summary_snapshot and before step 4's walk, and reads no file: it checks
@@ -770,9 +789,14 @@ summary_diag() {
 # Each of the three identity lines, and a case line for each manifest case, must appear. When the
 # first exports= and the first runs= are both IDENTICAL, the first DIFF line with a valid subject
 # contradicts them and is a problem naming its line; beside a DIFFERENT one, in either line
-# order, the identity line's own problem stands alone.
+# order, the identity line's own problem stands alone. Every rule decides on SUMMARY_LINES, a NUL
+# read as NUL_MARK. A problem that quotes a value of a line cuts it by the same rule from the line
+# summary_nul_line gives too; when it is longer there, the value holds a NUL, and the problem
+# names the NUL instead of showing the value, since a problem text keeps printable ASCII as
+# written and no rendering of a NUL could differ from every text the file may hold. That text
+# differs from the quoted one before any text of FILE, so no content of FILE can print it.
 check_run_summary() {
-  local file="$1" n=0 i=0 line value id status exports=0 runs=0 export_sha=0 cases=" "
+  local file="$1" n=0 i=0 line value nul_value id status exports=0 runs=0 export_sha=0 cases=" "
   local identical_exports=0 identical_runs=0 first_diff=0 marked=" "
   SUMMARY_DIAG_TEXTS=()
   SUMMARY_DIAG_COUNT=0
@@ -800,7 +824,13 @@ check_run_summary() {
           if [ "$value" = IDENTICAL ]; then
             identical_exports=1
           else
-            summary_diag "$file: exports=$value"
+            summary_nul_line "$n"
+            nul_value="${NUL_LINE#exports=}"
+            if [ "${#nul_value}" -gt "${#value}" ]; then
+              summary_diag "$file: line $n: exports= value holds a NUL (not shown), so it is not IDENTICAL"
+            else
+              summary_diag "$file: exports=$value"
+            fi
           fi
         fi
         ;;
@@ -813,7 +843,13 @@ check_run_summary() {
           if [ "$value" = IDENTICAL ]; then
             identical_runs=1
           else
-            summary_diag "$file: runs=$value"
+            summary_nul_line "$n"
+            nul_value="${NUL_LINE#runs=}"
+            if [ "${#nul_value}" -gt "${#value}" ]; then
+              summary_diag "$file: line $n: runs= value holds a NUL (not shown), so it is not IDENTICAL"
+            else
+              summary_diag "$file: runs=$value"
+            fi
           fi
         fi
         ;;
@@ -832,7 +868,13 @@ check_run_summary() {
       "DIFF$TAB"*)
         value="${line#"DIFF$TAB"}"
         if [ "$value" != export ] && ! in_manifest "$value"; then
-          summary_diag "$file: line $n: DIFF names neither the export nor a case: $value"
+          summary_nul_line "$n"
+          nul_value="${NUL_LINE#"DIFF$TAB"}"
+          if [ "${#nul_value}" -gt "${#value}" ]; then
+            summary_diag "$file: line $n: DIFF names neither the export nor a case (its subject holds a NUL, not shown)"
+          else
+            summary_diag "$file: line $n: DIFF names neither the export nor a case: $value"
+          fi
         elif [ "$first_diff" -eq 0 ]; then
           first_diff="$n"
         fi
@@ -844,7 +886,13 @@ check_run_summary() {
         status="${line:${#id}+1}"
         status="${status/"$TAB"*/}"
         if ! in_manifest "$id"; then
-          summary_diag "$file: line $n: unexpected case $id"
+          summary_nul_line "$n"
+          nul_value="${NUL_LINE%%"$TAB"*}"
+          if [ "${#nul_value}" -gt "${#id}" ]; then
+            summary_diag "$file: line $n: unexpected case, its id holding a NUL (not shown)"
+          else
+            summary_diag "$file: line $n: unexpected case $id"
+          fi
           continue
         fi
         case "$cases" in
@@ -854,7 +902,18 @@ check_run_summary() {
         case "$status" in
           RECORDED) ;;
           QUARANTINED) marked="$marked$id " ;;
-          *) summary_diag "$file: line $n: status $status is neither RECORDED nor QUARANTINED" ;;
+          *)
+            # The id is a manifest case, so it holds no NUL and begins NUL_LINE as it begins the
+            # line.
+            summary_nul_line "$n"
+            nul_value="${NUL_LINE:${#id}+1}"
+            nul_value="${nul_value/"$TAB"*/}"
+            if [ "${#nul_value}" -gt "${#status}" ]; then
+              summary_diag "$file: line $n: status, holding a NUL (not shown), is neither RECORDED nor QUARANTINED"
+            else
+              summary_diag "$file: line $n: status $status is neither RECORDED nor QUARANTINED"
+            fi
+            ;;
         esac
         ;;
       *) summary_diag "$file: line $n: not recognised" ;;
@@ -916,8 +975,14 @@ report_run_summary() {
 # run-summary.txt enters it; otherwise SUMMARY_READ is 0 and SUMMARY_FAULT gives the cause for
 # check_run_summary and step 7. Nothing is reported here; step 7 reports each breach, and the
 # messages of bash on a failed open and of wc are shown.
+# When the read held a NUL, SUMMARY_NUL_LINES holds the lines of SUMMARY_LINES with each NUL as
+# two NUL_MARKs, split by the same loop from the runs joined by two NUL_MARKs, so that a value of
+# a line holds a NUL exactly when it is longer there, and a problem then names the NUL rather
+# than show the value (summary_nul_line). It must hold as many lines as SUMMARY_LINES and every
+# byte of that text, or the read fails with the cause of a failed split. With no NUL it stays
+# empty, and summary_nul_line takes SUMMARY_LINES.
 summary_snapshot() {
-  local file="$1" chunk="" line="" term=1 bytes=0 room st
+  local file="$1" chunk="" line="" term=1 bytes=0 room st nul_text="" count=0
   SUMMARY_READ=0
   SUMMARY_FAULT=""
   SUMMARY_CHUNKS=()
@@ -926,6 +991,7 @@ summary_snapshot() {
   SUMMARY_TEXT=""
   SUMMARY_LINES=()
   SUMMARY_LINE_COUNT=0
+  SUMMARY_NUL_LINES=()
   SUMMARY_CR=0
   SUMMARY_UTF8=2
   if ! is_run_file "$file"; then
@@ -1006,6 +1072,35 @@ summary_snapshot() {
   if [ "$st" -ne 0 ] || [ "$bytes" -ne "${#SUMMARY_TEXT}" ]; then
     SUMMARY_FAULT="cannot be read (the bytes read could not be split into lines)"
     return 0
+  fi
+  # The lines with each NUL as two NUL_MARKs, used only to test whether a value holds a NUL and
+  # never shown. They are made only when the read held a NUL, so the array holds a run, as bash
+  # 3.2 under set -u requires: the runs joined by two NUL_MARKs in one printf, the pair after the
+  # last run kept only when a NUL ended it, and split by the same loop. NUL_MARK is no newline, so
+  # these lines match SUMMARY_LINES one for one, and a split that does not give as many, or
+  # leaves a byte unsplit, fails as the first one does.
+  if [ "$SUMMARY_CHUNK_COUNT" -gt 1 ] || [ "$SUMMARY_LAST_NUL" -eq 1 ]; then
+    printf -v nul_text "%s$NUL_MARK$NUL_MARK" "${SUMMARY_CHUNKS[@]}"
+    [ "$SUMMARY_LAST_NUL" -eq 1 ] || nul_text="${nul_text%"$NUL_MARK$NUL_MARK"}"
+    bytes=0
+    while :; do
+      if IFS= read -r line; then
+        term=1
+      elif [ -n "$line" ]; then
+        term=0
+      else
+        break
+      fi
+      SUMMARY_NUL_LINES[count]="$line"
+      count=$((count + 1))
+      bytes=$((bytes + ${#line} + term))
+      [ "$term" -eq 1 ] || break
+    done < <(printf '%s' "$nul_text")
+    st=$?
+    if [ "$st" -ne 0 ] || [ "$bytes" -ne "${#nul_text}" ] || [ "$count" -ne "$SUMMARY_LINE_COUNT" ]; then
+      SUMMARY_FAULT="cannot be read (the bytes read could not be split into lines)"
+      return 0
+    fi
   fi
   case "$SUMMARY_TEXT" in
     *"$CR"*) SUMMARY_CR=1 ;;
