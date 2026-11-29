@@ -1496,8 +1496,9 @@ pub fn default_dir() -> PathBuf {
 // read from the summary of the corpus folder it holds for the call, a case
 // loaded against a run read earlier included, every other rule still
 // applying; and `BASE.txt`, never read while it is the only run file,
-// is held to these rules once a recording exists, whether or not the
-// listing names it), and a reader's
+// is held to these rules once a recording exists, and a present one must
+// then be listed in `SHA256SUMS`, as `meta.txt` and `run-summary.txt`
+// always must), and a reader's
 // failure is `<path>: <cause>`, naming the file or folder at fault, or
 // `<id>: not a corpus case id` for an id outside the series. A cause may
 // quote a value read from a file as it stands, and `parse_corpus_meta`,
@@ -2622,8 +2623,8 @@ fn inputs_have_digest(inputs: &[String], digest: &str) -> bool {
 /// be confirmed, and a link in place of a transcript or a run file counts
 /// as that file. Otherwise all three run files must exist, each readable
 /// within its 64 KiB budget, UTF-8 and free of `\r`. `BASE.txt` may be
-/// absent, but when present it is read by the same rules, whether or not
-/// `SHA256SUMS` lists it, so a `BASE.txt` that is a link, over its budget,
+/// absent, but when present it is read by the same rules before its
+/// listing is checked, so a `BASE.txt` that is a link, over its budget,
 /// not UTF-8 or holding a `\r` is `Err` as `<path>: <cause>` even when
 /// unlisted. And:
 ///
@@ -2654,7 +2655,11 @@ fn inputs_have_digest(inputs: &[String], digest: &str) -> bool {
 ///   `run-summary.txt` is checked against the very bytes parsed above, and
 ///   a listed `BASE.txt` against the bytes read above, each read once, so
 ///   the run returned comes from the bytes the listing covers. The listing
-///   need not name `BASE.txt`, `meta.txt` or `run-summary.txt`;
+///   must also name `meta.txt`, `run-summary.txt` and a present
+///   `BASE.txt`, while an absent `BASE.txt` needs no line: once every
+///   transcript below is found listed, the first of `BASE.txt`, `meta.txt`
+///   and `run-summary.txt` it leaves out, in that order, is `Err` as
+///   `<path>: not listed in SHA256SUMS`;
 /// - every `transcript.txt` of `case_ids` that exists must be listed. The
 ///   run returned carries the digest listed for each transcript as its
 ///   `transcripts`, and for each listed `input.txt` as its `inputs`: the
@@ -2705,9 +2710,10 @@ pub fn load_corpus_run(corpus_dir: &Path, case_ids: &[String]) -> Result<CorpusR
         .map_err(|cause| format!("{}: {cause}", corpus_dir.join(META).display()))?;
     let known: HashSet<&str> = case_ids.iter().map(String::as_str).collect();
     let summary = parse_run_summary(&corpus_dir.join(RUN_SUMMARY), &summary_text, case_ids)?;
-    // A present `BASE.txt` is read under every rule, `\r` refused, whether
-    // or not the listing names it, and is hashed from these very bytes when
-    // it does; with a recording it may still be absent.
+    // A present `BASE.txt` is read under every rule, `\r` refused, before
+    // its listing is checked, so a cause found reading it comes first; it
+    // is hashed from these very bytes and must be listed. With a recording
+    // it may still be absent, and then needs no line.
     let base_text = read_corpus_text(&root, None, BASE_FILE, false)?;
     let mut retained = vec![
         (META, meta_text.as_str()),
@@ -2724,6 +2730,20 @@ pub fn load_corpus_run(corpus_dir: &Path, case_ids: &[String]) -> Result<CorpusR
         return Err(format!(
             "{}: not listed in SHA256SUMS",
             corpus_dir.join(id).join(TRANSCRIPT).display()
+        ));
+    }
+    // Checked only once every listed file verified and every transcript is
+    // found listed, so each earlier cause keeps its precedence.
+    if let Some(name) = base_text
+        .is_some()
+        .then_some(BASE_FILE)
+        .into_iter()
+        .chain([META, RUN_SUMMARY])
+        .find(|name| !listed.run_files.contains(name))
+    {
+        return Err(format!(
+            "{}: not listed in SHA256SUMS",
+            corpus_dir.join(name).display()
         ));
     }
     root.confirm()?;
@@ -3116,18 +3136,22 @@ fn walk_sha256sums<'a>(
 
 /// The case files a verified `SHA256SUMS` lists, borrowed from its text:
 /// each as the case id with the SHA-256 listed for the file, in listing
-/// order.
+/// order. Beside them, the run files it lists, by name.
 struct ListedCaseFiles<'a> {
     /// Each id whose `<id>/transcript.txt` is listed.
     transcripts: Vec<(&'a str, &'a str)>,
     /// Each id whose `<id>/input.txt` is listed.
     inputs: Vec<(&'a str, &'a str)>,
+    /// Each of [`BASE_FILE`], [`META`] and [`RUN_SUMMARY`] that is listed,
+    /// in listing order.
+    run_files: Vec<&'static str>,
 }
 
 /// Verifies `text`, the `SHA256SUMS` of the corpus folder `root` holds, by
 /// the rules of [`load_corpus_run`] for the cases `case_ids`, and gives the
 /// case files it lists, each transcript and each input with the digest
-/// listed for it, in listing order ([`ListedCaseFiles`]). Its lines are
+/// listed for it, in listing order, and the run files it lists
+/// ([`ListedCaseFiles`]). Its lines are
 /// walked by [`walk_sha256sums`] with the ids of `case_ids` allowed.
 /// `retained` pairs each run file the caller has already read, and parsed
 /// when it is one the run is taken from, with that text: a listed path
@@ -3153,6 +3177,7 @@ fn verify_sha256sums<'a>(
     let corpus_dir = root.dir;
     let mut transcripts: Vec<(&str, &str)> = Vec::new();
     let mut inputs: Vec<(&str, &str)> = Vec::new();
+    let mut run_files: Vec<&'static str> = Vec::new();
     walk_sha256sums(
         corpus_dir,
         text,
@@ -3185,12 +3210,14 @@ fn verify_sha256sums<'a>(
             }
             transcripts.extend(transcript_of.map(|id| (id, line.digest)));
             inputs.extend(member.input_of().map(|id| (id, line.digest)));
+            run_files.extend(member.case.is_none().then_some(member.name));
             Ok(())
         },
     )?;
     Ok(ListedCaseFiles {
         transcripts,
         inputs,
+        run_files,
     })
 }
 
