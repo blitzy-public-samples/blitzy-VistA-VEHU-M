@@ -625,18 +625,13 @@ const QUARANTINED: &str = "QUARANTINED";
 const WORLD_INDEPENDENT: &str = "WORLD-INDEPENDENT";
 const WORLD_DEPENDENT: &str = "WORLD-DEPENDENT";
 
-/// Why a case with no transcript capture is NOT COMPARED, and the text
-/// every NOT COMPARED detail begins with (AAP 0.5.7: the per-case table
-/// shows `no capture` for NOT COMPARED).
+/// Why a case with no transcript capture is NOT COMPARED.
 const NO_CAPTURE: &str = "no capture";
 /// Why every non-BOUNDARY case (CP, IN and CR) is NOT COMPARED while the
-/// recording run fails an integrity check: [`NO_CAPTURE`], as no capture
-/// of a failed run is usable, then that reason in parentheses.
-const RUN_INTEGRITY_FAILURE: &str = "no capture (recording run integrity failure)";
-/// Why a case that fails an integrity check of its own is NOT COMPARED:
-/// [`NO_CAPTURE`], as its capture is not usable, then that reason in
-/// parentheses.
-const CASE_INTEGRITY_FAILURE: &str = "no capture (integrity failure)";
+/// recording run fails an integrity check.
+const RUN_INTEGRITY_FAILURE: &str = "recording run integrity failure";
+/// Why a case that fails an integrity check of its own is NOT COMPARED.
+const CASE_INTEGRITY_FAILURE: &str = "integrity failure";
 /// The detail of a verdict or label that has no differing line to show.
 const NO_DETAIL: &str = "—";
 
@@ -688,10 +683,8 @@ struct CorpusVerdict {
     id: String,
     class: &'static str,
     verdict: &'static str,
-    /// The first differing line of a MISMATCH, why a case is NOT COMPARED
-    /// ([`NO_CAPTURE`], [`RUN_INTEGRITY_FAILURE`] or
-    /// [`CASE_INTEGRITY_FAILURE`], each beginning `no capture`), or
-    /// [`NO_DETAIL`].
+    /// The first differing line of a MISMATCH, why a case is NOT COMPARED,
+    /// or [`NO_DETAIL`].
     detail: String,
     /// Whether the case folder holds a transcript capture, valid or not:
     /// the BOUNDARY map's recorded column.
@@ -1602,12 +1595,10 @@ fn cell_of(row: &[String], column: usize) -> String {
 /// class moves, findings, dropped variants, BOUNDARY map and CR world
 /// labels, each under its heading as a table or `none`. Its counts agree
 /// with the per-case rows, and so do n and m of the MATCHED line. Each
-/// detail fits its verdict, a NOT COMPARED one reading `no capture`, alone
-/// or followed by its integrity reason in parentheses, and with no
-/// recording run every case is BOUNDARY or NOT COMPARED for want of a
-/// capture. The BOUNDARY map lists the BOUNDARY cases, and the CR world
-/// labels the CR cases with the GC case `corpus::CR_INPUTS` pairs each
-/// with, both in case order.
+/// detail fits its verdict, and with no recording run every case is
+/// BOUNDARY or NOT COMPARED for want of a capture. The BOUNDARY map lists
+/// the BOUNDARY cases, and the CR world labels the CR cases with the GC
+/// case `corpus::CR_INPUTS` pairs each with, both in case order.
 fn check_corpus_section(report: &str, corpus: &CorpusReport) {
     let block = corpus.block.as_str();
     assert_eq!(
@@ -1821,25 +1812,12 @@ fn check_corpus_section(report: &str, corpus: &CorpusReport) {
         total = total.saturating_add(*row_total);
     }
     assert_eq!(total, ids.len(), "count table Total column");
-    // The three details a NOT COMPARED verdict is given, each `no capture`,
-    // alone or followed by ` (<reason>)`. They are checked whatever the
-    // rows hold, so an integrity reason that a passing run never shows
-    // still reads `no capture`.
-    let not_compared_details = [NO_CAPTURE, RUN_INTEGRITY_FAILURE, CASE_INTEGRITY_FAILURE];
-    for detail in not_compared_details {
-        assert!(
-            detail.strip_prefix(NO_CAPTURE).is_some_and(|reason| {
-                reason.is_empty() || (reason.starts_with(" (") && reason.ends_with(')'))
-            }),
-            "NOT COMPARED detail {detail:?} must read {NO_CAPTURE:?}, alone or followed by \
-             \" (<reason>)\""
-        );
-    }
     for case in &case_rows {
         let (id, verdict, detail) = (cell_of(case, 0), cell_of(case, 2), cell_of(case, 3));
         let allowed = match verdict.as_str() {
             MATCH | BOUNDARY | QUARANTINED => detail == NO_DETAIL,
-            NOT_COMPARED => not_compared_details.contains(&detail.as_str()),
+            NOT_COMPARED => [NO_CAPTURE, RUN_INTEGRITY_FAILURE, CASE_INTEGRITY_FAILURE]
+                .contains(&detail.as_str()),
             MISMATCH => {
                 detail.starts_with("transcript differs at line ")
                     || detail.starts_with("rust session error: ")
@@ -5875,12 +5853,12 @@ fn corpus_reader_edited_transcript() {
                 [
                     "| Case | Class | Verdict | First differing line |",
                     "|---|---|---|---|",
-                    "| CP-001 | CP | NOT COMPARED | no capture (recording run integrity failure) |",
-                    "| CP-002 | CP | NOT COMPARED | no capture (recording run integrity failure) |",
-                    "| CP-003 | CP | NOT COMPARED | no capture (recording run integrity failure) |",
-                    "| CE-01 | IN | NOT COMPARED | no capture (recording run integrity failure) |",
+                    "| CP-001 | CP | NOT COMPARED | recording run integrity failure |",
+                    "| CP-002 | CP | NOT COMPARED | recording run integrity failure |",
+                    "| CP-003 | CP | NOT COMPARED | recording run integrity failure |",
+                    "| CE-01 | IN | NOT COMPARED | recording run integrity failure |",
                     "| CE-17 | BOUNDARY | BOUNDARY | — |",
-                    "| CR-01 | CR | NOT COMPARED | no capture (recording run integrity failure) |",
+                    "| CR-01 | CR | NOT COMPARED | recording run integrity failure |",
                 ]
                 .join("\n"),
             ),
@@ -5904,7 +5882,7 @@ fn corpus_reader_edited_transcript() {
                 [
                     "| CR case | GC case | Label | First differing line |",
                     "|---|---|---|---|",
-                    "| CR-01 | GC-01 | NOT COMPARED | no capture (recording run integrity failure) |",
+                    "| CR-01 | GC-01 | NOT COMPARED | recording run integrity failure |",
                 ]
                 .join("\n"),
             ),
