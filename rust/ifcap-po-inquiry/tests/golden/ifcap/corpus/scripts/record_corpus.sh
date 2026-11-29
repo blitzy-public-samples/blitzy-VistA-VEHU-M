@@ -1491,11 +1491,11 @@ count_prompt() {
 # it made for that case alone inside P, the folder of mode 0700 that mktemp -d made for this run.
 # So no copy is made, the reads run with no deadline of their own, and the bytes counted are
 # those run 2 was compared with and step 11 hashes, publishes and checks against that digest.
-# Each must still be a regular file, not a symbolic link, of at most PAGING_BUDGET bytes,
-# measured before it is counted, as read_capped measures, by wc -c with the path, which begins
-# with /, as an argument. Any other stops the run with a FAIL naming it. The transcripts are only
-# read. An empty one passes here, since step 12 and the corpus reader report it.
-PAGING_BUDGET=1048576  # 1 MiB, the transcript.txt budget of src/golden.rs that step 1 cites
+# Each must still be a regular file, not a symbolic link: any other kind is a failed operation of
+# this run, which stops it with a FAIL naming it. A transcript's size never stops the run, since
+# it is recording evidence, kept as it is: check_corpus.sh step 3 and the corpus reader report one
+# over 1,048,576 bytes, as they report an empty one, which step 12 also names. The transcripts are
+# only read.
 QUARANTINED_IDS=" "
 QUARANTINED=0
 i=0
@@ -1506,12 +1506,6 @@ while [ "$i" -lt "$COUNT" ]; do
   f="$P/corpus/$id/transcript.txt"
   path_kind "$f"
   [ "$KIND" = file ] || fail "paging detector: $f, the run-1 transcript of $id, is not a regular file ($KIND)"
-  bytes="$(LC_ALL=C wc -c "$f")" || fail "paging detector: cannot take the size of $f"
-  bytes="${bytes#"${bytes%%[! ]*}"}"
-  bytes="${bytes%%[!0123456789]*}"
-  [ -n "$bytes" ] || fail "paging detector: wc -c gave no byte count for $f"
-  [ "$bytes" -le "$PAGING_BUDGET" ] \
-    || fail "paging detector: $f holds $bytes bytes, more than the $PAGING_BUDGET bytes the corpus reader allows a transcript"
   case "$class" in
     IN|CP|CR)
       count_prompt "$HALT_PROMPT" "$f"
