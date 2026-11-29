@@ -8,48 +8,36 @@
 #      ids (CP-001 to CP-200, CE-01 to CE-26, CR-01 to CR-05), listed once, and every corpus id is
 #      listed;
 #   3. every case in manifest.tsv has its input.txt and a non-empty transcript.txt, and each of the
-#      two that is a regular file holds at most 1048576 bytes and is UTF-8; an empty transcript
-#      that is a regular file reached through no symbolic link is a problem, and its emptiness
-#      blocks no later check: step 4 still searches it unless its case is exempt there, and step 8
-#      still hashes it when SHA256SUMS lists it and it passes step 8's other checks;
+#      two that is a regular file holds at most 1048576 bytes and is UTF-8;
 #   4. one walk of the corpus folder, within 4096 entries and 8 folder levels: it holds only
 #      folders, each listed in full, and regular files, and no file holds a carriage return,
-#      except <id>/transcript.txt of a case that run-summary.txt marks QUARANTINED, which is not
-#      searched for one: before the walk, run-summary.txt, a regular file within 65536 bytes, is
-#      read once, byte for byte, its NULs included, and checked straight away by step 7's rules; a
-#      manifest case is exempt when manifest.tsv lists every corpus case, that read succeeded, is
-#      UTF-8, holds no carriage return and breaks none of those rules, as the corpus reader then
-#      accepts it, and the case's line in it has the status QUARANTINED; steps 3, 8 and 9 still
-#      check the exempt transcripts; run-summary.txt is searched in the bytes of that read; any
-#      other file is
-#      searched only once measured within its budget, 65536 bytes for a run file or BASE.txt and
-#      1048576 for any other, a file whose fault step 2 or 3 counted included, and one over it,
-#      one that cannot be measured or one grep cannot read is reported as not searched, except
-#      meta.txt and SHA256SUMS, which are noted and left to step 6 or 8;
+#      except <id>/transcript.txt of a case that run-summary.txt marks QUARANTINED, which is
+#      neither measured nor searched here: before the walk, run-summary.txt, a regular file within
+#      65536 bytes, is read once, byte for byte, its NULs included, and checked straight away by
+#      the rules of step 7; a manifest case is exempt when manifest.tsv lists every corpus case,
+#      that read succeeded, is UTF-8, holds no carriage return and breaks none of those rules, as
+#      the corpus reader then accepts it, and the case's line in it has the status QUARANTINED;
+#      steps 3, 8 and 9 still check the exempt transcripts; run-summary.txt is searched in the
+#      bytes of that read, or as any other file when that read failed; a file is searched only
+#      once measured within its budget, 65536 bytes for a run file or BASE.txt and 1048576 for
+#      any other, and one over it, or one that cannot be measured, is reported as not searched;
 #   5. the run files meta.txt, run-summary.txt and SHA256SUMS exist as regular files;
 #   6. meta.txt, within 65536 bytes and UTF-8, holds each of its five keys once and no other key;
-#      when step 4 could not search it, the lines read here are searched for a carriage return;
-#   7. run-summary.txt, as the read before step 4 gave it, within 65536 bytes and UTF-8, holds
-#      exports=IDENTICAL, runs=IDENTICAL and an export_sha256= of 64 lower-case hex digits, once
-#      each, and one RECORDED or QUARANTINED line for each manifest case and for no other id; a
-#      DIFF line names the export or a manifest case, and is a problem beside exports=IDENTICAL
-#      and runs=IDENTICAL, since record_corpus.sh writes one only beside a DIFFERENT identity
-#      line; any other line is a problem; when manifest.tsv was not read, a line naming a corpus
-#      id is not checked against it, and one note counts such lines; these rules are checked once,
-#      straight after the read and before step 4's walk, which takes its exemption from them, and
+#   7. run-summary.txt, within 65536 bytes and UTF-8, holds exports=IDENTICAL, runs=IDENTICAL and
+#      an export_sha256= of 64 lower-case hex digits, once each, and one RECORDED or QUARANTINED
+#      line for each manifest case and for no other id; a DIFF line names the export or a
+#      manifest case, and is a problem beside exports=IDENTICAL and runs=IDENTICAL, since
+#      record_corpus.sh writes one only beside a DIFFERENT identity line; any other line is a
+#      problem; these rules are checked on the one read made before step 4, straight after it, and
 #      what they find is printed and counted in this step;
 #   8. SHA256SUMS, within 65536 bytes and UTF-8: every non-blank line is a SHA-256 digest and a
 #      path the run may list (BASE.txt, meta.txt, run-summary.txt, or the input.txt or
 #      transcript.txt of a manifest case), each path listed once, and matches its file's bytes,
-#      those of run-summary.txt, when it is hashed, being the exact bytes of the read before step
-#      4, never a fresh read; a listed BASE.txt holds at most 65536 bytes and is UTF-8; a listed
-#      file is hashed only once a check has measured it within its own budget and while no check
-#      has counted a fault of it; any other is reported as not hashed, or noted when its fault was
-#      counted; when step 4 could not search SHA256SUMS, the lines read here are searched for a
-#      carriage return; when manifest.tsv was not read, a line listing a corpus id's input.txt or
-#      transcript.txt is not checked against it nor hashed, and one note counts such lines;
-#   9. every transcript.txt the walk of step 4 found is listed in SHA256SUMS; each folder step 4
-#      could not list is noted again.
+#      those of run-summary.txt being the exact bytes of the read before step 4, never a fresh
+#      read; a listed BASE.txt holds at most 65536 bytes and is UTF-8; a listed file is hashed
+#      only once a check has measured it within its own budget, and any other is reported as not
+#      hashed;
+#   9. every transcript.txt the walk of step 4 found is listed in SHA256SUMS.
 # A PASS does not cover the corpus reader's input rules (input.txt is not empty, and its last line
 # begins with ^) or the equivalence harness's comparison of each committed input.txt with the
 # generated model; cargo test --offline --locked applies both.
@@ -89,14 +77,7 @@
 # Every check runs, except those step 1 or a missing input leaves nothing to check, and each
 # problem is collected, never fatal: after the last check it prints one PROBLEM: line per
 # problem, then the result line. Each problem line shows a newline or carriage return as \n or
-# \r, and every other byte outside printable ASCII as \xNN. Each fault of a file or folder is
-# counted once, by the check that owns it: a later check that meets the same fault, such as step
-# 8 meeting a transcript step 3 found over its budget, prints a note: line naming the step that
-# counted it and adds no problem. A later count is left out only when it repeats that fault or
-# the fault blocks it; every check the fault does not block still runs, and every independent
-# failure still counts on its own: a carriage return, a file that is not UTF-8, a digest that
-# does not match, a transcript not listed. When manifest.tsv was not read, steps 7 and 8 note,
-# rather than count, each corpus id they cannot check against a case list.
+# \r, and every other byte outside printable ASCII as \xNN.
 #
 # Exit status: 0 with CORPUS CHECK PASS <n> CASES when no problem was found; 1 with
 # CORPUS CHECK FAIL <k> PROBLEMS when any was, or with a FAIL: line when the crate folder cannot be
@@ -221,19 +202,9 @@ SCAN_LIMIT=1048576
 # newlines: manifest.tsv and each run file read_lines read in full, run-summary.txt by
 # summary_snapshot alone, and each case file and BASE.txt that check_case_budgets or
 # check_text_budget found within its budget. Step 4 searches such a file without measuring it
-# again, and step 8 hashes no other, nor one whose fault a check counted (FAULTED). It holds at
-# most the two case files of each manifest case and five more paths.
+# again, and step 8 hashes no other. It holds at most the two case files of each manifest case and
+# five more paths.
 IN_BUDGET="$NL"
-# FAULTED records which step counted the fault of a file or folder, one path<TAB>step line each,
-# between newlines, so that a later check meeting the same fault shows it as a note naming that
-# step instead of counting it again (count_fault). It holds only the paths a later check looks
-# up, each made of fixed names and manifest ids alone: manifest.tsv, the run files, BASE.txt, and
-# each manifest case's folder, input.txt and transcript.txt. So it holds at most three paths for
-# each manifest case and five more, and a note never shows a byte a file name brought in.
-FAULTED="$NL"
-# SEARCH_LATER holds, each between newlines, meta.txt or SHA256SUMS when step 4 could not search
-# it for a carriage return, so that step 6 or 8 searches the lines it reads of it (defer_search).
-SEARCH_LATER="$NL"
 # The walk lists at most ENTRY_BUDGET entries in all (a recording of the 231 cases holds about
 # 700) and no folder more than DEPTH_BUDGET levels below the corpus folder (the layout uses one).
 ENTRY_BUDGET=4096
@@ -448,26 +419,24 @@ utf8_status() {
   return 2
 }
 
-# check_text_budget FILE LIMIT STEP: the corpus reader's rules for one file it reads whole, FILE
-# being a regular file reached through no symbolic link: it holds at most LIMIT bytes and, within
+# check_text_budget FILE LIMIT: the corpus reader's rules for one file it reads whole, FILE being
+# a regular file reached through no symbolic link: it holds at most LIMIT bytes and, within
 # them, is UTF-8. A file over budget is not searched, as the reader stops at its budget. A file
-# within it is added to IN_BUDGET, whether or not it is UTF-8. A size that cannot be measured, a
-# file over budget and one grep cannot read are counted as faults of step STEP (count_fault); a
-# file that is not UTF-8 is a problem of its own.
+# within it is added to IN_BUDGET, whether or not it is UTF-8.
 check_text_budget() {
   if ! file_size "$1"; then
-    count_fault "$1" "$3" "$1: $SIZE_FAULT"
+    add_problem "$1: $SIZE_FAULT"
     return 0
   fi
   if [ "$SIZE" -gt "$2" ]; then
-    count_fault "$1" "$3" "$1: larger than $2 bytes"
+    add_problem "$1: larger than $2 bytes"
     return 0
   fi
   IN_BUDGET="$IN_BUDGET$1$NL"
   utf8_status "$1"
   case "$?" in
     1) add_problem "$1: not UTF-8" ;;
-    2) count_fault "$1" "$3" "$1: cannot be read" ;;
+    2) add_problem "$1: cannot be read" ;;
   esac
 }
 
@@ -481,90 +450,6 @@ in_budget() {
     *"$NL$1$NL"*) return 0 ;;
   esac
   return 1
-}
-
-# record_fault PATH STEP: records in FAULTED that step STEP counted the fault of PATH, when PATH is
-# one FAULTED holds; any other path is left out, as no later check looks it up.
-record_fault() {
-  local rel="${1#"$C/"}"
-  [ "$rel" != "$1" ] || return 0
-  case "$rel" in
-    manifest.tsv | meta.txt | run-summary.txt | SHA256SUMS | BASE.txt) ;;
-    */input.txt | */transcript.txt) in_manifest "${rel%/*}" || return 0 ;;
-    *) in_manifest "$rel" || return 0 ;;
-  esac
-  FAULTED="$FAULTED$1$TAB$2$NL"
-}
-
-# fault_step PATH: returns 0, with FAULT_STEP set to the step that counted the fault of PATH, when
-# FAULTED records it, and 1 when it does not. A path that holds a tab or a newline never is. The
-# steps are matched in turn, the earliest first, since cutting FAULTED at the match, as a removal
-# of the shortest prefix ending in it does, takes time in proportion to the square of its length.
-fault_step() {
-  local s
-  FAULT_STEP=""
-  case "$1" in
-    *"$TAB"* | *"$NL"*) return 1 ;;
-  esac
-  case "$FAULTED" in
-    *"$NL$1$TAB"*) ;;
-    *) return 1 ;;
-  esac
-  for s in 2 3 4 5 6 7 8; do
-    case "$FAULTED" in
-      *"$NL$1$TAB$s$NL"*) FAULT_STEP="$s"; return 0 ;;
-    esac
-  done
-  return 1
-}
-
-# count_fault PATH STEP TEXT: counts TEXT as the problem of PATH that step STEP owns and records
-# it in FAULTED, unless an earlier check counted a fault of PATH: TEXT is then shown as a note
-# naming that check's step, and not counted. A note shows only a path FAULTED holds.
-count_fault() {
-  if fault_step "$1"; then
-    echo "note: $3 (counted in step $FAULT_STEP)"
-    return 0
-  fi
-  add_problem "$3"
-  record_fault "$1" "$2"
-}
-
-# cr_problem PATH: counts a carriage return found in PATH, in the one text every check that finds
-# one reports.
-cr_problem() {
-  add_problem "$1: carriage return (a pseudo-terminal was used?)"
-}
-
-# defer_search PATH CAUSE: for meta.txt or SHA256SUMS, which step 4 cannot search, CAUSE saying
-# why: notes that step 6 (meta.txt) or step 8 (SHA256SUMS) reads PATH within the same TEXT_LIMIT
-# budget and searches what it reads, or counts why it cannot, and records PATH in SEARCH_LATER for
-# that step's search_deferred. Nothing is counted here, so the step that reads the file owns any
-# fault of it.
-defer_search() {
-  local later=8
-  [ "$1" != "$C/meta.txt" ] || later=6
-  echo "note: $1: $2, so not searched for a carriage return here; step $later reads it within the same $TEXT_LIMIT-byte budget and searches what it reads, or counts why it cannot"
-  SEARCH_LATER="$SEARCH_LATER$1$NL"
-}
-
-# search_deferred PATH: when step 4 left PATH to the step that reads it (SEARCH_LATER), searches
-# the lines read_lines has just read of PATH in full, FILE_LINES, for a carriage return, and
-# counts one as step 4 would have. FILE_LINES holds every byte of PATH but its newlines, so the
-# search misses none.
-search_deferred() {
-  local text
-  case "$SEARCH_LATER" in
-    *"$NL$1$NL"*) ;;
-    *) return 0 ;;
-  esac
-  # The array is expanded only when it holds a line, since bash 3.2 under set -u rejects the
-  # expansion of an empty array.
-  [ "$FILE_LINE_COUNT" -gt 0 ] || return 0
-  printf -v text '%s' "${FILE_LINES[@]}"
-  case "$text" in
-    *"$CR"*) cr_problem "$1" ;;
-  esac
 }
 
 # walk VISITOR: runs VISITOR KIND PATH for every entry under the corpus folder C, depth first,
@@ -680,8 +565,7 @@ check_root() {
 # Every entry named transcript.txt under the corpus folder, of any kind and in any folder, a
 # manifest case's or not, must have its path relative to the corpus folder among the paths of
 # the SHA256SUMS lines that passed the line rules of step 8 (LISTED). A folder whose entries
-# could not all be listed may hide one, so each is noted here again, with the cause step 4
-# counted, as add_problem escaped it.
+# could not all be listed may hide one, so each is reported here as well.
 check_transcripts_listed() {
   local i=0 path rel
   while [ "$i" -lt "$TRANSCRIPT_COUNT" ]; do
@@ -701,7 +585,7 @@ check_transcripts_listed() {
   done
   i=0
   while [ "$i" -lt "$UNLISTED_COUNT" ]; do
-    echo "note: ${UNLISTED_CAUSES[$i]}, so not every transcript in it could be checked (counted in step 4)"
+    add_problem "${UNLISTED_CAUSES[$i]}, so not every transcript in it could be checked"
     i=$((i + 1))
   done
 }
@@ -716,8 +600,7 @@ check_transcripts_listed() {
 # no space, newline or pattern character, and wc prints <count> <path> for each, in order, then a
 # total line. When wc or grep fails, or wc's lines are not those, each file is checked on its own,
 # so that a failure is put on the file that caused it. CASE_FILES_CHECKED gives the number of
-# files checked. Each file within budget is added to IN_BUDGET, whether or not it is UTF-8. A
-# file over budget, or one grep cannot read, is counted as a fault of step 3 (count_fault).
+# files checked. Each file within budget is added to IN_BUDGET, whether or not it is UTF-8.
 check_case_budgets() {
   local id name path line count out rest st i=0 j=0 n=0 m=0
   CASE_PATHS=()
@@ -770,14 +653,14 @@ check_case_budgets() {
   i=0
   if [ "$st" -ne 0 ]; then
     while [ "$i" -lt "$n" ]; do
-      check_text_budget "${CASE_PATHS[$i]}" "$CASE_FILE_LIMIT" 3
+      check_text_budget "${CASE_PATHS[$i]}" "$CASE_FILE_LIMIT"
       i=$((i + 1))
     done
     return 0
   fi
   while [ "$i" -lt "$n" ]; do
     if [ "${CASE_SIZES[$i]}" -gt "$CASE_FILE_LIMIT" ]; then
-      count_fault "${CASE_PATHS[$i]}" 3 "${CASE_PATHS[$i]}: larger than $CASE_FILE_LIMIT bytes"
+      add_problem "${CASE_PATHS[$i]}: larger than $CASE_FILE_LIMIT bytes"
     else
       BUDGET_PATHS[m]="${CASE_PATHS[$i]}"
       m=$((m + 1))
@@ -806,31 +689,28 @@ check_case_budgets() {
     utf8_status "${BUDGET_PATHS[$i]}"
     case "$?" in
       1) add_problem "${BUDGET_PATHS[$i]}: not UTF-8" ;;
-      2) count_fault "${BUDGET_PATHS[$i]}" 3 "${BUDGET_PATHS[$i]}: cannot be read" ;;
+      2) add_problem "${BUDGET_PATHS[$i]}: cannot be read" ;;
     esac
     i=$((i + 1))
   done
 }
 
 # check_meta FILE: step 6, the rules of golden.rs parse_corpus_meta for meta.txt, each breach
-# collected rather than the first only. FILE is read within TEXT_LIMIT and must be UTF-8; a read
-# that fails is the fault this step owns. When step 4 could not search FILE for a carriage return,
-# the lines read are searched instead (search_deferred). A line is_blank_line finds blank is
-# skipped. Any other must hold =, and its key, the text before the first =, must be one of the
-# five corpus meta keys, appearing once. Each of the five must appear. Values are not checked, as
-# golden.rs keeps them exactly as written.
+# collected rather than the first only. FILE is read within TEXT_LIMIT and must be UTF-8. A line
+# is_blank_line finds blank is skipped. Any other must hold =, and its key, the text before the
+# first =, must be one of the five corpus meta keys, appearing once. Each of the five must
+# appear. Values are not checked, as golden.rs keeps them exactly as written.
 check_meta() {
   local file="$1" n=0 line key seen=" "
   if ! read_lines "$file" "$TEXT_LIMIT"; then
-    count_fault "$file" 6 "$file: $READ_FAULT"
+    add_problem "$file: $READ_FAULT"
     return 0
   fi
   utf8_status "$file"
   case "$?" in
     1) add_problem "$file: not UTF-8" ;;
-    2) count_fault "$file" 6 "$file: cannot be read" ;;
+    2) add_problem "$file: cannot be read" ;;
   esac
-  search_deferred "$file"
   while [ "$n" -lt "$FILE_LINE_COUNT" ]; do
     line="${FILE_LINES[$n]}"
     n=$((n + 1))
@@ -856,15 +736,11 @@ check_meta() {
   done
 }
 
-# summary_diag KIND TEXT: records one finding of check_run_summary for step 7 to report
-# (report_run_summary): KIND is problem, counted by add_problem; fault, the cause of a failed read,
-# counted by count_fault as step 7's fault of run-summary.txt; or note, printed. SUMMARY_PROBLEMS
-# counts the problems and faults.
+# summary_diag TEXT: records one problem check_run_summary finds, in the order found, for step 7 to
+# count (report_run_summary). SUMMARY_DIAG_COUNT counts them.
 summary_diag() {
-  SUMMARY_DIAG_KINDS[SUMMARY_DIAG_COUNT]="$1"
-  SUMMARY_DIAG_TEXTS[SUMMARY_DIAG_COUNT]="$2"
+  SUMMARY_DIAG_TEXTS[SUMMARY_DIAG_COUNT]="$1"
   SUMMARY_DIAG_COUNT=$((SUMMARY_DIAG_COUNT + 1))
-  [ "$1" = note ] || SUMMARY_PROBLEMS=$((SUMMARY_PROBLEMS + 1))
 }
 
 # check_run_summary FILE: the rules of golden.rs parse_run_summary for run-summary.txt, with the
@@ -872,22 +748,17 @@ summary_diag() {
 # runs once, straight after summary_snapshot and before step 4's walk, and reads no file: it checks
 # the one read summary_snapshot made of FILE, the read whose bytes step 4 searches and step 8
 # hashes, so no other text of FILE can pass in its place. It prints and counts nothing:
-# summary_diag records each finding, in the order found, and step 7 reports them
-# (report_run_summary). It sets QUARANTINED, the cases step 4 exempts, each between spaces: the
-# manifest cases whose case line has the status exactly QUARANTINED, but none unless manifest.tsv
-# was read and lists every corpus case (MANIFEST_READ is 1 and N is 231) and that read succeeded,
-# is UTF-8, holds no carriage return and breaks none of the rules below, since golden.rs
-# parse_run_summary checks the case lines against all 231 corpus ids, whatever the manifest lists,
-# the corpus reader rejects a run-summary.txt that is not UTF-8 or holds a carriage return, and
-# parse_run_summary yields its quarantined cases only from one it accepts whole. A NUL
-# elsewhere, such as in an exit-status field, which the corpus reader reads as an ordinary
-# character and never checks, denies nothing. When that read failed, its cause is the problem.
-# Otherwise the bytes read, within TEXT_LIMIT, must be UTF-8 (SUMMARY_UTF8), and a line
-# is_blank_line finds blank is skipped. When manifest.tsv was not read (MANIFEST_READ is 0), there
-# is no case list: a case line or a DIFF subject that is a corpus id (is_case_id) is not checked
-# against one, and only one note, naming step 2, counts such lines; any other id is still a
-# problem, and a case line is still held to the repeated-case and status rules. Every other line
-# is tested in golden.rs's order:
+# summary_diag records each breach, and step 7 counts them (report_run_summary). It sets
+# QUARANTINED, the cases step 4 exempts, each between spaces: the manifest cases whose case line
+# has the status exactly QUARANTINED, but none unless manifest.tsv lists every corpus case (N is
+# 231) and that read succeeded, is UTF-8, holds no carriage return and breaks none of the rules
+# below, since golden.rs parse_run_summary checks the case lines against all 231 corpus ids,
+# whatever the manifest lists, the corpus reader rejects a run-summary.txt that is not UTF-8 or
+# holds a carriage return, and parse_run_summary yields its quarantined cases only from one it
+# accepts whole. A NUL elsewhere, such as in an exit-status field, which the corpus reader reads as
+# an ordinary character and never checks, denies nothing. When that read failed, its cause is the
+# problem. Otherwise the bytes read, within TEXT_LIMIT, must be UTF-8 (SUMMARY_UTF8), and a line
+# is_blank_line finds blank is skipped. Every other line is tested in golden.rs's order:
 #   - exports= and runs=: each once, its value exactly IDENTICAL;
 #   - export_sha256=: once, its value 64 lower-case hex digits;
 #   - DIFF<TAB><subject>: a difference record_corpus.sh collected, which it writes only beside a
@@ -902,20 +773,18 @@ summary_diag() {
 # order, the identity line's own problem stands alone.
 check_run_summary() {
   local file="$1" n=0 i=0 line value id status exports=0 runs=0 export_sha=0 cases=" "
-  local identical_exports=0 identical_runs=0 first_diff=0 unchecked=0 marked=" "
-  SUMMARY_DIAG_KINDS=()
+  local identical_exports=0 identical_runs=0 first_diff=0 marked=" "
   SUMMARY_DIAG_TEXTS=()
   SUMMARY_DIAG_COUNT=0
-  SUMMARY_PROBLEMS=0
   QUARANTINED=" "
   if [ "$SUMMARY_READ" -ne 1 ]; then
-    summary_diag fault "$file: $SUMMARY_FAULT"
+    summary_diag "$file: $SUMMARY_FAULT"
     return 0
   fi
   # The UTF-8 check summary_snapshot made of the bytes read.
   case "$SUMMARY_UTF8" in
-    1) summary_diag problem "$file: not UTF-8" ;;
-    2) summary_diag problem "$file: cannot be read" ;;
+    1) summary_diag "$file: not UTF-8" ;;
+    2) summary_diag "$file: cannot be read" ;;
   esac
   while [ "$n" -lt "$SUMMARY_LINE_COUNT" ]; do
     line="${SUMMARY_LINES[$n]}"
@@ -925,52 +794,45 @@ check_run_summary() {
       exports=*)
         value="${line#exports=}"
         if [ "$exports" -eq 1 ]; then
-          summary_diag problem "$file: line $n: repeated exports="
+          summary_diag "$file: line $n: repeated exports="
         else
           exports=1
           if [ "$value" = IDENTICAL ]; then
             identical_exports=1
           else
-            summary_diag problem "$file: exports=$value"
+            summary_diag "$file: exports=$value"
           fi
         fi
         ;;
       runs=*)
         value="${line#runs=}"
         if [ "$runs" -eq 1 ]; then
-          summary_diag problem "$file: line $n: repeated runs="
+          summary_diag "$file: line $n: repeated runs="
         else
           runs=1
           if [ "$value" = IDENTICAL ]; then
             identical_runs=1
           else
-            summary_diag problem "$file: runs=$value"
+            summary_diag "$file: runs=$value"
           fi
         fi
         ;;
       export_sha256=*)
         value="${line#export_sha256=}"
         if [ "$export_sha" -eq 1 ]; then
-          summary_diag problem "$file: line $n: repeated export_sha256="
+          summary_diag "$file: line $n: repeated export_sha256="
         else
           export_sha=1
           case "$value" in
             *[!0123456789abcdef]*) value="" ;;
           esac
-          [ "${#value}" -eq 64 ] || summary_diag problem "$file: line $n: export_sha256 is not 64 lower-case hex digits"
+          [ "${#value}" -eq 64 ] || summary_diag "$file: line $n: export_sha256 is not 64 lower-case hex digits"
         fi
         ;;
       "DIFF$TAB"*)
         value="${line#"DIFF$TAB"}"
         if [ "$value" != export ] && ! in_manifest "$value"; then
-          if [ "$MANIFEST_READ" -ne 1 ] && is_case_id "$value"; then
-            # No case list to check it against; beside IDENTICAL lines it is a problem whatever
-            # the manifest lists, so it still counts as the first DIFF.
-            unchecked=$((unchecked + 1))
-            [ "$first_diff" -ne 0 ] || first_diff="$n"
-          else
-            summary_diag problem "$file: line $n: DIFF names neither the export nor a case: $value"
-          fi
+          summary_diag "$file: line $n: DIFF names neither the export nor a case: $value"
         elif [ "$first_diff" -eq 0 ]; then
           first_diff="$n"
         fi
@@ -982,72 +844,53 @@ check_run_summary() {
         status="${line:${#id}+1}"
         status="${status/"$TAB"*/}"
         if ! in_manifest "$id"; then
-          if [ "$MANIFEST_READ" -ne 1 ] && is_case_id "$id"; then
-            # No case list to check it against; the line is still held to the repeated-case
-            # and status rules.
-            unchecked=$((unchecked + 1))
-          else
-            summary_diag problem "$file: line $n: unexpected case $id"
-            continue
-          fi
+          summary_diag "$file: line $n: unexpected case $id"
+          continue
         fi
         case "$cases" in
-          *" $id "*) summary_diag problem "$file: line $n: repeated case $id"; continue ;;
+          *" $id "*) summary_diag "$file: line $n: repeated case $id"; continue ;;
         esac
         cases="$cases$id "
         case "$status" in
           RECORDED) ;;
-          QUARANTINED)
-            # A line reaches here with the manifest read only when it names a manifest case, and
-            # a corpus id not checked against a case list is never exempt.
-            [ "$MANIFEST_READ" -ne 1 ] || marked="$marked$id "
-            ;;
-          *) summary_diag problem "$file: line $n: status $status is neither RECORDED nor QUARANTINED" ;;
+          QUARANTINED) marked="$marked$id " ;;
+          *) summary_diag "$file: line $n: status $status is neither RECORDED nor QUARANTINED" ;;
         esac
         ;;
-      *) summary_diag problem "$file: line $n: not recognised" ;;
+      *) summary_diag "$file: line $n: not recognised" ;;
     esac
   done
-  [ "$exports" -eq 1 ] || summary_diag problem "$file: missing exports= line"
-  [ "$runs" -eq 1 ] || summary_diag problem "$file: missing runs= line"
+  [ "$exports" -eq 1 ] || summary_diag "$file: missing exports= line"
+  [ "$runs" -eq 1 ] || summary_diag "$file: missing runs= line"
   if [ "$identical_exports" -eq 1 ] && [ "$identical_runs" -eq 1 ] && [ "$first_diff" -gt 0 ]; then
-    summary_diag problem "$file: line $first_diff: DIFF contradicts exports=IDENTICAL and runs=IDENTICAL"
+    summary_diag "$file: line $first_diff: DIFF contradicts exports=IDENTICAL and runs=IDENTICAL"
   fi
-  [ "$export_sha" -eq 1 ] || summary_diag problem "$file: missing export_sha256= line"
+  [ "$export_sha" -eq 1 ] || summary_diag "$file: missing export_sha256= line"
   while [ "$i" -lt "$N" ]; do
     id="${VALID_IDS[$i]}"
     i=$((i + 1))
     case "$cases" in
       *" $id "*) ;;
-      *) summary_diag problem "$file: missing case $id" ;;
+      *) summary_diag "$file: missing case $id" ;;
     esac
   done
-  if [ "$unchecked" -eq 1 ]; then
-    summary_diag note "note: $file: 1 line names a corpus case not checked against the manifest, which was not read (counted in step 2)"
-  elif [ "$unchecked" -gt 1 ]; then
-    summary_diag note "note: $file: $unchecked lines name a corpus case not checked against the manifest, which was not read (counted in step 2)"
-  fi
   # The exemption, from a run-summary.txt the corpus reader would accept whole: no rule above
   # broken, UTF-8 and no carriage return, which step 4 counts, and checked against every corpus
-  # case, as the corpus reader checks it: manifest.tsv was read and, as step 2 keeps each corpus
-  # id at most once and no other id, its N cases are all 231 only when it lists every one.
-  [ "$MANIFEST_READ" -eq 1 ] && [ "$N" -eq 231 ] || return 0
-  [ "$SUMMARY_PROBLEMS" -eq 0 ] && [ "$SUMMARY_UTF8" -eq 0 ] && [ "$SUMMARY_CR" -eq 0 ] || return 0
+  # case, as the corpus reader checks it: N grows only once manifest.tsv is read and, as step 2
+  # keeps each corpus id at most once and no other id, its N cases are all 231 only when it lists
+  # every one.
+  [ "$N" -eq 231 ] || return 0
+  [ "$SUMMARY_DIAG_COUNT" -eq 0 ] && [ "$SUMMARY_UTF8" -eq 0 ] && [ "$SUMMARY_CR" -eq 0 ] || return 0
   QUARANTINED="$marked"
 }
 
-# report_run_summary FILE: step 7, the report of what check_run_summary found in FILE before step
-# 4, in the order found: each problem counted by add_problem, the cause of a failed read by
-# count_fault as step 7's fault of FILE, and each note printed, so step 7 shows and counts exactly
+# report_run_summary: step 7, the count of what check_run_summary found before step 4: each breach
+# it recorded is collected by add_problem, in the order found, so step 7 shows and counts exactly
 # what that check found.
 report_run_summary() {
   local i=0
   while [ "$i" -lt "$SUMMARY_DIAG_COUNT" ]; do
-    case "${SUMMARY_DIAG_KINDS[$i]}" in
-      problem) add_problem "${SUMMARY_DIAG_TEXTS[$i]}" ;;
-      fault) count_fault "$1" 7 "${SUMMARY_DIAG_TEXTS[$i]}" ;;
-      *) echo "${SUMMARY_DIAG_TEXTS[$i]}" ;;
-    esac
+    add_problem "${SUMMARY_DIAG_TEXTS[$i]}"
     i=$((i + 1))
   done
 }
@@ -1213,28 +1056,24 @@ step_result
 step "2. Manifest"
 STEP_K=$K
 # VALID holds the valid case ids, space separated, in manifest order; later steps walk it.
-# VALID_IDS holds the same ids indexed from 0, N of them. MANIFEST_READ becomes 1 once
-# manifest.tsv is read in full, whatever its rows hold; while it is 0 there is no case list, and
-# steps 7 and 8 note, rather than count, a corpus id they cannot check against one.
+# VALID_IDS holds the same ids indexed from 0, N of them.
 VALID=""
 VALID_IDS=()
 N=0
-MANIFEST_READ=0
 if [ "$ROOT_OK" -ne 1 ]; then
   echo "$ROOT_SKIP"
 elif [ -L "$MANIFEST" ] || { [ -e "$MANIFEST" ] && [ ! -f "$MANIFEST" ]; }; then
-  count_fault "$MANIFEST" 2 "$MANIFEST: not a regular file (not read)"
+  add_problem "$MANIFEST: not a regular file (not read)"
 elif [ ! -e "$MANIFEST" ]; then
-  count_fault "$MANIFEST" 2 "$MANIFEST: missing"
+  add_problem "$MANIFEST: missing"
 else
   read_lines "$MANIFEST" "$MANIFEST_LIMIT"
   st=$?
   if [ "$st" -ne 0 ]; then
     # No row of a failed read, or of lines that are not the file's bytes, is checked, so a partial
     # or altered list can never pass.
-    count_fault "$MANIFEST" 2 "$MANIFEST: $READ_FAULT"
+    add_problem "$MANIFEST: $READ_FAULT"
   else
-    MANIFEST_READ=1
     # Lines are split on newlines and fields on tabs alone, so each id is checked whole, as
     # written. A last row with no newline is still a row, and a final newline adds none. n is
     # the next line's index and, once raised, its line number.
@@ -1306,19 +1145,8 @@ else
   while [ "$i" -lt "$N" ]; do
     id="${VALID_IDS[$i]}"
     i=$((i + 1))
-    [ -f "$C/$id/input.txt" ] || count_fault "$C/$id/input.txt" 3 "$C/$id/input.txt: missing"
-    if ! test -s "$C/$id/transcript.txt"; then
-      # An empty regular file reached through no symbolic link is a problem of its own, not a
-      # fault, as its emptiness blocks no later check: step 4 still searches it unless its case
-      # is exempt there, and step 8 still hashes it when SHA256SUMS lists it and it passes step
-      # 8's other checks. A missing transcript, or one that is a link or not a regular file, is a
-      # fault those steps meet too.
-      if [ ! -L "$C/$id" ] && [ ! -L "$C/$id/transcript.txt" ] && [ -f "$C/$id/transcript.txt" ]; then
-        add_problem "$C/$id/transcript.txt: missing or empty"
-      else
-        count_fault "$C/$id/transcript.txt" 3 "$C/$id/transcript.txt: missing or empty"
-      fi
-    fi
+    [ -f "$C/$id/input.txt" ] || add_problem "$C/$id/input.txt: missing"
+    test -s "$C/$id/transcript.txt" || add_problem "$C/$id/transcript.txt: missing or empty"
   done
   check_case_budgets
   echo "case files checked against the $CASE_FILE_LIMIT-byte budget: $CASE_FILES_CHECKED"
@@ -1327,37 +1155,28 @@ step_result
 
 step "4. Inventory"
 STEP_K=$K
-# The one walk of the corpus folder. Every entry under it is visited, whatever the manifest lists.
-# The one exemption is <id>/transcript.txt of each case in QUARANTINED, the cases the one read of
-# run-summary.txt that summary_snapshot makes before the walk marks QUARANTINED, granted by
-# check_run_summary only when manifest.tsv lists every corpus case and that read breaks none of
-# step 7's rules, is UTF-8 and holds no carriage return: it is decided first, so such a
-# transcript is neither measured nor searched here, and nothing is reported or noted of it. Such
-# a transcript is kept byte for byte as
-# evidence of the quarantine, and the original itself may write a carriage return into it; the
-# corpus reader admits one there as well. Steps 3, 8 and 9 check an exempt transcript as they
-# check any other. run-summary.txt is searched in the bytes of that read (SUMMARY_CR); when the
-# read failed, it is noted here, and step 7 counts the cause. Every other regular file measured
-# within its budget is searched, including the same case's input, deeper transcripts and the
-# transcripts of unmarked cases, or of every case when no exemption was granted: within it
-# because step 2 or 3 measured it within it (IN_BUDGET), or because wc -c measures it here within
-# TEXT_LIMIT, for a run file or BASE.txt, or SCAN_LIMIT, for any other. A file whose fault step 2
-# or 3 counted is measured and searched as any other, since that fault does not block the search
-# when the file can still be measured within its budget. A file over its budget, or one that
-# cannot be measured, is reported as not searched, and one grep cannot read is reported too; each
-# of these is a fault step 4 counts, or a note naming step 2 or 3 when that step counted a fault
-# of the file. meta.txt and SHA256SUMS are the exception: step 6 or 8 reads each within the same
-# budget, so when this step cannot measure one, finds it over its budget or grep cannot read it,
-# it notes that the reading step searches the lines it reads, or counts why it cannot
-# (defer_search), and counts nothing. FILES counts only the files searched, so neither an exempt
-# transcript nor a file whose search failed is among them. Anything but a folder or a
-# regular file is reported, never followed or opened, as is a folder whose entries cannot all be
-# listed; such an entry of meta.txt, run-summary.txt or SHA256SUMS is noted, as step 5 counts it,
-# and one of a file whose fault step 2 or 3 counted is noted too. Step 9 reuses what the walk
-# records, so the folder is walked once: TRANSCRIPT_PATHS holds the path of every entry named
-# transcript.txt, of any kind and in any folder, and UNLISTED_CAUSES the cause of every folder not
-# listed in full, as add_problem escaped it, TRANSCRIPT_COUNT and UNLISTED_COUNT entries each.
-# Both are bounded by the entry budget of the walk.
+# The one walk of the corpus folder. Every entry under it is visited, whatever the manifest lists:
+# each regular file is searched for a carriage return once it is known to be within its budget,
+# because step 2 or 3 measured it within it (IN_BUDGET) or because wc -c measures it here within
+# TEXT_LIMIT, for a run file or BASE.txt, or SCAN_LIMIT, for any other. A file over it, or one
+# that cannot be measured, is reported as not searched. run-summary.txt is searched in the bytes
+# of the one read summary_snapshot makes of it before the walk (SUMMARY_CR), and only when that
+# read failed is it measured and searched here as any other run file. The one exception is
+# <id>/transcript.txt of each case in QUARANTINED, the cases that read marks QUARANTINED, which
+# check_run_summary grants only when manifest.tsv lists every corpus case and that read breaks
+# none of step 7's rules, is UTF-8 and holds no carriage return: it is decided first, so such a
+# transcript is neither measured nor searched here, and nothing is reported of it. Such a
+# transcript is kept byte for byte as evidence of the quarantine, and the original itself may
+# write a carriage return into it; the corpus reader admits one there as well. Every other file is
+# searched: that case's input.txt and any other file in its folder, a transcript.txt in a deeper
+# folder, and the transcript of a case that run-summary.txt does not mark QUARANTINED. Steps 3, 8
+# and 9 check an exempt transcript as they check any other. FILES counts only the files searched,
+# so an exempt transcript is not among them. Anything but a folder or a regular file is reported,
+# never followed or opened, as is a folder whose entries cannot all be listed. Step 9 reuses what
+# the walk records, so the folder is walked once: TRANSCRIPT_PATHS holds the path of every entry
+# named transcript.txt, of any kind and in any folder, and UNLISTED_CAUSES the cause of every
+# folder not listed in full, TRANSCRIPT_COUNT and UNLISTED_COUNT entries each. Both are bounded by
+# the entry budget of the walk.
 QUARANTINED=" "
 FILES=0
 TRANSCRIPT_PATHS=()
@@ -1366,11 +1185,10 @@ UNLISTED_CAUSES=()
 UNLISTED_COUNT=0
 WALKED=0
 inventory_visit() {
-  local limit id st text cause
+  local limit id
   if [ "$1" = unlisted ]; then
     add_problem "$3"
-    # The cause as add_problem escaped it, since step 9 shows it again in a note.
-    UNLISTED_CAUSES[UNLISTED_COUNT]="${PROBLEM_LINES[K - 1]#PROBLEM: }"
+    UNLISTED_CAUSES[UNLISTED_COUNT]="$3"
     UNLISTED_COUNT=$((UNLISTED_COUNT + 1))
     return 0
   fi
@@ -1383,10 +1201,9 @@ inventory_visit() {
   case "$1" in
     file)
       # The exemption is decided first, so an exempt transcript is neither measured nor searched
-      # here, and nothing is reported or noted of it: steps 3, 8 and 9 check it as any other. It
-      # goes by the case's status alone: the id is taken from the path only to find it, and a
-      # name that is not a corpus id, such as one through a deeper folder, is never in
-      # QUARANTINED.
+      # here, and nothing is reported of it: steps 3, 8 and 9 check it as any other. It goes by
+      # the case's status alone: the id is taken from the path only to find it, and a name that
+      # is not a corpus id, such as one through a deeper folder, is never in QUARANTINED.
       case "$2" in
         "$C"/*/transcript.txt)
           id="${2#"$C"/}"
@@ -1398,80 +1215,44 @@ inventory_visit() {
           fi
           ;;
       esac
-      # st is the status of the search: 0 when the file holds a carriage return, 1 when it does
-      # not, and 2 or more when it could not be searched. run-summary.txt is searched in the bytes
-      # of the one read summary_snapshot made, the read steps 7 and 8 check, never in the file
-      # again; when that read failed, step 7 counts its cause.
-      if [ "$2" = "$C/run-summary.txt" ]; then
-        if [ "$SUMMARY_READ" -ne 1 ]; then
-          echo "note: $2: not searched for a carriage return, as it was not read (counted in step 7)"
+      # run-summary.txt is searched in the bytes of the one read summary_snapshot made, the read
+      # steps 7 and 8 check, never in the file again; when that read failed, it is measured and
+      # searched below as any other run file.
+      if [ "$2" = "$C/run-summary.txt" ] && [ "$SUMMARY_READ" -eq 1 ]; then
+        FILES=$((FILES + 1))
+        [ "$SUMMARY_CR" -ne 1 ] || add_problem "$2: carriage return (a pseudo-terminal was used?)"
+        return 0
+      fi
+      # Measured first unless a step already measured it within its own budget, so that grep
+      # never reads a file past its budget, however large or sparse it is: TEXT_LIMIT for a run
+      # file or BASE.txt, which later steps read within it, and SCAN_LIMIT for any other. The
+      # message of wc is discarded, as that of grep is below, since the name is shown only through
+      # add_problem, which escapes it, and the wc of macOS prints a name it cannot open raw.
+      if ! in_budget "$2"; then
+        case "$2" in
+          "$C/meta.txt" | "$C/run-summary.txt" | "$C/SHA256SUMS" | "$C/BASE.txt")
+            limit="$TEXT_LIMIT"
+            ;;
+          *) limit="$SCAN_LIMIT" ;;
+        esac
+        if ! file_size "$2" 2>/dev/null; then
+          add_problem "$2: $SIZE_FAULT, so not searched for a carriage return"
           return 0
         fi
-        if [ "$SUMMARY_CR" -eq 1 ]; then
-          st=0
-        else
-          st=1
+        if [ "$SIZE" -gt "$limit" ]; then
+          add_problem "$2: larger than $limit bytes (not searched for a carriage return)"
+          return 0
         fi
-      else
-        # Measured first unless a step already measured it within its own budget, so that grep
-        # never reads a file past its budget, however large or sparse it is: TEXT_LIMIT for a run
-        # file or BASE.txt, which later steps read within it, and SCAN_LIMIT for any other. The
-        # message of wc is discarded, as that of grep is below, since the name is shown only
-        # through add_problem, which escapes it, and the wc of macOS prints a name it cannot open
-        # raw. A file whose fault step 2 or 3 counted is measured and searched as any other, and
-        # one this step cannot search is noted as counted in that step (count_fault). meta.txt
-        # and SHA256SUMS, which step 6 or 8 reads within the same budget, are left to that step
-        # (defer_search) whenever this step cannot search them, so no fault of theirs is counted
-        # here.
-        if ! in_budget "$2"; then
-          case "$2" in
-            "$C/meta.txt" | "$C/SHA256SUMS" | "$C/BASE.txt") limit="$TEXT_LIMIT" ;;
-            *) limit="$SCAN_LIMIT" ;;
-          esac
-          cause=""
-          text=""
-          if ! file_size "$2" 2>/dev/null; then
-            cause="$SIZE_FAULT"
-            text="$2: $SIZE_FAULT, so not searched for a carriage return"
-          elif [ "$SIZE" -gt "$limit" ]; then
-            cause="larger than $limit bytes"
-            text="$2: larger than $limit bytes (not searched for a carriage return)"
-          fi
-          if [ -n "$text" ]; then
-            case "$2" in
-              "$C/meta.txt" | "$C/SHA256SUMS") defer_search "$2" "$cause" ;;
-              *) count_fault "$2" 4 "$text" ;;
-            esac
-            return 0
-          fi
-        fi
-        LC_ALL=C grep -l $'\r' "$2" >/dev/null 2>&1
-        st=$?
       fi
-      # FILES counts each file searched, so not one whose search failed.
-      case "$st" in
-        0)
-          FILES=$((FILES + 1))
-          cr_problem "$2"
-          ;;
-        1) FILES=$((FILES + 1)) ;;
-        *)
-          case "$2" in
-            "$C/meta.txt" | "$C/SHA256SUMS") defer_search "$2" "cannot be read" ;;
-            *) count_fault "$2" 4 "$2: cannot be read" ;;
-          esac
-          ;;
+      FILES=$((FILES + 1))
+      LC_ALL=C grep -l $'\r' "$2" >/dev/null 2>&1
+      case "$?" in
+        0) add_problem "$2: carriage return (a pseudo-terminal was used?)" ;;
+        1) ;;
+        *) add_problem "$2: cannot be read" ;;
       esac
       ;;
-    other)
-      # Step 5 counts a run file that is not a regular one.
-      case "$2" in
-        "$C/meta.txt" | "$C/run-summary.txt" | "$C/SHA256SUMS")
-          echo "note: $2: not a regular file or folder (never followed or read) (counted in step 5)"
-          ;;
-        *) count_fault "$2" 4 "$2: not a regular file or folder (never followed or read)" ;;
-      esac
-      ;;
+    other) add_problem "$2: not a regular file or folder (never followed or read)" ;;
   esac
 }
 SUMMARY_READ=0
@@ -1498,11 +1279,11 @@ if [ "$ROOT_OK" -ne 1 ]; then
 else
   for name in meta.txt run-summary.txt SHA256SUMS; do
     if [ -L "$C/$name" ]; then
-      count_fault "$C/$name" 5 "$C/$name: a symbolic link, not a regular file (never followed or read)"
+      add_problem "$C/$name: a symbolic link, not a regular file (never followed or read)"
     elif [ ! -e "$C/$name" ]; then
-      count_fault "$C/$name" 5 "$C/$name: missing"
+      add_problem "$C/$name: missing"
     elif [ ! -f "$C/$name" ]; then
-      count_fault "$C/$name" 5 "$C/$name: not a regular file (not read)"
+      add_problem "$C/$name: not a regular file (not read)"
     fi
   done
 fi
@@ -1526,7 +1307,7 @@ if [ "$ROOT_OK" -ne 1 ]; then
 elif ! is_run_file "$C/run-summary.txt"; then
   echo "skipped: run-summary.txt is not a regular file (counted in step 5)"
 else
-  report_run_summary "$C/run-summary.txt"
+  report_run_summary
 fi
 step_result
 
@@ -1545,41 +1326,31 @@ else
   read_lines "$SUMS" "$TEXT_LIMIT"
   st=$?
   if [ "$st" -ne 0 ]; then
-    count_fault "$SUMS" 8 "$SUMS: $READ_FAULT"
+    add_problem "$SUMS: $READ_FAULT"
   else
     SUMS_READ=1
     utf8_status "$SUMS"
     case "$?" in
       1) add_problem "$SUMS: not UTF-8" ;;
-      2) count_fault "$SUMS" 8 "$SUMS: cannot be read" ;;
+      2) add_problem "$SUMS: cannot be read" ;;
     esac
-    # The carriage-return search step 4 left to this step, of the lines just read.
-    search_deferred "$SUMS"
     # The line rules of golden.rs walk_sha256sums, each line checked here and none left to
     # shasum: a blank line is skipped, and any other is 64 lower-case hex digits, two spaces or
     # a space and *, and a path allowed_path accepts, listed once. Only a line that passes them
     # and names a regular file reached through no symbolic link is handed to shasum, on its
     # standard input, so no listing can make it open a path outside the corpus folder, a FIFO or
     # a device; and only once a check has measured that file within its own budget (IN_BUDGET),
-    # so that shasum never hashes a file past its budget, however large or sparse it is, and
-    # while no check has counted a fault of it (FAULTED); every fault still counted by then blocks
-    # hashing: a file missing or not regular, over its budget, not measurable, unreadable by grep,
-    # or a run file not read in full. Both hold only while the tree stays as checked, since shasum
-    # opens each path after its checks. run-summary.txt is the exception: only summary_snapshot
-    # puts it in IN_BUDGET, and when it passes these checks the exact bytes of that read, NULs
-    # included, are hashed instead of the file (summary_bytes), never a fresh read of it; when
-    # that read failed, it is not hashed, and is noted with the step that counted its fault: step
-    # 5 when it is missing or not a regular file, step 7 otherwise. A listed file that is not a
-    # regular one, is missing or is not hashed is reported, or noted when an earlier check counted
-    # its fault or that of the case folder that holds it. When manifest.tsv was not read, a line
-    # listing a corpus id's input.txt or transcript.txt passes the shape and listed-twice rules and
-    # is kept for step 9, but is neither checked against a case list nor hashed, as step 3
-    # measured no case file; one note counts such lines.
+    # so that shasum never hashes a file past its budget, however large or sparse it is. Both
+    # hold only while the tree stays as checked, since shasum opens each path after its checks.
+    # run-summary.txt is the exception: only summary_snapshot puts it in IN_BUDGET, and when it
+    # passes these checks it is counted with the lines handed over, but the exact bytes of that
+    # read, NULs included, are hashed instead of the file (summary_bytes), never a fresh read of
+    # it, and verified in its listed place; when that read failed, it is reported as not hashed.
     n=0
     lines=0
     passed=0
-    unchecked_lines=0
     OK_LINES=""
+    summary_at=0
     summary_digest=""
     while [ "$n" -lt "$FILE_LINE_COUNT" ]; do
       line="${FILE_LINES[$n]}"
@@ -1602,28 +1373,14 @@ else
         add_problem "$SUMS: line $n: not a SHA-256 digest and path"
         continue
       fi
-      # With no case list, the input.txt or transcript.txt of a corpus id cannot be checked
-      # against the manifest; step 3 measured no case file, so such a line is not hashed.
-      unchecked=0
       if ! allowed_path "$path"; then
-        if [ "$MANIFEST_READ" -ne 1 ]; then
-          case "$path" in
-            */input.txt | */transcript.txt) is_case_id "${path%/*}" && unchecked=1 ;;
-          esac
-        fi
-        if [ "$unchecked" -ne 1 ]; then
-          add_problem "$SUMS: line $n: path not allowed"
-          continue
-        fi
+        add_problem "$SUMS: line $n: path not allowed"
+        continue
       fi
       case "$LISTED" in
         *"$NL$path$NL"*) add_problem "$SUMS: line $n: path listed twice"; continue ;;
       esac
       LISTED="$LISTED$path$NL"
-      if [ "$unchecked" -eq 1 ]; then
-        unchecked_lines=$((unchecked_lines + 1))
-        continue
-      fi
       # The file, and the case folder that holds it, must not be symbolic links, and the file
       # must be a regular one, so that shasum opens nothing else.
       case "$path" in
@@ -1631,35 +1388,28 @@ else
         *) holder="$C" ;;
       esac
       if [ -L "$holder" ] || [ -L "$C/$path" ] || { [ -e "$C/$path" ] && [ ! -f "$C/$path" ]; }; then
-        text="$C/$path: listed in SHA256SUMS but not a regular file (not read)"
-        # Step 4 counts a case folder that is a link, and steps 3 to 5 a file that is not regular.
-        if fault_step "$holder"; then
-          echo "note: $text (counted in step $FAULT_STEP)"
-        else
-          count_fault "$C/$path" 8 "$text"
-        fi
+        add_problem "$C/$path: listed in SHA256SUMS but not a regular file (not read)"
       elif [ ! -e "$C/$path" ]; then
-        count_fault "$C/$path" 8 "$C/$path: listed in SHA256SUMS but missing"
+        add_problem "$C/$path: listed in SHA256SUMS but missing"
       else
         # The corpus reader reads every listed file within its budget. Step 3 checks the case
         # files and steps 6 and 7 the run files, so BASE.txt alone is left, checked here before
-        # it can be handed over, unless step 4 has counted a fault of it.
-        [ "$path" != BASE.txt ] || fault_step "$C/BASE.txt" || check_text_budget "$C/BASE.txt" "$TEXT_LIMIT" 8
-        if fault_step "$C/$path"; then
-          # A file whose fault a check has counted is never handed to shasum.
-          echo "note: $C/$path: listed in SHA256SUMS but not hashed (counted in step $FAULT_STEP)"
-        elif in_budget "$C/$path"; then
+        # it can be handed over.
+        [ "$path" != BASE.txt ] || check_text_budget "$C/BASE.txt" "$TEXT_LIMIT"
+        if in_budget "$C/$path"; then
+          passed=$((passed + 1))
           if [ "$path" = run-summary.txt ]; then
             # Only summary_snapshot puts run-summary.txt in IN_BUDGET, so it is hashed below from
-            # the exact bytes of that one read, never handed to shasum -c.
+            # the exact bytes of that one read, never handed to shasum -c; summary_at is its place
+            # among the lines that passed.
+            summary_at=$passed
             summary_digest="$digest"
           else
             OK_LINES="$OK_LINES$line$NL"
-            passed=$((passed + 1))
           fi
         else
-          # No check measured it within its budget, though none counted a fault of it, so it was
-          # not there as it is now when its check ran: reported here, and never hashed.
+          # Over its budget, not measurable or not read in full, as the check that measured it
+          # reports, or not there when its check ran: reported here as well, and never hashed.
           case "$path" in
             */*) limit="$CASE_FILE_LIMIT" ;;
             *) limit="$TEXT_LIMIT" ;;
@@ -1668,29 +1418,57 @@ else
         fi
       fi
     done
-    if [ "$unchecked_lines" -eq 1 ]; then
-      echo "note: $SUMS: 1 line lists a case file not checked against the manifest, which was not read, and is not hashed (counted in step 2)"
-    elif [ "$unchecked_lines" -gt 1 ]; then
-      echo "note: $SUMS: $unchecked_lines lines list a case file not checked against the manifest, which was not read, and are not hashed (counted in step 2)"
-    fi
     # A listing with no line would otherwise pass with nothing verified.
     [ "$lines" -gt 0 ] || add_problem "$SUMS: lists no file"
     ok=0
     if [ "$passed" -gt 0 ]; then
-      out="$(printf '%s' "$OK_LINES" | (cd -- "$C" && shasum -a 256 -c -) 2>/dev/null)"
-      rc=$?
+      out=""
+      rc=0
+      if [ -n "$OK_LINES" ]; then
+        out="$(printf '%s' "$OK_LINES" | (cd -- "$C" && shasum -a 256 -c -) 2>/dev/null)"
+        rc=$?
+      fi
+      # A listed run-summary.txt that passed the checks of its line is hashed from the exact
+      # bytes of its one read, NULs included, so that what steps 4 and 7 checked is what must
+      # match its line, whatever the file holds by now. It gets the line shasum -c would print
+      # for it, run-summary.txt: OK or run-summary.txt: FAILED, a FAILED giving the exit status 1
+      # shasum -c would give. A hash that cannot run gives no line, as shasum -c prints none when
+      # it cannot run, and gives its own exit status. Either status is kept only when shasum -c
+      # exited 0.
+      summary_line=""
+      if [ "$summary_at" -gt 0 ]; then
+        summary_out="$(summary_bytes 2>/dev/null | LC_ALL=C shasum -a 256 2>/dev/null)"
+        summary_rc=$?
+        if [ "$summary_rc" -ne 0 ]; then
+          [ "$rc" -ne 0 ] || rc=$summary_rc
+        elif [ "${summary_out%% *}" = "$summary_digest" ]; then
+          summary_line="run-summary.txt: OK"
+        else
+          summary_line="run-summary.txt: FAILED"
+          [ "$rc" -ne 0 ] || rc=1
+        fi
+      fi
       added=0
       # One output line per line handed over: <path>: OK, or a failure such as <path>: FAILED
       # or <path>: FAILED open or read. One line at a time, cut from the front of what is left,
-      # with no word splitting; an empty line is skipped.
+      # with no word splitting; an empty line is skipped. The line of run-summary.txt is taken in
+      # its listed place, after summary_at - 1 of shasum's lines, or after the last when shasum
+      # printed fewer.
       rest="$out"
-      while [ -n "$rest" ]; do
-        line="${rest%%"$NL"*}"
-        case "$rest" in
-          *"$NL"*) rest="${rest#*"$NL"}" ;;
-          *) rest="" ;;
-        esac
-        [ -n "$line" ] || continue
+      seen=0
+      while [ -n "$rest" ] || [ -n "$summary_line" ]; do
+        if [ -n "$summary_line" ] && { [ "$seen" -eq $((summary_at - 1)) ] || [ -z "$rest" ]; }; then
+          line="$summary_line"
+          summary_line=""
+        else
+          line="${rest%%"$NL"*}"
+          case "$rest" in
+            *"$NL"*) rest="${rest#*"$NL"}" ;;
+            *) rest="" ;;
+          esac
+          [ -n "$line" ] || continue
+        fi
+        seen=$((seen + 1))
         case "$line" in
           *": OK") ok=$((ok + 1)) ;;
           *) add_problem "SHA256SUMS: $line"; added=$((added + 1)) ;;
@@ -1700,21 +1478,6 @@ else
       # handed over, so that a line shasum skipped or a shasum that did not run cannot pass.
       if [ "$added" -eq 0 ] && { [ "$rc" -ne 0 ] || [ "$ok" -ne "$passed" ]; }; then
         add_problem "SHA256SUMS: shasum -c exited $rc and confirmed $ok of $passed listed files"
-      fi
-    fi
-    # A listed run-summary.txt that passed the checks of its line is hashed from the exact bytes
-    # of its one read, NULs included, so that what steps 4 and 7 checked is what must match its
-    # line, whatever the file holds by now. It is counted after the check above, which compares
-    # only the lines handed to shasum -c.
-    if [ -n "$summary_digest" ]; then
-      out="$(summary_bytes 2>/dev/null | LC_ALL=C shasum -a 256 2>/dev/null)"
-      rc=$?
-      if [ "$rc" -ne 0 ]; then
-        add_problem "SHA256SUMS: run-summary.txt: shasum -a 256 of the bytes read exited $rc"
-      elif [ "${out%% *}" = "$summary_digest" ]; then
-        ok=$((ok + 1))
-      else
-        add_problem "SHA256SUMS: run-summary.txt: FAILED"
       fi
     fi
     echo "files that match their SHA256SUMS line: $ok"
@@ -1728,8 +1491,7 @@ if [ "$ROOT_OK" -ne 1 ]; then
   echo "$ROOT_SKIP"
 elif [ "$SUMS_READ" -ne 1 ]; then
   if is_run_file "$SUMS"; then
-    fault_step "$SUMS" || FAULT_STEP=8
-    echo "skipped: SHA256SUMS was not read (counted in step $FAULT_STEP)"
+    echo "skipped: SHA256SUMS was not read (counted in step 8)"
   else
     echo "skipped: SHA256SUMS is not a regular file (counted in step 5)"
   fi
