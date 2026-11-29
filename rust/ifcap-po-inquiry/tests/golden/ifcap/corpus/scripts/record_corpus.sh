@@ -34,8 +34,15 @@
 #          kept after a FAIL; the container NAME. Before step 2's container work, it stops with a
 #          FAIL when a file it reads or writes, or a folder above that file inside the crate
 #          folder, is a symbolic link or of the wrong kind: each folder must be a folder, a file it
-#          reads a regular file, and a file it writes absent or a regular file. Each transcript.txt
-#          and run file is checked again just before it is written.
+#          reads a regular file, and a file it writes absent or a regular file. Every file it
+#          writes in tests/golden/ifcap/corpus/ or captures-work/corpus/ is written first as a
+#          new file in the private folder, then given its name there by a hard link (ln -n),
+#          once an earlier file at that name is checked again and removed. A hard link never
+#          opens, follows or replaces an entry, so no file already there is written through or
+#          truncated, a file that shares its inode under another name keeps its bytes, and an
+#          entry put at the name in between stops the run. The comparisons, the paging detector
+#          and SHA256SUMS read each file through its name in the private folder, and before the
+#          RESULT line every published name must still be that file.
 # Never writes: any database (it runs only the inquiry and the scope export), input.txt,
 #          manifest.tsv, BASE.txt, tests/golden/ifcap/GC-0N/, tests/golden/ifcap/state/,
 #          tests/fixtures/ or scripts/kit/.
@@ -54,28 +61,45 @@
 # Deadlines: every Docker operation except the inquiry sessions runs under a wall-clock deadline,
 # checked once a second, and one still running at its deadline is stopped with every process it
 # started (TERM, then KILL after a 3-s grace) and ends the run with a FAIL: line naming the
-# operation and its deadline. No case and no other operation is retried: only the warm-up repeats
-# its scope export, by design. The deadlines are 120 s for each docker image inspect and for the
-# start-command detection; 300 s for each container restore (docker rm -f, then docker run -d)
-# and for the final docker rm -f; 600 s for each readiness probe, which keeps its own limit; 60 s
-# for each warm-up attempt, within 300 s for each warm-up's attempts and pauses in all, so that
-# an attempt that could end past them does not begin and the run ends with a FAIL: line naming
-# the 300 s; and 1800 s for each of the two scope exports of the evidence pair. The inquiry
-# sessions, the README Part B step 1 start command run twice per case, are not supervised: each
-# runs as given, for as long as the original takes. A FAIL or a signal stops an operation or
-# probe still running the same way, within about 5 s, before the lock is removed. Each
-# docker ps -a of the container checks (see NAME below) has the 120 s of a docker image inspect.
+# operation and its deadline. No case session, export of the evidence pair or other Docker
+# operation is retried, except by design the readiness probe, which repeats its shell check, and
+# the warm-up, which repeats its scope export into scratch. The deadlines are 120 s for each
+# docker image inspect and for the start-command detection; 300 s for each container restore
+# (docker rm -f, then docker run -d), for the docker rm -f by id before it and for the final
+# docker rm -f; 600 s for each readiness probe, which keeps its own limit; for each warm-up, 300 s
+# by bash SECONDS from its start for its attempts and the 5-s pauses between them, each attempt
+# one supervised operation (its scratch removal, its export capped at 64 MiB a file, and its
+# scans) given the lesser of 60 s and what is left of the 300 s, a success counted only while the
+# 300 s are not used up, and a FAIL: line naming the 300 s once a pause and an attempt of at least
+# 7 s no longer fit, the 30-s wait after the third success being outside them; and 1800 s for each
+# of the two scope exports of the evidence pair. The inquiry sessions, the README Part B step 1
+# start command run twice per case, are not supervised: each runs as given, for as long as the
+# original takes. A FAIL or a signal stops an operation or probe still running the same way,
+# within about 5 s, before the lock is removed; when it cuts a warm-up attempt short, or an
+# attempt ran out of its deadline or its output reached the 64 MiB cap, it also removes that
+# container by its id, within the 300 s of a container removal, because the export the daemon runs
+# in the container outlives the stopped docker exec. Each docker ps -a of the container checks
+# (see NAME below) has the 120 s of a docker image inspect.
 #
 # Environment (each optional):
 #   NAME=vehu                                                    container name
 #   BASE_IMAGE=worldvista/vehu:202609                            the original image (its digest goes to meta.txt)
 #   SOURCE_REVISION=dd3fd0f3124c8178657d9fff4173c324da30f7ae     source revision written to meta.txt
-# NAME is destructive: the run force-removes container NAME, replaces it with its own, and later
-# replaces that one for run 2 and removes it at the end. Before the first removal it stops with
-# a FAIL unless no container has that name, or the one that has it was started from
-# vehu-snap:gc-base or vehu-snap:corpus-base (or an image made from one), as docker ps -a
-# --filter ancestor= shows. It keeps the id of each container it starts, and stops with a FAIL
-# rather than replace or remove NAME once NAME no longer names that container.
+# NAME is destructive: the run replaces container NAME with its own, later replaces that one for
+# run 2 and removes it at the end. Before the first removal it stops with a FAIL unless no
+# container has that name, or the one that has it was started from vehu-snap:gc-base or
+# vehu-snap:corpus-base (or an image made from one), as docker ps -a --filter ancestor= shows.
+# It keeps the id of each container it starts (OWN_ID) and addresses that container by the id
+# for the readiness probe, the start-command detection, the warm-up and evidence exports and
+# every removal: before each restore it removes by id the container it identified, first the one
+# that check accepted, then its own, and it stops with a FAIL, leaving that container as it is,
+# when a container still has NAME after the removal. The inquiry sessions use NAME, as
+# meta.txt's start_command records them: NAME is checked to name that id just before each run's
+# first session and again just after each session, and a case's transcript is published only
+# once that check passes; otherwise a FAIL stops the run before any run file is written. These
+# are checks, not locks: the restore's docker rm -f "$NAME" and container_started's lookup of
+# NAME, text load_corpus.sh shares, act on whatever has NAME at that moment, and a NAME given to
+# another container and back within one session is not seen.
 # Inherited: HOME, read only when docker is not on PATH, because vc_find_docker then also looks
 # for Docker Desktop's docker in $HOME/.docker/bin.
 
@@ -521,14 +545,24 @@ require_folders "$W" "mkdir -p $W made no folder"
 # step 4 clears run1/ and run2/. The lock is the folder record.lock, taken by an atomic mkdir before
 # any container or scratch work and holding its owner's pid. A run that cannot take it stops and
 # deletes nothing. on_exit runs on every exit, after HUP, INT and TERM too, and ignores those
-# signals from then on, so that a second signal cannot cut it short. It stops a readiness probe
-# and a Docker operation still running, each with stop_owned (TERM, then KILL after a 3-s grace,
-# at most 5 s), reaps each one that ended and says so of one that did not, and removes the lock
-# only when this run took it. The exit status stays as it was.
+# signals from then on, so that a second signal cannot cut it short. It stops a readiness probe and
+# the operation run_bounded runs, each still running, with stop_owned (TERM, then KILL after a 3-s
+# grace, at most 5 s), reaps each one that ended and says so of one that did not. A signal can also
+# land after a background job is launched and before its pid is kept in PROBE_PID or JOB_PID, so
+# that neither names it: when neither named a job on entry, the last background job ($!) is stopped
+# and reaped the same way, as a process group when it leads one, as each run_bounded job does, else
+# alone, as a probe is, but only while jobs -rp lists it as a running job of this shell, so a pid
+# that has been reaped, and may since be another process's, is never signalled. Then, when a
+# warm-up attempt was cut short, by a signal or its output cap, or ran out of its deadline
+# (WARM_ID), it removes that container by its id under the 300 s of a container removal, since
+# the export the daemon runs in it outlives the stopped docker exec, and says whether it did,
+# naming the docker rm -f to run by hand when it did not. Last, it removes the lock only when
+# this run took it. It never calls fail: the exit status stays as it was.
 LOCK="$W_ABS/record.lock"
 LOCK_OWNED=""
 on_exit() {
   trap '' HUP INT TERM
+  local probe="${PROBE_PID:-}" job="${JOB_PID:-}" cand="${!:-}" listed="" p err rc
   if [ -n "${PROBE_PID:-}" ]; then
     if stop_owned "$PROBE_PID"; then
       { wait "$PROBE_PID"; } 2>/dev/null
@@ -541,9 +575,48 @@ on_exit() {
     if stop_owned "-$JOB_PID"; then
       { wait "$JOB_PID"; } 2>/dev/null
     else
-      echo "the Docker operation of process group $JOB_PID did not end after KILL and is left behind"
+      echo "the operation run_bounded runs as process group $JOB_PID did not end after KILL and is left behind"
     fi
     JOB_PID=""
+  fi
+  if [ -z "$job" ] && [ -n "$cand" ] && [ "$cand" != "$probe" ]; then
+    for p in $(jobs -rp); do
+      [ "$p" != "$cand" ] || listed=1
+    done
+  fi
+  if [ -n "$listed" ]; then
+    if kill -0 -- "-$cand" 2>/dev/null; then
+      if stop_owned "-$cand"; then
+        { wait "$cand"; } 2>/dev/null
+      else
+        echo "the operation run_bounded started as process group $cand just before the exit did not end after KILL and is left behind"
+      fi
+    elif stop_owned "$cand"; then
+      { wait "$cand"; } 2>/dev/null
+    else
+      echo "the readiness probe (pid $cand), started just before the exit, did not end after KILL and is left behind"
+    fi
+  fi
+  if [ -n "${WARM_ID:-}" ]; then
+    err=/dev/null
+    [ -z "${P:-}" ] || err="$P/exit-remove.err"
+    { : > "$err"; } 2>/dev/null || err=/dev/null
+    BOUNDED_EXPIRED=""
+    run_bounded "$DEADLINE_CONTAINER" "the docker rm -f of container $NAME (id $WARM_ID)" \
+      docker rm -f "$WARM_ID" >/dev/null 2> "$err"
+    rc=$?
+    if [ "$rc" -eq 0 ]; then
+      echo "removed container $NAME (id $WARM_ID), so that the scope export of the warm-up attempt cut short cannot run on in it"
+    else
+      if [ -n "$BOUNDED_EXPIRED" ]; then
+        echo "container $NAME (id $WARM_ID) was not removed: $BOUNDED_EXPIRED"
+      else
+        echo "container $NAME (id $WARM_ID) was not removed: docker rm -f exited with status $rc"
+      fi
+      [ "$err" = /dev/null ] || sed -n 1,10p "$err" 2>/dev/null
+      echo "the scope export of the warm-up attempt cut short may still run in it: remove it by hand: docker rm -f $WARM_ID"
+    fi
+    WARM_ID=""
   fi
   [ -z "$LOCK_OWNED" ] || rm -rf "$LOCK"
 }
@@ -575,10 +648,14 @@ fi
 # P: this run's private scratch folder, made once the lock is held by mktemp -d, which gives a
 # new folder of mode 0700 under a fresh name, inside the checked W, and named by an absolute path
 # because step 11 uses it from inside the corpus folder. Every intermediate file goes there, so
-# that none an earlier run, or anyone else, left in W is written through or read. Only the files
-# this run is documented to keep stay in W: export-before.zwr, export-after.zwr and their .err
-# files, and run1/ and run2/. A FAIL or a signal keeps P, since a FAIL line may name a file in
-# it; a run that reaches its RESULT line removes it first, and a folder it cannot remove is a FAIL.
+# that none an earlier run, or anyone else, left in W is written through or read. Each file this
+# run publishes, every transcript, run file and export and each file of run1/ and run2/, is also
+# written there first, as a new file, and then given its name in C or W by publish, a hard link;
+# every later read takes its name in P. Only the files this run is documented to keep stay in W:
+# export-before.zwr, export-after.zwr and their .err files, and run1/ and run2/. A FAIL or a
+# signal keeps P, since a FAIL line may name a file in it; a run that reaches its RESULT line
+# removes it first, which leaves each published file under its published name, and a folder it
+# cannot remove is a FAIL.
 P="$(mktemp -d "$W_ABS/record.XXXXXX")" || fail "cannot create a private scratch folder in $W (mktemp -d)"
 case "$P" in
   "$W_ABS"/record.?*) ;;
@@ -589,25 +666,36 @@ require_folder "$P" "mktemp -d printed it but made no folder"
 # PROBE_PID: the process id of the readiness probe while one runs, empty otherwise, so that the
 # exit cleanup can stop a probe an interrupted run would leave behind.
 PROBE_PID=""
-# probe_ready: shell-only readiness probe (SPEC.md O-16). It polls container NAME every 5 s until
-# the vehu login shell runs and finds the environment file the start command sources, and takes
-# at most 600 s of wall-clock time in all, stopping a probe included. Each probe runs in the
-# background and is checked once a second. Probes and pauses fill the first 594 s by bash
-# SECONDS: 600 s less a 3-s grace, 1 s for KILL to take effect, 1 s by which SECONDS, counting
-# whole seconds, can lag real time, and 1 s for the once-a-second check. A probe still running
-# when those 594 s are up is stopped (TERM, then KILL after the 3-s grace) and reaped; one that
-# KILL has not ended 1 s later is stuck in the kernel and is left to the exit cleanup rather than
-# waited for. A probe that exits non-zero means not ready yet, and the pause after it is 5 s, or
-# what is left of the 594 s when less. It runs no M command, so it proves only the shell and the
-# environment file, not the database: warm_up, run straight after each probe, now covers the
-# database. 0 when ready, 1 on timeout.
+# WARM_ID: the id of the container in which a warm-up export may still run, empty otherwise.
+# Every warm-up attempt sets it to OWN_ID on the line before its run_bounded call and, once
+# run_bounded returns and before check_deadline, clears it only when the attempt ended within its
+# limit with a warm_attempt status after which its export runs no more: 0 to 4, or 6. So it stays
+# set while an attempt runs, and after one that was stopped at its deadline, one whose output
+# reached its cap (WARM_CAP, status 5) or one that ended with a status warm_attempt never returns,
+# each of which ends the run. Stopping an attempt's docker exec on the host, or its output cap
+# cutting that docker exec short, does not stop the export the daemon runs in the container, so
+# on_exit then removes that container by this id before the lock is removed.
+WARM_ID=""
+# probe_ready: shell-only readiness probe (SPEC.md O-16). It polls the container this run restored,
+# by its id OWN_ID, every 5 s until the vehu login shell runs and finds the environment file the
+# start command sources, and takes at most 600 s of wall-clock time in all, stopping a probe
+# included. Each probe runs in the background and is checked once a second. Probes and pauses fill
+# the first 594 s by bash SECONDS: 600 s less a 3-s grace, 1 s for KILL to take effect, 1 s by
+# which SECONDS, counting whole seconds, can lag real time, and 1 s for the once-a-second check. A
+# probe still running when those 594 s are up is stopped (TERM, then KILL after the 3-s grace) and
+# reaped; one that KILL has not ended 1 s later is stuck in the kernel and is left to the exit
+# cleanup rather than waited for. A probe that exits non-zero means not ready yet, and the pause
+# after it is 5 s, or what is left of the 594 s when less. It runs no M command, so it verifies
+# only the login shell and the environment file, not the database. The warm-up covers the
+# database: after each successful probe_ready call, warm_up checks that the database can serve
+# the scope export. 0 when ready, 1 on timeout.
 probe_ready() {
   local limit=600 grace=3 start="$SECONDS" window left rc spent
   window=$((limit - grace - 3))
   while :; do
     left=$((window - (SECONDS - start)))
     [ "$left" -gt 0 ] || return 1
-    docker exec "$NAME" su - vehu -c 'test -f /home/vehu/etc/env' < /dev/null >/dev/null 2>&1 &
+    docker exec "$OWN_ID" su - vehu -c 'test -f /home/vehu/etc/env' < /dev/null >/dev/null 2>&1 &
     PROBE_PID=$!
     while kill -0 "$PROBE_PID" 2>/dev/null; do
       left=$((window - (SECONDS - start)))
@@ -639,78 +727,238 @@ probe_ready() {
   done
 }
 
-# check_export <name> <status>: the fatal checks of the scope export captures-work/corpus/<name>.zwr,
-# whose standard error is <name>.err and whose export_scope exited with <status>: no M error, a
-# zero exit status, and at least one data line. grep -q exits 0 for a match, 1 for none and 2 or
-# more when it cannot read a file, so a scan that cannot read either file is fatal. The preview's
-# grep is quiet on errors, which the grep -q before it has already reported.
+# check_export <name> <status>: the fatal checks of the scope export P/<name>.zwr, whose standard
+# error is P/<name>.err and whose export_scope exited with <status>, made before steps 4 and 6
+# publish the two as captures-work/corpus/<name>.zwr and <name>.err: no M error, a zero exit
+# status, and at least one data line. Each scan sends its output to /dev/null and never
+# uses -q: grep then exits 0 for a match, 1 for none and above 1 whenever it could not read a
+# file, whereas with -q it can exit 0 on a match in one file whatever it failed to read in the
+# other. So a scan that cannot read a file is fatal as such, and is never taken for an M error or
+# an empty export. The preview's grep is quiet on errors, which the scan before it has already
+# reported.
 check_export() {
   local rc
-  LC_ALL=C grep -qE '%YDB-E|%GTM-E' "$W/$1.zwr" "$W/$1.err"
+  LC_ALL=C grep -E '%YDB-E|%GTM-E' "$P/$1.zwr" "$P/$1.err" > /dev/null
   rc=$?
   case "$rc" in
     0)
-      grep -hE '%YDB-E|%GTM-E' "$W/$1.zwr" "$W/$1.err" 2>/dev/null | sed -n 1,10p
-      fail "$W/$1.zwr: the export printed an M error";;
+      grep -hE '%YDB-E|%GTM-E' "$P/$1.zwr" "$P/$1.err" 2>/dev/null | sed -n 1,10p
+      fail "$P/$1.zwr: the export printed an M error";;
     1) ;;
-    *) fail "cannot scan $W/$1.zwr and $W/$1.err for M errors (grep status $rc)";;
+    *) fail "cannot scan $P/$1.zwr and $P/$1.err for M errors (grep status $rc)";;
   esac
-  [ "$2" -eq 0 ] || fail "$W/$1.zwr: the export exited with status $2; see $W/$1.err"
-  grep -q '^\^' "$W/$1.zwr" || fail "$W/$1.zwr: the export is empty; see $W/$1.err"
+  [ "$2" -eq 0 ] || fail "$P/$1.zwr: the export exited with status $2; see $P/$1.err"
+  LC_ALL=C grep '^\^' "$P/$1.zwr" > /dev/null
+  rc=$?
+  case "$rc" in
+    0) ;;
+    1) fail "$P/$1.zwr: the export is empty; see $P/$1.err";;
+    *) fail "cannot scan $P/$1.zwr for data lines (grep status $rc)";;
+  esac
 }
 
-# warm_up: the database warm-up that follows each probe_ready (SPEC.md O-16). The database can
-# still fail an M command after the shell probe passes, so before the first session of each run
-# this runs export_scope, the scope export of steps 4 and 6 and no other M command, into
-# P/warm-up.zwr and P/warm-up.err until it succeeds 3 times in a row. A success is what
-# check_export requires, in its order: no M error, a zero exit status and at least one data line.
-# Any other outcome is no FAIL here but starts the count again; a grep that cannot scan the files
-# is fatal. Each attempt runs under run_bounded with a 60 s deadline, and one still running then
-# ends the run (check_deadline). Attempts are 5 s apart. Attempts and pauses take at most 300 s in
-# all by bash SECONDS, with 1 s by which SECONDS, counting whole seconds, can lag real time: a
-# pause and attempt that could end past the 300 s is not begun, and the run stops with a FAIL
-# naming them. After the third success in a row it waits 30 s. Its exports are scratch, never
-# compared.
+# export_own <out> <err>: export_scope from the container this run restored last, addressed by its
+# id OWN_ID, never by NAME, which another container can take after the restore. The local NAME
+# hides the global one from export_scope, whose body stays the text load_corpus.sh shares, so the
+# kit's export command runs unchanged with the id in the name's place. It refuses to run with no
+# OWN_ID. Its callers give it new paths in P, and it creates <out> and <err> under noclobber
+# (set -C), so a regular file already at either path fails the export rather than being
+# truncated in place. It runs only through run_bounded, whose subshell keeps the local NAME and
+# set -C from the rest of the script.
+export_own() {
+  local NAME="$OWN_ID"
+  [ -n "$NAME" ] || { echo "export_own: no container of this run is known (OWN_ID is empty), so nothing is exported" >&2; return 1; }
+  set -C
+  export_scope "$1" "$2"
+}
+
+# fresh_output <path>: before a file of this run is published as <path>, require_output <path>,
+# then remove the entry there and check that it is gone. An earlier file at <path> is unlinked,
+# never written, so a file that shares its inode under another name (a hard link), a fixture or
+# an input say, keeps its bytes. publish, which follows, gives <path> to the new file and never
+# opens or replaces an entry put at <path> in between.
+fresh_output() {
+  require_output "$1"
+  rm -f "$1" || fail "cannot remove $1, so it is not written anew"
+  path_kind "$1"
+  [ "$KIND" = absent ] || fail "$1 is still there ($KIND) after rm -f, so it is not written"
+}
+
+# publish <stage> <path>: give <stage>, a file this run wrote in P, its published name <path> in
+# the corpus folder or W by a hard link (ln -n), once fresh_output <path> has cleared that name or
+# <path> lies in a folder this run made. link(2) never opens, follows or replaces an entry, so an
+# entry of any kind put at <path> in between, a FIFO or a symbolic link included, fails the link,
+# is left as it is and is never written through. The link adds a name and copies no byte, so
+# the published file is the stage itself, and every later read takes the stage's name in P.
+# <path> must then be a regular file, not a symbolic link, and the very file <stage> is: ln -n
+# puts the link inside a folder found at <path>, which this rejects. A link cannot join two
+# file systems, so W, which holds P, and the corpus folder must be on one. Each pair is kept in
+# PUBLISHED_STAGES and PUBLISHED_PATHS for the check of step 12. BSD ln takes -n as -h.
+PUBLISHED_STAGES=()
+PUBLISHED_PATHS=()
+publish() {
+  local why found
+  if ! ln -n "$1" "$2" 2> "$P/publish.err"; then
+    why="$(sed -n 1,3p "$P/publish.err" 2>/dev/null)"
+    case "$why" in
+      *[Cc]ross-device*)
+        fail "cannot publish $1 as $2: ln -n said: $why. A hard link joins two names on one file system, so $W, which holds the private folder, and $C must be on the same file system";;
+    esac
+    fail "cannot publish $1 as $2 (ln -n): ${why:-ln printed no cause}"
+  fi
+  path_kind "$2"
+  if [ "$KIND" = file ] && [ "$2" -ef "$1" ]; then
+    PUBLISHED_STAGES+=("$1")
+    PUBLISHED_PATHS+=("$2")
+    return 0
+  fi
+  case "$KIND" in
+    file) found="another regular file";;
+    link) found="a symbolic link";;
+    folder) found="a folder";;
+    absent) found="nothing";;
+    *) found="a FIFO, device or socket";;
+  esac
+  fail "$2 is $found, not the file $1 that was published as it: an entry was put at $2 while it was published"
+}
+
+# WARM_CAP: the cap, in bytes, on each file a warm-up attempt writes: 64 MiB (67108864 bytes), so
+# that an export that runs away cannot fill the scratch folder. The scope export holds about
+# 1.4 MB: the GC captures' db-before.zwr, exports of the same scope from world A, hold 1,200,849
+# bytes each, and corpus.zwr adds 152,321 bytes of corpus nodes.
+WARM_CAP=67108864
+# warm_attempt <out> <err> <note>: one warm-up attempt, the whole of it run by the one run_bounded
+# call warm_up makes for it, so that the attempt's deadline covers its scratch removal, its export
+# and its scans. It removes <out>, <err> and <note>; caps every file it writes at WARM_CAP bytes
+# with ulimit -f, which counts 1024-byte blocks, but 512-byte ones in the POSIX mode of newer
+# bash, so in POSIX mode the count is taken for 512-byte blocks and the limit is never below
+# WARM_CAP; runs export_own <out> <err>; then checks, in this order, that neither output reached
+# WARM_CAP bytes, that neither holds an M error, that the export exited 0 and that <out> holds a
+# data line. Each size is taken as read_capped takes it, by wc -c with the path, which begins with
+# /, as an argument. Each scan sends its output to /dev/null and never uses -q: grep then exits 0
+# for a match, 1 for none and above 1 whenever it could not read a file, whereas with -q it can
+# exit 0 on a match in one file whatever it failed to read in the other. It runs in run_bounded's
+# subshell, which alone keeps the cap and the noclobber export_own turns on, and it never calls
+# fail there. Its status is the outcome, and <note> holds one line for the caller where the
+# status alone does not say enough:
+#   0  success;
+#   1  an M error (%YDB-E or %GTM-E) in <out> or <err>;
+#   2  the export exited non-zero; <note> holds its exit status;
+#   3  <out> holds no data line, none beginning with ^;
+#   4  a scratch file could not be removed or written, or the cap could not be set; <note> says so;
+#   5  <out> or <err> reached the cap; <note> names it;
+#   6  a scan failed: a grep status above 1, or wc -c gave no byte count; <note> says which.
+# 1 to 3 start the count of successes again; 4 to 6 are fatal.
+warm_attempt() {
+  local out="$1" err="$2" note="$3" blocks rc scan f size
+  rm -f "$out" "$err" "$note" \
+    || { printf '%s\n' "cannot remove $out, $err and $note, so the attempt does not write them anew" > "$note"; return 4; }
+  blocks=$((WARM_CAP / 1024))
+  case ":$SHELLOPTS:" in *:posix:*) blocks=$((WARM_CAP / 512));; esac
+  ulimit -f "$blocks" \
+    || { printf '%s\n' "cannot cap the files it writes at $WARM_CAP bytes (ulimit -f $blocks)" > "$note"; return 4; }
+  export_own "$out" "$err"
+  rc=$?
+  for f in "$out" "$err"; do
+    size="$(LC_ALL=C wc -c "$f")" \
+      || { printf '%s\n' "cannot take the size of $f (wc -c), so it is not scanned" > "$note"; return 6; }
+    size="${size#"${size%%[! ]*}"}"
+    size="${size%%[!0123456789]*}"
+    [ -n "$size" ] || { printf '%s\n' "wc -c gave no byte count for $f, so it is not scanned" > "$note"; return 6; }
+    [ "$size" -lt "$WARM_CAP" ] \
+      || { printf '%s\n' "$f reached the $WARM_CAP-byte (64 MiB) cap on a warm-up scratch file" > "$note"; return 5; }
+  done
+  LC_ALL=C grep -E '%YDB-E|%GTM-E' "$out" "$err" > /dev/null
+  scan=$?
+  case "$scan" in
+    0) return 1;;
+    1) ;;
+    *) printf '%s\n' "cannot scan $out and $err for M errors (grep status $scan)" > "$note"; return 6;;
+  esac
+  if [ "$rc" -ne 0 ]; then
+    printf '%s\n' "$rc" > "$note" || return 4
+    return 2
+  fi
+  LC_ALL=C grep '^\^' "$out" > /dev/null
+  scan=$?
+  case "$scan" in
+    0) return 0;;
+    1) return 3;;
+    *) printf '%s\n' "cannot scan $out for data lines (grep status $scan)" > "$note"; return 6;;
+  esac
+}
+
+# warm_up: the database warm-up that follows each successful probe_ready call (SPEC.md O-16). The
+# database can still fail an M command after the shell probe passes, so before the first session
+# of each run this repeats export_scope, the scope export of steps 4 and 6 and no other M command,
+# on the restored container by its id (export_own), into P/warm-up.zwr and P/warm-up.err, until it
+# succeeds 3 times in a row. A success is what check_export requires, in its order: no M error, a
+# zero exit status and at least one data line. A non-zero exit status, a reported M error or a
+# missing data line is no FAIL but starts the count again. A grep error status, an output that
+# reaches WARM_CAP, any other scratch failure, a failed pause or wait, an attempt that runs out of
+# its deadline, and the 300 s running out each end the run with a FAIL: line.
+# Timing is by bash SECONDS, which counts whole seconds and so can lag real time by 1 s, which
+# every check below allows for. The warm-up has 300 s from its start for its attempts and the
+# pauses between them. Once an attempt is evaluated and the count is short of 3, it pauses 5 s,
+# having first checked that the pause and an attempt of at least 7 s still fit in the 300 s; 7 s
+# is the least limit worth giving run_bounded, which keeps 6 s of any limit for stopping. After
+# the pause the attempt gets the lesser of 60 s and what is left of the 300 s. When the pause and
+# a 7-s attempt do not fit, or less than 7 s is left after the pause, the run stops with a FAIL
+# naming the 300 s. Each attempt is one run_bounded call of warm_attempt, so its scratch removal,
+# capped export and scans all run within its limit, and check_deadline follows straight after: an
+# attempt that runs out of its limit ends the run. A success counts only while the 300 s are not
+# used up, checked once the attempt is evaluated, the third success included. After the third
+# success in a row it waits 30 s, outside the 300 s. Its exports are scratch, never compared.
 warm_up() {
-  local limit=60 budget=300 pause=5 need=3 settle=30 start="$SECONDS" gap=0 attempt=0 streak=0
-  local rc scan outcome
+  local most=60 least=7 budget=300 pause=5 need=3 settle=30 deadline gap=0 attempt=0 streak=0
+  local left limit rc outcome note="$P/warm-up.note"
+  deadline=$((SECONDS + budget))
   while [ "$streak" -lt "$need" ]; do
-    [ "$((SECONDS - start + 1 + gap + limit))" -le "$budget" ] \
-      || fail "warm-up: the scope export of container $NAME did not succeed $need times in a row within $budget s: $attempt attempts, and a further ${gap}-s pause and ${limit}-s attempt would end past the $budget s; see $P/warm-up.err"
-    sleep "$gap"
+    [ "$((SECONDS + 1 + gap + least))" -le "$deadline" ] \
+      || fail "warm-up: the scope export of container $NAME did not succeed $need times in a row within $budget s: after $attempt attempts ($streak successes in a row at the end), a further ${gap}-s pause and an attempt of at least $least s would end past the $budget s; see $P/warm-up.err"
+    sleep "$gap" || fail "warm-up: the ${gap}-s pause before attempt $((attempt + 1)) failed (sleep status $?)"
     attempt=$((attempt + 1))
-    rm -f "$P/warm-up.zwr" "$P/warm-up.err" || fail "cannot remove $P/warm-up.zwr and $P/warm-up.err"
-    run_bounded "$limit" "warm-up attempt $attempt (the scope export of container $NAME)" \
-      export_scope "$P/warm-up.zwr" "$P/warm-up.err"
+    left=$((deadline - SECONDS - 1))
+    [ "$left" -ge "$least" ] \
+      || fail "warm-up: the scope export of container $NAME did not succeed $need times in a row within $budget s: after the pause before attempt $attempt, less than the $least s an attempt needs is left of the $budget s; see $P/warm-up.err"
+    limit="$most"
+    [ "$left" -ge "$most" ] || limit="$left"
+    WARM_ID="$OWN_ID"
+    run_bounded "$limit" "warm-up attempt $attempt (the scope export of container $NAME, id $OWN_ID, given $limit s: the lesser of $most s and what was left of the warm-up's $budget s)" \
+      warm_attempt "$P/warm-up.zwr" "$P/warm-up.err" "$note"
     rc=$?
+    # WARM_ID stays set, for on_exit to remove the container, unless the attempt ended within its
+    # limit with a warm_attempt status after which its export runs no more: 0 to 4, or 6.
+    [ -n "$BOUNDED_EXPIRED" ] || case "$rc" in 0|1|2|3|4|6) WARM_ID="";; esac
     check_deadline
-    LC_ALL=C grep -qE '%YDB-E|%GTM-E' "$P/warm-up.zwr" "$P/warm-up.err"
-    scan=$?
-    [ "$scan" -le 1 ] || fail "cannot scan $P/warm-up.zwr and $P/warm-up.err for M errors (grep status $scan)"
-    if [ "$scan" -eq 0 ]; then
-      outcome="an M error"
-    elif [ "$rc" -ne 0 ]; then
-      outcome="exit status $rc"
-    else
-      grep -q '^\^' "$P/warm-up.zwr"
-      scan=$?
-      [ "$scan" -le 1 ] || fail "cannot scan $P/warm-up.zwr for data lines (grep status $scan)"
-      if [ "$scan" -eq 0 ]; then
-        outcome=success
-      else
-        outcome="no data line"
-      fi
-    fi
+    case "$rc" in
+      0) outcome=success;;
+      1) outcome="an M error";;
+      2)
+        read_one_line "$note" || LINE=""
+        case "$LINE" in
+          ''|*[!0123456789]*) fail "warm-up attempt $attempt: the scope export exited non-zero, and $note does not hold its exit status";;
+        esac
+        outcome="exit status $LINE";;
+      3) outcome="no data line";;
+      4|5|6)
+        # On 5 WARM_ID is still set: the export can outlive the docker exec the cap cut short.
+        read_one_line "$note" || fail "warm-up attempt $attempt failed (status $rc) and wrote no cause to $note"
+        fail "warm-up attempt $attempt: $LINE";;
+      *) fail "warm-up attempt $attempt ended with status $rc, which is none of warm_attempt's outcomes; see $P/warm-up.err";;
+    esac
     if [ "$outcome" = success ]; then
+      [ "$((SECONDS + 1))" -le "$deadline" ] \
+        || fail "warm-up: attempt $attempt succeeded only once the $budget s were used up, so it is not counted: the scope export of container $NAME did not succeed $need times in a row within $budget s"
       streak=$((streak + 1))
     else
       streak=0
     fi
-    echo "warm-up attempt $attempt: $outcome, $streak of $need in a row"
+    echo "warm-up attempt $attempt (given $limit s): $outcome, $streak of $need in a row"
     gap="$pause"
   done
   echo "warm-up: $need successes in a row; waiting $settle s"
-  sleep "$settle"
+  sleep "$settle" || fail "warm-up: the ${settle}-s wait after the third success failed (sleep status $?)"
 }
 
 # read_capped <file> <budget> <line bound> <handler> <remedy>: read <file> once, line by line, on
@@ -946,8 +1194,35 @@ echo "snapshot:        $CORPUS_SNAP ($SNAP_ID)"
 echo "base image:      $BASE_IMAGE ($DIGEST)"
 echo "source revision: $SOURCE_REVISION"
 container_preflight "$SNAP_ID" "$GC_ID"
+# container_preflight leaves FOUND_ID at the container named NAME that it accepted, or empty.
+PREFLIGHT_ID="$FOUND_ID"
 
 step "2. Container for run 1"
+# free_name <id> <what>: before a restore, whose docker rm -f in restore_container, the text
+# load_corpus.sh shares, removes whatever container NAME names, remove <what>, the container <id>
+# this run identified, by that id when <id> is not empty, under the deadline of a container
+# removal; then stop with a FAIL unless NAME names no container. So the only container this
+# script removes is one it identified by its id: before run 1 the one container_preflight
+# accepted, before run 2 its own (OWN_ID). A container found with NAME after that removal is not
+# this run's: it is left as it is, and NAME is not replaced. A failed or stopped removal is fatal.
+free_name() {
+  local rc
+  if [ -n "$1" ]; then
+    run_bounded "$DEADLINE_CONTAINER" "the docker rm -f of $2 (container $NAME, id $1)" \
+      docker rm -f "$1" >/dev/null 2> "$P/free-name.err"
+    rc=$?
+    check_deadline
+    if [ "$rc" -ne 0 ]; then
+      sed -n 1,10p "$P/free-name.err"
+      fail "docker rm -f $1 exited with status $rc, so $2 (container $NAME) was not removed; see $P/free-name.err"
+    fi
+    echo "container $NAME: removed $2, id $1"
+  fi
+  container_lookup
+  [ -z "$FOUND_ID" ] \
+    || fail "container $NAME names $FOUND_ID, which this run did not identify as a container it may remove, so it is left as it is and $NAME is not replaced: if it is disposable, remove it by hand (docker rm -f $FOUND_ID), or set NAME to a name no container has"
+}
+free_name "$PREFLIGHT_ID" "the container that had the name before this run, started from $GC_SNAP or $CORPUS_SNAP"
 run_bounded "$DEADLINE_CONTAINER" "the restore of container $NAME from $CORPUS_SNAP (docker rm -f, then docker run -d)" \
   restore_container "$CORPUS_SNAP" || { check_deadline; fail "docker run failed for $CORPUS_SNAP"; }
 container_started "$SNAP_ID" "$CORPUS_SNAP"
@@ -956,16 +1231,17 @@ echo "container $NAME ready"
 warm_up
 
 step "3. Start command"
-# detect_start_command <file>: vc_detect_inquiry on container NAME, then INQUIRY_CMD and
-# INQUIRY_NOTE written to <file>, one per line, because run_bounded runs it in a subshell whose
-# variables do not come back. Its status is that of the write: the kit function's last command is
-# an assignment, so its own status means nothing.
+# detect_start_command <file>: vc_detect_inquiry on the container this run restored, by its id
+# OWN_ID (the kit function uses its argument only as the docker exec target, and the command it
+# detects names no container), then INQUIRY_CMD and INQUIRY_NOTE written to <file>, one per line,
+# because run_bounded runs it in a subshell whose variables do not come back. Its status is that
+# of the write: the kit function's last command is an assignment, so its own status means nothing.
 detect_start_command() {
-  vc_detect_inquiry "$NAME"
+  vc_detect_inquiry "$OWN_ID"
   printf '%s\n' "$INQUIRY_CMD" "$INQUIRY_NOTE" > "$1"
 }
 rm -f "$P/start-command.txt" || fail "cannot remove $P/start-command.txt"
-run_bounded "$DEADLINE_INSPECT" "the start-command detection (vc_detect_inquiry $NAME)" \
+run_bounded "$DEADLINE_INSPECT" "the start-command detection (vc_detect_inquiry on container $NAME, id $OWN_ID)" \
   detect_start_command "$P/start-command.txt"
 RC=$?
 check_deadline
@@ -983,17 +1259,27 @@ fi
 echo "start command: $INQUIRY_CMD"
 
 step "4. Export before"
-# A plain mkdir after the removal, so that run1/ and run2/ are this run's own new folders.
+# A plain mkdir after the removal, so that run1/ and run2/ are this run's own new folders. The
+# files steps 5 to 11 publish are written first in P: in P/corpus those for the corpus folder,
+# under the same relative names, and in P/run1 and P/run2 those for W/run1 and W/run2.
 rm -rf "$W/run1" "$W/run2" || fail "cannot clear $W/run1 and $W/run2"
 mkdir "$W/run1" "$W/run2" || fail "cannot create $W/run1 and $W/run2"
+mkdir "$P/corpus" "$P/run1" "$P/run2" || fail "cannot create $P/corpus, $P/run1 and $P/run2"
 rm -f "$P/diffs.tsv" || fail "cannot remove $P/diffs.tsv"
 : > "$P/diffs.tsv" || fail "cannot write $P/diffs.tsv"
-run_bounded "$DEADLINE_BULK" "the scope export before run 1" export_scope "$W/export-before.zwr" "$W/export-before.err"
+# Each export of the evidence pair is written by export_own, from the restored container
+# addressed by its id, to new files in P, checked there, and only then published under its name
+# in W, which fresh_output cleared before the export. Its hash and step 6's comparison read it in P.
+fresh_output "$W/export-before.zwr"
+fresh_output "$W/export-before.err"
+run_bounded "$DEADLINE_BULK" "the scope export before run 1" export_own "$P/export-before.zwr" "$P/export-before.err"
 RC=$?
 check_deadline
 check_export export-before "$RC"
-BEFORE_SHA="$(shasum -a 256 "$W/export-before.zwr" | cut -d' ' -f1)"
-[ -n "$BEFORE_SHA" ] || fail "shasum -a 256 failed on $W/export-before.zwr"
+publish "$P/export-before.zwr" "$W/export-before.zwr"
+publish "$P/export-before.err" "$W/export-before.err"
+BEFORE_SHA="$(shasum -a 256 "$P/export-before.zwr" | cut -d' ' -f1)"
+[ -n "$BEFORE_SHA" ] || fail "shasum -a 256 failed on $P/export-before.zwr"
 [ "$BEFORE_SHA" = "$BASE_EXPORT_SHA" ] \
   || fail "the export before (sha256 $BEFORE_SHA) differs from $BASE export_sha256 ($BASE_EXPORT_SHA): the container does not hold the loaded corpus state"
 echo "export before: $W/export-before.zwr (sha256 $BEFORE_SHA, equal to $BASE)"
@@ -1007,32 +1293,54 @@ step "5. Run 1 ($COUNT cases)"
 # input, transcript and standard error are opened first, on descriptors 3, 4 and 5, each checked,
 # so a file that cannot be opened stops the run instead of passing for an exit status of the
 # original. A case's exit status is evidence only: whatever it is, the transcript is kept as written.
-: > "$W/run1/status.tsv" || fail "cannot write $W/run1/status.tsv"
+# The transcript and the standard error are new files in P, the transcript in P/corpus/<id>, a
+# folder made for that case alone, so neither open meets an entry put there by anyone else; the
+# case's earlier transcript in C is removed before its session (fresh_output). status.tsv is
+# published in W/run1 when made, and each line is added through its name in P.
+# The sessions address the container by NAME, as meta.txt's start_command records them, so NAME is
+# checked to name OWN_ID just before the first session and again just after each one, and only
+# then are that case's transcript and standard error published, into C and W/run1. When NAME no
+# longer names OWN_ID, that session may have run on another container, and the run stops with a
+# FAIL before its transcript is published and before any run file is written, so no transcript is
+# listed as evidence (NO_RUN_FILES).
+NO_RUN_FILES=". The transcripts in $C have no run files, so check_corpus.sh and the corpus reader reject them"
+: > "$P/run1/status.tsv" || fail "cannot write $P/run1/status.tsv"
+publish "$P/run1/status.tsv" "$W/run1/status.tsv"
 n=0
 RC1=()
+require_own_container "run the run 1 sessions, which address it by name"
 for id in "${IDS[@]}"; do
   n=$((n + 1))
-  # Checked again just before it is written, since the cases before it take a while.
-  require_output "$C/$id/transcript.txt"
+  # Checked again and removed before the session, since the cases before it take a while.
+  fresh_output "$C/$id/transcript.txt"
+  mkdir "$P/corpus/$id" || fail "cannot create $P/corpus/$id"
   exec 3< "$C/$id/input.txt" || fail "cannot read $C/$id/input.txt"
-  exec 4> "$C/$id/transcript.txt" || fail "cannot write $C/$id/transcript.txt"
-  exec 5> "$W/run1/$id.stderr" || fail "cannot write $W/run1/$id.stderr"
+  exec 4> "$P/corpus/$id/transcript.txt" || fail "cannot write $P/corpus/$id/transcript.txt"
+  exec 5> "$P/run1/$id.stderr" || fail "cannot write $P/run1/$id.stderr"
   docker exec -i "$NAME" su - vehu -c "$INQUIRY_CMD" <&3 >&4 2>&5 3<&- 4>&- 5>&-
   rc=$?
   exec 3<&- 4>&- 5>&-
   RC1+=("$rc")
-  printf '%s\t%s\n' "$id" "$rc" >> "$W/run1/status.tsv" || fail "cannot write $W/run1/status.tsv"
+  printf '%s\t%s\n' "$id" "$rc" >> "$P/run1/status.tsv" || fail "cannot write $P/run1/status.tsv"
   echo "run 1: $n of $COUNT $id exit $rc"
+  require_own_container "publish the run 1 transcript of $id, since its session may have run on that other container" "$NO_RUN_FILES"
+  publish "$P/corpus/$id/transcript.txt" "$C/$id/transcript.txt"
+  publish "$P/run1/$id.stderr" "$W/run1/$id.stderr"
 done
 
 step "6. Export after"
-run_bounded "$DEADLINE_BULK" "the scope export after run 1" export_scope "$W/export-after.zwr" "$W/export-after.err"
+# As in step 4: written in P, checked, published in W, and compared in P.
+fresh_output "$W/export-after.zwr"
+fresh_output "$W/export-after.err"
+run_bounded "$DEADLINE_BULK" "the scope export after run 1" export_own "$P/export-after.zwr" "$P/export-after.err"
 RC=$?
 check_deadline
 check_export export-after "$RC"
+publish "$P/export-after.zwr" "$W/export-after.zwr"
+publish "$P/export-after.err" "$W/export-after.err"
 # cmp exits 0 for equal files and 1 for different ones, the only difference collected; any other
 # status is a failed comparison (a file it could not read), which is fatal.
-cmp -s "$W/export-before.zwr" "$W/export-after.zwr"
+cmp -s "$P/export-before.zwr" "$P/export-after.zwr"
 cmp_rc=$?
 case "$cmp_rc" in
   0)
@@ -1043,40 +1351,51 @@ case "$cmp_rc" in
     EXPORTS=DIFFERENT
     printf 'DIFF\t%s\n' export >> "$P/diffs.tsv" || fail "cannot write $P/diffs.tsv"
     echo "export after DIFFERS from export before. First lines of the difference:"
-    diff "$W/export-before.zwr" "$W/export-after.zwr" | sed -n 1,20p
+    diff "$P/export-before.zwr" "$P/export-after.zwr" | sed -n 1,20p
     ;;
-  *) fail "cmp could not compare $W/export-before.zwr with $W/export-after.zwr (status $cmp_rc)";;
+  *) fail "cmp could not compare $P/export-before.zwr with $P/export-after.zwr (status $cmp_rc)";;
 esac
 echo "exports=$EXPORTS"
 
 step "7. Run 2 on a fresh container"
-require_own_container "replace $NAME with a fresh container from $CORPUS_SNAP for run 2"
+# Run 1's container is removed by its id, never through NAME, before the restore (free_name).
+free_name "$OWN_ID" "the run 1 container"
 run_bounded "$DEADLINE_CONTAINER" "the restore of container $NAME from $CORPUS_SNAP (docker rm -f, then docker run -d)" \
   restore_container "$CORPUS_SNAP" || { check_deadline; fail "docker run failed for $CORPUS_SNAP"; }
 container_started "$SNAP_ID" "$CORPUS_SNAP"
 probe_ready || fail "container not ready after 600s (shell-only readiness probe, SPEC.md O-16; check: docker logs $NAME)"
 echo "container $NAME ready; start command as in step 3"
 warm_up
-: > "$W/run2/status.tsv" || fail "cannot write $W/run2/status.tsv"
+# As in step 5, each case's transcript and standard error are new files in P, the transcript in
+# P/run2/<id>, and NAME is checked to name OWN_ID just before the first session and again just
+# after each one, before that case's files are published into W/run2. The run-1 and run-2
+# transcripts are compared through their names in P.
+: > "$P/run2/status.tsv" || fail "cannot write $P/run2/status.tsv"
+publish "$P/run2/status.tsv" "$W/run2/status.tsv"
 n=0
 RC2=()
+require_own_container "run the run 2 sessions, which address it by name"
 for id in "${IDS[@]}"; do
   n=$((n + 1))
   mkdir "$W/run2/$id" || fail "cannot create $W/run2/$id"
+  mkdir "$P/run2/$id" || fail "cannot create $P/run2/$id"
   exec 3< "$C/$id/input.txt" || fail "cannot read $C/$id/input.txt"
-  exec 4> "$W/run2/$id/transcript.txt" || fail "cannot write $W/run2/$id/transcript.txt"
-  exec 5> "$W/run2/$id.stderr" || fail "cannot write $W/run2/$id.stderr"
+  exec 4> "$P/run2/$id/transcript.txt" || fail "cannot write $P/run2/$id/transcript.txt"
+  exec 5> "$P/run2/$id.stderr" || fail "cannot write $P/run2/$id.stderr"
   docker exec -i "$NAME" su - vehu -c "$INQUIRY_CMD" <&3 >&4 2>&5 3<&- 4>&- 5>&-
   rc=$?
   exec 3<&- 4>&- 5>&-
   RC2+=("$rc")
-  printf '%s\t%s\n' "$id" "$rc" >> "$W/run2/status.tsv" || fail "cannot write $W/run2/status.tsv"
+  printf '%s\t%s\n' "$id" "$rc" >> "$P/run2/status.tsv" || fail "cannot write $P/run2/status.tsv"
   echo "run 2: $n of $COUNT $id exit $rc"
+  require_own_container "publish the run 2 transcript of $id or compare it with run 1, since its session may have run on that other container" "$NO_RUN_FILES"
+  publish "$P/run2/$id/transcript.txt" "$W/run2/$id/transcript.txt"
+  publish "$P/run2/$id.stderr" "$W/run2/$id.stderr"
 done
 RUNS=IDENTICAL
 for id in "${IDS[@]}"; do
   # As in step 6: status 1 is a collected difference, any status above 1 a fatal failed comparison.
-  cmp -s "$C/$id/transcript.txt" "$W/run2/$id/transcript.txt"
+  cmp -s "$P/corpus/$id/transcript.txt" "$P/run2/$id/transcript.txt"
   cmp_rc=$?
   case "$cmp_rc" in
     0) ;;
@@ -1084,22 +1403,23 @@ for id in "${IDS[@]}"; do
       RUNS=DIFFERENT
       printf 'DIFF\t%s\n' "$id" >> "$P/diffs.tsv" || fail "cannot write $P/diffs.tsv"
       echo "$id: run 1 and run 2 DIFFER. First lines of the difference:"
-      diff "$C/$id/transcript.txt" "$W/run2/$id/transcript.txt" | sed -n 1,20p
+      diff "$P/corpus/$id/transcript.txt" "$P/run2/$id/transcript.txt" | sed -n 1,20p
       ;;
-    *) fail "cmp could not compare $C/$id/transcript.txt with $W/run2/$id/transcript.txt (status $cmp_rc)";;
+    *) fail "cmp could not compare $P/corpus/$id/transcript.txt with $P/run2/$id/transcript.txt (status $cmp_rc)";;
   esac
 done
 echo "runs=$RUNS"
 
 step "8. Paging detector"
-# Two rules quarantine a case. Rule 1, for classes IN, CP and CR: a paging pause prints ENTER '^'
-# TO HALT: on its own, and END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: contains that text
-# too, so a found order with no paging gives a = 2 and b = 1. Only an extra pause makes a exceed
-# 2b. BOUNDARY cases are exempt from rule 1 only: CE-25 answers the first pause with ^ and
-# legitimately never reaches the second. Rule 2, for every class, BOUNDARY included: a transcript
-# that holds FileMan's list pause prompt, Type <Enter> to continue or '^' to exit: , at least once.
-# A case either rule finds, or both, is quarantined and counted once. A quarantine classifies,
-# and never fails, the run.
+# Two rules quarantine a case, each by counting a literal prompt in the case's run-1 transcript,
+# read through its name in P (see below). The counts are literal: they show how often a prompt
+# was printed, not why. Rule 1, for classes IN, CP and CR: a is the count of every HALT_PROMPT and
+# b the count of every END_PROMPT. The shorter prompt is a substring of the longer one, so a
+# complete unpaged order contributes 2 to a and 1 to b, and the case is quarantined when a > 2b.
+# BOUNDARY cases are exempt from rule 1 only: CE-25 answers the first pause with ^ and never
+# reaches the second. Rule 2, for every class, BOUNDARY included: the case is quarantined when
+# PAUSE_PROMPT, FileMan's list pause prompt, occurs at least once. A case either rule finds, or
+# both, is quarantined and counted once. A quarantine classifies, and never fails, the run.
 HALT_PROMPT="ENTER '^' TO HALT: "
 END_PROMPT="END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: "
 PAUSE_PROMPT="Type <Enter> to continue or '^' to exit: "
@@ -1114,6 +1434,17 @@ count_prompt() {
   read -r PROMPTS < "$P/paging.count" || fail "cannot read $P/paging.count"
   case "$PROMPTS" in ''|*[!0123456789]*) fail "$P/paging.count holds no count for $2: $PROMPTS";; esac
 }
+# The rules never read a transcript through its published name in C, where an entry may have
+# been put since run 1, but through its name in P: a regular file this run created in a folder it
+# made for that case alone inside P, the folder of mode 0700 that mktemp -d made for this run. A
+# regular file's read cannot be held up as a FIFO's can, so no copy and no deadline are needed,
+# and the bytes counted are those run 2 was compared with and step 11 hashes, in the file that
+# step 12 checks C still publishes. Each must still be a regular file, not a symbolic link, of
+# at most PAGING_BUDGET bytes, measured before it is counted, as read_capped measures, by wc -c
+# with the path, which begins with /, as an argument. Any other stops the run with a FAIL naming
+# it. The transcripts are only read. An empty one passes here, since step 12 and the corpus
+# reader report it.
+PAGING_BUDGET=1048576  # 1 MiB, the transcript.txt budget of src/golden.rs that step 1 cites
 QUARANTINED_IDS=" "
 QUARANTINED=0
 i=0
@@ -1121,9 +1452,17 @@ while [ "$i" -lt "$COUNT" ]; do
   id="${IDS[$i]}"
   class="${CLASSES[$i]}"
   i=$((i + 1))
+  f="$P/corpus/$id/transcript.txt"
+  path_kind "$f"
+  [ "$KIND" = file ] || fail "paging detector: $f, the run-1 transcript of $id, is not a regular file ($KIND)"
+  bytes="$(LC_ALL=C wc -c "$f")" || fail "paging detector: cannot take the size of $f"
+  bytes="${bytes#"${bytes%%[! ]*}"}"
+  bytes="${bytes%%[!0123456789]*}"
+  [ -n "$bytes" ] || fail "paging detector: wc -c gave no byte count for $f"
+  [ "$bytes" -le "$PAGING_BUDGET" ] \
+    || fail "paging detector: $f holds $bytes bytes, more than the $PAGING_BUDGET bytes the corpus reader allows a transcript"
   case "$class" in
     IN|CP|CR)
-      f="$C/$id/transcript.txt"
       count_prompt "$HALT_PROMPT" "$f"
       a="$PROMPTS"
       count_prompt "$END_PROMPT" "$f"
@@ -1135,7 +1474,7 @@ while [ "$i" -lt "$COUNT" ]; do
       fi
       ;;
   esac
-  count_prompt "$PAUSE_PROMPT" "$C/$id/transcript.txt"
+  count_prompt "$PAUSE_PROMPT" "$f"
   if [ "$PROMPTS" -gt 0 ]; then
     case "$QUARANTINED_IDS" in
       *" $id "*) ;;
@@ -1153,8 +1492,8 @@ step "9. run-summary.txt"
 # The format src/golden.rs reads: the three identity lines, one tab-separated case line per case in
 # manifest order (id, status, run 1 exit status, run 2 exit status; the statuses are evidence for
 # people, and the reader reads only the first two fields), then one DIFF line per difference.
-# Each run file is checked again just before it is written, since the runs take a while.
-require_output "$C/run-summary.txt"
+# Each run file is written as a new file in P/corpus, then its name in C is checked again and
+# cleared, since the runs take a while (fresh_output), and given to it (publish).
 {
   printf 'exports=%s\n' "$EXPORTS"
   printf 'export_sha256=%s\n' "$BEFORE_SHA"
@@ -1167,27 +1506,36 @@ require_output "$C/run-summary.txt"
     i=$((i + 1))
   done
   cat "$P/diffs.tsv"
-} > "$C/run-summary.txt" || fail "cannot write $C/run-summary.txt"
+} > "$P/corpus/run-summary.txt" || fail "cannot write $P/corpus/run-summary.txt"
+fresh_output "$C/run-summary.txt"
+publish "$P/corpus/run-summary.txt" "$C/run-summary.txt"
 echo "wrote $C/run-summary.txt"
 
 step "10. meta.txt"
 # The keys of golden::CORPUS_META_KEYS, each once and in that order. The context is the constant
 # SPEC.md O-01 answer, because a recording run may run no M context probe. The start command is the one
-# every case ran, with the resolved container name.
-require_output "$C/meta.txt"
+# every case ran, with the resolved container name. Written in P/corpus and published, as in step 9.
 {
   printf 'image_digest=%s\n' "$DIGEST"
   printf 'snapshot_id=%s\n' "$SNAP_ID"
   printf 'source_revision=%s\n' "$SOURCE_REVISION"
   printf '%s\n' 'context={"DUZ":".5","IOF":"#","IOSL":"60","STATION":"500"}'
   printf 'start_command=docker exec -i %s su - vehu -c "%s"\n' "$NAME" "$INQUIRY_CMD"
-} > "$C/meta.txt" || fail "cannot write $C/meta.txt"
+} > "$P/corpus/meta.txt" || fail "cannot write $P/corpus/meta.txt"
+fresh_output "$C/meta.txt"
+publish "$P/corpus/meta.txt" "$C/meta.txt"
 echo "wrote $C/meta.txt"
 
 step "11. SHA256SUMS"
 # Written last, over every file the run binds: BASE.txt, meta.txt, run-summary.txt and each case's
 # input.txt and transcript.txt, as paths relative to the corpus folder, sorted bytewise. Text mode
 # gives <64 lower-case hex digits><two spaces><path>, the form the corpus reader accepts.
+# BASE.txt and the inputs, which this run only reads, are hashed in C. meta.txt, run-summary.txt
+# and the transcripts are hashed in P/corpus, where this run wrote them under the same relative
+# names, so each digest is of the bytes this run wrote, the bytes run 2 was compared with and
+# step 8 counted; step 12 checks that C still publishes those very files. The two passes are
+# merged by path, field 3 of a line split at each space (no path holds one), and the merged
+# paths must be the sorted list, line for line.
 {
   printf '%s\n' BASE.txt meta.txt run-summary.txt
   for id in "${IDS[@]}"; do
@@ -1196,13 +1544,21 @@ step "11. SHA256SUMS"
 } > "$P/sums.list" || fail "cannot write $P/sums.list"
 LC_ALL=C sort "$P/sums.list" > "$P/sums.sorted" || fail "cannot sort $P/sums.list"
 rm -f "$P/SHA256SUMS.new" || fail "cannot remove $P/SHA256SUMS.new"
-# This loop reads a file, not standard input, and runs no docker command.
+# These loops walk IDS, not standard input, and run no docker command.
 (
   cd "$C" || exit 1
-  files=()
-  while IFS= read -r f; do files+=("$f"); done < "$P/sums.sorted"
-  shasum -a 256 "${files[@]}" > "$P/SHA256SUMS.new"
+  files=(BASE.txt)
+  for id in "${IDS[@]}"; do files+=("$id/input.txt"); done
+  shasum -a 256 "${files[@]}" > "$P/sums.read"
 ) || fail "shasum -a 256 failed in $C"
+(
+  cd "$P/corpus" || exit 1
+  files=(meta.txt run-summary.txt)
+  for id in "${IDS[@]}"; do files+=("$id/transcript.txt"); done
+  shasum -a 256 "${files[@]}" > "$P/sums.written"
+) || fail "shasum -a 256 failed in $P/corpus"
+LC_ALL=C sort -t ' ' -k 3,3 "$P/sums.read" "$P/sums.written" > "$P/SHA256SUMS.new" \
+  || fail "cannot merge $P/sums.read and $P/sums.written into $P/SHA256SUMS.new"
 LISTED="$(wc -l < "$P/sums.sorted")" || fail "cannot count the lines of $P/sums.sorted"
 LISTED="${LISTED// /}"
 SUMS="$(wc -l < "$P/SHA256SUMS.new")" || fail "cannot count the lines of $P/SHA256SUMS.new"
@@ -1212,23 +1568,27 @@ case "$SUMS" in ''|*[!0123456789]*) fail "wc -l gave no line count for $P/SHA256
 [ "$SUMS" = "$LISTED" ] || fail "$P/SHA256SUMS.new has $SUMS lines for $LISTED files"
 BAD_SUMS="$(LC_ALL=C grep -cvE '^[0-9a-f]{64}  [A-Za-z0-9._/-]+$' "$P/SHA256SUMS.new")"
 [ "$BAD_SUMS" = "0" ] || fail "$P/SHA256SUMS.new has $BAD_SUMS lines that are not <sha256><two spaces><path>"
-require_output "$C/SHA256SUMS"
-cat "$P/SHA256SUMS.new" > "$C/SHA256SUMS" || { rm -f "$C/SHA256SUMS"; fail "cannot write $C/SHA256SUMS"; }
+LC_ALL=C cut -c 67- "$P/SHA256SUMS.new" > "$P/sums.paths" || fail "cannot take the paths of $P/SHA256SUMS.new"
+cmp -s "$P/sums.paths" "$P/sums.sorted" \
+  || fail "$P/SHA256SUMS.new does not list exactly the paths of $P/sums.sorted, in that order (cmp status $?)"
+fresh_output "$C/SHA256SUMS"
+publish "$P/SHA256SUMS.new" "$C/SHA256SUMS"
 echo "wrote $C/SHA256SUMS ($SUMS files)"
 
 step "12. Result"
-# A removal that fails is fatal, as every failed docker command is, but the recording files are
+# The container step 7 started is removed by its id OWN_ID, never through NAME, so no name check
+# comes first: a container that has taken NAME since is not this run's and is left alone. A
+# removal that fails is fatal, as every failed docker command is, but the recording files are
 # complete by now and stay as written: the container, and the scratch folder P a FAIL keeps, are
-# the only things left behind. The same holds when NAME no longer names the container step 7
-# started: that FAIL removes nothing.
+# the only things left behind. The empty-transcript count reads the transcripts in P. Removing P
+# removes only its names: each file published from it stays under its name in C or W.
 : > "$P/final-remove.err" \
-  || fail "cannot write $P/final-remove.err, so container $NAME was not removed: remove it by hand. The recording files in $C (transcripts, run-summary.txt, meta.txt, SHA256SUMS) are already written and kept."
-require_own_container "remove $NAME" ". The recording files in $C (transcripts, run-summary.txt, meta.txt, SHA256SUMS) are already written and kept."
-if ! run_bounded "$DEADLINE_CONTAINER" "docker rm -f $NAME" docker rm -f "$NAME" >/dev/null 2> "$P/final-remove.err"; then
+  || fail "cannot write $P/final-remove.err, so container $NAME (id $OWN_ID) was not removed: remove it by hand (docker rm -f $OWN_ID). The recording files in $C (transcripts, run-summary.txt, meta.txt, SHA256SUMS) are already written and kept."
+if ! run_bounded "$DEADLINE_CONTAINER" "docker rm -f $OWN_ID (container $NAME)" docker rm -f "$OWN_ID" >/dev/null 2> "$P/final-remove.err"; then
   sed -n 1,10p "$P/final-remove.err"
   [ -z "$BOUNDED_EXPIRED" ] \
-    || fail "$BOUNDED_EXPIRED, so container $NAME may remain: remove it by hand. The recording files in $C (transcripts, run-summary.txt, meta.txt, SHA256SUMS) are already written and kept."
-  fail "docker rm -f $NAME failed, so container $NAME remains: remove it by hand. The recording files in $C (transcripts, run-summary.txt, meta.txt, SHA256SUMS) are already written and kept."
+    || fail "$BOUNDED_EXPIRED, so container $NAME (id $OWN_ID) may remain: remove it by hand (docker rm -f $OWN_ID). The recording files in $C (transcripts, run-summary.txt, meta.txt, SHA256SUMS) are already written and kept."
+  fail "docker rm -f $OWN_ID failed, so container $NAME (id $OWN_ID) remains: remove it by hand (docker rm -f $OWN_ID). The recording files in $C (transcripts, run-summary.txt, meta.txt, SHA256SUMS) are already written and kept."
 fi
 NONZERO=0
 for rc in "${RC1[@]}"; do
@@ -1236,7 +1596,7 @@ for rc in "${RC1[@]}"; do
 done
 EMPTY=""
 for id in "${IDS[@]}"; do
-  [ -s "$C/$id/transcript.txt" ] || EMPTY="$EMPTY $id"
+  [ -s "$P/corpus/$id/transcript.txt" ] || EMPTY="$EMPTY $id"
 done
 echo "exports=$EXPORTS"
 echo "runs=$RUNS"
@@ -1247,6 +1607,17 @@ if [ -s "$P/diffs.tsv" ]; then
   echo "differences:"
   cat "$P/diffs.tsv"
 fi
+# Before P is removed, each name this run published in C and W must still be, as a regular file
+# and not a symbolic link, the very file it wrote in P. SHA256SUMS lists the digests of the files
+# this run wrote, so a corpus file put in place of one since fails check_corpus.sh and the corpus
+# reader as well; here it stops the run with a FAIL naming it, and P keeps what this run wrote.
+i=0
+while [ "$i" -lt "${#PUBLISHED_PATHS[@]}" ]; do
+  path_kind "${PUBLISHED_PATHS[$i]}"
+  [ "$KIND" = file ] && [ "${PUBLISHED_PATHS[$i]}" -ef "${PUBLISHED_STAGES[$i]}" ] \
+    || fail "${PUBLISHED_PATHS[$i]} is no longer the file this run wrote as ${PUBLISHED_STAGES[$i]} and published under that name: it was removed or replaced since. SHA256SUMS lists the digests of the files this run wrote, so check_corpus.sh and the corpus reader reject a corpus file put in place of one; ${PUBLISHED_STAGES[$i]} keeps what this run wrote"
+  i=$((i + 1))
+done
 rm -rf "$P" \
   || fail "cannot remove the private scratch folder $P: remove that folder by hand. The recording files in $C (transcripts, run-summary.txt, meta.txt, SHA256SUMS) are already written and kept."
 echo
