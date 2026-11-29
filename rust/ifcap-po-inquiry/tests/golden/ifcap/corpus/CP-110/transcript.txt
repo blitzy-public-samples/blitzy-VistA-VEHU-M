@@ -1,0 +1,47 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP110  02-29-00  RQ   Paid (Partial Receipt) - Amended  
+             FCP: 379     $ 251.00[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP110                  STATUS: Paid (Partial Receipt) - Amended
+M.O.P.: REQUISITION                  LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: INTERMEDIATE MEDICINE
+VENDOR:  PILLING CO                             SHIP TO: 
+         PO BOX 7514                                     V.A. Medical Center 
+         420 DELAWARE DRIVE                                   
+         FORT WASHINGTON, PA  19034-2794
+         800-523-6507
+
+
+
+
+                                      DELIVERY LOCATION: W8OX V5RZY1J GL
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: 3LM I2H WOFA59A  |AUTHORITY: 
+COST CENTER: 9179            |                           |  FAR 13,CON,IFB
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 2/29/2000  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 2/29/2000
+APP: 1410723-379             |                           |
+                             |                           |TOTAL:   251.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       JSR5UY 3VPH AU                                              22049.11
+        STK#: 5XFXH
+        NSN:  1015-WU-H1M-8328
+        BOC: 8741
+
+    2  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

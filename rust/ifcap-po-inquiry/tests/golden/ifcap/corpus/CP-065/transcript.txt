@@ -1,0 +1,59 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP065  01-01-26  PIA   Order Not Completely Prepared  
+             FCP: 498     $ 2.00 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP065                  STATUS: Order Not Completely Prepared
+M.O.P.: PAYMENT IN ADVANCE           LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: 
+VENDOR:  MERCK SHARP & DOHME                    SHIP TO: 
+         40A STREET                                      V.A. Medical Center 
+         NEEDHAM HEIGHTS, MA  02194                           
+         800-225-4536
+
+
+
+
+
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: JLM RT12KN       |AUTHORITY: 
+COST CENTER: 9366            |          1BCPET RRG2      |  FS,VADC,JWOD
+TYPE:                        |          0JZ88OSL         |BUYER:
+DELIVER ON/BEFORE 1/1/2026   |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 1/1/2026
+APP: 3171-498                |                           |
+                             |                           |TOTAL:     2.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  LO065ZMW B5JGNW5V 1CI2DUH 4O9      185  BA   545.7767       9716.30
+        NSN:  4104-7D-V2Z-6417
+        BOC: 5172
+
+    2  WRETAXT3 KQ U9G7ZBZ SU74X1N IY    60.8  BD   958.4198       77336.52
+        STK#: 6HXTVII4
+        BOC: 3518
+
+    3  20AG T9FTKR Q1NN0IZI WU4V5 VJXE    926  BE       N/C        5795.60
+        FOOD GROUP: 1
+        Items per BE: 96
+        BOC: 9351
+
+    4  60PAC5SS LUBM 5VVQU 6P N8LUP9X W   2.5  BG   5756.00        84143.01
+        STK#: OWOXCDH
+        NSN:  3411-E9-9RR-4687
+        BOC: 5622
+
+    5  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP196  02-29-24  ST   Pending PPM Clerk Signature  
+             FCP: 685     $ 0.01 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PURCHASE ORDER: 500-CP196            STATUS: Pending PPM Clerk Signature
+M.O.P.: INVOICE/RECEIVING REPORT     LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: REHAB MEDICINE
+VENDOR:  BARD PARKER                            SHIP TO: FISCAL
+         DIV BECTON DICKINSON CO                         V.A. Medical Center 
+         BOX 300                                         113 HOLLAND AVE
+         LINCOLN PARK, NJ  07035                         ALBANY, NY  12205
+         201-848-6900
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+                                      DELIVERY LOCATION: Y8RZ 0ZR IJ5
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: S9KM UM3G U4 R   |AUTHORITY: 
+COST CENTER: 2174            |          7L               |  VADC
+TYPE: DELIVERY ORDER         |                           |AGENT:
+DELIVER ON/BEFORE 2/29/2024  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 2/29/2024
+APP: 3-685                   |                           |
+                             |                           |TOTAL:     0.01
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  O V14ZP1 I4R26 L7                  149  BG       N/C        3965.60
+        FOOD GROUP: 1
+        BOC: 7401
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP156  01-01-99  PIA   Issue Pending Delivery From Wareho  
+             FCP: 573     $ 0.00[5i[6w[4i[?5i[?3h[6w
+PURCHASE ORDER: 500-CP156            STATUS: Issue Pending Delivery From Wareho
+M.O.P.: PAYMENT IN ADVANCE           LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: MEDICINE
+VENDOR:  BARD PARKER                            SHIP TO: WAREHOUSE
+         DIV BECTON DICKINSON CO                         V.A. Medical Center 
+         BOX 300                                         113 HOLLAND AVENUE
+         LINCOLN PARK, NJ  07035                         ALBANY, NY  12208
+         201-848-6900
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ VERBAL PURCHASE ORDER
+                                      DELIVERY LOCATION: IQ4P K YWGRO
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL:                  |AUTHORITY: 
+COST CENTER: 7112            |                           |  
+TYPE: DELIVERY ORDER         |                           |AGENT:
+DELIVER ON/BEFORE 1/1/1999   |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 1/1/1999
+APP: 6-573                   |                           |
+                             |                           |TOTAL:     0.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  XWI0JGM0 5P TYCMX2 VW 652          269  BE   50.5376        8034.70
+        NSN:  1755-7M-XUP-2327
+        BOC: 4062
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

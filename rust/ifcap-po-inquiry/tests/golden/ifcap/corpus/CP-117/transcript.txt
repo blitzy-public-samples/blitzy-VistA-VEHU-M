@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP117  10-15-26  RQ   Partial Payment (Complete Rec)  
+             FCP: 965     $ 123456789.50[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP117                  STATUS: Partial Payment (Complete Rec)
+M.O.P.: REQUISITION                  LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: NEUROLOGY
+VENDOR:  RIKER LABORATORIES INC                 SHIP TO: WAREHOUSE
+         19901 NORDHOFF STREET                           V.A. Medical Center 
+         P O BOX 1                                       113 HOLLAND AVENUE
+         NORTHRIDGE, CA  91328                           ALBANY, NY  12208
+         800-423-5197
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ VERBAL PURCHASE ORDER
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL: NYQ3BEW 621PKG1  |AUTHORITY: 
+COST CENTER: 3684            |          EQ Q WRRN9NOQ    |  
+TYPE: DELIVERY ORDER         |          FAFYZK WGOJWW    |BUYER:
+DELIVER ON/BEFORE 10/15/2026 |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 10/15/2026
+APP: 6700-965                |                           |
+                             |                           |TOTAL: 123456789.50
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  R0N9 1J 16 V00G5 772C L L 2V      78.9       659.144        45682.17
+        STK#: VXRZL0IV
+        BOC: 7722
+
+    2  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

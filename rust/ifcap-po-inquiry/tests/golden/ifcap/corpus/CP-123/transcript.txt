@@ -1,0 +1,54 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP123  11-09-11  IF   Pending Contracting Officers Signa  
+             FCP: 876     $ 1000.00 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP123             STATUS: Pending Contracting Officers Signa
+M.O.P.: IMPREST FUNDS/CASHIER        LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: NEUROLOGY
+VENDOR:  SANDERSON-MAC LEOD                     SHIP TO: WAREHOUSE
+         199 SOUTH MAIN STREET                           V.A. Medical Center 
+         PALMER, MA  01069                               113 HOLLAND AVENUE
+         413-283-3481                                    ALBANY, NY  12208
+
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ VERBAL PURCHASE ORDER
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL: Y5HI 56H03       |AUTHORITY: 
+COST CENTER: 9694            |          26VQY            |  
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 11/9/2011  |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 11/9/2011
+APP: 2958649279-876          |                           |
+                             |                           |TOTAL:  1000.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  LXX                                924  BG   675.0954       9673.20
+        NSN:  9266-5M-596-9156
+        FOOD GROUP: 5
+        Items per BG: 6
+        BOC: 8896
+
+    2  B XE                              55.8  BK   171.4454       20243.33
+        STK#: 9GE
+        BOC: 6883
+
+    3  0P93G                              554  BO       N/C         811.60
+        BOC: 8442
+
+    4  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

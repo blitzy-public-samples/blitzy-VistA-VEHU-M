@@ -1,0 +1,49 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP102  01-15-26  IF   Held in P&C Pending Return of Quot  
+             FCP: 901     $ 0.50[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP102                  STATUS: Held in P&C Pending Return of Quot
+M.O.P.: IMPREST FUNDS/CASHIER        LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: MEDICINE
+VENDOR:  LUMEX INC                              SHIP TO: WAREHOUSE
+         100 SPENCE STREET                               V.A. Medical Center 
+         BAYSHORE, NY  11706                             113 HOLLAND AVENUE
+         800-424-2458                                    ALBANY, NY  12208
+
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ VERBAL PURCHASE ORDER
+                                      DELIVERY LOCATION: E
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL: 5KB EZW          |AUTHORITY: 
+COST CENTER: 7527            |          7P6TCD64 PEA     |  
+TYPE: DELIVERY ORDER         |          YW3 UIDSK6E      |BUYER:
+DELIVER ON/BEFORE 1/15/2026  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 1/15/2026
+APP: 4760187-901             |                           |
+                             |                           |TOTAL:     0.50
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       Y 2                                                         9509.40
+        BOC: 9393
+
+       CM 7                                                        26369.14
+        STK#: UM65IEYF
+        BOC: 9045
+
+    3  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

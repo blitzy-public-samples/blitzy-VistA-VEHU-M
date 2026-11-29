@@ -1,0 +1,44 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP037  12-31-99  PIA   Held in P&C Pending Return of Quot  
+             FCP: 277     $ 1.00[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP037                  STATUS: Held in P&C Pending Return of Quot
+M.O.P.: PAYMENT IN ADVANCE           LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: SURGERY
+VENDOR:  RIKER LABORATORIES INC                 SHIP TO: FISCAL
+         19901 NORDHOFF STREET                           V.A. Medical Center 
+         P O BOX 1                                       113 HOLLAND AVE
+         NORTHRIDGE, CA  91328                           ALBANY, NY  12205
+         800-423-5197
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: E                |AUTHORITY: 
+COST CENTER: 7126            |                           |  FPI/U
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 12/31/1999 |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 12/31/1999
+APP: 9524-277                |                           |
+                             |                           |TOTAL:     1.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  CR3EA                              996  AY    936.26        6259.30
+        BOC: 4380
+
+    2  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

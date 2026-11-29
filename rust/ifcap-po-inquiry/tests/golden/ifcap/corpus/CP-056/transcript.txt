@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP056  10-01-26  ST   Order Not Completely Prepared  
+             FCP: 115     $ 12345.68 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PURCHASE ORDER: 500-CP056            STATUS: Order Not Completely Prepared
+M.O.P.: INVOICE/RECEIVING REPORT     LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: INTERMEDIATE MEDICINE
+VENDOR:  POPPER & SONS INC                      SHIP TO: 
+         300 DENTON AVENUE                               V.A. Medical Center 
+         PO BOX 128                                           
+         NEW HYDE PARK, NY  11040
+         516-248-0300
+
+
+
+
+                                      DELIVERY LOCATION: LSLOZ7 ZPSOR0 3JV
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: S 4ED OSSS20A    |AUTHORITY: 
+COST CENTER: 2023            |          P8M RC1PYXYC     |  OAC,MCC,FAR 13
+TYPE: PURCHASE ORDER         |          FXRZ2 G5URN8Y    |AGENT:
+DELIVER ON/BEFORE 10/1/2026  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 10/1/2026
+APP: 5-115                   |                           |
+                             |                           |TOTAL: 12345.68
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  THUE5 Q51AGSR 6 Y                  474  AY   58.7364        1399.10
+        NSN:  8933-IK-X54-2244
+        BOC: 2649
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

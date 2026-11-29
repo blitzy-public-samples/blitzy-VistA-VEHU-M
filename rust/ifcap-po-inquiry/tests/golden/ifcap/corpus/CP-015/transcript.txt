@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP015  11-09-11  CI   Partial Order Received  
+             FCP: 425     $ 1000.00[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP015             STATUS: Partial Order Received
+M.O.P.: CERTIFIED INVOICE            LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: NEUROLOGY
+VENDOR:  CHESEBROUGH-POND'S INC                 SHIP TO: WAREHOUSE
+         HEALTH & BEAUTY AIDS                            V.A. Medical Center 
+         PO B0X 550                                      113 HOLLAND AVENUE
+         CLINTON, CT  06413                              ALBANY, NY  12208
+         800-242-0203
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ VERBAL PURCHASE ORDER
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL: MM IQWATJ R D    |AUTHORITY: 
+COST CENTER: 8430            |          WO               |  
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 11/9/2011  |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 11/9/2011
+APP: 1618999904-425          |                           |
+                             |                           |TOTAL:  1000.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  IQ M FQ 0NDNEOE5 Q63H4            68.6       574.415        22813.32
+        STK#: 1X9N8
+        FOOD GROUP: 4
+        BOC: 6364
+
+    2  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

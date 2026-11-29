@@ -1,0 +1,54 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP107  --  PIA   Paid (Not Received)  
+             FCP: 360     $ -1000.00[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP107             STATUS: Paid (Not Received)
+M.O.P.: PAYMENT IN ADVANCE           LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: 
+VENDOR:  A.H.ROBINS                             SHIP TO: 
+         7500 DARBYTOWN ROAD                             V.A. Medical Center 
+         RICHMOND, VA  23231                                  
+         800-446-9824
+
+
+
+
+
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: 1 DDS 81HMG 3GF  |AUTHORITY: 
+COST CENTER: 9786            |          IUBFVCNV JX      |  OGA,OAC,MCC
+TYPE: DELIVERY & PURCHASE ORDER|        2UE4 JF8LHI6     |BUYER:
+DELIVER ON/BEFORE            |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 
+APP: 9082827827-360          |                           |
+                             |                           |TOTAL: -1000.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  5 ANRLEO0                          505  AY    874.12        1461.50
+        BOC: 7806
+
+    2  6LE40 WSTT                         4.4  BA   378.846        58523.25
+        STK#: 50DD
+        FOOD GROUP: 5
+        BOC: 6629
+
+    3  4KQYD3 PK K                        919  BD   723.0706       4200.20
+        NSN:  4410-A4-I6R-2366
+        Items per BD: 5
+        BOC: 8013
+
+    4  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

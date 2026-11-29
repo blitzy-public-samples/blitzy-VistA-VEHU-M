@@ -1,0 +1,47 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP162  01-15-26  CI   Returned to Service by PPM  
+             FCP: 901     $ 0.50[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP162                  STATUS: Returned to Service by PPM
+M.O.P.: CERTIFIED INVOICE            LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: MEDICINE
+VENDOR:  DIAGNOSTIC DIV/MILES                   SHIP TO: WAREHOUSE
+         PO BOX 3100                                     V.A. Medical Center 
+         1127 MYRTLE STREET                              113 HOLLAND AVENUE
+         ATT: ORDER SVCES DEPT                           ALBANY, NY  12208
+         ELKHART, IN  46514-3100
+         8-219 264-8645                                  DELIVERY HOURS:
+                                                         8-4:30
+
+ VERBAL PURCHASE ORDER
+                                      DELIVERY LOCATION: 4 2 P EU
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL: 444I2N9C QEKM    |AUTHORITY: 
+COST CENTER: 3974            |          T7N SX2A9Q H     |  
+TYPE: DELIVERY & PURCHASE ORDER|        7UN1Y            |BUYER:
+DELIVER ON/BEFORE 1/15/2026  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 1/15/2026
+APP: 6797665-901             |                           |
+                             |                           |TOTAL:     0.50
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       61                                                          52311.15
+        STK#: 9C2
+        NSN:  8839-9S-D25-9320
+        BOC: 8049
+
+    2  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP069  10-15-26  IS   Partial Received (No Fiscal Action  
+             FCP: 818     $ 123456789.50[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP069                  STATUS: Partial Received (No Fiscal Action
+M.O.P.: ISSUES                       LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: NEUROLOGY
+VENDOR:  PHARMACEUTICAL ASSC INC                SHIP TO: WAREHOUSE
+         P O BOX 128                                     V.A. Medical Center 
+                                                         113 HOLLAND AVENUE
+         CONESTEE, SC  29636                             ALBANY, NY  12208
+         800-845-8210
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ VERBAL PURCHASE ORDER
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL: NR0 FUIT         |AUTHORITY: 
+COST CENTER: 2384            |          ZWJHZY8A 9KSFDU  |  
+TYPE: DELIVERY ORDER         |          2MN2QIL 8UD      |BUYER:
+DELIVER ON/BEFORE 10/15/2026 |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 10/15/2026
+APP: 3614-818                |                           |
+                             |                           |TOTAL: 123456789.50
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  EAVI                              66.5       772.2619       51908.08
+        STK#: Q73
+        FOOD GROUP: 2
+        BOC: 5989
+
+    2  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

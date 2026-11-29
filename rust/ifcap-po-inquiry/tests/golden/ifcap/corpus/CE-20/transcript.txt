@@ -1,0 +1,58 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.: 
+     1   CP010  500-CP010  12-31-26  DD   Returned to Service by Fiscal  
+             FCP: 409     $ -5.25
+     2   CP011  500-CP011  --  IF   Partial Received But Not Obligated  
+             FCP: 370     $ -1000.00
+     3   CP012  500-CP012  01-01-99  RQ   Complete Order Received But Not Ob  
+             FCP: 413     $ 0.00
+     4   CP013  500-CP013  12-31-99  IS   Ordered and Obligated  
+             FCP: 222     $ 1.00
+     5   CP014  500-CP014  02-29-00  ST   Ordered and Obligated (Amended)  
+             FCP: 905     $ 251.00
+Press <Enter> to see more, '^' to exit this list,  OR
+CHOOSE 1-5:   500-CP002  02-29-00  PIA   Pending Contracting Officers Signa  
+             FCP: 894     $ 251.00 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP002                  STATUS: Pending Contracting Officers Signa
+M.O.P.: PAYMENT IN ADVANCE           LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: INTERMEDIATE MEDICINE
+VENDOR:  DIAGNOSTIC DIV/MILES                   SHIP TO: 
+         PO BOX 3100                                     V.A. Medical Center 
+         1127 MYRTLE STREET                                   
+         ATT: ORDER SVCES DEPT
+         ELKHART, IN  46514-3100
+         8-219 264-8645
+
+
+
+                                      DELIVERY LOCATION: RW8J3 G
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: 8QKOIW15 SP13I3  |AUTHORITY: 
+COST CENTER: 2811            |                           |  JWOD,OGA,OAC
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 2/29/2000  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 2/29/2000
+APP: 6976512-894             |                           |
+                             |                           |TOTAL:   251.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       D O4                                                        39541.39
+        STK#: CEDGQZN
+        BOC: 8778
+
+    2  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

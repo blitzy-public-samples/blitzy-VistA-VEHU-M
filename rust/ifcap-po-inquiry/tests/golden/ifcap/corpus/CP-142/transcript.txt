@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP142  12-31-26  PIA   Complete Order Received But Not Ob  
+             FCP: 138     $ -5.25[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP142                  STATUS: Complete Order Received But Not Ob
+M.O.P.: PAYMENT IN ADVANCE           LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: REHAB MEDICINE
+VENDOR:  LUMEX INC                              SHIP TO: FISCAL
+         100 SPENCE STREET                               V.A. Medical Center 
+         BAYSHORE, NY  11706                             113 HOLLAND AVE
+         800-424-2458                                    ALBANY, NY  12205
+
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+                                      DELIVERY LOCATION: SOMCC
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: 1VA5QY 0MC       |AUTHORITY: 
+COST CENTER: 7666            |          57BAUZ0V OU      |  VAFS
+TYPE:                        |          U5SJ7 ENF7C3SV   |BUYER:
+DELIVER ON/BEFORE 12/31/2026 |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 12/31/2026
+APP: 4701478-138             |                           |
+                             |                           |TOTAL:    -5.25
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       7Q                                                          22691.98
+        STK#: L6FF
+        BOC: 1274
+
+    2  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

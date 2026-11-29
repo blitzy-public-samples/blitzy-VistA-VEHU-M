@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP085  12-31-99  CI   Obligated - Awaiting Invoice  
+             FCP: 538     $ 1.00[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP085                  STATUS: Obligated - Awaiting Invoice
+M.O.P.: CERTIFIED INVOICE            LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: SURGERY
+VENDOR:  HOLLISTER INC                          SHIP TO: FISCAL
+         P O BOX 250                                     V.A. Medical Center 
+         2000 HOLLISTER DRIVE                            113 HOLLAND AVE
+         LIBERTYVILLE, IL  60048                         ALBANY, NY  12205
+         800-323-4060
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: D                |AUTHORITY: 
+COST CENTER: 3532            |                           |  CON
+TYPE: DELIVERY & PURCHASE ORDER|                         |BUYER:
+DELIVER ON/BEFORE 12/31/1999 |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 12/31/1999
+APP: 7282-538                |                           |
+                             |                           |TOTAL:     1.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  J09Z                               4.3  BR   3490.00        31148.33
+        STK#: VMB5
+        NSN:  7833-IG-62T-1991
+        BOC: 6291
+
+    2  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

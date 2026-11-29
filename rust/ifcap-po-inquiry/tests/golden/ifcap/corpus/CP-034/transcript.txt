@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP034  12-31-26  IS   Request Clarification by Service f  
+             FCP: 656     $ -5.25[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP034                  STATUS: Request Clarification by Service f
+M.O.P.: ISSUES                       LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: REHAB MEDICINE
+VENDOR:  ALLERGAN PHARMACEUTICALS               SHIP TO: FISCAL
+         DEPT 50387                                      V.A. Medical Center 
+         LOS ANGELES, CA  90088                          113 HOLLAND AVE
+         714-752-4522                                    ALBANY, NY  12205
+
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+                                      DELIVERY LOCATION: XQ Y5
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: E7R DER1 E N2J   |AUTHORITY: 
+COST CENTER: 4735            |          R3BHIW RGK       |  IFB
+TYPE: PURCHASE ORDER         |          5W4DYXP UZ7V14W  |BUYER:
+DELIVER ON/BEFORE 12/31/2026 |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 12/31/2026
+APP: 7905550-656             |                           |
+                             |                           |TOTAL:    -5.25
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       HH                                                          80550.45
+        STK#: O
+        BOC: 8927
+
+    2  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

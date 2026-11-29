@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP199  06-30-26  DD   Partial Received (No Fiscal Action  
+             FCP: 852     $ 99.99[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP199             STATUS: Partial Received (No Fiscal Action
+M.O.P.: GUARANTEED DELIVERY          LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: SURGERY
+VENDOR:  ROCHE LABORATORIES                     SHIP TO: 
+         P O BOX 200                                     V.A. Medical Center 
+         WATER STREET                                         
+         BELVIDERE, NJ  07823
+         800-526-0625
+
+
+
+ CONFIRMATION COPY
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: PZXIM02 65TA     |AUTHORITY: 
+COST CENTER: 9213            |          MU3 HY9C9 1K7Q   |  OAC
+TYPE: PURCHASE ORDER         |          O Q K            |BUYER:
+DELIVER ON/BEFORE 6/30/2026  |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 6/30/2026
+APP: 6333927983-852          |                           |
+                             |                           |TOTAL:    99.99
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  M IE9CZL 39 882RB68 O              227       609.0307       6003.30
+        NSN:  9825-52-LC2-7470
+        BOC: 5250
+
+    2  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

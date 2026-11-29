@@ -1,0 +1,54 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP161  01-01-26  ST   Held for Review in Personal Prop.  
+             FCP: 554     $ 2.00[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP161                  STATUS: Held for Review in Personal Prop.
+M.O.P.: INVOICE/RECEIVING REPORT     LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: 
+VENDOR:  OMNIS COMPUTER SUPPLIES                SHIP TO: 
+         128 ERIE BLVD                                   V.A. Medical Center 
+         SCHENECTADY, NY  12305                               
+         518-372-7829
+         ACCT # H5758669;U5758669;A6785598
+
+
+
+
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: MXSPN 267L7SGB   |AUTHORITY: 
+COST CENTER: 1458            |          6LM 1 LY9        |  MCC,FAR 13,CON
+TYPE: DELIVERY ORDER         |          3XBJ3Y           |BUYER:
+DELIVER ON/BEFORE 1/1/2026   |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 1/1/2026
+APP: 3959-554                |                           |
+                             |                           |TOTAL:     2.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  I68 S 1 RBVRAFI X40TQB3 N17 7 E    548  AM   925.6118        430.40
+        NSN:  4226-R2-ZLG-1507
+        FOOD GROUP: 5
+        Items per AM: 16
+        BOC: 1460
+
+    2  OTT WDTZF ETHBGNF EI9ILVO 2MKEVJ  69.4  AT   712.2864       50898.78
+        STK#: B5T4
+        BOC: 8318
+
+    3  H                                  490  AY       N/C        3996.20
+        BOC: 7671
+
+    4  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

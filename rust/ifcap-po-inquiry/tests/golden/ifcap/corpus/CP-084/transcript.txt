@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP084  01-01-99  ST   Transaction Complete  
+             FCP: 204     $ 0.00[5i[6w[4i[?5i[?3h[6w
+PURCHASE ORDER: 500-CP084            STATUS: Transaction Complete
+M.O.P.: INVOICE/RECEIVING REPORT     LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: MEDICINE
+VENDOR:  AMERICAN MCGAW LABORATORIES            SHIP TO: WAREHOUSE
+         DIV OF AMERICAN HOSPITL SUPPLY                  V.A. Medical Center 
+         KING STORAGE WHSE INC                           113 HOLLAND AVENUE
+         WAVEL STREET                                    ALBANY, NY  12208
+         INDUSTRIAL PARK
+         SYRACUSE, NY  13206                             DELIVERY HOURS:
+         800-241-7703                                    8-4:30
+
+ VERBAL PURCHASE ORDER
+                                      DELIVERY LOCATION: YK3M W9RDJY
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL:                  |AUTHORITY: 
+COST CENTER: 5659            |                           |  
+TYPE: DELIVERY ORDER         |                           |AGENT:
+DELIVER ON/BEFORE 1/1/1999   |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 1/1/1999
+APP: 9-204                   |                           |
+                             |                           |TOTAL:     0.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  QJ6                                663  BO       N/C        1333.40
+        Items per BO: 76
+        BOC: 2467
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

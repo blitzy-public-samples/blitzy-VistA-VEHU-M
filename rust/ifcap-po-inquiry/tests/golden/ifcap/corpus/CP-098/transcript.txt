@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP098  02-29-00  ST   Forward to Imprest Funds Agent  
+             FCP: 521     $ 251.00[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP098                  STATUS: Forward to Imprest Funds Agent
+M.O.P.: INVOICE/RECEIVING REPORT     LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: INTERMEDIATE MEDICINE
+VENDOR:  **GRAPHIC CONTROL                      SHIP TO: 
+         189 VAN RENSSELAER ST                           V.A. Medical Center 
+         P O BOX 1274                                         
+         BUFFALO, NY  14240
+         716-853-7500 E7604
+
+
+
+
+                                      DELIVERY LOCATION: 3JD D F0OI2F
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: B1S2P 21JQM1G P  |AUTHORITY: 
+COST CENTER: 6558            |                           |  CON,IFB,RFP
+TYPE:                        |                           |BUYER:
+DELIVER ON/BEFORE 2/29/2000  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 2/29/2000
+APP: 4258929-521             |                           |
+                             |                           |TOTAL:   251.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       B3 O PO0 H6UP A W9W W05LO7X7 U9                             8125.60
+        NSN:  3449-2H-6B6-5517
+        BOC: 2380
+
+    2  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

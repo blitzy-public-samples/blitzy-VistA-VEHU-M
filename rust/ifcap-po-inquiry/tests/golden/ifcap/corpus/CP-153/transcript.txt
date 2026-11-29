@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP153  10-15-26  IS   Pending Accountable Officer Sig.  
+             FCP: 263     $ 123456789.50[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP153                  STATUS: Pending Accountable Officer Sig.
+M.O.P.: ISSUES                       LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: NEUROLOGY
+VENDOR:  POLAROID CORP                          SHIP TO: WAREHOUSE
+         WEST 95 CENTURY ROAD                            V.A. Medical Center 
+         PO BOX 607                                      113 HOLLAND AVENUE
+         PARAMUS, NJ  07652                              ALBANY, NY  12208
+         800-631-0920
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ VERBAL PURCHASE ORDER
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL: M U BC E JT      |AUTHORITY: 
+COST CENTER: 2516            |          DHWHN DD8AT WG   |  
+TYPE:                        |          0B GI 2NA5UJ9I   |BUYER:
+DELIVER ON/BEFORE 10/15/2026 |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 10/15/2026
+APP: 5682-263                |                           |
+                             |                           |TOTAL: 123456789.50
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  Y70LL4 0HTOM63 A3 6                679       387.3615        226.40
+        NSN:  8261-IK-FCW-6144
+        Items per : 59
+        BOC: 7477
+
+    2  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

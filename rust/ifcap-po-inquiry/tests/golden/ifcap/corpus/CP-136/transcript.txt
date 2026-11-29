@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP136  02-29-24  DD   Pending Completion by Requestor  
+             FCP: 744     $ 0.01 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PURCHASE ORDER: 500-CP136            STATUS: Pending Completion by Requestor
+M.O.P.: GUARANTEED DELIVERY          LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: REHAB MEDICINE
+VENDOR:  POPPER & SONS INC                      SHIP TO: 
+         300 DENTON AVENUE                               V.A. Medical Center 
+         PO BOX 128                                           
+         NEW HYDE PARK, NY  11040
+         516-248-0300
+
+
+
+ CONFIRMATION COPY
+                                      DELIVERY LOCATION: KW0A
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: FH1I1 ABSM22     |AUTHORITY: 
+COST CENTER: 8586            |          QZL1             |  FAR 13
+TYPE: DELIVERY ORDER         |                           |AGENT:
+DELIVER ON/BEFORE 2/29/2024  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 2/29/2024
+APP: 7-744                   |                           |
+                             |                           |TOTAL:     0.01
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  U7ZD5 OHZ RE3OCY6T QSF2X5Y        41.7  BK   948.087        48274.11
+        STK#: N2YL
+        BOC: 6063
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

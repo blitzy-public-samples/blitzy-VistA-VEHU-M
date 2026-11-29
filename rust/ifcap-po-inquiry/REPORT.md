@@ -2134,235 +2134,235 @@ The three blob IDs equal the re-run above's, so the scripts are unchanged. Line 
 
 ### Parity corpus
 
-Recording run: none
+Recording run: image_digest=`"worldvista/vehu@sha256:e0710df4ab487831ad84d0383637488da2baa37168ce8ac8e71e8cd039590622"`; snapshot_id=`"sha256:3563214d993c7a392eba4bf158077d43f176a4f3a9da0f598326023023ccf4ae"`; source_revision=`"dd3fd0f3124c8178657d9fff4173c324da30f7ae"`; context=`"{\"DUZ\":\".5\",\"IOF\":\"#\",\"IOSL\":\"60\",\"STATION\":\"500\"}"`; start_command=`"docker exec -i vehu-corpus su - vehu -c \"source /home/vehu/etc/env && yottadb -run %XCMD \"S U=\\$C(94),DTIME=300,DT=\\$\\$DT^XLFDT D DUZ^XUP(.5) D EN3^PRCHRPT\"\""`; export_sha256=3f9e58e9a69ee2476d2fd84e01ac0c7a27f01dbc473e62050cd681a811ad8f93; exports=IDENTICAL runs=IDENTICAL
 
 | Class | MATCH | MISMATCH | NOT COMPARED | BOUNDARY | QUARANTINED | Total |
 |---|---|---|---|---|---|---|
-| CP | 0 | 0 | 200 | 0 | 0 | 200 |
-| IN | 0 | 0 | 13 | 0 | 0 | 13 |
+| CP | 200 | 0 | 0 | 0 | 0 | 200 |
+| IN | 13 | 0 | 0 | 0 | 0 | 13 |
 | BOUNDARY | 0 | 0 | 0 | 13 | 0 | 13 |
-| CR | 0 | 0 | 5 | 0 | 0 | 5 |
+| CR | 5 | 0 | 0 | 0 | 0 | 5 |
 
-MATCHED 0 OF 0 IN-SCOPE CORPUS CASES
+MATCHED 213 OF 213 IN-SCOPE CORPUS CASES
 
 | Case | Class | Verdict | First differing line |
 |---|---|---|---|
-| CP-001 | CP | NOT COMPARED | no capture |
-| CP-002 | CP | NOT COMPARED | no capture |
-| CP-003 | CP | NOT COMPARED | no capture |
-| CP-004 | CP | NOT COMPARED | no capture |
-| CP-005 | CP | NOT COMPARED | no capture |
-| CP-006 | CP | NOT COMPARED | no capture |
-| CP-007 | CP | NOT COMPARED | no capture |
-| CP-008 | CP | NOT COMPARED | no capture |
-| CP-009 | CP | NOT COMPARED | no capture |
-| CP-010 | CP | NOT COMPARED | no capture |
-| CP-011 | CP | NOT COMPARED | no capture |
-| CP-012 | CP | NOT COMPARED | no capture |
-| CP-013 | CP | NOT COMPARED | no capture |
-| CP-014 | CP | NOT COMPARED | no capture |
-| CP-015 | CP | NOT COMPARED | no capture |
-| CP-016 | CP | NOT COMPARED | no capture |
-| CP-017 | CP | NOT COMPARED | no capture |
-| CP-018 | CP | NOT COMPARED | no capture |
-| CP-019 | CP | NOT COMPARED | no capture |
-| CP-020 | CP | NOT COMPARED | no capture |
-| CP-021 | CP | NOT COMPARED | no capture |
-| CP-022 | CP | NOT COMPARED | no capture |
-| CP-023 | CP | NOT COMPARED | no capture |
-| CP-024 | CP | NOT COMPARED | no capture |
-| CP-025 | CP | NOT COMPARED | no capture |
-| CP-026 | CP | NOT COMPARED | no capture |
-| CP-027 | CP | NOT COMPARED | no capture |
-| CP-028 | CP | NOT COMPARED | no capture |
-| CP-029 | CP | NOT COMPARED | no capture |
-| CP-030 | CP | NOT COMPARED | no capture |
-| CP-031 | CP | NOT COMPARED | no capture |
-| CP-032 | CP | NOT COMPARED | no capture |
-| CP-033 | CP | NOT COMPARED | no capture |
-| CP-034 | CP | NOT COMPARED | no capture |
-| CP-035 | CP | NOT COMPARED | no capture |
-| CP-036 | CP | NOT COMPARED | no capture |
-| CP-037 | CP | NOT COMPARED | no capture |
-| CP-038 | CP | NOT COMPARED | no capture |
-| CP-039 | CP | NOT COMPARED | no capture |
-| CP-040 | CP | NOT COMPARED | no capture |
-| CP-041 | CP | NOT COMPARED | no capture |
-| CP-042 | CP | NOT COMPARED | no capture |
-| CP-043 | CP | NOT COMPARED | no capture |
-| CP-044 | CP | NOT COMPARED | no capture |
-| CP-045 | CP | NOT COMPARED | no capture |
-| CP-046 | CP | NOT COMPARED | no capture |
-| CP-047 | CP | NOT COMPARED | no capture |
-| CP-048 | CP | NOT COMPARED | no capture |
-| CP-049 | CP | NOT COMPARED | no capture |
-| CP-050 | CP | NOT COMPARED | no capture |
-| CP-051 | CP | NOT COMPARED | no capture |
-| CP-052 | CP | NOT COMPARED | no capture |
-| CP-053 | CP | NOT COMPARED | no capture |
-| CP-054 | CP | NOT COMPARED | no capture |
-| CP-055 | CP | NOT COMPARED | no capture |
-| CP-056 | CP | NOT COMPARED | no capture |
-| CP-057 | CP | NOT COMPARED | no capture |
-| CP-058 | CP | NOT COMPARED | no capture |
-| CP-059 | CP | NOT COMPARED | no capture |
-| CP-060 | CP | NOT COMPARED | no capture |
-| CP-061 | CP | NOT COMPARED | no capture |
-| CP-062 | CP | NOT COMPARED | no capture |
-| CP-063 | CP | NOT COMPARED | no capture |
-| CP-064 | CP | NOT COMPARED | no capture |
-| CP-065 | CP | NOT COMPARED | no capture |
-| CP-066 | CP | NOT COMPARED | no capture |
-| CP-067 | CP | NOT COMPARED | no capture |
-| CP-068 | CP | NOT COMPARED | no capture |
-| CP-069 | CP | NOT COMPARED | no capture |
-| CP-070 | CP | NOT COMPARED | no capture |
-| CP-071 | CP | NOT COMPARED | no capture |
-| CP-072 | CP | NOT COMPARED | no capture |
-| CP-073 | CP | NOT COMPARED | no capture |
-| CP-074 | CP | NOT COMPARED | no capture |
-| CP-075 | CP | NOT COMPARED | no capture |
-| CP-076 | CP | NOT COMPARED | no capture |
-| CP-077 | CP | NOT COMPARED | no capture |
-| CP-078 | CP | NOT COMPARED | no capture |
-| CP-079 | CP | NOT COMPARED | no capture |
-| CP-080 | CP | NOT COMPARED | no capture |
-| CP-081 | CP | NOT COMPARED | no capture |
-| CP-082 | CP | NOT COMPARED | no capture |
-| CP-083 | CP | NOT COMPARED | no capture |
-| CP-084 | CP | NOT COMPARED | no capture |
-| CP-085 | CP | NOT COMPARED | no capture |
-| CP-086 | CP | NOT COMPARED | no capture |
-| CP-087 | CP | NOT COMPARED | no capture |
-| CP-088 | CP | NOT COMPARED | no capture |
-| CP-089 | CP | NOT COMPARED | no capture |
-| CP-090 | CP | NOT COMPARED | no capture |
-| CP-091 | CP | NOT COMPARED | no capture |
-| CP-092 | CP | NOT COMPARED | no capture |
-| CP-093 | CP | NOT COMPARED | no capture |
-| CP-094 | CP | NOT COMPARED | no capture |
-| CP-095 | CP | NOT COMPARED | no capture |
-| CP-096 | CP | NOT COMPARED | no capture |
-| CP-097 | CP | NOT COMPARED | no capture |
-| CP-098 | CP | NOT COMPARED | no capture |
-| CP-099 | CP | NOT COMPARED | no capture |
-| CP-100 | CP | NOT COMPARED | no capture |
-| CP-101 | CP | NOT COMPARED | no capture |
-| CP-102 | CP | NOT COMPARED | no capture |
-| CP-103 | CP | NOT COMPARED | no capture |
-| CP-104 | CP | NOT COMPARED | no capture |
-| CP-105 | CP | NOT COMPARED | no capture |
-| CP-106 | CP | NOT COMPARED | no capture |
-| CP-107 | CP | NOT COMPARED | no capture |
-| CP-108 | CP | NOT COMPARED | no capture |
-| CP-109 | CP | NOT COMPARED | no capture |
-| CP-110 | CP | NOT COMPARED | no capture |
-| CP-111 | CP | NOT COMPARED | no capture |
-| CP-112 | CP | NOT COMPARED | no capture |
-| CP-113 | CP | NOT COMPARED | no capture |
-| CP-114 | CP | NOT COMPARED | no capture |
-| CP-115 | CP | NOT COMPARED | no capture |
-| CP-116 | CP | NOT COMPARED | no capture |
-| CP-117 | CP | NOT COMPARED | no capture |
-| CP-118 | CP | NOT COMPARED | no capture |
-| CP-119 | CP | NOT COMPARED | no capture |
-| CP-120 | CP | NOT COMPARED | no capture |
-| CP-121 | CP | NOT COMPARED | no capture |
-| CP-122 | CP | NOT COMPARED | no capture |
-| CP-123 | CP | NOT COMPARED | no capture |
-| CP-124 | CP | NOT COMPARED | no capture |
-| CP-125 | CP | NOT COMPARED | no capture |
-| CP-126 | CP | NOT COMPARED | no capture |
-| CP-127 | CP | NOT COMPARED | no capture |
-| CP-128 | CP | NOT COMPARED | no capture |
-| CP-129 | CP | NOT COMPARED | no capture |
-| CP-130 | CP | NOT COMPARED | no capture |
-| CP-131 | CP | NOT COMPARED | no capture |
-| CP-132 | CP | NOT COMPARED | no capture |
-| CP-133 | CP | NOT COMPARED | no capture |
-| CP-134 | CP | NOT COMPARED | no capture |
-| CP-135 | CP | NOT COMPARED | no capture |
-| CP-136 | CP | NOT COMPARED | no capture |
-| CP-137 | CP | NOT COMPARED | no capture |
-| CP-138 | CP | NOT COMPARED | no capture |
-| CP-139 | CP | NOT COMPARED | no capture |
-| CP-140 | CP | NOT COMPARED | no capture |
-| CP-141 | CP | NOT COMPARED | no capture |
-| CP-142 | CP | NOT COMPARED | no capture |
-| CP-143 | CP | NOT COMPARED | no capture |
-| CP-144 | CP | NOT COMPARED | no capture |
-| CP-145 | CP | NOT COMPARED | no capture |
-| CP-146 | CP | NOT COMPARED | no capture |
-| CP-147 | CP | NOT COMPARED | no capture |
-| CP-148 | CP | NOT COMPARED | no capture |
-| CP-149 | CP | NOT COMPARED | no capture |
-| CP-150 | CP | NOT COMPARED | no capture |
-| CP-151 | CP | NOT COMPARED | no capture |
-| CP-152 | CP | NOT COMPARED | no capture |
-| CP-153 | CP | NOT COMPARED | no capture |
-| CP-154 | CP | NOT COMPARED | no capture |
-| CP-155 | CP | NOT COMPARED | no capture |
-| CP-156 | CP | NOT COMPARED | no capture |
-| CP-157 | CP | NOT COMPARED | no capture |
-| CP-158 | CP | NOT COMPARED | no capture |
-| CP-159 | CP | NOT COMPARED | no capture |
-| CP-160 | CP | NOT COMPARED | no capture |
-| CP-161 | CP | NOT COMPARED | no capture |
-| CP-162 | CP | NOT COMPARED | no capture |
-| CP-163 | CP | NOT COMPARED | no capture |
-| CP-164 | CP | NOT COMPARED | no capture |
-| CP-165 | CP | NOT COMPARED | no capture |
-| CP-166 | CP | NOT COMPARED | no capture |
-| CP-167 | CP | NOT COMPARED | no capture |
-| CP-168 | CP | NOT COMPARED | no capture |
-| CP-169 | CP | NOT COMPARED | no capture |
-| CP-170 | CP | NOT COMPARED | no capture |
-| CP-171 | CP | NOT COMPARED | no capture |
-| CP-172 | CP | NOT COMPARED | no capture |
-| CP-173 | CP | NOT COMPARED | no capture |
-| CP-174 | CP | NOT COMPARED | no capture |
-| CP-175 | CP | NOT COMPARED | no capture |
-| CP-176 | CP | NOT COMPARED | no capture |
-| CP-177 | CP | NOT COMPARED | no capture |
-| CP-178 | CP | NOT COMPARED | no capture |
-| CP-179 | CP | NOT COMPARED | no capture |
-| CP-180 | CP | NOT COMPARED | no capture |
-| CP-181 | CP | NOT COMPARED | no capture |
-| CP-182 | CP | NOT COMPARED | no capture |
-| CP-183 | CP | NOT COMPARED | no capture |
-| CP-184 | CP | NOT COMPARED | no capture |
-| CP-185 | CP | NOT COMPARED | no capture |
-| CP-186 | CP | NOT COMPARED | no capture |
-| CP-187 | CP | NOT COMPARED | no capture |
-| CP-188 | CP | NOT COMPARED | no capture |
-| CP-189 | CP | NOT COMPARED | no capture |
-| CP-190 | CP | NOT COMPARED | no capture |
-| CP-191 | CP | NOT COMPARED | no capture |
-| CP-192 | CP | NOT COMPARED | no capture |
-| CP-193 | CP | NOT COMPARED | no capture |
-| CP-194 | CP | NOT COMPARED | no capture |
-| CP-195 | CP | NOT COMPARED | no capture |
-| CP-196 | CP | NOT COMPARED | no capture |
-| CP-197 | CP | NOT COMPARED | no capture |
-| CP-198 | CP | NOT COMPARED | no capture |
-| CP-199 | CP | NOT COMPARED | no capture |
-| CP-200 | CP | NOT COMPARED | no capture |
-| CE-01 | IN | NOT COMPARED | no capture |
-| CE-02 | IN | NOT COMPARED | no capture |
-| CE-03 | IN | NOT COMPARED | no capture |
+| CP-001 | CP | MATCH | — |
+| CP-002 | CP | MATCH | — |
+| CP-003 | CP | MATCH | — |
+| CP-004 | CP | MATCH | — |
+| CP-005 | CP | MATCH | — |
+| CP-006 | CP | MATCH | — |
+| CP-007 | CP | MATCH | — |
+| CP-008 | CP | MATCH | — |
+| CP-009 | CP | MATCH | — |
+| CP-010 | CP | MATCH | — |
+| CP-011 | CP | MATCH | — |
+| CP-012 | CP | MATCH | — |
+| CP-013 | CP | MATCH | — |
+| CP-014 | CP | MATCH | — |
+| CP-015 | CP | MATCH | — |
+| CP-016 | CP | MATCH | — |
+| CP-017 | CP | MATCH | — |
+| CP-018 | CP | MATCH | — |
+| CP-019 | CP | MATCH | — |
+| CP-020 | CP | MATCH | — |
+| CP-021 | CP | MATCH | — |
+| CP-022 | CP | MATCH | — |
+| CP-023 | CP | MATCH | — |
+| CP-024 | CP | MATCH | — |
+| CP-025 | CP | MATCH | — |
+| CP-026 | CP | MATCH | — |
+| CP-027 | CP | MATCH | — |
+| CP-028 | CP | MATCH | — |
+| CP-029 | CP | MATCH | — |
+| CP-030 | CP | MATCH | — |
+| CP-031 | CP | MATCH | — |
+| CP-032 | CP | MATCH | — |
+| CP-033 | CP | MATCH | — |
+| CP-034 | CP | MATCH | — |
+| CP-035 | CP | MATCH | — |
+| CP-036 | CP | MATCH | — |
+| CP-037 | CP | MATCH | — |
+| CP-038 | CP | MATCH | — |
+| CP-039 | CP | MATCH | — |
+| CP-040 | CP | MATCH | — |
+| CP-041 | CP | MATCH | — |
+| CP-042 | CP | MATCH | — |
+| CP-043 | CP | MATCH | — |
+| CP-044 | CP | MATCH | — |
+| CP-045 | CP | MATCH | — |
+| CP-046 | CP | MATCH | — |
+| CP-047 | CP | MATCH | — |
+| CP-048 | CP | MATCH | — |
+| CP-049 | CP | MATCH | — |
+| CP-050 | CP | MATCH | — |
+| CP-051 | CP | MATCH | — |
+| CP-052 | CP | MATCH | — |
+| CP-053 | CP | MATCH | — |
+| CP-054 | CP | MATCH | — |
+| CP-055 | CP | MATCH | — |
+| CP-056 | CP | MATCH | — |
+| CP-057 | CP | MATCH | — |
+| CP-058 | CP | MATCH | — |
+| CP-059 | CP | MATCH | — |
+| CP-060 | CP | MATCH | — |
+| CP-061 | CP | MATCH | — |
+| CP-062 | CP | MATCH | — |
+| CP-063 | CP | MATCH | — |
+| CP-064 | CP | MATCH | — |
+| CP-065 | CP | MATCH | — |
+| CP-066 | CP | MATCH | — |
+| CP-067 | CP | MATCH | — |
+| CP-068 | CP | MATCH | — |
+| CP-069 | CP | MATCH | — |
+| CP-070 | CP | MATCH | — |
+| CP-071 | CP | MATCH | — |
+| CP-072 | CP | MATCH | — |
+| CP-073 | CP | MATCH | — |
+| CP-074 | CP | MATCH | — |
+| CP-075 | CP | MATCH | — |
+| CP-076 | CP | MATCH | — |
+| CP-077 | CP | MATCH | — |
+| CP-078 | CP | MATCH | — |
+| CP-079 | CP | MATCH | — |
+| CP-080 | CP | MATCH | — |
+| CP-081 | CP | MATCH | — |
+| CP-082 | CP | MATCH | — |
+| CP-083 | CP | MATCH | — |
+| CP-084 | CP | MATCH | — |
+| CP-085 | CP | MATCH | — |
+| CP-086 | CP | MATCH | — |
+| CP-087 | CP | MATCH | — |
+| CP-088 | CP | MATCH | — |
+| CP-089 | CP | MATCH | — |
+| CP-090 | CP | MATCH | — |
+| CP-091 | CP | MATCH | — |
+| CP-092 | CP | MATCH | — |
+| CP-093 | CP | MATCH | — |
+| CP-094 | CP | MATCH | — |
+| CP-095 | CP | MATCH | — |
+| CP-096 | CP | MATCH | — |
+| CP-097 | CP | MATCH | — |
+| CP-098 | CP | MATCH | — |
+| CP-099 | CP | MATCH | — |
+| CP-100 | CP | MATCH | — |
+| CP-101 | CP | MATCH | — |
+| CP-102 | CP | MATCH | — |
+| CP-103 | CP | MATCH | — |
+| CP-104 | CP | MATCH | — |
+| CP-105 | CP | MATCH | — |
+| CP-106 | CP | MATCH | — |
+| CP-107 | CP | MATCH | — |
+| CP-108 | CP | MATCH | — |
+| CP-109 | CP | MATCH | — |
+| CP-110 | CP | MATCH | — |
+| CP-111 | CP | MATCH | — |
+| CP-112 | CP | MATCH | — |
+| CP-113 | CP | MATCH | — |
+| CP-114 | CP | MATCH | — |
+| CP-115 | CP | MATCH | — |
+| CP-116 | CP | MATCH | — |
+| CP-117 | CP | MATCH | — |
+| CP-118 | CP | MATCH | — |
+| CP-119 | CP | MATCH | — |
+| CP-120 | CP | MATCH | — |
+| CP-121 | CP | MATCH | — |
+| CP-122 | CP | MATCH | — |
+| CP-123 | CP | MATCH | — |
+| CP-124 | CP | MATCH | — |
+| CP-125 | CP | MATCH | — |
+| CP-126 | CP | MATCH | — |
+| CP-127 | CP | MATCH | — |
+| CP-128 | CP | MATCH | — |
+| CP-129 | CP | MATCH | — |
+| CP-130 | CP | MATCH | — |
+| CP-131 | CP | MATCH | — |
+| CP-132 | CP | MATCH | — |
+| CP-133 | CP | MATCH | — |
+| CP-134 | CP | MATCH | — |
+| CP-135 | CP | MATCH | — |
+| CP-136 | CP | MATCH | — |
+| CP-137 | CP | MATCH | — |
+| CP-138 | CP | MATCH | — |
+| CP-139 | CP | MATCH | — |
+| CP-140 | CP | MATCH | — |
+| CP-141 | CP | MATCH | — |
+| CP-142 | CP | MATCH | — |
+| CP-143 | CP | MATCH | — |
+| CP-144 | CP | MATCH | — |
+| CP-145 | CP | MATCH | — |
+| CP-146 | CP | MATCH | — |
+| CP-147 | CP | MATCH | — |
+| CP-148 | CP | MATCH | — |
+| CP-149 | CP | MATCH | — |
+| CP-150 | CP | MATCH | — |
+| CP-151 | CP | MATCH | — |
+| CP-152 | CP | MATCH | — |
+| CP-153 | CP | MATCH | — |
+| CP-154 | CP | MATCH | — |
+| CP-155 | CP | MATCH | — |
+| CP-156 | CP | MATCH | — |
+| CP-157 | CP | MATCH | — |
+| CP-158 | CP | MATCH | — |
+| CP-159 | CP | MATCH | — |
+| CP-160 | CP | MATCH | — |
+| CP-161 | CP | MATCH | — |
+| CP-162 | CP | MATCH | — |
+| CP-163 | CP | MATCH | — |
+| CP-164 | CP | MATCH | — |
+| CP-165 | CP | MATCH | — |
+| CP-166 | CP | MATCH | — |
+| CP-167 | CP | MATCH | — |
+| CP-168 | CP | MATCH | — |
+| CP-169 | CP | MATCH | — |
+| CP-170 | CP | MATCH | — |
+| CP-171 | CP | MATCH | — |
+| CP-172 | CP | MATCH | — |
+| CP-173 | CP | MATCH | — |
+| CP-174 | CP | MATCH | — |
+| CP-175 | CP | MATCH | — |
+| CP-176 | CP | MATCH | — |
+| CP-177 | CP | MATCH | — |
+| CP-178 | CP | MATCH | — |
+| CP-179 | CP | MATCH | — |
+| CP-180 | CP | MATCH | — |
+| CP-181 | CP | MATCH | — |
+| CP-182 | CP | MATCH | — |
+| CP-183 | CP | MATCH | — |
+| CP-184 | CP | MATCH | — |
+| CP-185 | CP | MATCH | — |
+| CP-186 | CP | MATCH | — |
+| CP-187 | CP | MATCH | — |
+| CP-188 | CP | MATCH | — |
+| CP-189 | CP | MATCH | — |
+| CP-190 | CP | MATCH | — |
+| CP-191 | CP | MATCH | — |
+| CP-192 | CP | MATCH | — |
+| CP-193 | CP | MATCH | — |
+| CP-194 | CP | MATCH | — |
+| CP-195 | CP | MATCH | — |
+| CP-196 | CP | MATCH | — |
+| CP-197 | CP | MATCH | — |
+| CP-198 | CP | MATCH | — |
+| CP-199 | CP | MATCH | — |
+| CP-200 | CP | MATCH | — |
+| CE-01 | IN | MATCH | — |
+| CE-02 | IN | MATCH | — |
+| CE-03 | IN | MATCH | — |
 | CE-04 | BOUNDARY | BOUNDARY | — |
-| CE-05 | IN | NOT COMPARED | no capture |
+| CE-05 | IN | MATCH | — |
 | CE-06 | BOUNDARY | BOUNDARY | — |
-| CE-07 | IN | NOT COMPARED | no capture |
+| CE-07 | IN | MATCH | — |
 | CE-08 | BOUNDARY | BOUNDARY | — |
-| CE-09 | IN | NOT COMPARED | no capture |
-| CE-10 | IN | NOT COMPARED | no capture |
-| CE-11 | IN | NOT COMPARED | no capture |
-| CE-12 | IN | NOT COMPARED | no capture |
-| CE-13 | IN | NOT COMPARED | no capture |
-| CE-14 | IN | NOT COMPARED | no capture |
-| CE-15 | IN | NOT COMPARED | no capture |
-| CE-16 | IN | NOT COMPARED | no capture |
+| CE-09 | IN | MATCH | — |
+| CE-10 | IN | MATCH | — |
+| CE-11 | IN | MATCH | — |
+| CE-12 | IN | MATCH | — |
+| CE-13 | IN | MATCH | — |
+| CE-14 | IN | MATCH | — |
+| CE-15 | IN | MATCH | — |
+| CE-16 | IN | MATCH | — |
 | CE-17 | BOUNDARY | BOUNDARY | — |
 | CE-18 | BOUNDARY | BOUNDARY | — |
 | CE-19 | BOUNDARY | BOUNDARY | — |
@@ -2373,11 +2373,11 @@ MATCHED 0 OF 0 IN-SCOPE CORPUS CASES
 | CE-24 | BOUNDARY | BOUNDARY | — |
 | CE-25 | BOUNDARY | BOUNDARY | — |
 | CE-26 | BOUNDARY | BOUNDARY | — |
-| CR-01 | CR | NOT COMPARED | no capture |
-| CR-02 | CR | NOT COMPARED | no capture |
-| CR-03 | CR | NOT COMPARED | no capture |
-| CR-04 | CR | NOT COMPARED | no capture |
-| CR-05 | CR | NOT COMPARED | no capture |
+| CR-01 | CR | MATCH | — |
+| CR-02 | CR | MATCH | — |
+| CR-03 | CR | MATCH | — |
+| CR-04 | CR | MATCH | — |
+| CR-05 | CR | MATCH | — |
 
 #### Class moves
 
@@ -2399,29 +2399,29 @@ none
 
 | Case | Input lines | Expected branch | Recorded |
 |---|---|---|---|
-| CE-04 | `""`, `"12345"`, `"^"` | PO-09.b11 | no |
-| CE-06 | `""`, `"gc9999"`, `"^"` | PO-09.b11 | no |
-| CE-08 | `""`, `"991001"`, `"^"` | PO-09.b11 | no |
-| CE-17 | `""`, `""`, `"CP002"`, `""`, `""`, `"^"`, `"^"`, `"^"` | PO-09.b6 | no |
-| CE-18 | `""`, `"?"`, `"CP002"`, `""`, `""`, `"^"`, `"^"`, `"^"` | PO-09.b4 | no |
-| CE-19 | `""`, `"cp002"`, `"CP002"`, `""`, `""`, `"^"`, `"^"`, `"^"` | PO-09.b13 | no |
-| CE-20 | `""`, `"CP01"`, `"CP002"`, `""`, `""`, `"^"`, `"^"`, `"^"` | PO-09.b10 | no |
-| CE-21 | `""`, `"CP20"`, `"CP002"`, `""`, `""`, `"^"`, `"^"`, `"^"` | PO-09.b9 | no |
-| CE-22 | `"500"`, `"CP002"`, `""`, `""`, `"^"`, `"^"`, `"^"` | PO-05.b2 | no |
-| CE-23 | `""`, ``"`"``, `"CP002"`, `""`, `""`, `"^"`, `"^"`, `"^"` | PO-09.b5 | no |
-| CE-24 | `""`, `" "`, `"CP002"`, `""`, `""`, `"^"`, `"^"`, `"^"` | PO-09.b5 | no |
-| CE-25 | `""`, `"CP002"`, `"^"`, `"CP002"`, `""`, `""`, `"^"`, `"^"`, `"^"` | PO-25.b1 | no |
-| CE-26 | `""`, `"ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ"`, `"CP002"`, `""`, `""`, `"^"`, `"^"`, `"^"` | PO-09.b2 | no |
+| CE-04 | `""`, `"12345"`, `"^"` | PO-09.b11 | yes |
+| CE-06 | `""`, `"gc9999"`, `"^"` | PO-09.b11 | yes |
+| CE-08 | `""`, `"991001"`, `"^"` | PO-09.b11 | yes |
+| CE-17 | `""`, `""`, `"CP002"`, `""`, `""`, `"^"`, `"^"`, `"^"` | PO-09.b6 | yes |
+| CE-18 | `""`, `"?"`, `"CP002"`, `""`, `""`, `"^"`, `"^"`, `"^"` | PO-09.b4 | yes |
+| CE-19 | `""`, `"cp002"`, `"CP002"`, `""`, `""`, `"^"`, `"^"`, `"^"` | PO-09.b13 | yes |
+| CE-20 | `""`, `"CP01"`, `"CP002"`, `""`, `""`, `"^"`, `"^"`, `"^"` | PO-09.b10 | yes |
+| CE-21 | `""`, `"CP20"`, `"CP002"`, `""`, `""`, `"^"`, `"^"`, `"^"` | PO-09.b9 | yes |
+| CE-22 | `"500"`, `"CP002"`, `""`, `""`, `"^"`, `"^"`, `"^"` | PO-05.b2 | yes |
+| CE-23 | `""`, ``"`"``, `"CP002"`, `""`, `""`, `"^"`, `"^"`, `"^"` | PO-09.b5 | yes |
+| CE-24 | `""`, `" "`, `"CP002"`, `""`, `""`, `"^"`, `"^"`, `"^"` | PO-09.b5 | yes |
+| CE-25 | `""`, `"CP002"`, `"^"`, `"CP002"`, `""`, `""`, `"^"`, `"^"`, `"^"` | PO-25.b1 | yes |
+| CE-26 | `""`, `"ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ"`, `"CP002"`, `""`, `""`, `"^"`, `"^"`, `"^"` | PO-09.b2 | yes |
 
 #### CR world labels
 
 | CR case | GC case | Label | First differing line |
 |---|---|---|---|
-| CR-01 | GC-01 | NOT COMPARED | no capture |
-| CR-02 | GC-02 | NOT COMPARED | no capture |
-| CR-03 | GC-03 | NOT COMPARED | no capture |
-| CR-04 | GC-04 | NOT COMPARED | no capture |
-| CR-05 | GC-05 | NOT COMPARED | no capture |
+| CR-01 | GC-01 | WORLD-INDEPENDENT | — |
+| CR-02 | GC-02 | WORLD-INDEPENDENT | — |
+| CR-03 | GC-03 | WORLD-INDEPENDENT | — |
+| CR-04 | GC-04 | WORLD-INDEPENDENT | — |
+| CR-05 | GC-05 | WORLD-INDEPENDENT | — |
 
 ## Stubs
 

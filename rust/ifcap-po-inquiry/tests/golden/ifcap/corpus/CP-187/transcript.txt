@@ -1,0 +1,48 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP187  06-30-26  RQ   Pending PPM Clerk Signature  
+             FCP: 903     $ 99.99 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP187             STATUS: Pending PPM Clerk Signature
+M.O.P.: REQUISITION                  LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: SURGERY
+VENDOR:  A.H.ROBINS                             SHIP TO: FISCAL
+         7500 DARBYTOWN ROAD                             V.A. Medical Center 
+         RICHMOND, VA  23231                             113 HOLLAND AVE
+         800-446-9824                                    ALBANY, NY  12205
+
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: F1 W 07XC2FOZ G  |AUTHORITY: 
+COST CENTER: 9061            |          A I XOGU4O4I Q   |  MCC
+TYPE: DELIVERY ORDER         |          ID               |BUYER:
+DELIVER ON/BEFORE 6/30/2026  |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 6/30/2026
+APP: 5669877178-903          |                           |
+                             |                           |TOTAL:    99.99
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  TGZN                              69.6  BD   195.1367       46866.48
+        STK#: 8
+        BOC: 6582
+
+    2  RIECU                              984  BE       N/C        2083.80
+        BOC: 9353
+
+    3  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

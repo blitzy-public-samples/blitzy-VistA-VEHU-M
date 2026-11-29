@@ -1,0 +1,62 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP070  12-31-26  ST   Returned to Supply (Pending Signat  
+             FCP: 196     $ -5.25 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP070                  STATUS: Returned to Supply (Pending Signat
+M.O.P.: INVOICE/RECEIVING REPORT     LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: REHAB MEDICINE
+VENDOR:  PILLING CO                             SHIP TO: FISCAL
+         PO BOX 7514                                     V.A. Medical Center 
+         420 DELAWARE DRIVE                              113 HOLLAND AVE
+         FORT WASHINGTON, PA  19034-2794                 ALBANY, NY  12205
+         800-523-6507
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+                                      DELIVERY LOCATION: V I
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: 40 YA1H U3       |AUTHORITY: 
+COST CENTER: 1968            |          2P6YGCA MC       |  MCC
+TYPE: DELIVERY ORDER         |          ZFLZS0 0M        |BUYER:
+DELIVER ON/BEFORE 12/31/2026 |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 12/31/2026
+APP: 7520511-196             |                           |
+                             |                           |TOTAL:    -5.25
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       9IZH1                                                       1607.50
+        BOC: 1972
+
+       AK4 KH                                                      42600.29
+        STK#: TET1J75
+        NSN:  1083-BK-45O-5935
+        BOC: 7013
+
+       TT4HR0S                                                     9971.40
+        BOC: 9215
+
+       H2KR WOF                                                    37250.02
+        STK#: 3GP
+        BOC: 2513
+
+       XMPZX Q51                                                   8263.80
+        NSN:  9467-D5-WVO-8027
+        FOOD GROUP: 3
+        BOC: 6966
+
+    6  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

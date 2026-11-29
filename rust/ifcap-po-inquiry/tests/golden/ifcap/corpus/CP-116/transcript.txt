@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP116  10-01-26  IF   Partial Payment (Partial Rec)-Amen  
+             FCP: 233     $ 12345.68[5i[6w[4i[?5i[?3h[6w
+PURCHASE ORDER: 500-CP116            STATUS: Partial Payment (Partial Rec)-Amen
+M.O.P.: IMPREST FUNDS/CASHIER        LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: INTERMEDIATE MEDICINE
+VENDOR:  BARD PARKER                            SHIP TO: 
+         DIV BECTON DICKINSON CO                         V.A. Medical Center 
+         BOX 300                                              
+         LINCOLN PARK, NJ  07035
+         201-848-6900
+
+
+
+
+                                      DELIVERY LOCATION: 25HZBQ 4Y2 F
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: P 6NEE7Q E A78   |AUTHORITY: 
+COST CENTER: 7943            |          C AP VA6FDA      |  VAFS,FS,VADC
+TYPE: DELIVERY ORDER         |          6P3M8U4 K 6S     |AGENT:
+DELIVER ON/BEFORE 10/1/2026  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 10/1/2026
+APP: 7-233                   |                           |
+                             |                           |TOTAL: 12345.68
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  II MOCHVR 79PFIL 2XZ S N YZ        746  BR    898.97        7445.10
+        Items per BR: 35
+        BOC: 3009
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

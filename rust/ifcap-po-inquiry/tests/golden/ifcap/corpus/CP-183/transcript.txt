@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP183  11-09-11  CI   Partial Payment (Complete Rec)-Ame  
+             FCP: 957     $ 1000.00[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP183             STATUS: Partial Payment (Complete Rec)-Ame
+M.O.P.: CERTIFIED INVOICE            LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: NEUROLOGY
+VENDOR:  LUSCO PAPER CO                         SHIP TO: WAREHOUSE
+         1401 5TH AVENUE                                 V.A. Medical Center 
+         TROY, NY  12180                                 113 HOLLAND AVENUE
+         (518)274-4061                                   ALBANY, NY  12208
+
+                                                         DELIVERY HOURS:
+         FMS Vendor Code: 897654398                      8-4:30
+
+ VERBAL PURCHASE ORDER
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL: Y7E3DK6A         |AUTHORITY: 
+COST CENTER: 6784            |          CHK23GS          |  
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 11/9/2011  |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 11/9/2011
+APP: 6476101496-957          |                           |
+                             |                           |TOTAL:  1000.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  ZO272 I0SC 8R424E9 K8 G9BXGEFO X  84.4  AM    435.00        86025.33
+        STK#: VXG3RCR1
+        NSN:  8264-80-EIW-5570
+        BOC: 9032
+
+    2  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

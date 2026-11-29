@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP197  01-01-26  CI   Pending Contracting Officers Signa  
+             FCP: 990     $ 2.00 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP197                  STATUS: Pending Contracting Officers Signa
+M.O.P.: CERTIFIED INVOICE            LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: 
+VENDOR:  RIKER LABORATORIES INC                 SHIP TO: 
+         19901 NORDHOFF STREET                           V.A. Medical Center 
+         P O BOX 1                                            
+         NORTHRIDGE, CA  91328
+         800-423-5197
+
+
+
+
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: IX02 ES4 DW29D   |AUTHORITY: 
+COST CENTER: 6767            |          GVU3JO OI9F2QT   |  JWOD,OGA,OAC
+TYPE:                        |          M                |BUYER:
+DELIVER ON/BEFORE 1/1/2026   |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 1/1/2026
+APP: 1847-990                |                           |
+                             |                           |TOTAL:     2.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  U I1P6 I9D4 BPJ A4                17.9  BK   6043.00        58451.79
+        STK#: T
+        NSN:  7055-GY-ETZ-8905
+        BOC: 4447
+
+    2  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

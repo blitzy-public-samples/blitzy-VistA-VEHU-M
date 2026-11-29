@@ -1,0 +1,55 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP192  01-01-99  DD   Pending C P Official's Signature  
+             FCP: 387     $ 0.00 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PURCHASE ORDER: 500-CP192            STATUS: Pending C P Official's Signature
+M.O.P.: GUARANTEED DELIVERY          LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: MEDICINE
+VENDOR:  ALCON LABORATORIES                     SHIP TO: 
+         P.O.BOX 1629                                    V.A. Medical Center 
+         6201 SOUTH FREEWAY                                   
+         FORT WORTH, TX  76101
+         800-451-3937
+
+
+
+ VERBAL PURCHASE ORDER
+                                      DELIVERY LOCATION: SR 7
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL:                  |AUTHORITY: 
+COST CENTER: 5468            |                           |  
+TYPE: DELIVERY ORDER         |                           |AGENT:
+DELIVER ON/BEFORE 1/1/1999   |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 1/1/1999
+APP: 8-387                   |                           |
+                             |                           |TOTAL:     0.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  XHM 8 NYN8                        33.5       362.2559       83928.08
+        STK#: LX
+        BOC: 4170
+
+    2  B3 3CEYVNHE                        629  AM       N/C        2204.20
+        Items per AM: 50
+        BOC: 8064
+
+    3  VF U 31LF JN                      47.9  AT   6282.00        88476.25
+        STK#: BU9ZOJVF
+        NSN:  1730-GZ-E3M-6555
+        FOOD GROUP: 6
+        BOC: 5332
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

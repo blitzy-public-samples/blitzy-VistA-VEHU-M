@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP175  06-30-26  ST   Paid (Partial Receipt) - Amended  
+             FCP: 773     $ 99.99[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP175             STATUS: Paid (Partial Receipt) - Amended
+M.O.P.: INVOICE/RECEIVING REPORT     LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: SURGERY
+VENDOR:  CHESEBROUGH-POND'S INC                 SHIP TO: FISCAL
+         HEALTH & BEAUTY AIDS                            V.A. Medical Center 
+         PO B0X 550                                      113 HOLLAND AVE
+         CLINTON, CT  06413                              ALBANY, NY  12205
+         800-242-0203
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: 8Q5T9OST A FVQ   |AUTHORITY: 
+COST CENTER: 9801            |          N WEU9KW 1M      |  FAR 13
+TYPE:                        |          EOFWGD           |BUYER:
+DELIVER ON/BEFORE 6/30/2026  |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 6/30/2026
+APP: 2364270561-773          |                           |
+                             |                           |TOTAL:    99.99
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  6QE2884 K 9HR1M98 2                484  BR       N/C        5791.30
+        FOOD GROUP: 6
+        Items per BR: 73
+        BOC: 9839
+
+    2  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

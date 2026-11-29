@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP191  --  PIA   Pending Completion by C P Clerk  
+             FCP: 746     $ -1000.00 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP191             STATUS: Pending Completion by C P Clerk
+M.O.P.: PAYMENT IN ADVANCE           LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: 
+VENDOR:  INMED CORP                             SHIP TO: 
+         2950 PACIFIC DRIVE                              V.A. Medical Center 
+         NORCROSS, GA  30071                                  
+         800-241-1926
+
+
+
+
+
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: 7SOIGXQ          |AUTHORITY: 
+COST CENTER: 2861            |          8G30OQ65         |  RFP,TEST,FPI/U
+TYPE: DELIVERY ORDER         |          A8DD9A4 HR 0KN6  |BUYER:
+DELIVER ON/BEFORE            |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 
+APP: 6704001978-746          |                           |
+                             |                           |TOTAL: -1000.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  SGQVS6W Y                          545  BR   571.9876       4899.20
+        NSN:  2969-JD-EUX-9032
+        BOC: 5102
+
+    2  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

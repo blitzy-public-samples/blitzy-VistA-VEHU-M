@@ -1,0 +1,49 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP198  01-15-26  PIA   Ordered (No Fiscal Action Required  
+             FCP: 756     $ 0.50[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP198                  STATUS: Ordered (No Fiscal Action Required
+M.O.P.: PAYMENT IN ADVANCE           LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: MEDICINE
+VENDOR:  JAMOL LABORATORIES                     SHIP TO: WAREHOUSE
+         13 ACKERMAN AVENUE                              V.A. Medical Center 
+         EMERSON, NJ  07630                              113 HOLLAND AVENUE
+         201-262-6363                                    ALBANY, NY  12208
+
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ VERBAL PURCHASE ORDER
+                                      DELIVERY LOCATION: ODL0QLL3 3C
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL: ON0J5V0M         |AUTHORITY: 
+COST CENTER: 6218            |          6XW07OEB N BJ8V  |  
+TYPE: DELIVERY ORDER         |          V9T 7ZB          |BUYER:
+DELIVER ON/BEFORE 1/15/2026  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 1/15/2026
+APP: 8297960-756             |                           |
+                             |                           |TOTAL:     0.50
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       Q83D5CSW L66HXJ GE4                                         7048.70
+        BOC: 4602
+
+       D Q0 JN8SQORP ULH PW                                        35136.38
+        STK#: 5RM
+        BOC: 7764
+
+    3  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

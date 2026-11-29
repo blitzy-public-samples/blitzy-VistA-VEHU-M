@@ -1,0 +1,54 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP182  02-29-00  ST   Partial Payment (Complete Rec)  
+             FCP: 454     $ 251.00[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP182                  STATUS: Partial Payment (Complete Rec)
+M.O.P.: INVOICE/RECEIVING REPORT     LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: INTERMEDIATE MEDICINE
+VENDOR:  LUMEX INC                              SHIP TO: 
+         100 SPENCE STREET                               V.A. Medical Center 
+         BAYSHORE, NY  11706                                  
+         800-424-2458
+
+
+
+
+
+                                      DELIVERY LOCATION: QOHANHX3 HR
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: DIY 35ANTCBS LF  |AUTHORITY: 
+COST CENTER: 7278            |                           |  FS,VADC,JWOD
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 2/29/2000  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 2/29/2000
+APP: 4916225-454             |                           |
+                             |                           |TOTAL:   251.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       NVUD 2XS9N OSW15O AQNRH50B SP                               1572.10
+        NSN:  9241-ST-AR8-2095
+        FOOD GROUP: 2
+        BOC: 4727
+
+       H6F4 NY6C E41TDRSS ACUKXM7X 3J                              11917.92
+        STK#: C
+        BOC: 9161
+
+       IO Z 6 9MC 7S05U CIY WHCEU19 W9                             6436.30
+        BOC: 9959
+
+    4  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

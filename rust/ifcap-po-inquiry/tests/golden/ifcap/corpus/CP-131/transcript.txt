@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP131  --  RQ   Pending PPM Clerk Signature  
+             FCP: 732     $ -1000.00 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP131             STATUS: Pending PPM Clerk Signature
+M.O.P.: REQUISITION                  LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: 
+VENDOR:  ALBANY MEDICAL CENTER PHYSICIANS       SHIP TO: 
+                                                         V.A. Medical Center 
+                                                              
+
+
+
+
+
+
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: EKMOSXD 24 TS4U  |AUTHORITY: 
+COST CENTER: 6288            |          PO3 GD8 WEA      |  VADC,JWOD,OGA
+TYPE:                        |          7W7LUT9 NTFUNJ   |BUYER:
+DELIVER ON/BEFORE            |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 
+APP: 1332543813-732          |                           |
+                             |                           |TOTAL: -1000.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  N4GX93 O4BMOT4 JUN2H              62.2  AT   20.029         45727.13
+        STK#: 9GP
+        BOC: 9097
+
+    2  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

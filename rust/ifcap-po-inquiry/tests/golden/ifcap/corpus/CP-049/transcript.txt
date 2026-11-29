@@ -1,0 +1,70 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP049  12-31-99  ST   Partial Payment (Not Received) - A  
+             FCP: 562     $ 1.00[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP049                  STATUS: Partial Payment (Not Received) - A
+M.O.P.: INVOICE/RECEIVING REPORT     LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: SURGERY
+VENDOR:  SHERWOOD MEDICAL/ST LOUIS              SHIP TO: FISCAL
+                                                         V.A. Medical Center 
+                                                         113 HOLLAND AVE
+                                                         ALBANY, NY  12205
+
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: O                |AUTHORITY: 
+COST CENTER: 4461            |                           |  TEST
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 12/31/1999 |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 12/31/1999
+APP: 3936-562                |                           |
+                             |                           |TOTAL:     1.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  IDYAOS SB1L5N ROH0QD DTT RXNZ      392  BD    883.69        2956.90
+        BOC: 8052
+
+    2  EMSZHC19 W0HQSWT VL B5CB LZ3D0    35.7  BE   327.002        12458.52
+        STK#: 28QFH
+        BOC: 7610
+
+    3  G4Q4BNVR K9D0G1 B 3 NA5 ZX XAIP    987  BG   885.6173       6397.70
+        NSN:  2078-ED-K9I-4909
+        Items per BG: 84
+        BOC: 2315
+
+    4  PQVL FP90DO4 RGWCDUP OU0DV L6FJY  67.5  BK   81.7270        98350.35
+        STK#: XAMND8NC
+        BOC: 3053
+
+    5  F                                  718  BO       N/C        1794.20
+        FOOD GROUP: 5
+        BOC: 2616
+
+    6  G2                                 8.9  BR   4249.00        40176.46
+        STK#: BVQUDJV
+        NSN:  7618-4I-US3-5315
+        BOC: 6480
+
+    7  K 5                                 20        338.97        3707.30
+        Items per : 27
+        BOC: 9272
+
+    8  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP200  10-01-26  IF   Returned to Supply (Pending Signat  
+             FCP: 113     $ 12345.68 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PURCHASE ORDER: 500-CP200            STATUS: Returned to Supply (Pending Signat
+M.O.P.: IMPREST FUNDS/CASHIER        LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: INTERMEDIATE MEDICINE
+VENDOR:  HOSPITAL MARKETING SERVICES CO INC     SHIP TO: 
+         PO BOX 1217                                     V.A. Medical Center 
+         162 GREAT HILL ROAD                                  
+         NAUGATUCK, CT  06770
+         800-243-5094
+
+
+
+
+                                      DELIVERY LOCATION: 6 T Z75C 9 ONN0K 3
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: 9V OI5 ZPKU7N    |AUTHORITY: 
+COST CENTER: 5059            |          NQ EQEC O8B6 5   |  MCC,FAR 13,CON
+TYPE: DELIVERY ORDER         |          8130 7QF2C49     |AGENT:
+DELIVER ON/BEFORE 10/1/2026  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 10/1/2026
+APP: 8-113                   |                           |
+                             |                           |TOTAL: 12345.68
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  03GZ8K S 5XP678 ZDY GO            93.1  AM   731.8229       40510.72
+        STK#: FY2G4YXW
+        FOOD GROUP: 1
+        BOC: 2501
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

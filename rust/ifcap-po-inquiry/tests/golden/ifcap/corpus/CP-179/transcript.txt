@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP179  --  IF   Partial Payment (Not Received) - A  
+             FCP: 614     $ -1000.00[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP179             STATUS: Partial Payment (Not Received) - A
+M.O.P.: IMPREST FUNDS/CASHIER        LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: 
+VENDOR:  LELAND PAPER CO                        SHIP TO: 
+         178 MAPLE STREET                                V.A. Medical Center 
+         GLENS FALLS, NY  12801                               
+         518-792-0949
+
+
+
+
+
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: IGR6R7 NVMSC8O   |AUTHORITY: 
+COST CENTER: 9633            |          2MC654O J2SLIQ   |  TEST,FPI/U,VAFS
+TYPE: DELIVERY ORDER         |          HUW29U3V         |BUYER:
+DELIVER ON/BEFORE            |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 
+APP: 8440957426-614          |                           |
+                             |                           |TOTAL: -1000.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  JX X1NJPXV EX SN7QARS XSYJ        38.5  BE   6881.00        14316.88
+        STK#: 93WR8
+        NSN:  7280-P7-W1W-5996
+        BOC: 3057
+
+    2  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

@@ -1,0 +1,47 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP106  12-31-26  CI   Ordered (No Fiscal Action)-Amended  
+             FCP: 659     $ -5.25[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP106                  STATUS: Ordered (No Fiscal Action)-Amended
+M.O.P.: CERTIFIED INVOICE            LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: REHAB MEDICINE
+VENDOR:  HILL & MARKES INC                      SHIP TO: FISCAL
+         EDSON STREET                                    V.A. Medical Center 
+         AMSTERDAM, NY  12010                            113 HOLLAND AVE
+         800 558-5877                                    ALBANY, NY  12205
+
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+                                      DELIVERY LOCATION: KU3CQCWG DI
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: U8SO SVSUW2KM    |AUTHORITY: 
+COST CENTER: 5337            |          QAE4SUTX 5QLEXM  |  JWOD
+TYPE: DELIVERY ORDER         |          5 QC524N FISTRF  |BUYER:
+DELIVER ON/BEFORE 12/31/2026 |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 12/31/2026
+APP: 9280380-659             |                           |
+                             |                           |TOTAL:    -5.25
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       QTZJ2 G2                                                    26962.85
+        STK#: 634A
+        NSN:  3178-WD-HMG-4863
+        BOC: 5628
+
+    2  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

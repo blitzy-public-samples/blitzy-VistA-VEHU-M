@@ -1,0 +1,71 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP022  12-31-26  CI   Cancelled Order  
+             FCP: 459     $ -5.25[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP022                  STATUS: Cancelled Order
+M.O.P.: CERTIFIED INVOICE            LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: REHAB MEDICINE
+VENDOR:  LUMEX INC                              SHIP TO: FISCAL
+         100 SPENCE STREET                               V.A. Medical Center 
+         BAYSHORE, NY  11706                             113 HOLLAND AVE
+         800-424-2458                                    ALBANY, NY  12205
+
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+                                      DELIVERY LOCATION: B70B6 F4A 0
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: UNO Z4CT 4P      |AUTHORITY: 
+COST CENTER: 8127            |          QYMKY ET 63Q S8  |  RFP
+TYPE: DELIVERY ORDER         |          U A8VGC8G C      |BUYER:
+DELIVER ON/BEFORE 12/31/2026 |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 12/31/2026
+APP: 5432461-459             |                           |
+                             |                           |TOTAL:    -5.25
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       F Q296                                                      37486.99
+        STK#: JBM
+        NSN:  7830-YE-BRU-9462
+        BOC: 7481
+
+       0HZG6 3                                                     8691.10
+        BOC: 4276
+
+       OMURBYV8                                                    43885.82
+        STK#: 1A858
+        BOC: 1184
+
+       7A40 O YL                                                   7725.80
+        NSN:  8232-4Z-D16-7503
+        BOC: 2330
+
+       R QL3I12YV                                                  78914.82
+        STK#: Y4V4Z19
+        FOOD GROUP: 6
+        BOC: 7965
+
+       VP 5X69JLES                                                 2977.30
+        BOC: 9579
+
+       WOOLR U711 T                                                36814.87
+        STK#: CONM6V
+        NSN:  2925-K5-U69-9632
+        BOC: 9943
+
+    8  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

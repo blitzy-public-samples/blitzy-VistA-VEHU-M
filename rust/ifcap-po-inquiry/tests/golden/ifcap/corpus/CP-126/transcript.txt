@@ -1,0 +1,47 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP126  01-15-26  ST   Pending Completion by C P Clerk  
+             FCP: 543     $ 0.50 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP126                  STATUS: Pending Completion by C P Clerk
+M.O.P.: INVOICE/RECEIVING REPORT     LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: MEDICINE
+VENDOR:  **RUSCH INC                            SHIP TO: WAREHOUSE
+         53 WEST 23RD STREET                             V.A. Medical Center 
+         NEW YORK, NY  10010                             113 HOLLAND AVENUE
+         212-675-5556                                    ALBANY, NY  12208
+
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ VERBAL PURCHASE ORDER
+                                      DELIVERY LOCATION: E LV4AAX3 5R 1Y TA
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL: Z3W0IAZX 8       |AUTHORITY: 
+COST CENTER: 9169            |          HH4YWKW4         |  
+TYPE: DELIVERY ORDER         |          2FT8LCH1 DYC     |BUYER:
+DELIVER ON/BEFORE 1/15/2026  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 1/15/2026
+APP: 1652536-543             |                           |
+                             |                           |TOTAL:     0.50
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       7YDFR15K                                                    21229.35
+        STK#: DR6
+        FOOD GROUP: 2
+        BOC: 4206
+
+    2  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

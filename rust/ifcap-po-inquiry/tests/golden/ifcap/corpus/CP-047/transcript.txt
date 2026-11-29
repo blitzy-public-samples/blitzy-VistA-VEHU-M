@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP047  --  RQ   Paid (Complete Order Received) - A  
+             FCP: 455     $ -1000.00[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP047             STATUS: Paid (Complete Order Received) - A
+M.O.P.: REQUISITION                  LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: 
+VENDOR:  WILLEN DRUG CO                         SHIP TO: 
+         18 NORTH HIGH STREET                            V.A. Medical Center 
+         BALTIMORE                                            
+            MD  21201
+         800-336-7000
+
+
+
+
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: HO0CWL KET4FN4   |AUTHORITY: 
+COST CENTER: 6610            |          WZMQTBF4         |  IFB,RFP,TEST
+TYPE: DELIVERY ORDER         |          84Y5TE12 R0O5L   |BUYER:
+DELIVER ON/BEFORE            |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 
+APP: 2705366301-455          |                           |
+                             |                           |TOTAL: -1000.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  5ZDV I6 6S76 QUP WGQ81            81.9  BO   3051.00        72227.35
+        STK#: C1YL
+        NSN:  3390-ZP-NIZ-7499
+        BOC: 9544
+
+    2  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP178  12-31-26  DD   Partial Payment (Not Received)  
+             FCP: 525     $ -5.25[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP178                  STATUS: Partial Payment (Not Received)
+M.O.P.: GUARANTEED DELIVERY          LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: REHAB MEDICINE
+VENDOR:  **GRAPHIC CONTROL                      SHIP TO: 
+         189 VAN RENSSELAER ST                           V.A. Medical Center 
+         P O BOX 1274                                         
+         BUFFALO, NY  14240
+         716-853-7500 E7604
+
+
+
+ CONFIRMATION COPY
+                                      DELIVERY LOCATION: 2PFS VPX MYN
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: SDVYC4SX 6ASNU   |AUTHORITY: 
+COST CENTER: 9413            |          R PIDOXW 01XCV   |  RFP
+TYPE: DELIVERY ORDER         |          57 9KNE4         |BUYER:
+DELIVER ON/BEFORE 12/31/2026 |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 12/31/2026
+APP: 3031290-525             |                           |
+                             |                           |TOTAL:    -5.25
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       U23HUHUE PB5D 22JP8 4Z2RW                                   5182.80
+        BOC: 8453
+
+    2  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

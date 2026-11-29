@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP124  02-29-24  RQ   Returned to Supply (Pending Signat  
+             FCP: 624     $ 0.01 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+REQUISITION: 500-CP124               STATUS: Returned to Supply (Pending Signat
+M.O.P.: REQUISITION                  LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: REHAB MEDICINE
+VENDOR:  AMERICAN MCGAW LABORATORIES            SHIP TO: FISCAL
+         DIV OF AMERICAN HOSPITL SUPPLY                  V.A. Medical Center 
+         KING STORAGE WHSE INC                           113 HOLLAND AVE
+         WAVEL STREET                                    ALBANY, NY  12205
+         INDUSTRIAL PARK
+         SYRACUSE, NY  13206                             DELIVERY HOURS:
+         800-241-7703                                    8-4:30
+
+ CONFIRMATION COPY
+                                      DELIVERY LOCATION: YVLE1I GZ93C NVZ
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: RJVNYH3E E92P0A  |AUTHORITY: 
+COST CENTER: 8414            |          E                |  CON
+TYPE: DELIVERY ORDER         |                           |AGENT:
+DELIVER ON/BEFORE 2/29/2024  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 2/29/2024
+APP: 8-624                   |                           |
+                             |                           |TOTAL:     0.01
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  US D7L                            76.6  BR   8756.00        63904.71
+        STK#: 0R
+        NSN:  5687-FG-K8U-6855
+        BOC: 9889
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

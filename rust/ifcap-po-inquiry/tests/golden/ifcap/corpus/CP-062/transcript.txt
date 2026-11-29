@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP062  02-29-00  IS   Pending C P Official's Signature  
+             FCP: 782     $ 251.00 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP062                  STATUS: Pending C P Official's Signature
+M.O.P.: ISSUES                       LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: INTERMEDIATE MEDICINE
+VENDOR:  LUMEX INC                              SHIP TO: 
+         100 SPENCE STREET                               V.A. Medical Center 
+         BAYSHORE, NY  11706                                  
+         800-424-2458
+
+
+
+
+
+                                      DELIVERY LOCATION: M0Y
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: WO5751F YGE W T  |AUTHORITY: 
+COST CENTER: 4083            |                           |  TEST,FPI/U,VAFS
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 2/29/2000  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 2/29/2000
+APP: 1042588-782             |                           |
+                             |                           |TOTAL:   251.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       TEY MKA5 4J L B44UUSSE 7                                    15819.17
+        STK#: R
+        BOC: 1520
+
+    2  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

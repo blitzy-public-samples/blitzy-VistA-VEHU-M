@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP137  01-01-26  IF   Pending Fiscal Action  
+             FCP: 108     $ 2.00[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP137                  STATUS: Pending Fiscal Action
+M.O.P.: IMPREST FUNDS/CASHIER        LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: 
+VENDOR:  DIAMOND CRYSTAL SALT CO                SHIP TO: 
+         PACKETS PRODUCTS DIV                            V.A. Medical Center 
+         10 BURLINGTON AVENUE                                 
+         WILMINGTON, MA  01887
+         800-225-0592
+
+
+
+
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: UKBKDJQ 3 7 AT   |AUTHORITY: 
+COST CENTER: 5508            |          H37NZ82 3EK      |  CON,IFB,RFP
+TYPE: DELIVERY ORDER         |          3VTV             |BUYER:
+DELIVER ON/BEFORE 1/1/2026   |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 1/1/2026
+APP: 1645-108                |                           |
+                             |                           |TOTAL:     2.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  O 9YXD2Z95 U1 J5BPZKV ZP PQ        753  BO   777.3085       1301.40
+        NSN:  5994-6K-3SJ-2770
+        Items per BO: 70
+        BOC: 7737
+
+    2  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

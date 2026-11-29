@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP005  01-01-26  RQ   Returned to Supply (Pending Signat  
+             FCP: 212     $ 2.00 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP005                  STATUS: Returned to Supply (Pending Signat
+M.O.P.: REQUISITION                  LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: 
+VENDOR:  HOLLISTER INC                          SHIP TO: 
+         P O BOX 250                                     V.A. Medical Center 
+         2000 HOLLISTER DRIVE                                 
+         LIBERTYVILLE, IL  60048
+         800-323-4060
+
+
+
+
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: BUFYL YXR7ZS 0   |AUTHORITY: 
+COST CENTER: 8319            |          AET2S5 U I 6     |  MCC,FAR 13,CON
+TYPE: DELIVERY ORDER         |          6S2              |BUYER:
+DELIVER ON/BEFORE 1/1/2026   |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 1/1/2026
+APP: 4857-212                |                           |
+                             |                           |TOTAL:     2.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  8HM9 3U                            359  BG       N/C        4650.40
+        FOOD GROUP: 1
+        Items per BG: 15
+        BOC: 6321
+
+    2  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

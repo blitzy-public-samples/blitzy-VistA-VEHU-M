@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP057  10-15-26  CI   Pending PPM Clerk Signature  
+             FCP: 858     $ 123456789.50 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP057                  STATUS: Pending PPM Clerk Signature
+M.O.P.: CERTIFIED INVOICE            LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: NEUROLOGY
+VENDOR:  DIAMOND CRYSTAL SALT CO                SHIP TO: WAREHOUSE
+         PACKETS PRODUCTS DIV                            V.A. Medical Center 
+         10 BURLINGTON AVENUE                            113 HOLLAND AVENUE
+         WILMINGTON, MA  01887                           ALBANY, NY  12208
+         800-225-0592
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ VERBAL PURCHASE ORDER
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL: S 4D9R 7YJ1L84   |AUTHORITY: 
+COST CENTER: 9481            |          OR6 ALLNE UTO    |  
+TYPE: DELIVERY ORDER         |          4TSBVFQ 5IKF0X   |BUYER:
+DELIVER ON/BEFORE 10/15/2026 |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 10/15/2026
+APP: 9906-858                |                           |
+                             |                           |TOTAL: 123456789.50
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  2XU5XF80 GALD UB6U                28.1  BA   638.9847       78653.38
+        STK#: X
+        BOC: 4961
+
+    2  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

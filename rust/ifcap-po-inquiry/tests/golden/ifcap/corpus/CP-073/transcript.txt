@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP073  12-31-99  DD   Pending Completion by C P Clerk  
+             FCP: 750     $ 1.00 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP073                  STATUS: Pending Completion by C P Clerk
+M.O.P.: GUARANTEED DELIVERY          LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: SURGERY
+VENDOR:  POLAROID CORP                          SHIP TO: 
+         WEST 95 CENTURY ROAD                            V.A. Medical Center 
+         PO BOX 607                                           
+         PARAMUS, NJ  07652
+         800-631-0920
+
+
+
+ CONFIRMATION COPY
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: Z                |AUTHORITY: 
+COST CENTER: 6573            |                           |  IFB
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 12/31/1999 |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 12/31/1999
+APP: 4707-750                |                           |
+                             |                           |TOTAL:     1.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  0 BD 4E LH U                      95.5  BK   9542.00        69169.98
+        STK#: BB8
+        NSN:  5837-XB-FS5-3942
+        BOC: 9909
+
+    2  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

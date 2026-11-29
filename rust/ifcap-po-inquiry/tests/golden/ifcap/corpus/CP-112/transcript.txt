@@ -1,0 +1,57 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP112  02-29-24  ST   Paid (Complete Order Received) - A  
+             FCP: 814     $ 0.01[5i[6w[4i[?5i[?3h[6w
+PURCHASE ORDER: 500-CP112            STATUS: Paid (Complete Order Received) - A
+M.O.P.: INVOICE/RECEIVING REPORT     LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: REHAB MEDICINE
+VENDOR:  ALCON LABORATORIES                     SHIP TO: FISCAL
+         P.O.BOX 1629                                    V.A. Medical Center 
+         6201 SOUTH FREEWAY                              113 HOLLAND AVE
+         FORT WORTH, TX  76101                           ALBANY, NY  12205
+         800-451-3937
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+                                      DELIVERY LOCATION: VCI I 00 P R4
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: R48F PA AYBSNFZ  |AUTHORITY: 
+COST CENTER: 6029            |          0                |  IFB
+TYPE: DELIVERY ORDER         |                           |AGENT:
+DELIVER ON/BEFORE 2/29/2024  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 2/29/2024
+APP: 7-814                   |                           |
+                             |                           |TOTAL:     0.01
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  8JIQY2J BE75 8P3                  28.1  BR   173.516        36856.98
+        STK#: WZR
+        BOC: 2421
+
+    2  24TB A53W3 HYJW1O                  108       967.1155       7781.80
+        NSN:  9878-XF-JBN-5842
+        BOC: 8402
+
+    3  S3R AY7W0D KH65O9F                97.9  AM   529.7374       75242.07
+        STK#: S
+        BOC: 9218
+
+    4  YKZ0MZ5 NM 3UJKC9 H                218  AT       N/C        7119.80
+        Items per AT: 20
+        BOC: 8398
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

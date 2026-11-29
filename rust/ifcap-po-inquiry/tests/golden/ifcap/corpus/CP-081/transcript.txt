@@ -1,0 +1,49 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP081  10-15-26  IF   Partial Order Received (Amended)  
+             FCP: 260     $ 123456789.50[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP081                  STATUS: Partial Order Received (Amended)
+M.O.P.: IMPREST FUNDS/CASHIER        LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: NEUROLOGY
+VENDOR:  OMNIS COMPUTER SUPPLIES                SHIP TO: WAREHOUSE
+         128 ERIE BLVD                                   V.A. Medical Center 
+         SCHENECTADY, NY  12305                          113 HOLLAND AVENUE
+         518-372-7829                                    ALBANY, NY  12208
+         ACCT # H5758669;U5758669;A6785598
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ VERBAL PURCHASE ORDER
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL: 2L00DW SX Y3X    |AUTHORITY: 
+COST CENTER: 3837            |          KAVD5YLU BN64QT  |  
+TYPE: DELIVERY ORDER         |          BKMW3 N2S9M5I 9  |BUYER:
+DELIVER ON/BEFORE 10/15/2026 |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 10/15/2026
+APP: 7783-260                |                           |
+                             |                           |TOTAL: 123456789.50
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  6PJR0OC CSF DH4 CC YE 0ZLF1Y9 E    511  BD    257.04         529.30
+        Items per BD: 80
+        BOC: 9507
+
+    2  3B6EGNB LTP2FCP 2YO83Y6B TUBP2EY  47.7  BE   236.054        90515.37
+        STK#: MOD
+        BOC: 9176
+
+    3  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

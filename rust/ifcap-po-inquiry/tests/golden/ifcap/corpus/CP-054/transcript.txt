@@ -1,0 +1,74 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP054  01-15-26  RQ   Reconciled  
+             FCP: 140     $ 0.50[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP054                  STATUS: Reconciled
+M.O.P.: REQUISITION                  LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: MEDICINE
+VENDOR:  MCNEIL LABORATORIES                    SHIP TO: WAREHOUSE
+         CONSUMER PRODUCTS CO                            V.A. Medical Center 
+         CAMP HILL ROAD                                  113 HOLLAND AVENUE
+         FORT WASHINGTON, PA  19304                      ALBANY, NY  12208
+         800-523-6225
+         ACCT # M123456                                  DELIVERY HOURS:
+                                                         8-4:30
+
+ VERBAL PURCHASE ORDER
+                                      DELIVERY LOCATION: 7H T0X0S B 7Z QA
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL: TE5 DZM 08G K F  |AUTHORITY: 
+COST CENTER: 8281            |          W9P 9MCTGDF F    |  
+TYPE:                        |          SZ               |BUYER:
+DELIVER ON/BEFORE 1/15/2026  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 1/15/2026
+APP: 1196472-140             |                           |
+                             |                           |TOTAL:     0.50
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       IT0AOEE3                                                    11011.92
+        STK#: 47E7Q9
+        NSN:  4102-L4-DNO-7023
+        BOC: 7705
+
+       8VOGZHQ G                                                   2382.90
+        BOC: 5621
+
+       6KA KWM1XU                                                  32634.45
+        STK#: EP
+        BOC: 6577
+
+       YY MGZ 8FLX                                                 1914.20
+        NSN:  7685-FU-QTO-5034
+        FOOD GROUP: 1
+        BOC: 8197
+
+       JCXYJ LUUYQA                                                69029.06
+        STK#: L0B2R1FE
+        BOC: 1332
+
+       1HB0LDZD GG P                                               5928.30
+        BOC: 4500
+
+       677DZR LEVY 3N                                              21667.87
+        STK#: ENXDTW
+        NSN:  9850-70-WGR-4196
+        BOC: 1366
+
+       BA8DRRO FC6JQ 9                                             4626.40
+        BOC: 4975
+
+    9  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

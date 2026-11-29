@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP058  12-31-26  PIA   Pending Contracting Officers Signa  
+             FCP: 174     $ -5.25 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP058                  STATUS: Pending Contracting Officers Signa
+M.O.P.: PAYMENT IN ADVANCE           LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: REHAB MEDICINE
+VENDOR:  **GRAPHIC CONTROL                      SHIP TO: FISCAL
+         189 VAN RENSSELAER ST                           V.A. Medical Center 
+         P O BOX 1274                                    113 HOLLAND AVE
+         BUFFALO, NY  14240                              ALBANY, NY  12205
+         716-853-7500 E7604
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+                                      DELIVERY LOCATION: FM885 UIB T OC
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: 0TSLJ3MK PI49Q   |AUTHORITY: 
+COST CENTER: 2635            |          VP5G XU7RCX ZV   |  FAR 13
+TYPE: DELIVERY ORDER         |          8AK PDFENTO      |BUYER:
+DELIVER ON/BEFORE 12/31/2026 |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 12/31/2026
+APP: 2819414-174             |                           |
+                             |                           |TOTAL:    -5.25
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       UOU2XOP0 6JO7 URGP0                                         5509.10
+        BOC: 5547
+
+    2  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

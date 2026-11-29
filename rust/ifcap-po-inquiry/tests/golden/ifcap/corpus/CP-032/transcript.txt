@@ -1,0 +1,50 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP032  10-01-26  IF   Returned to Service by PPM  
+             FCP: 263     $ 12345.68[5i[6w[4i[?5i[?3h[6w
+PURCHASE ORDER: 500-CP032            STATUS: Returned to Service by PPM
+M.O.P.: IMPREST FUNDS/CASHIER        LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: INTERMEDIATE MEDICINE
+VENDOR:  ALCON LABORATORIES                     SHIP TO: 
+         P.O.BOX 1629                                    V.A. Medical Center 
+         6201 SOUTH FREEWAY                                   
+         FORT WORTH, TX  76101
+         800-451-3937
+
+
+
+
+                                      DELIVERY LOCATION: WL66 AA7UR9QS TN J
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: GREES2E          |AUTHORITY: 
+COST CENTER: 5447            |          LGMKCC3S JS55    |  FAR 13,CON,IFB
+TYPE:                        |          L7N7F CRR6IK     |AGENT:
+DELIVER ON/BEFORE 10/1/2026  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 10/1/2026
+APP: 4-263                   |                           |
+                             |                           |TOTAL: 12345.68
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  NKGQ6L 70ZH49 91CIY 8EPS72 A9      653  BE       N/C        8678.40
+        BOC: 6400
+
+    2  KPQ 1 5KQ EIHTIFSY A Q6LO YTBS    45.4  BG    484.00        64763.15
+        STK#: YRP7JGU
+        NSN:  2007-X2-1VJ-5293
+        FOOD GROUP: 4
+        BOC: 8679
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

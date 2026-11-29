@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP013  12-31-99  IS   Ordered and Obligated  
+             FCP: 222     $ 1.00[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP013                  STATUS: Ordered and Obligated
+M.O.P.: ISSUES                       LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: SURGERY
+VENDOR:  ALBANY MEDICAL CENTER                  SHIP TO: FISCAL
+         NEW SCOTLAND AVENUE                             V.A. Medical Center 
+         ALBANY, NY  12208                               113 HOLLAND AVE
+                                                         ALBANY, NY  12205
+
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: E                |AUTHORITY: 
+COST CENTER: 3303            |                           |  FS
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 12/31/1999 |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 12/31/1999
+APP: 7141-222                |                           |
+                             |                           |TOTAL:     1.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  9L98 24 7XI ISRPEAVB               2.2  BO   4218.00        66934.47
+        STK#: EY
+        NSN:  1682-OM-TEI-3282
+        BOC: 8602
+
+    2  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

@@ -1,0 +1,62 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP043  06-30-26  CI   Paid (Not Received) - Amended  
+             FCP: 643     $ 99.99[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP043             STATUS: Paid (Not Received) - Amended
+M.O.P.: CERTIFIED INVOICE            LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: SURGERY
+VENDOR:  SANDERSON-MAC LEOD                     SHIP TO: FISCAL
+         199 SOUTH MAIN STREET                           V.A. Medical Center 
+         PALMER, MA  01069                               113 HOLLAND AVE
+         413-283-3481                                    ALBANY, NY  12205
+
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: E3SJZ0 AC7P      |AUTHORITY: 
+COST CENTER: 9553            |          TC0Z2XC8         |  OAC
+TYPE:                        |          0SO63SU EK8P     |BUYER:
+DELIVER ON/BEFORE 6/30/2026  |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 6/30/2026
+APP: 8094736515-643          |                           |
+                             |                           |TOTAL:    99.99
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  W6QQRM S2Y77R8                    40.2  AM   649.1472       19538.65
+        STK#: RBJH8L
+        BOC: 6928
+
+    2  W 9MZ 3IR36NJ X                    360  AT       N/C        5557.60
+        Items per AT: 18
+        BOC: 6647
+
+    3  06VM U3 5LF7B0F8                  73.6  AY   7545.00        26026.54
+        STK#: 9XJ49XA
+        NSN:  9977-FQ-T04-1708
+        BOC: 3216
+
+    4  G9W0P 5H6A6 OCKN4                  925  BA    924.77        9458.10
+        BOC: 1910
+
+    5  E0 PCV6 V GKWDPX D                22.2  BD   371.442        40168.39
+        STK#: F
+        FOOD GROUP: 4
+        BOC: 4826
+
+    6  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

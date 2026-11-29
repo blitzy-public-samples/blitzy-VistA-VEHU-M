@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP040  02-29-24  RQ   Cancelled - 1358  
+             FCP: 179     $ 0.01 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+REQUISITION: 500-CP040               STATUS: Cancelled - 1358
+M.O.P.: REQUISITION                  LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: REHAB MEDICINE
+VENDOR:  HOSPITAL MARKETING SERVICES CO INC     SHIP TO: FISCAL
+         PO BOX 1217                                     V.A. Medical Center 
+         162 GREAT HILL ROAD                             113 HOLLAND AVE
+         NAUGATUCK, CT  06770                            ALBANY, NY  12205
+         800-243-5094
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+                                      DELIVERY LOCATION: L M
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: 3JK0VM H6Z A4T   |AUTHORITY: 
+COST CENTER: 9774            |          7J               |  VADC
+TYPE: DELIVERY ORDER         |                           |AGENT:
+DELIVER ON/BEFORE 2/29/2024  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 2/29/2024
+APP: 1-179                   |                           |
+                             |                           |TOTAL:     0.01
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  5 EZR207A 6                        504  BO    559.58        6939.40
+        Items per BO: 59
+        BOC: 3404
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

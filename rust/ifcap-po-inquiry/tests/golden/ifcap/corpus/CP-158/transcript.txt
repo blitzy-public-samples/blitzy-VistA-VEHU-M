@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP158  02-29-00  IF   Sent to eCMS (P&C)  
+             FCP: 483     $ 251.00[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP158                  STATUS: Sent to eCMS (P&C)
+M.O.P.: IMPREST FUNDS/CASHIER        LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: INTERMEDIATE MEDICINE
+VENDOR:  JAMOL LABORATORIES                     SHIP TO: 
+         13 ACKERMAN AVENUE                              V.A. Medical Center 
+         EMERSON, NJ  07630                                   
+         201-262-6363
+
+
+
+
+
+                                      DELIVERY LOCATION: 4M
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: 7 7MRNIMO7 ZFBD  |AUTHORITY: 
+COST CENTER: 2622            |                           |  JWOD,OGA,OAC
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 2/29/2000  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 2/29/2000
+APP: 7195970-483             |                           |
+                             |                           |TOTAL:   251.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       DX0CV PVGXWZ 8 CA32 11KGI X                                 2390.90
+        BOC: 3412
+
+    2  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

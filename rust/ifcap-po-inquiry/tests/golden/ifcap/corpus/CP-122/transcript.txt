@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP122  02-29-00  DD   Pending PPM Clerk Signature  
+             FCP: 728     $ 251.00 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP122                  STATUS: Pending PPM Clerk Signature
+M.O.P.: GUARANTEED DELIVERY          LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: INTERMEDIATE MEDICINE
+VENDOR:  DIAGNOSTIC DIV/MILES                   SHIP TO: 
+         PO BOX 3100                                     V.A. Medical Center 
+         1127 MYRTLE STREET                                   
+         ATT: ORDER SVCES DEPT
+         ELKHART, IN  46514-3100
+         8-219 264-8645
+
+
+
+                                      DELIVERY LOCATION: QI7W5IEW P T PCU FQ
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: ACB3K 1XJKC3D M  |AUTHORITY: 
+COST CENTER: 4315            |                           |  MCC,FAR 13,CON
+TYPE: PURCHASE ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 2/29/2000  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 2/29/2000
+APP: 5550769-728             |                           |
+                             |                           |TOTAL:   251.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       4W                                                          58353.32
+        STK#: 7HZ5F
+        BOC: 1392
+
+    2  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

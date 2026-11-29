@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP133  12-31-99  ST   Ordered (No Fiscal Action Required  
+             FCP: 879     $ 1.00[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP133                  STATUS: Ordered (No Fiscal Action Required
+M.O.P.: INVOICE/RECEIVING REPORT     LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: SURGERY
+VENDOR:  ALBANY MEDICAL CENTER                  SHIP TO: FISCAL
+         NEW SCOTLAND AVENUE                             V.A. Medical Center 
+         ALBANY, NY  12208                               113 HOLLAND AVE
+                                                         ALBANY, NY  12205
+
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: 3                |AUTHORITY: 
+COST CENTER: 9555            |                           |  OGA
+TYPE: PURCHASE ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 12/31/1999 |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 12/31/1999
+APP: 7674-879                |                           |
+                             |                           |TOTAL:     1.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  73SPXA LCN700G MZ9 01F            16.5  BA   295.2266       59660.57
+        STK#: Q
+        BOC: 9856
+
+    2  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

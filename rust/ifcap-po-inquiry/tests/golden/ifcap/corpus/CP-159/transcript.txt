@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP159  11-09-11  RQ   To IFCAP Ordering Officer  
+             FCP: 647     $ 1000.00[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP159             STATUS: To IFCAP Ordering Officer
+M.O.P.: REQUISITION                  LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: NEUROLOGY
+VENDOR:  ROCHE LABORATORIES                     SHIP TO: WAREHOUSE
+         P O BOX 200                                     V.A. Medical Center 
+         WATER STREET                                    113 HOLLAND AVENUE
+         BELVIDERE, NJ  07823                            ALBANY, NY  12208
+         800-526-0625
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ VERBAL PURCHASE ORDER
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL: DTR4O321         |AUTHORITY: 
+COST CENTER: 6126            |          6QCIX5C          |  
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 11/9/2011  |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 11/9/2011
+APP: 6934562107-647          |                           |
+                             |                           |TOTAL:  1000.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  XZL 8E42 MBTJ D65GV ZG0I1R Z      70.2  BO   2631.00        63276.28
+        STK#: 1CN27URW
+        NSN:  5655-WR-WYB-9689
+        BOC: 9675
+
+    2  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

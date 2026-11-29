@@ -1,0 +1,58 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP038  02-29-00  DD   Assigned to Purchasing Agent  
+             FCP: 284     $ 251.00[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP038                  STATUS: Assigned to Purchasing Agent
+M.O.P.: GUARANTEED DELIVERY          LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: INTERMEDIATE MEDICINE
+VENDOR:  JAMOL LABORATORIES                     SHIP TO: 
+         13 ACKERMAN AVENUE                              V.A. Medical Center 
+         EMERSON, NJ  07630                                   
+         201-262-6363
+
+
+
+
+
+                                      DELIVERY LOCATION: 64ON3OI T7SDL1FD
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: ZC0 ABXOPMS XOF  |AUTHORITY: 
+COST CENTER: 9360            |                           |  VAFS,FS,VADC
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 2/29/2000  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 2/29/2000
+APP: 2830485-284             |                           |
+                             |                           |TOTAL:   251.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       7A TH0                                                      29520.25
+        STK#: N1W
+        BOC: 5041
+
+       9 76SAI                                                     3278.50
+        NSN:  9272-IJ-JJT-8929
+        BOC: 1074
+
+       OK W H9N                                                    41133.45
+        STK#: J87JY
+        FOOD GROUP: 5
+        BOC: 8979
+
+       64DO99 CO                                                   1737.30
+        BOC: 6228
+
+    5  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

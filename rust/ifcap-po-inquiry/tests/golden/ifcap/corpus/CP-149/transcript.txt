@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP149  01-01-26  PIA   Transaction Complete  
+             FCP: 256     $ 2.00[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP149                  STATUS: Transaction Complete
+M.O.P.: PAYMENT IN ADVANCE           LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: 
+VENDOR:  PHARMACEUTICAL ASSC INC                SHIP TO: 
+         P O BOX 128                                     V.A. Medical Center 
+                                                              
+         CONESTEE, SC  29636
+         800-845-8210
+
+
+
+
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: UIMIUS Y5N9 5K   |AUTHORITY: 
+COST CENTER: 1058            |          93IKH CXL48F     |  FAR 13,CON,IFB
+TYPE: DELIVERY ORDER         |          AJC              |BUYER:
+DELIVER ON/BEFORE 1/1/2026   |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 1/1/2026
+APP: 9476-256                |                           |
+                             |                           |TOTAL:     2.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  HEFJO7US MK5T                      904  BD   773.2972       8830.90
+        NSN:  9338-IA-XQZ-3691
+        BOC: 6418
+
+    2  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

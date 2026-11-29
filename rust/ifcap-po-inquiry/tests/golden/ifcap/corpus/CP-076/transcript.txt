@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP076  02-29-24  IS   Partial Received But Not Obligated  
+             FCP: 541     $ 0.01[5i[6w[4i[?5i[?3h[6w
+PURCHASE ORDER: 500-CP076            STATUS: Partial Received But Not Obligated
+M.O.P.: ISSUES                       LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: REHAB MEDICINE
+VENDOR:  BARD PARKER                            SHIP TO: FISCAL
+         DIV BECTON DICKINSON CO                         V.A. Medical Center 
+         BOX 300                                         113 HOLLAND AVE
+         LINCOLN PARK, NJ  07035                         ALBANY, NY  12205
+         201-848-6900
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+                                      DELIVERY LOCATION: KZBMRI9
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: M MEYW8 7CLP3W   |AUTHORITY: 
+COST CENTER: 4271            |          DE               |  FPI/U
+TYPE:                        |                           |AGENT:
+DELIVER ON/BEFORE 2/29/2024  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 2/29/2024
+APP: 3-541                   |                           |
+                             |                           |TOTAL:     0.01
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  G QZ 2 7 BE 126Y84IZ              50.5  BD   883.292        87289.59
+        STK#: KA
+        BOC: 3234
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

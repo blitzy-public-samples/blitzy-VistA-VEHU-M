@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP188  10-01-26  IS   Pending Contracting Officers Signa  
+             FCP: 100     $ 12345.68 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PURCHASE ORDER: 500-CP188            STATUS: Pending Contracting Officers Signa
+M.O.P.: ISSUES                       LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: INTERMEDIATE MEDICINE
+VENDOR:  PENNWALT CORP                          SHIP TO: 
+         PRESCRIPTION DIV                                V.A. Medical Center 
+         755 JEFFERSON ROAD                                   
+         ROCHESTER, NY  14603
+         716-475-9000
+
+
+
+
+                                      DELIVERY LOCATION: L ZF
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: 00U A VIG5P0B    |AUTHORITY: 
+COST CENTER: 4197            |          QX7O P2BEKU4 T   |  FAR 13,CON,IFB
+TYPE: PURCHASE ORDER         |          S6 ECU25QGV U B  |AGENT:
+DELIVER ON/BEFORE 10/1/2026  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 10/1/2026
+APP: 1-100                   |                           |
+                             |                           |TOTAL: 12345.68
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  9PA 54                            25.2  BG   6028.00        93581.47
+        STK#: P8A
+        NSN:  3359-UI-UYC-9859
+        BOC: 4453
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

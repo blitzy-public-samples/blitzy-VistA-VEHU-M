@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP078  01-15-26  CI   Ordered and Obligated  
+             FCP: 607     $ 0.50[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP078                  STATUS: Ordered and Obligated
+M.O.P.: CERTIFIED INVOICE            LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: MEDICINE
+VENDOR:  JAMOL LABORATORIES                     SHIP TO: WAREHOUSE
+         13 ACKERMAN AVENUE                              V.A. Medical Center 
+         EMERSON, NJ  07630                              113 HOLLAND AVENUE
+         201-262-6363                                    ALBANY, NY  12208
+
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ VERBAL PURCHASE ORDER
+                                      DELIVERY LOCATION: 4 2CSMW
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL: M ARZ54PGY Z1    |AUTHORITY: 
+COST CENTER: 4165            |          VZ S9 7          |  
+TYPE: PURCHASE ORDER         |          QDHR8ECP Q       |BUYER:
+DELIVER ON/BEFORE 1/15/2026  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 1/15/2026
+APP: 5525628-607             |                           |
+                             |                           |TOTAL:     0.50
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       A OM H 6DC 8NSSWUYN U0                                      19984.63
+        STK#: HQOK
+        BOC: 6039
+
+    2  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

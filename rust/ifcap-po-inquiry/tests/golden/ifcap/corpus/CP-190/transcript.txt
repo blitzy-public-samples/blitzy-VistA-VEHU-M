@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP190  12-31-26  CI   Pending Completion by Requestor  
+             FCP: 150     $ -5.25 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP190                  STATUS: Pending Completion by Requestor
+M.O.P.: CERTIFIED INVOICE            LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: REHAB MEDICINE
+VENDOR:  PILLING CO                             SHIP TO: FISCAL
+         PO BOX 7514                                     V.A. Medical Center 
+         420 DELAWARE DRIVE                              113 HOLLAND AVE
+         FORT WASHINGTON, PA  19034-2794                 ALBANY, NY  12205
+         800-523-6507
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+                                      DELIVERY LOCATION: BP7 0JWU D
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: 68E WRU 8RK2     |AUTHORITY: 
+COST CENTER: 7880            |          RYKX VD78 LL0    |  IFB
+TYPE: DELIVERY ORDER         |          J0J EQWBH3 PFF   |BUYER:
+DELIVER ON/BEFORE 12/31/2026 |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 12/31/2026
+APP: 6199711-150             |                           |
+                             |                           |TOTAL:    -5.25
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       W3ZE M Z                                                    21383.05
+        STK#: 7D5SXNYZ
+        BOC: 5905
+
+    2  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

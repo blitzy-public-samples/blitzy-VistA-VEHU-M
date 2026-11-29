@@ -1,0 +1,205 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP001  12-31-99  CI   Pending PPM Clerk Signature  
+             FCP: 807     $ 1.00 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP001                  STATUS: Pending PPM Clerk Signature
+M.O.P.: CERTIFIED INVOICE            LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: SURGERY
+VENDOR:  OMNIS COMPUTER SUPPLIES                SHIP TO: FISCAL
+         128 ERIE BLVD                                   V.A. Medical Center 
+         SCHENECTADY, NY  12305                          113 HOLLAND AVE
+         518-372-7829                                    ALBANY, NY  12205
+         ACCT # H5758669;U5758669;A6785598
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: S                |AUTHORITY: 
+COST CENTER: 9177            |                           |  VADC
+TYPE: PURCHASE ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 12/31/1999 |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 12/31/1999
+APP: 7085-807                |                           |
+                             |                           |TOTAL:     1.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  WS                                19.2  AT   5976.00        47903.38
+        STK#: RO6FSW79
+        NSN:  2401-M1-SVZ-1017
+        FOOD GROUP: 5
+        BOC: 9068
+
+    2  K B                                223  AY    987.95        1651.90
+        Items per AY: 3
+        BOC: 8024
+
+    3  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.:   500-CP002  02-29-00  PIA   Pending Contracting Officers Signa  
+             FCP: 894     $ 251.00 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP002                  STATUS: Pending Contracting Officers Signa
+M.O.P.: PAYMENT IN ADVANCE           LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: INTERMEDIATE MEDICINE
+VENDOR:  DIAGNOSTIC DIV/MILES                   SHIP TO: 
+         PO BOX 3100                                     V.A. Medical Center 
+         1127 MYRTLE STREET                                   
+         ATT: ORDER SVCES DEPT
+         ELKHART, IN  46514-3100
+         8-219 264-8645
+
+
+
+                                      DELIVERY LOCATION: RW8J3 G
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: 8QKOIW15 SP13I3  |AUTHORITY: 
+COST CENTER: 2811            |                           |  JWOD,OGA,OAC
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 2/29/2000  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 2/29/2000
+APP: 6976512-894             |                           |
+                             |                           |TOTAL:   251.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       D O4                                                        39541.39
+        STK#: CEDGQZN
+        BOC: 8778
+
+    2  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.:   500-CP003  11-09-11  DD   Ordered (No Fiscal Action Required  
+             FCP: 547     $ 1000.00[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP003             STATUS: Ordered (No Fiscal Action Required
+M.O.P.: GUARANTEED DELIVERY          LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: NEUROLOGY
+VENDOR:  SANDERSON-MAC LEOD                     SHIP TO: 
+         199 SOUTH MAIN STREET                           V.A. Medical Center 
+         PALMER, MA  01069                                    
+         413-283-3481
+
+
+
+
+ VERBAL PURCHASE ORDER
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL: QZ28J SML76      |AUTHORITY: 
+COST CENTER: 4927            |          KZ97             |  
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 11/9/2011  |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 11/9/2011
+APP: 1156155205-547          |                           |
+                             |                           |TOTAL:  1000.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  9XN 7                              605  BD   13.1415        8901.60
+        NSN:  2811-LH-N28-4172
+        BOC: 1636
+
+    2  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.:   500-CP004  02-29-24  IF   Partial Received (No Fiscal Action  
+             FCP: 120     $ 0.01[5i[6w[4i[?5i[?3h[6w
+PURCHASE ORDER: 500-CP004            STATUS: Partial Received (No Fiscal Action
+M.O.P.: IMPREST FUNDS/CASHIER        LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: REHAB MEDICINE
+VENDOR:  AMERICAN MCGAW LABORATORIES            SHIP TO: FISCAL
+         DIV OF AMERICAN HOSPITL SUPPLY                  V.A. Medical Center 
+         KING STORAGE WHSE INC                           113 HOLLAND AVE
+         WAVEL STREET                                    ALBANY, NY  12205
+         INDUSTRIAL PARK
+         SYRACUSE, NY  13206                             DELIVERY HOURS:
+         800-241-7703                                    8-4:30
+
+ CONFIRMATION COPY
+                                      DELIVERY LOCATION: B
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: 5BA5 D5QH6L      |AUTHORITY: 
+COST CENTER: 7685            |          ED14P            |  OAC
+TYPE: DELIVERY ORDER         |                           |AGENT:
+DELIVER ON/BEFORE 2/29/2024  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 2/29/2024
+APP: 8-120                   |                           |
+                             |                           |TOTAL:     0.01
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  SJB 3Q                             7.4  BE   466.3423       92437.98
+        STK#: 8Q4TT
+        BOC: 6014
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.:   500-CP005  01-01-26  RQ   Returned to Supply (Pending Signat  
+             FCP: 212     $ 2.00 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP005                  STATUS: Returned to Supply (Pending Signat
+M.O.P.: REQUISITION                  LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: 
+VENDOR:  HOLLISTER INC                          SHIP TO: 
+         P O BOX 250                                     V.A. Medical Center 
+         2000 HOLLISTER DRIVE                                 
+         LIBERTYVILLE, IL  60048
+         800-323-4060
+
+
+
+
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: BUFYL YXR7ZS 0   |AUTHORITY: 
+COST CENTER: 8319            |          AET2S5 U I 6     |  MCC,FAR 13,CON
+TYPE: DELIVERY ORDER         |          6S2              |BUYER:
+DELIVER ON/BEFORE 1/1/2026   |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 1/1/2026
+APP: 4857-212                |                           |
+                             |                           |TOTAL:     2.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  8HM9 3U                            359  BG       N/C        4650.40
+        FOOD GROUP: 1
+        Items per BG: 15
+        BOC: 6321
+
+    2  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

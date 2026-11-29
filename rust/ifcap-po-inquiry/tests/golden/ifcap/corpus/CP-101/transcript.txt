@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP101  01-01-26  DD   Returned to Service by eCMS (P&C)  
+             FCP: 800     $ 2.00[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP101                  STATUS: Returned to Service by eCMS (P&C)
+M.O.P.: GUARANTEED DELIVERY          LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: 
+VENDOR:  HALBRAND INC                           SHIP TO: 
+         4413 HAMANN PARKWAY                             V.A. Medical Center 
+         WILLOUGHBY, OH  44094                                
+         800-321-3654
+
+
+
+
+
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: 4HBK L03LT       |AUTHORITY: 
+COST CENTER: 3250            |          LX71YTZ 07QGN2   |  TEST,FPI/U,VAFS
+TYPE: DELIVERY ORDER         |          5P61R            |BUYER:
+DELIVER ON/BEFORE 1/1/2026   |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 1/1/2026
+APP: 7869-800                |                           |
+                             |                           |TOTAL:     2.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  PD                                51.9  BG   5824.00        62251.98
+        STK#: LSA8EX3
+        NSN:  4137-LU-L79-9876
+        BOC: 3437
+
+    2  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

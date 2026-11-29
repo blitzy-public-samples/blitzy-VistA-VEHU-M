@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP083  --  IS   Complete Order Received (Amended)  
+             FCP: 466     $ -1000.00[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP083             STATUS: Complete Order Received (Amended)
+M.O.P.: ISSUES                       LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: 
+VENDOR:  SANDERSON-MAC LEOD                     SHIP TO: 
+         199 SOUTH MAIN STREET                           V.A. Medical Center 
+         PALMER, MA  01069                                    
+         413-283-3481
+
+
+
+
+
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: J6SSGXRY D4 4G   |AUTHORITY: 
+COST CENTER: 2396            |          PZUT8Q T0RX0XS   |  MCC,FAR 13,CON
+TYPE: DELIVERY ORDER         |          SJJ0KP N 12I9    |BUYER:
+DELIVER ON/BEFORE            |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 
+APP: 2134476172-466          |                           |
+                             |                           |TOTAL: -1000.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  R4                                95.5  BK   218.1759       30775.02
+        STK#: V8
+        FOOD GROUP: 2
+        BOC: 7063
+
+    2  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

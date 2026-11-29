@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP039  11-09-11  IF   Obligated - 1358  
+             FCP: 535     $ 1000.00 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP039             STATUS: Obligated - 1358
+M.O.P.: IMPREST FUNDS/CASHIER        LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: NEUROLOGY
+VENDOR:  ROCHE LABORATORIES                     SHIP TO: WAREHOUSE
+         P O BOX 200                                     V.A. Medical Center 
+         WATER STREET                                    113 HOLLAND AVENUE
+         BELVIDERE, NJ  07823                            ALBANY, NY  12208
+         800-526-0625
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ VERBAL PURCHASE ORDER
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL: NWGF68 7J 7      |AUTHORITY: 
+COST CENTER: 9538            |          DBH9             |  
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 11/9/2011  |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 11/9/2011
+APP: 4579299782-535          |                           |
+                             |                           |TOTAL:  1000.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  376AMT R1L                        13.3  BK   7553.00        72811.99
+        STK#: TN8DNV9D
+        NSN:  6899-BP-X38-2551
+        BOC: 6930
+
+    2  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

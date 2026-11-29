@@ -1,0 +1,44 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP023  --  PIA   Pending Accountable Officer Sig.  
+             FCP: 552     $ -1000.00[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP023             STATUS: Pending Accountable Officer Sig.
+M.O.P.: PAYMENT IN ADVANCE           LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: 
+VENDOR:  LUSCO PAPER CO                         SHIP TO: 
+         1401 5TH AVENUE                                 V.A. Medical Center 
+         TROY, NY  12180                                      
+         (518)274-4061
+
+
+         FMS Vendor Code: 897654398
+
+
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: J2Z UJ6 IEU      |AUTHORITY: 
+COST CENTER: 4433            |          JXQ58676         |  TEST,FPI/U,VAFS
+TYPE: PURCHASE ORDER         |          T3ET2M5H 9 M7    |BUYER:
+DELIVER ON/BEFORE            |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 
+APP: 8239261621-552          |                           |
+                             |                           |TOTAL: -1000.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  3AQ02 0 H8LYJ                      452  AM    474.03        7318.80
+        BOC: 4781
+
+    2  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

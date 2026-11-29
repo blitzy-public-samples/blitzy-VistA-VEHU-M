@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP068  10-01-26  RQ   Ordered (No Fiscal Action Required  
+             FCP: 470     $ 12345.68[5i[6w[4i[?5i[?3h[6w
+REQUISITION: 500-CP068               STATUS: Ordered (No Fiscal Action Required
+M.O.P.: REQUISITION                  LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: INTERMEDIATE MEDICINE
+VENDOR:  PENNWALT CORP                          SHIP TO: 
+         PRESCRIPTION DIV                                V.A. Medical Center 
+         755 JEFFERSON ROAD                                   
+         ROCHESTER, NY  14603
+         716-475-9000
+
+
+
+
+                                      DELIVERY LOCATION: 6O YL
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: AX GMEHGJ        |AUTHORITY: 
+COST CENTER: 3767            |          N7UAB7G4 4PJAV   |  OGA,OAC,MCC
+TYPE: DELIVERY ORDER         |          BPDNSE JKBQK5    |AGENT:
+DELIVER ON/BEFORE 10/1/2026  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 10/1/2026
+APP: 2-470                   |                           |
+                             |                           |TOTAL: 12345.68
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  RS2                                711  BR   936.8896       8820.40
+        NSN:  1137-N5-B9D-3285
+        Items per BR: 97
+        BOC: 3740
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

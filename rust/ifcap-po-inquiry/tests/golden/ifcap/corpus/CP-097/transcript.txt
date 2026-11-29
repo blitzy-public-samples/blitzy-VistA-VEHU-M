@@ -1,0 +1,66 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP097  12-31-99  IS   Returned to Service by PPM  
+             FCP: 289     $ 1.00[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP097                  STATUS: Returned to Service by PPM
+M.O.P.: ISSUES                       LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: SURGERY
+VENDOR:  DIAMOND CRYSTAL SALT CO                SHIP TO: FISCAL
+         PACKETS PRODUCTS DIV                            V.A. Medical Center 
+         10 BURLINGTON AVENUE                            113 HOLLAND AVE
+         WILMINGTON, MA  01887                           ALBANY, NY  12205
+         800-225-0592
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: 9                |AUTHORITY: 
+COST CENTER: 1037            |                           |  FAR 13
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 12/31/1999 |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 12/31/1999
+APP: 5661-289                |                           |
+                             |                           |TOTAL:     1.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  5 IT9Y20NU 1OFHDH 0VGJ XH          760  BO   520.2902       4040.30
+        NSN:  9424-M4-WPH-8325
+        BOC: 1863
+
+    2  L6 YRSWIM 65V7H1S9 3K7 LTW        72.3  BR   743.5539       37420.43
+        STK#: X4GX56AQ
+        BOC: 2596
+
+    3  GLWICALT STPQFR 3 L M5R9WF3        219           N/C        5866.90
+        FOOD GROUP: 5
+        Items per : 65
+        BOC: 6127
+
+    4  9TMPI4AO NMB0 8632 PJBH5 M90      15.7  AM   1012.00        41441.83
+        STK#: 9Z
+        NSN:  1365-08-6N6-7191
+        BOC: 7178
+
+    5  MK1W9VX E CVK 65EVSCFB 5K LLY      631  AT    682.71        8517.70
+        BOC: 2344
+
+    6  1EE DTT5 IT7AA I YTK6HYF SY0RQ     7.5  AY   649.615        72271.63
+        STK#: IFFP
+        BOC: 4870
+
+    7  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

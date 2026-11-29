@@ -1,0 +1,51 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP171  11-09-11  DD   Ordered (No Fiscal Action)-Amended  
+             FCP: 642     $ 1000.00[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP171             STATUS: Ordered (No Fiscal Action)-Amended
+M.O.P.: GUARANTEED DELIVERY          LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: NEUROLOGY
+VENDOR:  ALBANY MEDICAL CENTER PHYSICIANS       SHIP TO: 
+                                                         V.A. Medical Center 
+                                                              
+
+
+
+
+
+ VERBAL PURCHASE ORDER
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL: IIENP2 SWXG 8    |AUTHORITY: 
+COST CENTER: 6082            |          LR               |  
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 11/9/2011  |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 11/9/2011
+APP: 5594339030-642          |                           |
+                             |                           |TOTAL:  1000.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  8B 1 6 7HA6 M8                     4.8  BD   8499.00        16616.92
+        STK#: JYO3
+        NSN:  2218-XT-Z6M-8181
+        FOOD GROUP: 2
+        BOC: 8108
+
+    2  C51JR QM9F145 Z                    838  BE    969.77        1111.30
+        Items per BE: 47
+        BOC: 3857
+
+    3  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

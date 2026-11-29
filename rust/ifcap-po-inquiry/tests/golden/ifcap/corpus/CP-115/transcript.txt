@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP115  06-30-26  DD   Partial Payment (Partial Receipt)  
+             FCP: 189     $ 99.99[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP115             STATUS: Partial Payment (Partial Receipt)
+M.O.P.: GUARANTEED DELIVERY          LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: SURGERY
+VENDOR:  INTERMED INC                           SHIP TO: 
+         PO BOX 923                                      V.A. Medical Center 
+         SPARTA, NJ  07871                                    
+         800-631-3689
+
+
+
+
+ CONFIRMATION COPY
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: Q4NGT5FG 1JJEMM  |AUTHORITY: 
+COST CENTER: 3594            |          0UY6V 05399Z 8   |  FPI/U
+TYPE: DELIVERY ORDER         |          10               |BUYER:
+DELIVER ON/BEFORE 6/30/2026  |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 6/30/2026
+APP: 5100139156-189          |                           |
+                             |                           |TOTAL:    99.99
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  7FJ ULEGE0 H52 A1GOG YOO51        11.7  BO   2747.00        75761.49
+        STK#: J50T
+        NSN:  4596-ZF-R0L-6382
+        BOC: 8159
+
+    2  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

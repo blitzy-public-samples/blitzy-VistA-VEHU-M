@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP148  02-29-24  CI   Complete Order Received (Amended)  
+             FCP: 689     $ 0.01[5i[6w[4i[?5i[?3h[6w
+PURCHASE ORDER: 500-CP148            STATUS: Complete Order Received (Amended)
+M.O.P.: CERTIFIED INVOICE            LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: REHAB MEDICINE
+VENDOR:  PENNWALT CORP                          SHIP TO: FISCAL
+         PRESCRIPTION DIV                                V.A. Medical Center 
+         755 JEFFERSON ROAD                              113 HOLLAND AVE
+         ROCHESTER, NY  14603                            ALBANY, NY  12205
+         716-475-9000
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+                                      DELIVERY LOCATION: 8PMBK4 3
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: 6ML1TARL E X 3   |AUTHORITY: 
+COST CENTER: 2310            |          5I               |  MCC
+TYPE: DELIVERY ORDER         |                           |AGENT:
+DELIVER ON/BEFORE 2/29/2024  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 2/29/2024
+APP: 3-689                   |                           |
+                             |                           |TOTAL:     0.01
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  E8TRGG 5WH Z                      97.5  BA   454.588        83851.74
+        STK#: U4
+        BOC: 7187
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP044  10-01-26  PIA   Paid (Partial Receipt)  
+             FCP: 156     $ 12345.68[5i[6w[4i[?5i[?3h[6w
+PURCHASE ORDER: 500-CP044            STATUS: Paid (Partial Receipt)
+M.O.P.: PAYMENT IN ADVANCE           LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: INTERMEDIATE MEDICINE
+VENDOR:  AMERICAN MCGAW LABORATORIES            SHIP TO: 
+         DIV OF AMERICAN HOSPITL SUPPLY                  V.A. Medical Center 
+         KING STORAGE WHSE INC                                
+         WAVEL STREET
+         INDUSTRIAL PARK
+         SYRACUSE, NY  13206
+         800-241-7703
+
+
+                                      DELIVERY LOCATION: EF8B QNOKK 92TW17
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: 4UVBUXC          |AUTHORITY: 
+COST CENTER: 9757            |          56PL5EOA CRN94X  |  MCC,FAR 13,CON
+TYPE: DELIVERY ORDER         |          KAOBFJJV B       |AGENT:
+DELIVER ON/BEFORE 10/1/2026  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 10/1/2026
+APP: 9-156                   |                           |
+                             |                           |TOTAL: 12345.68
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  PLBSUV7 B8 FBV66U4A                723  BE   286.7669       9691.20
+        NSN:  7691-9B-KVB-1866
+        Items per BE: 92
+        BOC: 7398
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

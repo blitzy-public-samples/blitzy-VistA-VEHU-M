@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP140  10-01-26  ST   Returned to Service by Fiscal  
+             FCP: 115     $ 12345.68[5i[6w[4i[?5i[?3h[6w
+PURCHASE ORDER: 500-CP140            STATUS: Returned to Service by Fiscal
+M.O.P.: INVOICE/RECEIVING REPORT     LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: INTERMEDIATE MEDICINE
+VENDOR:  AMERICAN STERILIZER CO                 SHIP TO: 
+         PO BOX 1290                                     V.A. Medical Center 
+         2820 WEST 23RD STREET                                
+         ERIE, PA  16514
+         800-458-0506
+
+
+
+
+                                      DELIVERY LOCATION: X74Q6 Z B2V
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: PS1 T 8 QVB25    |AUTHORITY: 
+COST CENTER: 5259            |          J34M10 9Z4A6H5   |  TEST,FPI/U,VAFS
+TYPE: DELIVERY & PURCHASE ORDER|        Y1GR OW04XJO     |AGENT:
+DELIVER ON/BEFORE 10/1/2026  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 10/1/2026
+APP: 8-115                   |                           |
+                             |                           |TOTAL: 12345.68
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  KAJUKSS 8FARDQM3 SC3 XO 3M2UI N0  83.9  AY   337.122        83487.92
+        STK#: 81V
+        BOC: 2074
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

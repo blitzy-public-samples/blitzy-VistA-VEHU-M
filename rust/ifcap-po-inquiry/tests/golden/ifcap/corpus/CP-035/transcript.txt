@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP035  --  ST   Returned To Service by P&C  
+             FCP: 590     $ -1000.00[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP035             STATUS: Returned To Service by P&C
+M.O.P.: INVOICE/RECEIVING REPORT     LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: 
+VENDOR:  INTERMED INC                           SHIP TO: 
+         PO BOX 923                                      V.A. Medical Center 
+         SPARTA, NJ  07871                                    
+         800-631-3689
+
+
+
+
+
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: X0MA Y 4J        |AUTHORITY: 
+COST CENTER: 4605            |          XP0C1R QN Y7UB0  |  RFP,TEST,FPI/U
+TYPE: DELIVERY ORDER         |          PIFN33 KR1K W3J  |BUYER:
+DELIVER ON/BEFORE            |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 
+APP: 7166961789-590          |                           |
+                             |                           |TOTAL: -1000.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  TOW                                 11  AM       N/C        6962.30
+        FOOD GROUP: 6
+        Items per AM: 95
+        BOC: 5482
+
+    2  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

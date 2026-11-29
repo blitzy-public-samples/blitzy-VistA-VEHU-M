@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP127  06-30-26  CI   Pending C P Official's Signature  
+             FCP: 331     $ 99.99 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP127             STATUS: Pending C P Official's Signature
+M.O.P.: CERTIFIED INVOICE            LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: SURGERY
+VENDOR:  WILLEN DRUG CO                         SHIP TO: FISCAL
+         18 NORTH HIGH STREET                            V.A. Medical Center 
+         BALTIMORE                                       113 HOLLAND AVE
+            MD  21201                                    ALBANY, NY  12205
+         800-336-7000
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: WMMQ4 R2X8GDGI   |AUTHORITY: 
+COST CENTER: 7818            |          UKC Z1SAB2E      |  TEST
+TYPE: DELIVERY ORDER         |          JSEF 4           |BUYER:
+DELIVER ON/BEFORE 6/30/2026  |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 6/30/2026
+APP: 2813348322-331          |                           |
+                             |                           |TOTAL:    99.99
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  H7PVAC ZC                          161  AT   855.9985       9214.60
+        NSN:  3344-UT-6V7-7630
+        BOC: 1886
+
+    2  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP030  01-15-26  PIA   Transaction Complete (Amended)  
+             FCP: 465     $ 0.50[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP030                  STATUS: Transaction Complete (Amended)
+M.O.P.: PAYMENT IN ADVANCE           LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: MEDICINE
+VENDOR:  PILLING CO                             SHIP TO: WAREHOUSE
+         PO BOX 7514                                     V.A. Medical Center 
+         420 DELAWARE DRIVE                              113 HOLLAND AVENUE
+         FORT WASHINGTON, PA  19034-2794                 ALBANY, NY  12208
+         800-523-6507
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ VERBAL PURCHASE ORDER
+                                      DELIVERY LOCATION: 40U
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL: T83DK4N E4       |AUTHORITY: 
+COST CENTER: 7186            |          A8JO6XK E9IW7M   |  
+TYPE: DELIVERY & PURCHASE ORDER|        K4FSIL           |BUYER:
+DELIVER ON/BEFORE 1/15/2026  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 1/15/2026
+APP: 9973397-465             |                           |
+                             |                           |TOTAL:     0.50
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       L 04YXL1 M 9 R 3SH AA 93V 9                                  237.10
+        NSN:  2093-L4-75N-3882
+        BOC: 6346
+
+    2  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP111  11-09-11  IS   Paid (Complete Order Received)  
+             FCP: 307     $ 1000.00[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP111             STATUS: Paid (Complete Order Received)
+M.O.P.: ISSUES                       LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: NEUROLOGY
+VENDOR:  INMED CORP                             SHIP TO: WAREHOUSE
+         2950 PACIFIC DRIVE                              V.A. Medical Center 
+         NORCROSS, GA  30071                             113 HOLLAND AVENUE
+         800-241-1926                                    ALBANY, NY  12208
+
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ VERBAL PURCHASE ORDER
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL: T0NFQHZW S       |AUTHORITY: 
+COST CENTER: 3995            |          RIOV4            |  
+TYPE: PURCHASE ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 11/9/2011  |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 11/9/2011
+APP: 4238695522-307          |                           |
+                             |                           |TOTAL:  1000.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  31S C33 MJ O3 N                    112  BO    748.01        8520.60
+        FOOD GROUP: 1
+        Items per BO: 16
+        BOC: 7257
+
+    2  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

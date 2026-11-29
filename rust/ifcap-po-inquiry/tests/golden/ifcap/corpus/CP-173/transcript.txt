@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP173  01-01-26  RQ   Paid (Not Received) - Amended  
+             FCP: 209     $ 2.00[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP173                  STATUS: Paid (Not Received) - Amended
+M.O.P.: REQUISITION                  LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: 
+VENDOR:  ALBANY MEDICAL CENTER                  SHIP TO: 
+         NEW SCOTLAND AVENUE                             V.A. Medical Center 
+         ALBANY, NY  12208                                    
+
+
+
+
+
+
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: RM25FAUF 50TJL   |AUTHORITY: 
+COST CENTER: 9698            |          KCWAX MFXSS31P   |  OAC,MCC,FAR 13
+TYPE: DELIVERY & PURCHASE ORDER|        F                |BUYER:
+DELIVER ON/BEFORE 1/1/2026   |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 1/1/2026
+APP: 1634-209                |                           |
+                             |                           |TOTAL:     2.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  E5QWEOU Z65VZW5 7                  147  BK   106.8448       7798.70
+        NSN:  4791-8E-Y06-7742
+        BOC: 9242
+
+    2  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

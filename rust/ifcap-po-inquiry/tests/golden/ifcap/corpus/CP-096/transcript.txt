@@ -1,0 +1,62 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP096  01-01-99  RQ   Held for Review in Personal Prop.  
+             FCP: 185     $ 0.00[5i[6w[4i[?5i[?3h[6w
+REQUISITION: 500-CP096               STATUS: Held for Review in Personal Prop.
+M.O.P.: REQUISITION                  LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: MEDICINE
+VENDOR:  POPPER & SONS INC                      SHIP TO: WAREHOUSE
+         300 DENTON AVENUE                               V.A. Medical Center 
+         PO BOX 128                                      113 HOLLAND AVENUE
+         NEW HYDE PARK, NY  11040                        ALBANY, NY  12208
+         516-248-0300
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ VERBAL PURCHASE ORDER
+                                      DELIVERY LOCATION: 09 WXYM7 WV1E Z XATZ
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL:                  |AUTHORITY: 
+COST CENTER: 4160            |                           |  
+TYPE: DELIVERY & PURCHASE ORDER|                         |AGENT:
+DELIVER ON/BEFORE 1/1/1999   |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 1/1/1999
+APP: 7-185                   |                           |
+                             |                           |TOTAL:     0.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  E QLDC LWB1IUL C 4 B              84.4  BA   918.3845       12242.71
+        STK#: UVE28CZ
+        BOC: 4828
+
+    2  8 3I86JNAM SG4 0L4ZZM              315  BD       N/C        1541.10
+        BOC: 7997
+
+    3  OGQ SKP JJC3 QY6FKJ AZ            64.2  BE   6379.00        79673.43
+        STK#: T
+        NSN:  5029-GQ-0TH-5158
+        FOOD GROUP: 1
+        BOC: 9658
+
+    4  Q7KMPB4R QJHFD VNBEO3EO            272  BG    177.98        6879.50
+        Items per BG: 90
+        BOC: 2723
+
+    5  D30 N6BS KEVM2B3M FJPZ N          31.1  BK   479.543        87181.51
+        STK#: DX4
+        BOC: 2897
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

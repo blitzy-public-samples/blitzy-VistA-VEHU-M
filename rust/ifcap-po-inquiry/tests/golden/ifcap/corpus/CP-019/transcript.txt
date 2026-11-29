@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP019  06-30-26  RQ   Transaction Complete  
+             FCP: 324     $ 99.99[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP019             STATUS: Transaction Complete
+M.O.P.: REQUISITION                  LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: SURGERY
+VENDOR:  LELAND PAPER CO                        SHIP TO: FISCAL
+         178 MAPLE STREET                                V.A. Medical Center 
+         GLENS FALLS, NY  12801                          113 HOLLAND AVE
+         518-792-0949                                    ALBANY, NY  12205
+
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: QXSV43Z 22 ZI56  |AUTHORITY: 
+COST CENTER: 2100            |          8 BR 76V4XD5     |  FAR 13
+TYPE: DELIVERY & PURCHASE ORDER|        NZOK             |BUYER:
+DELIVER ON/BEFORE 6/30/2026  |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 6/30/2026
+APP: 1007324272-324          |                           |
+                             |                           |TOTAL:    99.99
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  9SB                                962  AT   721.2875       7890.30
+        NSN:  7905-GQ-WYX-9856
+        Items per AT: 41
+        BOC: 6283
+
+    2  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

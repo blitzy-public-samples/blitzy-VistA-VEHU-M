@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP105  10-15-26  ST   Cancelled - 1358  
+             FCP: 606     $ 123456789.50 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP105                  STATUS: Cancelled - 1358
+M.O.P.: INVOICE/RECEIVING REPORT     LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: NEUROLOGY
+VENDOR:  MERCK SHARP & DOHME                    SHIP TO: WAREHOUSE
+         40A STREET                                      V.A. Medical Center 
+         NEEDHAM HEIGHTS, MA  02194                      113 HOLLAND AVENUE
+         800-225-4536                                    ALBANY, NY  12208
+
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ VERBAL PURCHASE ORDER
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL: W EUSUX UJ0GEW6  |AUTHORITY: 
+COST CENTER: 3885            |          28BFBED0 MMPK 2  |  
+TYPE: DELIVERY ORDER         |          1PIS1 YJ00 9L    |BUYER:
+DELIVER ON/BEFORE 10/15/2026 |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 10/15/2026
+APP: 6243-606                |                           |
+                             |                           |TOTAL: 123456789.50
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  E2D LFP                             77  AM       N/C        7452.50
+        Items per AM: 56
+        BOC: 6021
+
+    2  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

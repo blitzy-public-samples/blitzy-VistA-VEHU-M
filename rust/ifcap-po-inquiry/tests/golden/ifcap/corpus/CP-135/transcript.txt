@@ -1,0 +1,44 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP135  11-09-11  PIA   Returned to Supply (Pending Signat  
+             FCP: 610     $ 1000.00 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP135             STATUS: Returned to Supply (Pending Signat
+M.O.P.: PAYMENT IN ADVANCE           LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: NEUROLOGY
+VENDOR:  CHESEBROUGH-POND'S INC                 SHIP TO: WAREHOUSE
+         HEALTH & BEAUTY AIDS                            V.A. Medical Center 
+         PO B0X 550                                      113 HOLLAND AVENUE
+         CLINTON, CT  06413                              ALBANY, NY  12208
+         800-242-0203
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ VERBAL PURCHASE ORDER
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL: 1 9TB9 UL6 IF    |AUTHORITY: 
+COST CENTER: 3828            |          A7               |  
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 11/9/2011  |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 11/9/2011
+APP: 4643071243-610          |                           |
+                             |                           |TOTAL:  1000.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  S4EV27QZ GKIXZ B RM8HNUWI          909  BG    623.43        1982.10
+        BOC: 8711
+
+    2  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 
