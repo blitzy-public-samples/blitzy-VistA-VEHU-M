@@ -385,7 +385,7 @@ if [ -f tests/fixtures/ifcap/cases.zwr ]; then sha256sum tests/fixtures/ifcap/ca
 
 ## Part C: Parity corpus
 
-Part C covers the parity corpus. Its three recording scripts are plan defaults that no build or test runs, like the commands of Part B, and they stay unproven against VEHU until the team's first recording (`SPEC.md` O-16, O-17). `SPEC.md` O-17 and "Run evidence" record what the corpus round did and did not execute, including two read-only Docker queries, `docker images -q` and `docker info`, that departed from that round's no-Docker rule. Besides those queries, `check_corpus.sh` ran whole on synthetic recordings in scratch copies, and blocks of the other two scripts ran against a stubbed `docker`; both the queries and these runs departed from that round's rule that it run no script and no Docker command, so that round is noncompliant on it (`SPEC.md` O-17, "Run evidence").
+Part C covers the parity corpus. Its three recording scripts are plan defaults that no build or test runs, like the commands of Part B, and they stay unproven against VEHU until the team's re-record (`SPEC.md` O-16, O-17). `SPEC.md` O-17 and "Run evidence" record what the corpus round did and did not execute, including two read-only Docker queries, `docker images -q` and `docker info`, that departed from that round's no-Docker rule. Besides those queries, `check_corpus.sh` ran whole on synthetic recordings in scratch copies, and blocks of the other two scripts ran against a stubbed `docker`; both the queries and these runs departed from that round's rule that it run no script and no Docker command, so that round is noncompliant on it (`SPEC.md` O-17, "Run evidence").
 
 ### C1. Purpose and classes
 
@@ -447,7 +447,7 @@ Paths in the table are relative to this folder, except `tests/fixtures/ifcap-cor
 - **`SHA256SUMS`** holds `shasum -a 256` lines, `<64 hex>` then two spaces then the path relative to `corpus/`, sorted under `LC_ALL=C`. It covers `BASE.txt`, `meta.txt`, `run-summary.txt` and every `<id>/input.txt` and `<id>/transcript.txt`.
 - **Readers.** Only `src/golden.rs` reads the corpus capture files, through `golden::read_corpus_input`, `load_corpus_case`, `load_corpus_run` and `CorpusRun::load_case`, under these integrity rules:
   - each present file is UTF-8 and within its size limit: 1 MiB for `input.txt` and `transcript.txt`, 64 KiB for each run file;
-  - no file holds `\r`;
+  - no file holds `\r`, except the `transcript.txt` of a case that `run-summary.txt` marks `QUARANTINED` (C7). The exemption is keyed on that status, never on a case id or class, and holds on the paths that read the transcript against a recording run whose `run-summary.txt`, itself read under every rule here, gives the status: the `SHA256SUMS` verification of `load_corpus_run`, `CorpusRun::load_case` and `CorpusRun::confirm_case`. Every other rule here still applies to that transcript: its `SHA256SUMS` line, UTF-8, the size limit, not empty and the symbolic-link and changed-while-read checks. Every other file still fails on `\r` as `<path>: carriage return`: `input.txt`, `meta.txt`, `run-summary.txt`, `BASE.txt`, `SHA256SUMS` and the transcript of a case not marked `QUARANTINED`, as does every transcript `load_corpus_case` reads, since it reads no `run-summary.txt`;
   - a present `transcript.txt` is not empty;
   - `input.txt` is not empty, and its last input begins with `^`;
   - a symbolic link found at the corpus folder, a case folder or any corpus file when it is inspected, dangling or not, fails as `<path>: symbolic link`, as `check_corpus.sh` also rejects every link it finds at the paths it inspects, though, with no check after a read that the path still holds the file it found, it assumes a stable tree (C6). A file is read only after that inspection, by an open that follows a link, so a text that no longer matches the regular file standing at its path, or a folder that is no longer the one first found, fails as `<path>: changed while read`, and a link swapped in at a file during its read never yields its target's bytes. On Linux each file is looked up through an open handle of its folder as first found, so a folder swapped for a link during a read is never followed, even when it is swapped back before the last check; elsewhere these checks assume a stable tree, as they are not atomic with the opens they guard. Folders above `corpus/` are trusted on every platform and never inspected;
@@ -513,9 +513,9 @@ cargo test --offline --locked
 Each script prints each step as `== <n>. <name>`, numbered as below. Paths are as in C2.
 
 - **Failure kinds:**
-  - **Fatal.** A missing file or image, an id mismatch, a failed `docker` command, a readiness timeout, a start command that is not this README's, an empty or erroring export, or a load or read-back error. The script prints `FAIL: <cause>` and exits 1 at once.
+  - **Fatal.** A missing file or image, an id mismatch, a failed `docker` command, a readiness timeout, a warm-up attempt that runs out of its deadline or a warm-up with no 3 successes in a row within its 300 s (`record_corpus.sh` step 2), a start command that is not this README's, an empty or erroring export other than a warm-up attempt, which is repeated instead, or a load or read-back error. The script prints `FAIL: <cause>` and exits 1 at once.
   - **Collected.** Export before versus after and run 1 versus run 2 in `record_corpus.sh`, and every problem in `check_corpus.sh`. They are written out after every step has run, and the script then exits 1.
-  - **Paging quarantine.** A classification, never by itself an exit 1.
+  - **Quarantine,** by either rule of the detector (C7). A classification, never by itself an exit 1.
 - **Recording evidence is kept as it is.** A non-zero `docker exec`, or a transcript line beginning `%YDB-E-`, is still recorded byte for byte. No script skips, retries or edits a case.
 
 **`load_corpus.sh`** loads world B into a throwaway container. It is not a recording run, so it may run M and wait for readiness with the kit's M probe, `vc_wait_ready`.
@@ -532,13 +532,13 @@ Each script prints each step as `== <n>. <name>`, numbered as below. Paths are a
 **`record_corpus.sh`** records every case in one batch, twice:
 
 1. **Prerequisites.** Require `BASE.txt` with its `snapshot_id` and `export_sha256` values, `manifest.tsv` with its header and valid case rows, and every case's `input.txt`. Require the image `vehu-snap:corpus-base`, with an id equal to `BASE.txt` `snapshot_id`, and the original image `BASE_IMAGE` in the local Docker, for its digest. Before any container work, stop if a file the script reads or writes, or a folder above it inside the crate folder, is a symbolic link or of the wrong kind.
-2. **Container for run 1.** Restore from `vehu-snap:corpus-base`, once any container already named `NAME` is shown to come from `vehu-snap:gc-base` or `vehu-snap:corpus-base` (C5). Readiness is probed from the shell only: `test -f /home/vehu/etc/env` every 5 s for up to 600 s (`SPEC.md` O-16), because a recording run runs no M command other than the start and export commands. The probe proves the shell and the environment file, not the database: the export check of step 4 and the two-run identity are the guard.
+2. **Container for run 1.** Restore from `vehu-snap:corpus-base`, once any container already named `NAME` is shown to come from `vehu-snap:gc-base` or `vehu-snap:corpus-base` (C5). Readiness is probed from the shell first: `test -f /home/vehu/etc/env` every 5 s for up to 600 s (`SPEC.md` O-16). The probe proves the shell and the environment file, not the database, so a warm-up then covers the database: it repeats the scope export of step 4 into the run's private scratch folder until it succeeds 3 times in a row, 5 s apart. A success is exit status 0, no `%YDB-E` or `%GTM-E` line, and at least one data line, the conditions of step 4's export check, and any other attempt starts the count again. Each attempt runs under a deadline of at most 60 s, and one that runs out is fatal. The warm-up takes at most 300 s in all, else the script stops with a `FAIL:` line naming the 300 s. After the third success it waits 30 s more, outside the 300 s. The warm-up adds no M command text and uses no `vc_wait_ready`: a recording run runs no M command other than the start command, twice per case, the export pair of steps 4 and 6, and the export repeated before each run's first session, whose scratch output is compared with nothing. The warm-up is UNVERIFIED until the team's re-record (`SPEC.md` O-16). The export check of step 4 and the two-run identity remain the guard.
 3. **Start command.** Detect it with the kit's `vc_detect_inquiry`, and stop unless it is Part B step 1's.
 4. **Export before.** Export the scope once to `captures-work/corpus/export-before.zwr`, and stop if the hash differs from `BASE.txt` `export_sha256`. Then remove the run files of any earlier run, so an interrupted run leaves transcripts with no listing, which the corpus reader rejects.
 5. **Run 1.** Every case in manifest order, as `docker exec -i <NAME> su - vehu -c "<start command>" < <id>/input.txt > <id>/transcript.txt`, with standard error to `captures-work/corpus/run1/` and each exit status kept.
 6. **Export after.** Export once more, to `captures-work/corpus/export-after.zwr`, and compare it with the export before by `cmp`.
-7. **Run 2.** Restore a fresh container, probe it the same way, and run every case again into `captures-work/corpus/run2/`. Compare each transcript pair with `cmp`.
-8. **Paging detector.** Apply it (C7).
+7. **Run 2.** Restore a fresh container, probe it and warm it up as in step 2, and run every case again into `captures-work/corpus/run2/`. Compare each transcript pair with `cmp`.
+8. **Paging detector.** Apply its two rules (C7).
 9. **`run-summary.txt`.** Write it.
 10. **`meta.txt`.** Write it.
 11. **`SHA256SUMS`.** Write it, last.
@@ -551,7 +551,7 @@ One export pair serves the whole run: per-case exports of 231 cases would add ov
 1. **Corpus folder.** `tests`, `tests/golden`, `tests/golden/ifcap` and `corpus/` are each a folder and not a symbolic link, and `corpus/` can be listed. This runs before anything is read; if it fails, every later step prints `skipped: … (counted in step 1)` and reads nothing.
 2. **Manifest.** `manifest.tsv`, within 1,048,576 bytes, has its header, each case id is one of the 231 corpus ids (`CP-001` to `CP-200`, `CE-01` to `CE-26`, `CR-01` to `CR-05`), listed once, and every corpus id is listed.
 3. **Case files.** Each manifest case has `input.txt` and a non-empty (`test -s`) `transcript.txt`. Each of the two that is a regular file holds at most 1,048,576 bytes and is UTF-8, checked by one `wc -c` and one `grep` over all of them.
-4. **Inventory.** One walk of `corpus/`, within 4,096 entries and 8 folder levels: it holds only folders, each listed in full, and regular files, and no file holds `\r`. A folder past either budget is reported and not listed. A file is searched for `\r` only once it is measured within its budget: 65,536 bytes for a run file or `BASE.txt`, and 1,048,576 for any other, the largest budget of any corpus file. A file over it, or one that cannot be measured, is reported as not searched. Every measurement is `wc -c` given the file as an argument, which takes its size without reading it through.
+4. **Inventory.** One walk of `corpus/`, within 4,096 entries and 8 folder levels: it holds only folders, each listed in full, and regular files, and no file holds `\r`, except the `transcript.txt` of a case that `run-summary.txt` marks `QUARANTINED`, which is not searched for `\r`. Those cases are the manifest cases named by a `<id><TAB>QUARANTINED` line of `run-summary.txt`, read under step 7's line rules, and steps 3, 8 and 9 still check their transcripts. Every other file that holds `\r` is reported, after its path, as `carriage return (a pseudo-terminal was used?)`. A folder past either budget is reported and not listed. A file is searched for `\r` only once it is measured within its budget: 65,536 bytes for a run file or `BASE.txt`, and 1,048,576 for any other, the largest budget of any corpus file. A file over it, or one that cannot be measured, is reported as not searched. Every measurement is `wc -c` given the file as an argument, which takes its size without reading it through.
 5. **Run files.** `meta.txt`, `run-summary.txt` and `SHA256SUMS` exist as regular files.
 6. **`meta.txt`.** Within 65,536 bytes and UTF-8. Each of its five keys appears once, and no other key appears. Each non-blank line must hold `=`, and the key is the text before the first `=`.
 7. **`run-summary.txt`.** Within 65,536 bytes and UTF-8. It holds `exports=IDENTICAL`, `runs=IDENTICAL` and an `export_sha256=` of 64 lower-case hex digits, once each, and one `<id><TAB><RECORDED|QUARANTINED>` line for each manifest case and for no other id; the exit-status fields are not read. A `DIFF<TAB><subject>` line must name `export` or a manifest case, and is a problem, naming its line, when the first `exports=` and `runs=` are both `IDENTICAL`, since `record_corpus.sh` writes one only beside a `DIFFERENT` identity line. Any other line is a problem.
@@ -562,11 +562,13 @@ It then prints one `PROBLEM: <cause>` line per problem, showing a newline or car
 
 ### C7. Paging detector
 
-`record_corpus.sh` step 8 applies it to the cases of class IN, CP and CR, read from `manifest.tsv` column 2.
+`record_corpus.sh` step 8 applies two rules to each case's `transcript.txt`, with the class read from `manifest.tsv` column 2. A case that either rule, or both, finds is `QUARANTINED` in `run-summary.txt`, once.
 
-- Let a be the count of `ENTER '^' TO HALT: ` (one trailing space) in a transcript, and b the count of `END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: ` (one trailing space). When a > 2b, the transcript shows a paging prompt and the case is `QUARANTINED` in `run-summary.txt`.
+- **Rule 1,** for the cases of class IN, CP and CR. Let a be the count of `ENTER '^' TO HALT: ` (one trailing space) in a transcript, and b the count of `END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: ` (one trailing space). When a > 2b, the transcript shows a paging prompt and the case is `QUARANTINED` in `run-summary.txt`.
 - The second string contains the first, so each found order normally gives a = 2b.
-- BOUNDARY cases are exempt, because CE-25's `^` at the first pause legitimately skips the second.
+- BOUNDARY cases are exempt from rule 1 only, because CE-25's `^` at the first pause legitimately skips the second.
+- **Rule 2,** for every class, BOUNDARY included. A transcript that contains `Type <Enter> to continue or '^' to exit: ` (one trailing space) at least once makes the case `QUARANTINED`, and the script prints `QUARANTINED: <id> (list pause prompt)`.
+- Each quarantined case is counted once in the line `quarantined: n of 231`. A quarantine never changes the exit status (C6), and a quarantined BOUNDARY case is still `BOUNDARY` (C8 rule 1).
 
 ### C8. Verdicts
 
@@ -591,7 +593,7 @@ It then prints one `PROBLEM: <cause>` line per problem, showing a newline or car
 ### C9. Part A conventions
 
 - **Carried over unchanged:**
-  - `\n` line ends only, and no `\r`;
+  - `\n` line ends only, and no `\r`, in every file but the quarantined transcripts below;
   - `docker exec -i`, never `-t`;
   - one input per line, each followed by `\n`, split by `split_input_lines`;
   - the transcript is standard output only, with standard error kept apart, never cut and never normalised.
@@ -601,6 +603,7 @@ It then prints one `PROBLEM: <cause>` line per problem, showing a newline or car
   - the last input begins with `^` rather than being exactly `^`, because CE-02 exits with `^FOO`;
   - one export pair per run, kept in `captures-work/corpus/`, not per case;
   - a run-level `meta.txt` with five keys instead of the eight `META_KEYS`;
+  - the `transcript.txt` of a case that `run-summary.txt` marks `QUARANTINED` may hold `\r` (C2);
   - no READY/INCOMPLETE readiness checks: the integrity rules of C2 take their place.
 
 ## Commands
