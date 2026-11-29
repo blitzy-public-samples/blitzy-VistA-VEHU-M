@@ -10,10 +10,13 @@
 #   3. every case in manifest.tsv has its input.txt and a non-empty transcript.txt, and each of the
 #      two that is a regular file holds at most 1048576 bytes and is UTF-8;
 #   4. one walk of the corpus folder, within 4096 entries and 8 folder levels: it holds only
-#      folders, each listed in full, and regular files, and no file holds a carriage return; a
-#      file is searched only once measured within its budget, 65536 bytes for a run file or
-#      BASE.txt and 1048576 for any other, and one over it, or one that cannot be measured, is
-#      reported as not searched;
+#      folders, each listed in full, and regular files, and no file holds a carriage return,
+#      except <id>/transcript.txt of a case that run-summary.txt marks QUARANTINED, which is not
+#      searched for one: before the walk, those cases are taken from the case lines of a
+#      run-summary.txt that is a regular file within 65536 bytes, by the line rules of step 7,
+#      and steps 3, 8 and 9 still check their transcripts; a file is searched only once measured
+#      within its budget, 65536 bytes for a run file or BASE.txt and 1048576 for any other, and
+#      one over it, or one that cannot be measured, is reported as not searched;
 #   5. the run files meta.txt, run-summary.txt and SHA256SUMS exist as regular files;
 #   6. meta.txt, within 65536 bytes and UTF-8, holds each of its five keys once and no other key;
 #   7. run-summary.txt, within 65536 bytes and UTF-8, holds exports=IDENTICAL, runs=IDENTICAL and
@@ -837,6 +840,43 @@ check_run_summary() {
   done
 }
 
+# quarantined_ids FILE: sets QUARANTINED to the manifest cases that run-summary.txt marks
+# QUARANTINED, each between spaces, for step 4, which runs before step 7 reads the file. It holds
+# none unless FILE is a regular file reached through no symbolic link that read_lines reads in
+# full within TEXT_LIMIT. The case lines are found by the line rules of check_run_summary: a
+# blank line, an exports=, runs= or export_sha256= line and a DIFF line are not case lines, and
+# any other line holding a tab is <id><TAB><status>; a case counts when its id is a manifest case
+# not given by an earlier case line and its status is exactly QUARANTINED. Nothing is reported
+# here, as step 7 reads the file again and reports each breach. IN_BUDGET is left as it was and
+# the messages of the tools read_lines runs are discarded, so step 4 measures and searches FILE
+# as it does every other run file, and step 7 alone shows those messages.
+quarantined_ids() {
+  local file="$1" n=0 line id status seen=" " saved="$IN_BUDGET"
+  QUARANTINED=" "
+  is_run_file "$file" || return 0
+  read_lines "$file" "$TEXT_LIMIT" 2>/dev/null || return 0
+  IN_BUDGET="$saved"
+  while [ "$n" -lt "$FILE_LINE_COUNT" ]; do
+    line="${FILE_LINES[$n]}"
+    n=$((n + 1))
+    is_blank_line "$line" && continue
+    case "$line" in
+      exports=* | runs=* | export_sha256=* | "DIFF$TAB"*) continue ;;
+      *"$TAB"*) ;;
+      *) continue ;;
+    esac
+    id="${line%%"$TAB"*}"
+    status="${line:${#id}+1}"
+    status="${status/"$TAB"*/}"
+    in_manifest "$id" || continue
+    case "$seen" in
+      *" $id "*) continue ;;
+    esac
+    seen="$seen$id "
+    [ "$status" != QUARANTINED ] || QUARANTINED="$QUARANTINED$id "
+  done
+}
+
 cd "$(dirname "$0")/../../../../.." || { echo "FAIL: cannot change to the crate folder five levels above $(dirname "$0")"; exit 1; }
 [ -f Cargo.toml ] && [ -f tests/golden/ifcap/README.md ] || { echo "FAIL: run from the crate's corpus scripts folder"; exit 1; }
 
@@ -956,12 +996,21 @@ STEP_K=$K
 # each regular file is searched for a carriage return once it is known to be within its budget,
 # because step 2 or 3 measured it within it (IN_BUDGET) or because wc -c measures it here within
 # TEXT_LIMIT, for a run file or BASE.txt, or SCAN_LIMIT, for any other. A file over it, or one
-# that cannot be measured, is reported as not searched, and FILES counts only the files searched.
-# Anything but a folder or a regular file is reported, never followed or opened, as is a folder
-# whose entries cannot all be listed. Step 9 reuses what the walk records, so the folder is walked
-# once: TRANSCRIPT_PATHS holds the path of every entry named transcript.txt, of any kind and in
-# any folder, and UNLISTED_CAUSES the cause of every folder not listed in full, TRANSCRIPT_COUNT
-# and UNLISTED_COUNT entries each. Both are bounded by the entry budget of the walk.
+# that cannot be measured, is reported as not searched. The one exception is <id>/transcript.txt
+# of each case in QUARANTINED, the cases run-summary.txt marks QUARANTINED, which quarantined_ids
+# reads before the walk: it is measured like any other file but never searched. Such a transcript
+# is kept byte for byte as evidence of the quarantine, and the original itself may write a
+# carriage return into it; the corpus reader admits one there as well. Every other file is
+# searched: that case's input.txt and any other file in its folder, a transcript.txt in a deeper
+# folder, and the transcript of a case that run-summary.txt does not mark QUARANTINED. Steps 3, 8
+# and 9 check an exempt transcript as they check any other. FILES counts only the files searched,
+# so an exempt transcript is not among them. Anything but a folder or a regular file is reported,
+# never followed or opened, as is a folder whose entries cannot all be listed. Step 9 reuses what
+# the walk records, so the folder is walked once: TRANSCRIPT_PATHS holds the path of every entry
+# named transcript.txt, of any kind and in any folder, and UNLISTED_CAUSES the cause of every
+# folder not listed in full, TRANSCRIPT_COUNT and UNLISTED_COUNT entries each. Both are bounded by
+# the entry budget of the walk.
+QUARANTINED=" "
 FILES=0
 TRANSCRIPT_PATHS=()
 TRANSCRIPT_COUNT=0
@@ -969,7 +1018,7 @@ UNLISTED_CAUSES=()
 UNLISTED_COUNT=0
 WALKED=0
 inventory_visit() {
-  local limit
+  local limit id
   if [ "$1" = unlisted ]; then
     add_problem "$3"
     UNLISTED_CAUSES[UNLISTED_COUNT]="$3"
@@ -1005,6 +1054,20 @@ inventory_visit() {
           return 0
         fi
       fi
+      # The exemption goes by the case's status alone: the id is taken from the path only to find
+      # it, and a name that is not a corpus id, such as one through a deeper folder, is never in
+      # QUARANTINED.
+      case "$2" in
+        "$C"/*/transcript.txt)
+          id="${2#"$C"/}"
+          id="${id%/transcript.txt}"
+          if is_case_id "$id"; then
+            case "$QUARANTINED" in
+              *" $id "*) return 0 ;;
+            esac
+          fi
+          ;;
+      esac
       FILES=$((FILES + 1))
       LC_ALL=C grep -l $'\r' "$2" >/dev/null 2>&1
       case "$?" in
@@ -1016,6 +1079,7 @@ inventory_visit() {
     other) add_problem "$2: not a regular file or folder (never followed or read)" ;;
   esac
 }
+[ "$ROOT_OK" -ne 1 ] || quarantined_ids "$C/run-summary.txt"
 if [ "$ROOT_OK" -ne 1 ]; then
   echo "$ROOT_SKIP"
 elif walk inventory_visit; then
