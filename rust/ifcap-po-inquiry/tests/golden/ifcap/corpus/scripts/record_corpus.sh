@@ -18,7 +18,10 @@
 #     tests/golden/ifcap/corpus/scripts/load_corpus.sh (which itself needs vehu-snap:gc-base);
 #   - tests/golden/ifcap/corpus/manifest.tsv and every <id>/input.txt, made by:
 #     cargo run --offline --locked --bin corpus_gen
-#   - the original image worldvista/vehu:202609 in the local Docker, for its digest.
+#   - the original image worldvista/vehu:202609 in the local Docker, for its digest;
+#   - captures-work/corpus/, which holds the private folder, and tests/golden/ifcap/corpus/ on one
+#     file system that supports hard links: step 11 publishes every file by a hard link (ln -n),
+#     and a link across two file systems fails with a cross-device error, after the runs.
 #
 # The team's order:
 #   1. tests/golden/ifcap/corpus/scripts/load_corpus.sh
@@ -36,13 +39,19 @@
 #          folder, is a symbolic link or of the wrong kind: each folder must be a folder, a file it
 #          reads a regular file, and a file it writes absent or a regular file. Every file it
 #          writes in tests/golden/ifcap/corpus/ or captures-work/corpus/ is written first as a
-#          new file in the private folder, then given its name there by a hard link (ln -n),
-#          once an earlier file at that name is checked again and removed. A hard link never
-#          opens, follows or replaces an entry, so no file already there is written through or
-#          truncated, a file that shares its inode under another name keeps its bytes, and an
-#          entry put at the name in between stops the run. The comparisons, the paging detector
-#          and SHA256SUMS read each file through its name in the private folder, and before the
-#          RESULT line every published name must still be that file.
+#          new file in the private folder and has no other name until step 11: the comparisons,
+#          the paging detector and the SHA256SUMS digests read it there. Step 11 then gives each
+#          its name by a hard link (ln -n), once an earlier file at that name is checked again
+#          and removed. A hard link never writes through, truncates or replaces a file already
+#          there, so a file that shares its inode under another name keeps its bytes; an entry
+#          put at the name in between fails the link, or, when it is a folder, gets the link
+#          inside it, and either stops the run. Each file published in the corpus folder must
+#          then still be, as a regular file and not a symbolic link, the file it staged, a check
+#          that never opens the published name, and its bytes, read through its name in the
+#          private folder, must match the digests kept there unpublished; only then is
+#          SHA256SUMS published, last. Before the RESULT line every published name must still be
+#          its file, and SHA256SUMS and each file published in the corpus folder, read the same
+#          way, must still hold those digests.
 # Never writes: any database (it runs only the inquiry and the scope export), input.txt,
 #          manifest.tsv, BASE.txt, tests/golden/ifcap/GC-0N/, tests/golden/ifcap/state/,
 #          tests/fixtures/ or scripts/kit/.
@@ -58,28 +67,33 @@
 # the paging detector and whatever exit statuses the cases recorded; 1 on a failed prerequisite or
 # operation (a FAIL: line, at once) or when a difference was collected (after every file is written).
 #
-# Deadlines: every Docker operation except the inquiry sessions runs under a wall-clock deadline,
-# checked once a second, and one still running at its deadline is stopped with every process it
-# started (TERM, then KILL after a 3-s grace) and ends the run with a FAIL: line naming the
-# operation and its deadline. No case session, export of the evidence pair or other Docker
-# operation is retried, except by design the readiness probe, which repeats its shell check, and
-# the warm-up, which repeats its scope export into scratch. The deadlines are 120 s for each
-# docker image inspect and for the start-command detection; 300 s for each container restore
-# (docker rm -f, then docker run -d), for the docker rm -f by id before it and for the final
-# docker rm -f; 600 s for each readiness probe, which keeps its own limit; for each warm-up, 300 s
-# by bash SECONDS from its start for its attempts and the 5-s pauses between them, each attempt
-# one supervised operation (its scratch removal, its export capped at 64 MiB a file, and its
-# scans) given the lesser of 60 s and what is left of the 300 s, a success counted only while the
-# 300 s are not used up, and a FAIL: line naming the 300 s once a pause and an attempt of at least
-# 7 s no longer fit, the 30-s wait after the third success being outside them; and 1800 s for each
-# of the two scope exports of the evidence pair. The inquiry sessions, the README Part B step 1
-# start command run twice per case, are not supervised: each runs as given, for as long as the
-# original takes. A FAIL or a signal stops an operation or probe still running the same way,
-# within about 5 s, before the lock is removed; when it cuts a warm-up attempt short, or an
-# attempt ran out of its deadline or its output reached the 64 MiB cap, it also removes that
-# container by its id, within the 300 s of a container removal, because the export the daemon runs
-# in the container outlives the stopped docker exec. Each docker ps -a of the container checks
-# (see NAME below) has the 120 s of a docker image inspect.
+# Deadlines: every Docker operation runs under a wall-clock deadline, checked once a second, and
+# one still running at its deadline is stopped with every process it started (TERM, then KILL
+# after a 3-s grace) and ends the run with a FAIL: line naming the operation and its deadline. No
+# case session, export of the evidence pair or other Docker operation is retried, except by
+# design the readiness probe, which repeats its shell check, and the warm-up, which repeats its
+# scope export into scratch. The deadlines are 120 s for each docker image inspect and for the
+# start-command detection; 300 s for each container restore (docker rm -f, then docker run -d),
+# for the docker rm -f by id before it and for the final docker rm -f; 600 s for each readiness
+# probe, which keeps its own limit; for each warm-up, 300 s by bash SECONDS from its start for its
+# attempts and the 5-s pauses between them, each attempt one supervised operation (its scratch
+# removal, its export capped at 64 MiB a file, and its scans) given the lesser of 60 s and what is
+# left of the 300 s, a success counted only while the 300 s are not used up, and a FAIL: line
+# naming the 300 s once a pause and an attempt of at least 7 s no longer fit, the 30-s wait after
+# the third success being outside them; 1800 s for each of the two scope exports of the evidence
+# pair; and 300 s (DEADLINE_SESSION) for each inquiry session, the README Part B step 1 start
+# command run twice per case, which takes seconds. A session's ordinary exit status, whatever it
+# is, is evidence; a session still running at its deadline is incomplete evidence, and its FAIL:
+# line comes before anything this run recorded is published (step 11). The session the daemon
+# runs in the container can outlive its stopped docker exec, so that line also names the
+# docker rm -f of the container to run by hand. A FAIL or a signal stops an operation or probe
+# still running the same way, within about 5 s, before the lock is removed; when it cuts a
+# warm-up attempt short, or an attempt ran out of its deadline or its output reached the 64 MiB
+# cap, it also tries to remove that container by its id, within the 300 s of a container removal,
+# because the export the daemon runs in the container outlives the stopped docker exec, and when
+# that removal fails or runs out of time it says so and names the docker rm -f to run by hand.
+# Each docker ps -a of the container checks (see NAME below) has the 120 s of a docker image
+# inspect.
 #
 # Environment (each optional):
 #   NAME=vehu                                                    container name
@@ -90,15 +104,18 @@
 # container has that name, or the one that has it was started from vehu-snap:gc-base or
 # vehu-snap:corpus-base (or an image made from one), as docker ps -a --filter ancestor= shows.
 # It keeps the id of each container it starts (OWN_ID) and addresses that container by the id
-# for the readiness probe, the start-command detection, the warm-up and evidence exports and
-# every removal: before each restore it removes by id the container it identified, first the one
-# that check accepted, then its own, and it stops with a FAIL, leaving that container as it is,
-# when a container still has NAME after the removal. The inquiry sessions use NAME, as
-# meta.txt's start_command records them: NAME is checked to name that id just before each run's
-# first session and again just after each session, and a case's transcript is published only
-# once that check passes; otherwise a FAIL stops the run before any run file is written. These
-# are checks, not locks: the restore's docker rm -f "$NAME" and container_started's lookup of
-# NAME, text load_corpus.sh shares, act on whatever has NAME at that moment, and a NAME given to
+# for the readiness probe, the start-command detection, the warm-up and evidence exports and the
+# removals of its own: before each restore it removes by id the container it identified, first
+# the one that check accepted, then its own, and it stops with a FAIL, leaving that container as
+# it is, when a container still has NAME after the removal; step 12 removes its own by id, and
+# on_exit tries to remove by id the container of a warm-up attempt cut short. The restore
+# itself, text load_corpus.sh shares, still begins with docker rm -f "$NAME", a removal by NAME,
+# which finds no container when the check after the removal by id has just passed. The inquiry
+# sessions use NAME, as meta.txt's start_command records them: NAME is checked to name that id
+# just before each run's first session and again just after each session, and a FAIL stops the
+# run when it does not, before anything this run recorded is published (step 11). These are
+# checks, not locks: the restore's docker rm -f "$NAME" and container_started's lookup of NAME,
+# text load_corpus.sh shares, act on whatever has NAME at that moment, and a NAME given to
 # another container and back within one session is not seen.
 # Inherited: HOME, read only when docker is not on PATH, because vc_find_docker then also looks
 # for Docker Desktop's docker in $HOME/.docker/bin.
@@ -647,11 +664,14 @@ fi
 
 # P: this run's private scratch folder, made once the lock is held by mktemp -d, which gives a
 # new folder of mode 0700 under a fresh name, inside the checked W, and named by an absolute path
-# because step 11 uses it from inside the corpus folder. Every intermediate file goes there, so
-# that none an earlier run, or anyone else, left in W is written through or read. Each file this
-# run publishes, every transcript, run file and export and each file of run1/ and run2/, is also
-# written there first, as a new file, and then given its name in C or W by publish, a hard link;
-# every later read takes its name in P. Only the files this run is documented to keep stay in W:
+# because step 11 uses it from inside the corpus folder and verify_sums from inside P/corpus.
+# Every intermediate file goes there, so that none an earlier run, or anyone else, left in W is
+# written through or read. Each file this run publishes, every transcript, run file and export
+# and each file of run1/ and run2/, is also written there first, as a new file, and has that one
+# name until step 11 gives it its name in C or W by publish, a hard link, once the comparisons,
+# the paging detector and the digests have read it there. P/sums.digests, the copy of those
+# digests, is never published: each file published in C is checked against it, read through its
+# name here (verify_sums). Only the files this run is documented to keep stay in W:
 # export-before.zwr, export-after.zwr and their .err files, and run1/ and run2/. A FAIL or a
 # signal keeps P, since a FAIL line may name a file in it; a run that reaches its RESULT line
 # removes it first, which leaves each published file under its published name, and a folder it
@@ -674,7 +694,9 @@ PROBE_PID=""
 # reached its cap (WARM_CAP, status 5) or one that ended with a status warm_attempt never returns,
 # each of which ends the run. Stopping an attempt's docker exec on the host, or its output cap
 # cutting that docker exec short, does not stop the export the daemon runs in the container, so
-# on_exit then removes that container by this id before the lock is removed.
+# on_exit then tries to remove that container by this id, within the 300 s of a container
+# removal, before the lock is removed, and when it cannot, says so and names the docker rm -f to
+# run by hand.
 WARM_ID=""
 # probe_ready: shell-only readiness probe (SPEC.md O-16). It polls the container this run restored,
 # by its id OWN_ID, every 5 s until the vehu login shell runs and finds the environment file the
@@ -728,9 +750,9 @@ probe_ready() {
 }
 
 # check_export <name> <status>: the fatal checks of the scope export P/<name>.zwr, whose standard
-# error is P/<name>.err and whose export_scope exited with <status>, made before steps 4 and 6
-# publish the two as captures-work/corpus/<name>.zwr and <name>.err: no M error, a zero exit
-# status, and at least one data line. Each scan sends its output to /dev/null and never
+# error is P/<name>.err and whose export_scope exited with <status>, made in steps 4 and 6, before
+# step 11 publishes the two as captures-work/corpus/<name>.zwr and <name>.err: no M error, a zero
+# exit status, and at least one data line. Each scan sends its output to /dev/null and never
 # uses -q: grep then exits 0 for a match, 1 for none and above 1 whenever it could not read a
 # file, whereas with -q it can exit 0 on a match in one file whatever it failed to read in the
 # other. So a scan that cannot read a file is fatal as such, and is never taken for an M error or
@@ -775,8 +797,10 @@ export_own() {
 # fresh_output <path>: before a file of this run is published as <path>, require_output <path>,
 # then remove the entry there and check that it is gone. An earlier file at <path> is unlinked,
 # never written, so a file that shares its inode under another name (a hard link), a fixture or
-# an input say, keeps its bytes. publish, which follows, gives <path> to the new file and never
-# opens or replaces an entry put at <path> in between.
+# an input say, keeps its bytes. In step 11 publish follows it at once, for every name, and gives
+# <path> to the new file without writing through or replacing an entry put there in between.
+# Steps 4 to 6 also clear the exports' names in W and each case's transcript name in C early,
+# before this run's sessions, so that no earlier run's file stands there while this run records.
 fresh_output() {
   require_output "$1"
   rm -f "$1" || fail "cannot remove $1, so it is not written anew"
@@ -785,14 +809,17 @@ fresh_output() {
 }
 
 # publish <stage> <path>: give <stage>, a file this run wrote in P, its published name <path> in
-# the corpus folder or W by a hard link (ln -n), once fresh_output <path> has cleared that name or
-# <path> lies in a folder this run made. link(2) never opens, follows or replaces an entry, so an
-# entry of any kind put at <path> in between, a FIFO or a symbolic link included, fails the link,
-# is left as it is and is never written through. The link adds a name and copies no byte, so
-# the published file is the stage itself, and every later read takes the stage's name in P.
-# <path> must then be a regular file, not a symbolic link, and the very file <stage> is: ln -n
-# puts the link inside a folder found at <path>, which this rejects. A link cannot join two
-# file systems, so W, which holds P, and the corpus folder must be on one. Each pair is kept in
+# the corpus folder or W by a hard link (ln -n), once fresh_output <path> has cleared that name.
+# Only step 11 calls it, after the comparisons, the paging detector and the digests have read
+# <stage> under its one name in P. A hard link never writes through, truncates or replaces a file
+# already at <path>: an entry other than a folder put at <path> in between, a FIFO or a symbolic
+# link included, fails the link and is left as it is, whereas ln -n puts the link inside a folder
+# found at <path>, which the check below rejects; either stops the run. The link adds a name and
+# copies no byte, so the published file is the stage itself, and a change written through either
+# name is a change to both: steps 11 and 12 therefore check the corpus files' bytes, read
+# through their stages, against the digests step 11 keeps unpublished. <path> must then be a
+# regular file, not a symbolic link, and the very file <stage> is. A link cannot join two file
+# systems, so W, which holds P, and the corpus folder must be on one. Each pair is kept in
 # PUBLISHED_STAGES and PUBLISHED_PATHS for the check of step 12. BSD ln takes -n as -h.
 PUBLISHED_STAGES=()
 PUBLISHED_PATHS=()
@@ -1259,32 +1286,33 @@ fi
 echo "start command: $INQUIRY_CMD"
 
 step "4. Export before"
-# A plain mkdir after the removal, so that run1/ and run2/ are this run's own new folders. The
-# files steps 5 to 11 publish are written first in P: in P/corpus those for the corpus folder,
-# under the same relative names, and in P/run1 and P/run2 those for W/run1 and W/run2.
+# A plain mkdir after the removal, so that run1/ and run2/ are this run's own new folders. Every
+# file this run records is written first in P: in P/corpus those for the corpus folder, under the
+# same relative names, in P/run1 and P/run2 those for W/run1 and W/run2, and the exports in P
+# itself. None has another name until step 11 publishes them all.
 rm -rf "$W/run1" "$W/run2" || fail "cannot clear $W/run1 and $W/run2"
 mkdir "$W/run1" "$W/run2" || fail "cannot create $W/run1 and $W/run2"
 mkdir "$P/corpus" "$P/run1" "$P/run2" || fail "cannot create $P/corpus, $P/run1 and $P/run2"
 rm -f "$P/diffs.tsv" || fail "cannot remove $P/diffs.tsv"
 : > "$P/diffs.tsv" || fail "cannot write $P/diffs.tsv"
 # Each export of the evidence pair is written by export_own, from the restored container
-# addressed by its id, to new files in P, checked there, and only then published under its name
-# in W, which fresh_output cleared before the export. Its hash and step 6's comparison read it in P.
+# addressed by its id, to new files in P and checked there; its hash and step 6's comparison read
+# it there, and step 11 publishes it under its name in W. fresh_output clears that name now, so
+# that no earlier run's export stands there while this run records, and step 11 clears it again.
 fresh_output "$W/export-before.zwr"
 fresh_output "$W/export-before.err"
 run_bounded "$DEADLINE_BULK" "the scope export before run 1" export_own "$P/export-before.zwr" "$P/export-before.err"
 RC=$?
 check_deadline
 check_export export-before "$RC"
-publish "$P/export-before.zwr" "$W/export-before.zwr"
-publish "$P/export-before.err" "$W/export-before.err"
 BEFORE_SHA="$(shasum -a 256 "$P/export-before.zwr" | cut -d' ' -f1)"
 [ -n "$BEFORE_SHA" ] || fail "shasum -a 256 failed on $P/export-before.zwr"
 [ "$BEFORE_SHA" = "$BASE_EXPORT_SHA" ] \
   || fail "the export before (sha256 $BEFORE_SHA) differs from $BASE export_sha256 ($BASE_EXPORT_SHA): the container does not hold the loaded corpus state"
-echo "export before: $W/export-before.zwr (sha256 $BEFORE_SHA, equal to $BASE)"
-# The run files of an earlier run go first: an interrupted run then leaves transcripts with no
-# listing, which the corpus reader reports as an integrity failure instead of trusting.
+echo "export before: $P/export-before.zwr (sha256 $BEFORE_SHA, equal to $BASE), which step 11 publishes as $W/export-before.zwr"
+# The run files of an earlier run go first, and step 5 removes each case's earlier transcript
+# before its session: a run that stops before step 11 publishes SHA256SUMS leaves no listing in
+# C, so the corpus reader and check_corpus.sh accept no recording there.
 rm -f "$C/meta.txt" "$C/run-summary.txt" "$C/SHA256SUMS" || fail "cannot remove the run files of an earlier run in $C"
 
 
@@ -1292,52 +1320,74 @@ step "5. Run 1 ($COUNT cases)"
 # No pseudo-terminal (no -t), so the transcript holds exactly what the original wrote. Each case's
 # input, transcript and standard error are opened first, on descriptors 3, 4 and 5, each checked,
 # so a file that cannot be opened stops the run instead of passing for an exit status of the
-# original. A case's exit status is evidence only: whatever it is, the transcript is kept as written.
+# original. The session is then inquiry_session, which attaches the three, run by run_bounded under
+# DEADLINE_SESSION, with check_deadline straight after. A case's exit status is evidence only:
+# whatever it is, a docker exec status of 124 included, the transcript is kept as written. A
+# session still running at its deadline is incomplete evidence, not an exit status: it is not
+# retried, and the run stops with a FAIL that names the docker rm -f of the container to run by
+# hand, since the session can run on in the container after its docker exec is stopped.
 # The transcript and the standard error are new files in P, the transcript in P/corpus/<id>, a
-# folder made for that case alone, so neither open meets an entry put there by anyone else; the
-# case's earlier transcript in C is removed before its session (fresh_output). status.tsv is
-# published in W/run1 when made, and each line is added through its name in P.
+# folder made for that case alone, so neither open meets an entry put there by anyone else, and
+# each keeps that one name until step 11 publishes it, into C and W/run1; status.tsv, written in
+# P/run1, likewise. The case's transcript from an earlier run is still removed from C just before
+# its session (fresh_output), as step 4 removed the earlier run files, so that C never holds an
+# earlier run's transcript of a case this run has reached; step 11 checks and clears the name
+# again before it publishes this run's.
 # The sessions address the container by NAME, as meta.txt's start_command records them, so NAME is
-# checked to name OWN_ID just before the first session and again just after each one, and only
-# then are that case's transcript and standard error published, into C and W/run1. When NAME no
+# checked to name OWN_ID just before the first session and again just after each one. When NAME no
 # longer names OWN_ID, that session may have run on another container, and the run stops with a
-# FAIL before its transcript is published and before any run file is written, so no transcript is
-# listed as evidence (NO_RUN_FILES).
-NO_RUN_FILES=". The transcripts in $C have no run files, so check_corpus.sh and the corpus reader reject them"
+# FAIL, as it does when a session runs out of its deadline, before anything this run recorded is
+# published or any run file is written (NO_RUN_FILES).
+NO_RUN_FILES=". Nothing this run recorded is published, and $C holds no run file, so neither check_corpus.sh nor the corpus reader accepts a recording there"
+# DEADLINE_SESSION: the wall-clock limit, in seconds, of each inquiry session of run 1 and run 2:
+# 300 s, the limit of a container restore. A session feeds one case's few input lines to one
+# inquiry and ends within seconds, so the limit leaves ample room for a slow or emulated host while
+# a session stalled in the daemon, the transport or the container cannot hold up the run files.
+DEADLINE_SESSION=300
+# inquiry_session: one inquiry session, the start command exactly as meta.txt's start_command
+# records it, docker exec -i NAME su - vehu -c INQUIRY_CMD, with no pseudo-terminal (no -t). The
+# caller opens the case's input, transcript and standard error on descriptors 3, 4 and 5 and checks
+# each; this attaches them, so it runs inside the operation run_bounded supervises, whose subshell
+# would otherwise give the session /dev/null, and the docker exec keeps no other copy of the three.
+# Its status is the docker exec's. Used by run 1 and run 2 alike.
+inquiry_session() {
+  docker exec -i "$NAME" su - vehu -c "$INQUIRY_CMD" <&3 >&4 2>&5 3<&- 4>&- 5>&-
+}
 : > "$P/run1/status.tsv" || fail "cannot write $P/run1/status.tsv"
-publish "$P/run1/status.tsv" "$W/run1/status.tsv"
 n=0
 RC1=()
 require_own_container "run the run 1 sessions, which address it by name"
 for id in "${IDS[@]}"; do
   n=$((n + 1))
-  # Checked again and removed before the session, since the cases before it take a while.
+  # The earlier run's transcript, checked again and removed before the session, since the cases
+  # before it take a while.
   fresh_output "$C/$id/transcript.txt"
   mkdir "$P/corpus/$id" || fail "cannot create $P/corpus/$id"
   exec 3< "$C/$id/input.txt" || fail "cannot read $C/$id/input.txt"
   exec 4> "$P/corpus/$id/transcript.txt" || fail "cannot write $P/corpus/$id/transcript.txt"
   exec 5> "$P/run1/$id.stderr" || fail "cannot write $P/run1/$id.stderr"
-  docker exec -i "$NAME" su - vehu -c "$INQUIRY_CMD" <&3 >&4 2>&5 3<&- 4>&- 5>&-
+  run_bounded "$DEADLINE_SESSION" "the run 1 session of $id (case $n of $COUNT, docker exec -i $NAME, container id $OWN_ID)" \
+    inquiry_session
   rc=$?
+  [ -z "$BOUNDED_EXPIRED" ] \
+    || BOUNDED_EXPIRED="$BOUNDED_EXPIRED. The session can run on in container $NAME after its docker exec ends: remove that container by hand (docker rm -f $OWN_ID)$NO_RUN_FILES"
+  check_deadline
   exec 3<&- 4>&- 5>&-
   RC1+=("$rc")
   printf '%s\t%s\n' "$id" "$rc" >> "$P/run1/status.tsv" || fail "cannot write $P/run1/status.tsv"
   echo "run 1: $n of $COUNT $id exit $rc"
-  require_own_container "publish the run 1 transcript of $id, since its session may have run on that other container" "$NO_RUN_FILES"
-  publish "$P/corpus/$id/transcript.txt" "$C/$id/transcript.txt"
-  publish "$P/run1/$id.stderr" "$W/run1/$id.stderr"
+  require_own_container "keep the run 1 transcript of $id as evidence, since its session may have run on that other container" "$NO_RUN_FILES"
 done
 
 step "6. Export after"
-# As in step 4: written in P, checked, published in W, and compared in P.
+# As in step 4: its name in W cleared, written in P, checked and compared there, and published in
+# W by step 11.
 fresh_output "$W/export-after.zwr"
 fresh_output "$W/export-after.err"
 run_bounded "$DEADLINE_BULK" "the scope export after run 1" export_own "$P/export-after.zwr" "$P/export-after.err"
 RC=$?
 check_deadline
 check_export export-after "$RC"
-publish "$P/export-after.zwr" "$W/export-after.zwr"
-publish "$P/export-after.err" "$W/export-after.err"
 # cmp exits 0 for equal files and 1 for different ones, the only difference collected; any other
 # status is a failed comparison (a file it could not read), which is fatal.
 cmp -s "$P/export-before.zwr" "$P/export-after.zwr"
@@ -1367,30 +1417,32 @@ probe_ready || fail "container not ready after 600s (shell-only readiness probe,
 echo "container $NAME ready; start command as in step 3"
 warm_up
 # As in step 5, each case's transcript and standard error are new files in P, the transcript in
-# P/run2/<id>, and NAME is checked to name OWN_ID just before the first session and again just
-# after each one, before that case's files are published into W/run2. The run-1 and run-2
-# transcripts are compared through their names in P.
+# P/run2/<id>, each session is inquiry_session under DEADLINE_SESSION, with check_deadline
+# straight after, and NAME is checked to name OWN_ID just before the first session and again just
+# after each one. Step 11 publishes the files, status.tsv included, into W/run2, making each
+# W/run2/<id> folder then. The run-1 and run-2 transcripts are compared through their names in
+# P, while neither has another name.
 : > "$P/run2/status.tsv" || fail "cannot write $P/run2/status.tsv"
-publish "$P/run2/status.tsv" "$W/run2/status.tsv"
 n=0
 RC2=()
 require_own_container "run the run 2 sessions, which address it by name"
 for id in "${IDS[@]}"; do
   n=$((n + 1))
-  mkdir "$W/run2/$id" || fail "cannot create $W/run2/$id"
   mkdir "$P/run2/$id" || fail "cannot create $P/run2/$id"
   exec 3< "$C/$id/input.txt" || fail "cannot read $C/$id/input.txt"
   exec 4> "$P/run2/$id/transcript.txt" || fail "cannot write $P/run2/$id/transcript.txt"
   exec 5> "$P/run2/$id.stderr" || fail "cannot write $P/run2/$id.stderr"
-  docker exec -i "$NAME" su - vehu -c "$INQUIRY_CMD" <&3 >&4 2>&5 3<&- 4>&- 5>&-
+  run_bounded "$DEADLINE_SESSION" "the run 2 session of $id (case $n of $COUNT, docker exec -i $NAME, container id $OWN_ID)" \
+    inquiry_session
   rc=$?
+  [ -z "$BOUNDED_EXPIRED" ] \
+    || BOUNDED_EXPIRED="$BOUNDED_EXPIRED. The session can run on in container $NAME after its docker exec ends: remove that container by hand (docker rm -f $OWN_ID)$NO_RUN_FILES"
+  check_deadline
   exec 3<&- 4>&- 5>&-
   RC2+=("$rc")
   printf '%s\t%s\n' "$id" "$rc" >> "$P/run2/status.tsv" || fail "cannot write $P/run2/status.tsv"
   echo "run 2: $n of $COUNT $id exit $rc"
-  require_own_container "publish the run 2 transcript of $id or compare it with run 1, since its session may have run on that other container" "$NO_RUN_FILES"
-  publish "$P/run2/$id/transcript.txt" "$W/run2/$id/transcript.txt"
-  publish "$P/run2/$id.stderr" "$W/run2/$id.stderr"
+  require_own_container "keep the run 2 transcript of $id or compare it with run 1, since its session may have run on that other container" "$NO_RUN_FILES"
 done
 RUNS=IDENTICAL
 for id in "${IDS[@]}"; do
@@ -1434,16 +1486,15 @@ count_prompt() {
   read -r PROMPTS < "$P/paging.count" || fail "cannot read $P/paging.count"
   case "$PROMPTS" in ''|*[!0123456789]*) fail "$P/paging.count holds no count for $2: $PROMPTS";; esac
 }
-# The rules never read a transcript through its published name in C, where an entry may have
-# been put since run 1, but through its name in P: a regular file this run created in a folder it
-# made for that case alone inside P, the folder of mode 0700 that mktemp -d made for this run. A
-# regular file's read cannot be held up as a FIFO's can, so no copy and no deadline are needed,
-# and the bytes counted are those run 2 was compared with and step 11 hashes, in the file that
-# step 12 checks C still publishes. Each must still be a regular file, not a symbolic link, of
-# at most PAGING_BUDGET bytes, measured before it is counted, as read_capped measures, by wc -c
-# with the path, which begins with /, as an argument. Any other stops the run with a FAIL naming
-# it. The transcripts are only read. An empty one passes here, since step 12 and the corpus
-# reader report it.
+# The rules read each transcript through its name in P, the only name it has until step 11
+# publishes it: a regular file, not a FIFO or a symbolic link, that this run created in a folder
+# it made for that case alone inside P, the folder of mode 0700 that mktemp -d made for this run.
+# So no copy is made, the reads run with no deadline of their own, and the bytes counted are
+# those run 2 was compared with and step 11 hashes, publishes and checks against that digest.
+# Each must still be a regular file, not a symbolic link, of at most PAGING_BUDGET bytes,
+# measured before it is counted, as read_capped measures, by wc -c with the path, which begins
+# with /, as an argument. Any other stops the run with a FAIL naming it. The transcripts are only
+# read. An empty one passes here, since step 12 and the corpus reader report it.
 PAGING_BUDGET=1048576  # 1 MiB, the transcript.txt budget of src/golden.rs that step 1 cites
 QUARANTINED_IDS=" "
 QUARANTINED=0
@@ -1492,8 +1543,7 @@ step "9. run-summary.txt"
 # The format src/golden.rs reads: the three identity lines, one tab-separated case line per case in
 # manifest order (id, status, run 1 exit status, run 2 exit status; the statuses are evidence for
 # people, and the reader reads only the first two fields), then one DIFF line per difference.
-# Each run file is written as a new file in P/corpus, then its name in C is checked again and
-# cleared, since the runs take a while (fresh_output), and given to it (publish).
+# Each run file is written as a new file in P/corpus, which step 11 hashes and then publishes.
 {
   printf 'exports=%s\n' "$EXPORTS"
   printf 'export_sha256=%s\n' "$BEFORE_SHA"
@@ -1507,14 +1557,12 @@ step "9. run-summary.txt"
   done
   cat "$P/diffs.tsv"
 } > "$P/corpus/run-summary.txt" || fail "cannot write $P/corpus/run-summary.txt"
-fresh_output "$C/run-summary.txt"
-publish "$P/corpus/run-summary.txt" "$C/run-summary.txt"
-echo "wrote $C/run-summary.txt"
+echo "wrote $P/corpus/run-summary.txt, which step 11 publishes as $C/run-summary.txt"
 
 step "10. meta.txt"
 # The keys of golden::CORPUS_META_KEYS, each once and in that order. The context is the constant
 # SPEC.md O-01 answer, because a recording run may run no M context probe. The start command is the one
-# every case ran, with the resolved container name. Written in P/corpus and published, as in step 9.
+# every case ran, with the resolved container name. Written in P/corpus, as in step 9.
 {
   printf 'image_digest=%s\n' "$DIGEST"
   printf 'snapshot_id=%s\n' "$SNAP_ID"
@@ -1522,20 +1570,29 @@ step "10. meta.txt"
   printf '%s\n' 'context={"DUZ":".5","IOF":"#","IOSL":"60","STATION":"500"}'
   printf 'start_command=docker exec -i %s su - vehu -c "%s"\n' "$NAME" "$INQUIRY_CMD"
 } > "$P/corpus/meta.txt" || fail "cannot write $P/corpus/meta.txt"
-fresh_output "$C/meta.txt"
-publish "$P/corpus/meta.txt" "$C/meta.txt"
-echo "wrote $C/meta.txt"
+echo "wrote $P/corpus/meta.txt, which step 11 publishes as $C/meta.txt"
 
 step "11. SHA256SUMS"
-# Written last, over every file the run binds: BASE.txt, meta.txt, run-summary.txt and each case's
+# Until here nothing this run recorded has a name outside P, so the comparisons of steps 6 and 7,
+# the paging detector of step 8 and the digests below read bytes that no other name can change.
+# The digests cover every file the run binds: BASE.txt, meta.txt, run-summary.txt and each case's
 # input.txt and transcript.txt, as paths relative to the corpus folder, sorted bytewise. Text mode
 # gives <64 lower-case hex digits><two spaces><path>, the form the corpus reader accepts.
 # BASE.txt and the inputs, which this run only reads, are hashed in C. meta.txt, run-summary.txt
 # and the transcripts are hashed in P/corpus, where this run wrote them under the same relative
 # names, so each digest is of the bytes this run wrote, the bytes run 2 was compared with and
-# step 8 counted; step 12 checks that C still publishes those very files. The two passes are
-# merged by path, field 3 of a line split at each space (no path holds one), and the merged
-# paths must be the sorted list, line for line.
+# step 8 counted. The two passes are merged by path, field 3 of a line split at each space (no
+# path holds one), and the merged paths must be the sorted list, line for line. P/sums.digests,
+# a copy of the result, is never published, so nothing written through a published name reaches
+# it. P/sums.staged holds its lines for the COUNT+2 files this run publishes in C: here and in
+# step 12 each of them is checked against it (verify_sums).
+# Then the publication: each file this run recorded is given its name in W or C (publish), that
+# name first checked again and cleared (fresh_output), since the runs take a while: the exports
+# and the files of run1/ and run2/ in W, each W/run2/<id> folder made here, then the transcripts,
+# run-summary.txt and meta.txt in C. Each of those COUNT+2 names in C must then still be its
+# staged file, and that file, read through its name in P/corpus, must hold the bytes of its
+# digest; only then is SHA256SUMS published, last. A run that stops before that leaves no
+# SHA256SUMS in C, so neither check_corpus.sh nor the corpus reader accepts a recording there.
 {
   printf '%s\n' BASE.txt meta.txt run-summary.txt
   for id in "${IDS[@]}"; do
@@ -1571,6 +1628,79 @@ BAD_SUMS="$(LC_ALL=C grep -cvE '^[0-9a-f]{64}  [A-Za-z0-9._/-]+$' "$P/SHA256SUMS
 LC_ALL=C cut -c 67- "$P/SHA256SUMS.new" > "$P/sums.paths" || fail "cannot take the paths of $P/SHA256SUMS.new"
 cmp -s "$P/sums.paths" "$P/sums.sorted" \
   || fail "$P/SHA256SUMS.new does not list exactly the paths of $P/sums.sorted, in that order (cmp status $?)"
+cp "$P/SHA256SUMS.new" "$P/sums.digests" || fail "cannot copy $P/SHA256SUMS.new to $P/sums.digests"
+cmp -s "$P/SHA256SUMS.new" "$P/sums.digests" \
+  || fail "$P/sums.digests is not a copy of $P/SHA256SUMS.new (cmp status $?)"
+# P/sums.staged: the lines of P/sums.digests, in their order, for the files this run wrote in
+# P/corpus and publishes in C: meta.txt, run-summary.txt and every transcript. BASE.txt and the
+# inputs, which this run only reads and never publishes, are left out. It must have COUNT+2
+# lines. P/sums.ok is what shasum -a 256 -c prints when each of them holds the bytes of its
+# digest: "<path>: OK" for each path of P/sums.staged, in that order.
+STAGED=$((COUNT + 2))
+LC_ALL=C grep -E '^[0-9a-f]{64}  (meta\.txt|run-summary\.txt|[^/]+/transcript\.txt)$' "$P/sums.digests" > "$P/sums.staged"
+staged_rc=$?
+[ "$staged_rc" -le 1 ] || fail "cannot take the lines of the staged files from $P/sums.digests into $P/sums.staged (grep status $staged_rc)"
+STAGED_SUMS="$(wc -l < "$P/sums.staged")" || fail "cannot count the lines of $P/sums.staged"
+STAGED_SUMS="${STAGED_SUMS// /}"
+case "$STAGED_SUMS" in ''|*[!0123456789]*) fail "wc -l gave no line count for $P/sums.staged: $STAGED_SUMS";; esac
+[ "$STAGED_SUMS" = "$STAGED" ] \
+  || fail "$P/sums.staged has $STAGED_SUMS lines for the $STAGED files this run publishes in $C ($COUNT transcripts, meta.txt and run-summary.txt)"
+LC_ALL=C cut -c 67- "$P/sums.staged" > "$P/sums.staged.paths" || fail "cannot take the paths of $P/sums.staged"
+LC_ALL=C sed 's/$/: OK/' "$P/sums.staged.paths" > "$P/sums.ok" || fail "cannot write $P/sums.ok"
+# verify_sums <note>: check the COUNT+2 files this run published in C against P/sums.staged,
+# never opening a published name. Each name, in the order of P/sums.staged, must first be a
+# regular file, not a symbolic link (path_kind, as publish checks it), and the very file staged
+# under the same relative name in P/corpus ([ -ef ], which compares what stat gives and opens
+# neither): else a FAIL names it. shasum -a 256 -c, run in P/corpus, then reads each file through
+# that private name, the inode the published name was just shown to be, so a change written in
+# place through the published name is a change to the bytes it reads, while an entry put at the
+# published name since, a FIFO or a symbolic link, can neither hold the read up nor send it
+# outside the corpus. It must exit 0 and print exactly P/sums.ok. Otherwise the lines other than
+# OK are shown, and the run stops with a FAIL naming the first file shasum did not report OK, or,
+# when it reported none, its status. Each FAIL ends with <note>.
+verify_sums() {
+  local rc first path n=0
+  while IFS= read -r path; do
+    path_kind "$C/$path"
+    [ "$KIND" = file ] && [ "$C/$path" -ef "$P/corpus/$path" ] \
+      || fail "$C/$path is no longer the file this run wrote as $P/corpus/$path and published under that name (found: $KIND): it was removed or replaced since$1"
+    n=$((n + 1))
+  done < "$P/sums.staged.paths" || fail "cannot read $P/sums.staged.paths$1"
+  [ "$n" -eq "$STAGED" ] || fail "$P/sums.staged.paths names $n of the $STAGED files this run published in $C$1"
+  (cd "$P/corpus" && LC_ALL=C shasum -a 256 -c "$P/sums.staged") > "$P/sums.check" 2> "$P/sums.check.err"
+  rc=$?
+  [ "$rc" -eq 0 ] && cmp -s "$P/sums.check" "$P/sums.ok" && return 0
+  LC_ALL=C grep -v ': OK$' "$P/sums.check" | sed -n 1,10p
+  first="$(LC_ALL=C grep -v ': OK$' "$P/sums.check" | sed -n 1p)"
+  [ -z "$first" ] \
+    || fail "$C/${first%: *}, the file this run wrote as $P/corpus/${first%: *}, does not hold the bytes whose digest $P/sums.staged lists (shasum -a 256 -c in $P/corpus: ${first##*: }, status $rc; see $P/sums.check and $P/sums.check.err)$1"
+  fail "shasum -a 256 -c in $P/corpus exited with status $rc and did not report each of the $STAGED files of $P/sums.staged OK; see $P/sums.check and $P/sums.check.err$1"
+}
+for f in export-before.zwr export-before.err export-after.zwr export-after.err run1/status.tsv run2/status.tsv; do
+  fresh_output "$W/$f"
+  publish "$P/$f" "$W/$f"
+done
+for id in "${IDS[@]}"; do
+  fresh_output "$W/run1/$id.stderr"
+  publish "$P/run1/$id.stderr" "$W/run1/$id.stderr"
+  mkdir "$W/run2/$id" || fail "cannot create $W/run2/$id"
+  fresh_output "$W/run2/$id/transcript.txt"
+  publish "$P/run2/$id/transcript.txt" "$W/run2/$id/transcript.txt"
+  fresh_output "$W/run2/$id.stderr"
+  publish "$P/run2/$id.stderr" "$W/run2/$id.stderr"
+done
+echo "published in $W: export-before.zwr, export-after.zwr, their .err files, run1/ and run2/"
+for id in "${IDS[@]}"; do
+  fresh_output "$C/$id/transcript.txt"
+  publish "$P/corpus/$id/transcript.txt" "$C/$id/transcript.txt"
+done
+for f in run-summary.txt meta.txt; do
+  fresh_output "$C/$f"
+  publish "$P/corpus/$f" "$C/$f"
+done
+echo "published in $C: $COUNT transcripts, run-summary.txt and meta.txt"
+verify_sums ". SHA256SUMS is not published, so neither check_corpus.sh nor the corpus reader accepts a recording in $C: record again"
+echo "checked: each of the $STAGED files this run published in $C is still the file it wrote and holds, read through its name in $P/corpus, the bytes of its digest"
 fresh_output "$C/SHA256SUMS"
 publish "$P/SHA256SUMS.new" "$C/SHA256SUMS"
 echo "wrote $C/SHA256SUMS ($SUMS files)"
@@ -1608,9 +1738,16 @@ if [ -s "$P/diffs.tsv" ]; then
   cat "$P/diffs.tsv"
 fi
 # Before P is removed, each name this run published in C and W must still be, as a regular file
-# and not a symbolic link, the very file it wrote in P. SHA256SUMS lists the digests of the files
-# this run wrote, so a corpus file put in place of one since fails check_corpus.sh and the corpus
-# reader as well; here it stops the run with a FAIL naming it, and P keeps what this run wrote.
+# and not a symbolic link, the very file it wrote in P. A hard link shares its bytes with its
+# stage, so a change written in place through a published name changes the stage too and keeps
+# that identity: SHA256SUMS, read through its stage P/SHA256SUMS.new, which the loop below shows
+# the published name still to be, must therefore also still equal P/sums.digests, the copy that
+# step 11 never published, and each file published in C must still be its stage and match those
+# digests, read through its stage (verify_sums). No check opens a published name, so an entry put
+# at one after the loop, a FIFO or a symbolic link, can neither hold a read up nor send it outside
+# the corpus. A file in W, which neither check_corpus.sh nor the corpus reader reads, is checked
+# by identity alone. A corpus file put in place of one, or changed, fails check_corpus.sh and the
+# corpus reader as well; here it stops the run with a FAIL naming it.
 i=0
 while [ "$i" -lt "${#PUBLISHED_PATHS[@]}" ]; do
   path_kind "${PUBLISHED_PATHS[$i]}"
@@ -1618,6 +1755,9 @@ while [ "$i" -lt "${#PUBLISHED_PATHS[@]}" ]; do
     || fail "${PUBLISHED_PATHS[$i]} is no longer the file this run wrote as ${PUBLISHED_STAGES[$i]} and published under that name: it was removed or replaced since. SHA256SUMS lists the digests of the files this run wrote, so check_corpus.sh and the corpus reader reject a corpus file put in place of one; ${PUBLISHED_STAGES[$i]} keeps what this run wrote"
   i=$((i + 1))
 done
+cmp -s "$P/SHA256SUMS.new" "$P/sums.digests" \
+  || fail "$C/SHA256SUMS, the file this run wrote as $P/SHA256SUMS.new and published under that name, no longer holds the digests this run took, which $P/sums.digests keeps (cmp status $?): it was written to since step 11 published it, or cannot be read, so it no longer binds the bytes this run compared, classified and hashed; record again"
+verify_sums ". It changed since step 11 checked it, and check_corpus.sh and the corpus reader, which check the same digests, reject it; record again"
 rm -rf "$P" \
   || fail "cannot remove the private scratch folder $P: remove that folder by hand. The recording files in $C (transcripts, run-summary.txt, meta.txt, SHA256SUMS) are already written and kept."
 echo
