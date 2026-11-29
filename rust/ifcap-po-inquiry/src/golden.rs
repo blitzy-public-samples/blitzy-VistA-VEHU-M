@@ -1492,8 +1492,10 @@ pub fn default_dir() -> PathBuf {
 // reader's rules applied to the corpus: every file is read within its
 // budget, a present file must be UTF-8 and free of `\r` (save the
 // `transcript.txt` of a case the run's `run-summary.txt` marks
-// `QUARANTINED`, which a reader that has read that status admits with a
-// `\r`, every other rule still applying), and a reader's
+// `QUARANTINED`, which a reader admits with a `\r` only on that status as
+// read from the summary of the corpus folder it holds for the call, a case
+// loaded against a run read earlier included, every other rule still
+// applying), and a reader's
 // failure is `<path>: <cause>`, naming the file or folder at fault, or
 // `<id>: not a corpus case id` for an id outside the series. A cause may
 // quote a value read from a file as it stands, and `parse_corpus_meta`,
@@ -1507,16 +1509,29 @@ pub fn default_dir() -> PathBuf {
 // reports them, and holding the same bytes, and against its folder as
 // first found: a difference is `<path>: changed while read`, so a link
 // swapped in at a file during its read never yields its target's bytes.
-// On Linux every file is looked up through an open handle of its folder
-// as first found, a real folder and not a link, by that handle's
-// `/proc/self/fd` entry, so a folder swapped for a link during a read is
-// never followed, whether or not it is swapped back before the last
-// check. Elsewhere stable std looks a name up only through its path, so
-// there the checks are not atomic with the opens they guard, and a folder
-// swapped and restored between two checks goes unseen. Everywhere the
-// folders above the corpus folder a reader is given are trusted and not
-// inspected, and the probes that decide only whether a recording exists
-// judge paths and read no file. The corpus generator,
+// Each reader call holds the corpus folder once, a real folder and not a
+// link, before it reads any file. On Linux every run file is looked up
+// through an open handle of that folder, by the handle's `/proc/self/fd`
+// entry, and every case folder is reached through the same entry and then
+// held in turn, a real folder and not a link, for the file read from it,
+// so a folder swapped for a link during a read is never followed, whether
+// or not it is swapped back before the last check, and one call never
+// reads two trees, whatever is renamed into or out of the corpus folder's
+// path meanwhile. Before a call returns a run, a case, an input or
+// `Absent`, the corpus folder's path must still name the folder held, else
+// `<corpus folder>: changed while read`. Elsewhere stable std looks a name
+// up only through its path, so there the checks are not atomic with the
+// opens they guard, and a folder swapped and restored between two checks,
+// the corpus folder included, goes unseen. Everywhere the folders above
+// the corpus folder a reader is given are trusted and not inspected: what
+// they lead to is judged only by the corpus folder's identity at its hold
+// and at that final confirmation. The probes that decide only whether a
+// recording exists, or whether a link stands at a path, judge paths, not
+// the folder held, and read no file: they never admit a byte, since every
+// byte a call returns is read through its hold. The final confirmation
+// catches a corpus folder replaced during the probes and not put back
+// before it, while one swapped and restored during the probes goes unseen
+// and decides only whether a recording is read. The corpus generator,
 // its gate and the equivalence harness read these case and run files only
 // through the items below, and nothing here writes.
 
@@ -1644,14 +1659,16 @@ fn object_id(entry: &fs::Metadata) -> (u64, u64) {
 
 /// What stands at the folder `dir` itself, judged from its own metadata in
 /// one inspection, so a link there is never followed: `Err` as
-/// `<dir>: symbolic link` for a symbolic link, dangling or not, else the
-/// [`object_id`] of what stands there, or `None` when its metadata cannot
-/// be read. [`hold_folder`] records it where no handle holds the folder,
-/// and [`confirm_standing`] compares it with the folder first found.
-fn folder_found(dir: &Path) -> Result<Option<(u64, u64)>, String> {
+/// `<shown>: symbolic link` for a symbolic link, dangling or not, `shown`
+/// being the path the caller names the folder by, else the [`object_id`]
+/// of what stands there, or `None` when its metadata cannot be read.
+/// [`confirm_standing`] and [`CorpusRoot::confirm`] compare it with the
+/// identity of the folder [`hold_folder`] first found, which is always
+/// known, so metadata that can no longer be read never matches it.
+fn folder_found(dir: &Path, shown: &Path) -> Result<Option<(u64, u64)>, String> {
     match fs::symlink_metadata(dir) {
         Ok(entry) if entry.file_type().is_symlink() => {
-            Err(format!("{}: symbolic link", dir.display()))
+            Err(format!("{}: symbolic link", shown.display()))
         }
         Ok(entry) => Ok(Some(object_id(&entry))),
         Err(_) => Ok(None),
@@ -1671,7 +1688,8 @@ fn folder_root(dir: &Path) -> &Path {
 }
 
 /// A corpus folder held as [`hold_folder`] first found it, for looking up
-/// the files it holds: each is reached as `through` joined with its name.
+/// the files and folders it holds: each is reached as `through` joined
+/// with its name.
 struct HeldFolder {
     /// The folder, open, kept until every lookup through `through` is
     /// confirmed, so that its descriptor number is not reused meanwhile.
@@ -1681,47 +1699,61 @@ struct HeldFolder {
     /// handle's `/proc/self/fd/<n>` entry, which leads to the very folder
     /// held whatever then stands at its path; elsewhere the folder's path.
     through: PathBuf,
-    /// The [`object_id`] of the folder as first found ([`folder_found`]),
-    /// which its path must still name once a file is read.
+    /// The [`object_id`] of the folder as [`hold_folder`] first found it,
+    /// `Some` on every platform, which its path must still name
+    /// ([`folder_found`]) once a file is read.
     id: Option<(u64, u64)>,
 }
 
-/// Holds the folder `dir` before its corpus file `name` is read, so that
-/// the file is looked up in the folder found at `dir` and nowhere else:
-/// `None` when nothing stands at `dir` ([`folder_root`]), so that the file
-/// is missing and nothing is opened. `dir` must be a real folder, judged
-/// without following a link, else it is `Err` as `<dir>: symbolic link`
-/// for a link there, dangling or not, and as `<path>: not a directory`,
-/// the path that of the file, for anything else. The folder is then opened
-/// without waiting ([`open_read_only`]), and the object opened must be that
-/// folder ([`object_id`]), else it is `Err` as `<path>: changed while
-/// read`, so a link swapped in at `dir` between the inspection and the
-/// open is never held. Its handle's `/proc/self/fd/<n>` entry must lead to
-/// that same folder, else it is `Err` as `<dir>: not confirmed through its
-/// open handle`. Metadata that cannot be read, or an open that fails, is
-/// `Err` as `<path>: <cause>`. No error names the `/proc` entry.
+/// Holds the folder that `lookup` reaches, shown as `shown`, so that what
+/// is read from it is looked up in that folder and nowhere else: the
+/// corpus folder itself ([`CorpusRoot::hold`]), `lookup` then being its
+/// path, or, with `name` the corpus file about to be read, a case folder,
+/// `lookup` then being the case id joined to the corpus folder held. It is
+/// `None` when nothing stands at `lookup` ([`folder_root`]), so that the
+/// file is missing and nothing is opened. What stands there must be a real
+/// folder, judged without following a link, else it is `Err` as
+/// `<shown>: symbolic link` for a link there, dangling or not, and as
+/// `<path>: not a directory` for anything else, the path that of `name`
+/// under `shown`, or `shown` itself when no `name` is given. The folder is
+/// then opened without waiting ([`open_read_only`]), and the object opened
+/// must be that folder ([`object_id`]), else it is `Err` as `<path>:
+/// changed while read`, so a link swapped in at `lookup` between the
+/// inspection and the open is never held. Its handle's `/proc/self/fd/<n>`
+/// entry must lead to that same folder, else it is `Err` as `<shown>: not
+/// confirmed through its open handle`. Metadata that cannot be read, or an
+/// open that fails, is `Err` as `<path>: <cause>`. Every error names a path
+/// under `shown`, never a `/proc` entry.
 #[cfg(target_os = "linux")]
-fn hold_folder(dir: &Path, name: &'static str) -> Result<Option<HeldFolder>, String> {
+fn hold_folder(
+    lookup: &Path,
+    shown: &Path,
+    name: Option<&'static str>,
+) -> Result<Option<HeldFolder>, String> {
     use std::os::fd::AsRawFd;
-    let root = folder_root(dir);
-    let shown = || dir.join(name).display().to_string();
-    let changed = || format!("{}: changed while read", shown());
+    let root = folder_root(lookup);
+    let shown_root = folder_root(shown);
+    let named = || match name {
+        Some(name) => shown.join(name).display().to_string(),
+        None => shown_root.display().to_string(),
+    };
+    let changed = || format!("{}: changed while read", named());
     let found = match fs::symlink_metadata(root) {
         Ok(found) => found,
         Err(e) if e.kind() == io::ErrorKind::NotFound => return Ok(None),
-        Err(e) => return Err(format!("{}: {}", shown(), io_cause(&e))),
+        Err(e) => return Err(format!("{}: {}", named(), io_cause(&e))),
     };
     if found.file_type().is_symlink() {
-        return Err(format!("{}: symbolic link", root.display()));
+        return Err(format!("{}: symbolic link", shown_root.display()));
     }
     if !found.is_dir() {
-        return Err(format!("{}: not a directory", shown()));
+        return Err(format!("{}: not a directory", named()));
     }
     let id = object_id(&found);
     let handle = match open_read_only(root) {
         Ok(handle) => handle,
         Err(e) if e.kind() == io::ErrorKind::NotFound => return Err(changed()),
-        Err(e) => return Err(format!("{}: {}", shown(), io_cause(&e))),
+        Err(e) => return Err(format!("{}: {}", named(), io_cause(&e))),
     };
     if !handle
         .metadata()
@@ -1733,7 +1765,7 @@ fn hold_folder(dir: &Path, name: &'static str) -> Result<Option<HeldFolder>, Str
     if !fs::metadata(&through).is_ok_and(|reached| reached.is_dir() && object_id(&reached) == id) {
         return Err(format!(
             "{}: not confirmed through its open handle",
-            root.display()
+            shown_root.display()
         ));
     }
     Ok(Some(HeldFolder {
@@ -1743,50 +1775,125 @@ fn hold_folder(dir: &Path, name: &'static str) -> Result<Option<HeldFolder>, Str
     }))
 }
 
-/// Holds the folder `dir` before its corpus file `name` is read, where
-/// stable std can look a name up only through a path: the file is reached
-/// through `dir` itself, and only the folder's identity as now found
-/// ([`folder_found`]) is kept for [`confirm_standing`], so a folder swapped
-/// and restored between the two inspections goes unseen. A link at `dir`
-/// is `Err` as `<dir>: symbolic link`; whatever else stands there, or
-/// nothing, is reported by the read that follows.
+/// Holds the folder that `lookup` reaches, shown as `shown`, where stable
+/// std can look a name up only through a path: what it holds is reached
+/// through `lookup` itself, the corpus folder's path or the case id joined
+/// to it, and only the folder's identity as first found ([`object_id`]) is
+/// kept for [`confirm_standing`] and [`CorpusRoot::confirm`], so a folder
+/// swapped and restored between two inspections goes unseen. What stands
+/// at `lookup` ([`folder_root`]) is judged as on Linux, from its own
+/// metadata in one inspection: `None` when nothing stands there, so that
+/// the file is missing and nothing is read; `Err` as `<shown>: symbolic
+/// link` for a link there, dangling or not; `Err` as `<path>: not a
+/// directory` for anything else that is not a folder; and `Err` as
+/// `<path>: <cause>` when that metadata cannot be read, the path that of
+/// `name` under `shown`, or `shown` itself when no `name` is given. So a
+/// folder whose identity cannot be read is never held, and every folder
+/// held has an identity to confirm.
 #[cfg(not(target_os = "linux"))]
-fn hold_folder(dir: &Path, name: &'static str) -> Result<Option<HeldFolder>, String> {
-    let _ = name;
+fn hold_folder(
+    lookup: &Path,
+    shown: &Path,
+    name: Option<&'static str>,
+) -> Result<Option<HeldFolder>, String> {
+    let shown_root = folder_root(shown);
+    let named = || match name {
+        Some(name) => shown.join(name).display().to_string(),
+        None => shown_root.display().to_string(),
+    };
+    let found = match fs::symlink_metadata(folder_root(lookup)) {
+        Ok(found) => found,
+        Err(e) if e.kind() == io::ErrorKind::NotFound => return Ok(None),
+        Err(e) => return Err(format!("{}: {}", named(), io_cause(&e))),
+    };
+    if found.file_type().is_symlink() {
+        return Err(format!("{}: symbolic link", shown_root.display()));
+    }
+    if !found.is_dir() {
+        return Err(format!("{}: not a directory", named()));
+    }
     Ok(Some(HeldFolder {
-        through: dir.to_path_buf(),
-        id: folder_found(folder_root(dir))?,
+        through: lookup.to_path_buf(),
+        id: Some(object_id(&found)),
     }))
 }
 
+/// The corpus folder of one reader call, held once ([`CorpusRoot::hold`])
+/// before the call reads any file: every run file the call reads is read
+/// through this hold, and every case folder is reached through it, so on
+/// Linux one call never reads two trees, whatever is renamed into or out
+/// of the corpus folder's path meanwhile. Before the call returns a run, a
+/// case, an input or [`CorpusRun::Absent`], [`CorpusRoot::confirm`]
+/// checks that the path still names the folder held.
+struct CorpusRoot<'d> {
+    /// The corpus folder as the caller gave it: every path shown is under
+    /// it, and [`CorpusRoot::confirm`] judges it.
+    dir: &'d Path,
+    /// The corpus folder as first found.
+    held: HeldFolder,
+}
+
+impl<'d> CorpusRoot<'d> {
+    /// Holds the corpus folder `dir` ([`folder_root`]) by [`hold_folder`],
+    /// each error naming the folder itself: `<dir>: symbolic link`,
+    /// `<dir>: changed while read`, `<dir>: not a directory`, `<dir>: not
+    /// confirmed through its open handle` or `<dir>: <cause>`. A caller
+    /// holds it only once a probe of its path has found a folder there, so
+    /// nothing standing there now is `Err` as `<dir>: changed while read`.
+    fn hold(dir: &'d Path) -> Result<CorpusRoot<'d>, String> {
+        let root = folder_root(dir);
+        match hold_folder(root, dir, None)? {
+            Some(held) => Ok(CorpusRoot { dir, held }),
+            None => Err(format!("{}: changed while read", root.display())),
+        }
+    }
+
+    /// Confirms that `dir` ([`folder_root`]) still names the corpus folder
+    /// held, judged without following a link ([`folder_found`]), so that a
+    /// call whose reads all went through the hold never returns them once
+    /// the path names another folder. A link standing there is `Err` as
+    /// `<dir>: symbolic link`, and anything else, nothing included, as
+    /// `<dir>: changed while read`.
+    fn confirm(&self) -> Result<(), String> {
+        let root = folder_root(self.dir);
+        if folder_found(root, root)? != self.held.id {
+            return Err(format!("{}: changed while read", root.display()));
+        }
+        Ok(())
+    }
+}
+
 /// Confirms that `bytes`, what [`CaptureFile::read`] gave for the corpus
-/// file `name` of the folder `held`, found at `dir`, are the bytes of the
-/// regular file standing at that name in that folder, and that `dir` still
-/// names the folder held. The file is looked up through the folder held
-/// ([`HeldFolder::through`]), never through `dir`. It must be a regular
-/// file, judged without following a link; the file then opened there
-/// ([`admit`]) must be that same object ([`object_id`]); and reading it
-/// again within its budget ([`read_kept`]) must give the same bytes. So
-/// bytes read through a link swapped in at the file, whether or not it has
-/// been swapped out since, are never taken for the file's. Last, `dir`
-/// ([`folder_root`]) must still be the folder first found
-/// ([`folder_found`]). A link found at the file is `Err` as
-/// `<path>: symbolic link`, one found at `dir` as `<dir>: symbolic link`,
-/// and any other difference, or a file that can no longer be inspected,
-/// opened or read, as `<path>: changed while read`, the path always that
-/// of `name` under `dir`.
+/// file `name` of the folder `held`, reached by `lookup` and shown as
+/// `shown`, are the bytes of the regular file standing at that name in that
+/// folder, and that `lookup` still reaches the folder held. The file is
+/// looked up through the folder held ([`HeldFolder::through`]), never
+/// through `lookup`. It must be a regular file, judged without following a
+/// link; the file then opened there ([`admit`]) must be that same object
+/// ([`object_id`]); and reading it again within its budget ([`read_kept`])
+/// must give the same bytes. So bytes read through a link swapped in at the
+/// file, whether or not it has been swapped out since, are never taken for
+/// the file's. Last, `lookup` ([`folder_root`]), the corpus folder's path
+/// for a run file and the case id joined to the corpus folder held for a
+/// case file, must still be the folder first found ([`folder_found`]). A
+/// link found at the file is `Err` as `<path>: symbolic link`, one found
+/// at `lookup` as `<shown>: symbolic link`, and any other difference, or a
+/// file that can no longer be inspected, opened or read, as
+/// `<path>: changed while read`, the path always that of `name` under
+/// `shown`.
 fn confirm_standing(
     held: &HeldFolder,
-    dir: &Path,
+    lookup: &Path,
+    shown: &Path,
     name: &'static str,
     bytes: &[u8],
 ) -> Result<(), String> {
-    let shown = dir.join(name);
-    let changed = || format!("{}: changed while read", shown.display());
+    let file_shown = shown.join(name);
+    let changed = || format!("{}: changed while read", file_shown.display());
     let path = held.through.join(name);
     let entry = fs::symlink_metadata(&path).map_err(|_| changed())?;
     if entry.file_type().is_symlink() {
-        return Err(format!("{}: symbolic link", shown.display()));
+        return Err(format!("{}: symbolic link", file_shown.display()));
     }
     if !entry.is_file() {
         return Err(changed());
@@ -1800,43 +1907,81 @@ fn confirm_standing(
     if !matches!(reread, Content::Bytes(same) if same == bytes) {
         return Err(changed());
     }
-    if folder_found(folder_root(dir))? != held.id {
+    if folder_found(folder_root(lookup), folder_root(shown))? != held.id {
         return Err(changed());
     }
     Ok(())
 }
 
-/// The corpus file `name` of `dir`, read whole within its budget: `None`
-/// when nothing is at its path. The folder is held first ([`hold_folder`])
-/// and the file is looked up only through it, so on Linux a `dir` swapped
-/// for a link at any moment of the read is never followed: the file read
-/// is always one standing in the folder found at `dir`, a real folder and
-/// not a link. Elsewhere the file is reached through `dir` itself. A
-/// symbolic link at `dir` or at the file, dangling or not, is `Err` as
-/// `<path>: symbolic link` when these checks find it. They are made just
-/// before [`CaptureFile::read`] opens the file, and that open follows a
-/// link at the file, so the bytes read are confirmed before they are
-/// judged ([`confirm_standing`]): text that is not the regular file now
-/// standing at that name in the folder held, or a `dir` that no longer
-/// names that folder, is `Err` as `<path>: changed while read`, so a link
+/// The corpus file `name` of the corpus folder `root` holds, a run file
+/// when `case_id` is `None` and a file of that case's folder otherwise,
+/// read whole within its budget by [`read_held_text`]: `None` when nothing
+/// is at its path. A run file is looked up through the corpus folder held
+/// itself, and a case folder is reached through it, the case id joined to
+/// [`HeldFolder::through`], and is then held in turn ([`hold_folder`]) for
+/// the file it holds, so on Linux the file read is always one standing in
+/// the corpus folder found when the call began, whatever its path names
+/// meanwhile. Elsewhere both are reached through the corpus folder's path.
+/// A symbolic link at the case folder or at the file, dangling or not, is
+/// `Err` as `<path>: symbolic link` when these checks find it, and a text
+/// that is not the regular file standing at that name in the folder held,
+/// or a folder no longer standing where it was found, is `Err` as
+/// `<path>: changed while read`. A `\r` in the text is `Err` as
+/// `<path>: carriage return` unless `admit_carriage_return` holds. Only a
+/// caller reading the `transcript.txt` of a case the recording run's
+/// `run-summary.txt` marks `QUARANTINED` sets it, and that file must still
+/// pass every other check, in the same order. Every path shown is under the
+/// corpus folder as the caller gave it, never a handle's entry. The caller
+/// is still to confirm the corpus folder ([`CorpusRoot::confirm`]).
+fn read_corpus_text(
+    root: &CorpusRoot<'_>,
+    case_id: Option<&str>,
+    name: &'static str,
+    admit_carriage_return: bool,
+) -> Result<Option<String>, String> {
+    let Some(case_id) = case_id else {
+        return read_held_text(
+            &root.held,
+            folder_root(root.dir),
+            root.dir,
+            name,
+            admit_carriage_return,
+        );
+    };
+    let lookup = root.held.through.join(case_id);
+    let shown = root.dir.join(case_id);
+    let Some(held) = hold_folder(&lookup, &shown, Some(name))? else {
+        return Ok(None);
+    };
+    read_held_text(&held, &lookup, &shown, name, admit_carriage_return)
+}
+
+/// The corpus file `name` of the folder `held`, reached by `lookup` and
+/// shown as `shown`, read whole within its budget: `None` when nothing is
+/// at its path. The file is looked up only through the folder held, so on
+/// Linux a folder swapped for a link at any moment of the read is never
+/// followed: the file read is always one standing in the folder held, a
+/// real folder and not a link. A symbolic link at the file, dangling or
+/// not, is `Err` as `<path>: symbolic link` when this check finds it. It is
+/// made just before [`CaptureFile::read`] opens the file, and that open
+/// follows a link at the file, so the bytes read are confirmed before they
+/// are judged ([`confirm_standing`]): text that is not the regular file now
+/// standing at that name in the folder held, or a `lookup` that no longer
+/// reaches that folder, is `Err` as `<path>: changed while read`, so a link
 /// swapped in at the file during its read never yields its target's bytes.
 /// A file that is present but unreadable or over budget is `Err` with the
 /// cause [`CaptureFile::read`] gives, one that is not UTF-8 with the cause
 /// `not UTF-8`, and one holding a `\r` with the cause `carriage return`
-/// unless `admit_carriage_return` holds. Only a caller reading the
-/// `transcript.txt` of a case the recording run's `run-summary.txt` marks
-/// `QUARANTINED` sets it, and that file must still pass every other check
-/// here, in the same order.
-/// Every path shown is `name` under `dir`, never the handle's entry.
-fn read_corpus_text(
-    dir: &Path,
+/// unless `admit_carriage_return` holds. Every path shown is `name` under
+/// `shown`, never the handle's entry.
+fn read_held_text(
+    held: &HeldFolder,
+    lookup: &Path,
+    shown: &Path,
     name: &'static str,
     admit_carriage_return: bool,
 ) -> Result<Option<String>, String> {
-    let Some(held) = hold_folder(dir, name)? else {
-        return Ok(None);
-    };
-    let path = dir.join(name).display().to_string();
+    let path = shown.join(name).display().to_string();
     if is_link(&held.through.join(name)) {
         return Err(format!("{path}: symbolic link"));
     }
@@ -1850,7 +1995,7 @@ fn read_corpus_text(
     };
     // Confirmed before they are judged, so that bytes read through a link
     // are refused as such whatever they hold.
-    confirm_standing(&held, dir, name, &bytes)?;
+    confirm_standing(held, lookup, shown, name, &bytes)?;
     let text = String::from_utf8(bytes).map_err(|_| format!("{path}: not UTF-8"))?;
     if !admit_carriage_return && text.contains('\r') {
         return Err(format!("{path}: carriage return"));
@@ -1865,12 +2010,15 @@ fn read_corpus_text(
 /// symbolic link at the corpus folder, the case folder or the file,
 /// dangling or not, is `Err` as `<path>: symbolic link`, and text that is
 /// not the regular file standing at its path once read is `Err` as
-/// `<path>: changed while read`. On Linux the file is looked up through an
-/// open handle of the case folder as found, so a case folder swapped for a
-/// link during the read is never followed;
-/// elsewhere both checks assume a corpus tree that nothing replaces while
-/// it is read, as this module's Parity corpus notes state. It is `Err` as
-/// `<path>: <cause>`, naming the folder or file at
+/// `<path>: changed while read`. On Linux the corpus folder is held once,
+/// the case folder is reached through it and the file is looked up through
+/// an open handle of the case folder as found, so a case folder swapped for
+/// a link during the read is never followed; elsewhere these checks assume
+/// a corpus tree that nothing replaces and restores while it is read, as
+/// this module's Parity corpus notes state. Once the file is read, the
+/// corpus folder's path must still name the folder first found, else it is
+/// `Err` as `<corpus_dir>: changed while read`.
+/// It is `Err` as `<path>: <cause>`, naming the folder or file at
 /// fault, when the case folder is missing or cannot be inspected, the file
 /// is missing, unreadable, over its 1 MiB budget, not UTF-8 or holds a
 /// `\r`, it is empty, or the last of its [`split_input_lines`] does not
@@ -1879,6 +2027,21 @@ fn read_corpus_text(
 /// input is exactly [`EXIT_INPUT`] does not apply, since an edge case may
 /// exit with `^FOO`.
 pub fn read_corpus_input(corpus_dir: &Path, case_id: &str) -> Result<String, String> {
+    let root = hold_case_root(corpus_dir, case_id)?;
+    let text = read_held_input(&root, case_id)?;
+    root.confirm()?;
+    Ok(text)
+}
+
+/// The checks every case reader makes before it reads a file of corpus
+/// case `case_id`, in this order, then the corpus folder held for the call
+/// ([`CorpusRoot::hold`]): the id must be one of [`corpus_case_ids`], else
+/// `Err` as `<id>: not a corpus case id`; a symbolic link at the corpus
+/// folder or the case folder, dangling or not, is `Err` as
+/// `<path>: symbolic link`; and a case folder that is missing is `Err` as
+/// `<case_dir>: missing`, one that cannot be inspected as
+/// `<case_dir>: <cause>`. These judge paths and read no file.
+fn hold_case_root<'d>(corpus_dir: &'d Path, case_id: &str) -> Result<CorpusRoot<'d>, String> {
     if !corpus_case_known(case_id) {
         return Err(unknown_corpus_case(case_id));
     }
@@ -1892,8 +2055,16 @@ pub fn read_corpus_input(corpus_dir: &Path, case_id: &str) -> Result<String, Str
         Folder::Absent => return Err(format!("{}: missing", case_dir.display())),
         Folder::Uninspectable(cause) => return Err(cause),
     }
-    let path = case_dir.join(INPUT);
-    let Some(text) = read_corpus_text(&case_dir, INPUT, false)? else {
+    CorpusRoot::hold(corpus_dir)
+}
+
+/// The text of corpus case `case_id`'s input file ([`INPUT`]), read through
+/// the corpus folder `root` holds ([`read_corpus_text`]) by the rules
+/// [`read_corpus_input`] states, once [`hold_case_root`] has made its
+/// checks. The caller is still to confirm the corpus folder.
+fn read_held_input(root: &CorpusRoot<'_>, case_id: &str) -> Result<String, String> {
+    let path = root.dir.join(case_id).join(INPUT);
+    let Some(text) = read_corpus_text(root, Some(case_id), INPUT, false)? else {
         return Err(format!("{}: missing", path.display()));
     };
     if text.is_empty() {
@@ -1939,9 +2110,14 @@ pub struct CorpusCase {
 /// link at the corpus folder, the case folder, `transcript.txt` or
 /// `SHA256SUMS`, dangling or not, is `Err` as `<path>: symbolic link`, and
 /// a text that is not the regular file standing at its path once read is
-/// `Err` as `<path>: changed while read`. On Linux each file is looked up
-/// through an open handle of its folder as found, so a folder swapped for
-/// a link during the read is never followed.
+/// `Err` as `<path>: changed while read`. On Linux the corpus folder is
+/// held once for the call: `SHA256SUMS` is read through it, the case
+/// folder is reached through it, and each case file is looked up through an
+/// open handle of the case folder as found, so a folder swapped for a link
+/// during the read is never followed and the input, the transcript and the
+/// listing all come from one corpus folder. Once all are read, the corpus
+/// folder's path must still name the folder held, else the case is `Err`
+/// as `<corpus_dir>: changed while read`.
 ///
 /// When recording evidence exists, a present `transcript.txt` or anything
 /// standing as `SHA256SUMS` in `corpus_dir`, a dangling link included, the
@@ -1970,10 +2146,12 @@ pub struct CorpusCase {
 /// again, or holds a case already loaded to that listing with
 /// [`CorpusRun::confirm_case`].
 pub fn load_corpus_case(corpus_dir: &Path, case_id: &str) -> Result<CorpusCase, String> {
-    let (input, transcript) = read_corpus_case_texts(corpus_dir, case_id, false)?;
+    let root = hold_case_root(corpus_dir, case_id)?;
+    let (input, transcript) = read_corpus_case_texts(&root, case_id, false)?;
     if transcript.is_some() || stands(&corpus_dir.join(SHA256SUMS)) {
-        bind_case_to_sums(corpus_dir, case_id, &input, transcript.as_deref())?;
+        bind_case_to_sums(&root, case_id, &input, transcript.as_deref())?;
     }
+    root.confirm()?;
     Ok(CorpusCase {
         id: case_id.to_string(),
         inputs: split_input_lines(&input),
@@ -1981,7 +2159,8 @@ pub fn load_corpus_case(corpus_dir: &Path, case_id: &str) -> Result<CorpusCase, 
     })
 }
 
-/// The texts of corpus case `case_id` under `corpus_dir`, as both case
+/// The texts of corpus case `case_id`, read through the corpus folder
+/// `root` holds once [`hold_case_root`] has made its checks, as both case
 /// readers, [`load_corpus_case`] and [`CorpusRun::load_case`], take them,
 /// in this order: the input as [`read_corpus_input`] gives it, with its
 /// errors, then the case's `transcript.txt` read by [`read_corpus_text`],
@@ -1989,35 +2168,40 @@ pub fn load_corpus_case(corpus_dir: &Path, case_id: &str) -> Result<CorpusCase, 
 /// is empty. The transcript may hold a `\r` only when `quarantined` holds,
 /// which a caller sets only for a case the recording run's
 /// `run-summary.txt` marks `QUARANTINED`; the input never may. Neither
-/// text is hashed or bound to a listing here.
+/// text is hashed or bound to a listing here, and the caller is still to
+/// confirm the corpus folder ([`CorpusRoot::confirm`]).
 fn read_corpus_case_texts(
-    corpus_dir: &Path,
+    root: &CorpusRoot<'_>,
     case_id: &str,
     quarantined: bool,
 ) -> Result<(String, Option<String>), String> {
-    let input = read_corpus_input(corpus_dir, case_id)?;
-    let case_dir = corpus_dir.join(case_id);
-    let transcript = read_corpus_text(&case_dir, TRANSCRIPT, quarantined)?;
+    let input = read_held_input(root, case_id)?;
+    let transcript = read_corpus_text(root, Some(case_id), TRANSCRIPT, quarantined)?;
     if transcript.as_deref() == Some("") {
-        return Err(format!("{}: empty", case_dir.join(TRANSCRIPT).display()));
+        return Err(format!(
+            "{}: empty",
+            root.dir.join(case_id).join(TRANSCRIPT).display()
+        ));
     }
     Ok((input, transcript))
 }
 
 /// Binds corpus case `case_id`'s `input` text and `transcript`, the very
-/// text [`load_corpus_case`] returns, to the `SHA256SUMS` of `corpus_dir`
-/// by the rules that function states. The listing is read once here and
+/// text [`load_corpus_case`] returns, to the `SHA256SUMS` of the corpus
+/// folder `root` holds, by the rules that function states. The listing is
+/// read once here, through the corpus folder held ([`read_run_file`]), and
 /// walked by [`walk_sha256sums`] with every corpus id allowed. Only the
 /// case's own `input.txt` and `transcript.txt` lines are compared, each
 /// with the digest of the text in hand, so no case file is read again, and
 /// a member's path is built only for an error that names one of them.
 fn bind_case_to_sums(
-    corpus_dir: &Path,
+    root: &CorpusRoot<'_>,
     case_id: &str,
     input: &str,
     transcript: Option<&str>,
 ) -> Result<(), String> {
-    let sums_text = read_run_file(corpus_dir, SHA256SUMS)?;
+    let corpus_dir = root.dir;
+    let sums_text = read_run_file(root, SHA256SUMS)?;
     let mut transcript_listed = false;
     walk_sha256sums(corpus_dir, &sums_text, corpus_case_known, |line| {
         let file_path = || line.member.path(corpus_dir).display().to_string();
@@ -2115,10 +2299,11 @@ pub enum CorpusRun {
     Recorded {
         /// The run's `meta.txt`.
         meta: CorpusMeta,
-        /// The ids `run-summary.txt` marks `QUARANTINED`, in file order:
-        /// cases whose transcript shows a paging prompt or a list pause
-        /// prompt. Each such case's `transcript.txt`, and no other corpus
-        /// file, may hold a `\r`.
+        /// The ids `run-summary.txt` marks `QUARANTINED`, in file order,
+        /// taken from that status alone: the reader does not re-detect any
+        /// prompt, and a marked case need not hold a transcript. Only a
+        /// marked case's `transcript.txt`, and no other corpus file, may
+        /// hold a `\r`; every other check still applies to it.
         quarantined: Vec<String>,
         /// The SHA-256 of the export taken before the run, as
         /// `run-summary.txt` records it: 64 lower-case hex digits.
@@ -2136,14 +2321,15 @@ pub enum CorpusRun {
 }
 
 impl CorpusRun {
-    /// Holds `case`, loaded from `corpus_dir` by [`load_corpus_case`], to
-    /// this run, reading no file. [`load_corpus_case`] binds a case's input
-    /// and transcript to the `SHA256SUMS` it reads on its own call, which
-    /// may differ from the listing this run verified, so a caller judging
-    /// cases against this run reads each one with [`CorpusRun::load_case`],
-    /// which holds the texts it reads to the transcript rule below, or
-    /// confirms each one already loaded here. The transcript comes
-    /// first. A transcript holding a `\r` is `Err` as
+    /// Checks `case`, already in memory, against this run without reading a
+    /// file: `corpus_dir` supplies only the paths its errors name. Use
+    /// [`CorpusRun::load_case`] to load a case under this run's rules; it
+    /// holds the texts it reads to the transcript rule below. A case read by
+    /// [`load_corpus_case`] is bound instead to the `SHA256SUMS` that reader
+    /// reads on its own call, which may differ from the listing this run
+    /// verified, so a caller judging cases against this run reads each one
+    /// with [`CorpusRun::load_case`] or confirms each one already loaded here.
+    /// The transcript comes first. A transcript holding a `\r` is `Err` as
     /// `<path>: carriage return` before any other rule on it, unless this
     /// run marks the case `QUARANTINED` (the `quarantined` of
     /// [`CorpusRun::Recorded`]), which [`CorpusRun::Absent`] never does:
@@ -2207,37 +2393,66 @@ impl CorpusRun {
     /// transcript hold a `\r`, every other rule still applying, so against
     /// [`CorpusRun::Absent`] or for any other case a `\r` there is
     /// `Err` as `<path>: carriage return`, as [`load_corpus_case`] gives it;
-    /// the input may never hold one. The very texts read are then held to
-    /// this run, and no other file is read: the listing this run verified is
-    /// the one used, so `SHA256SUMS` is read once per run however many cases
-    /// are loaded against it. The transcript must pass the rule
-    /// [`CorpusRun::confirm_case`] states, with the same four causes and the
-    /// same `<path>: <cause>` errors, so any transcript fails against
-    /// [`CorpusRun::Absent`]. Then, when this run lists the case's
-    /// `input.txt`, the input text read must have, byte for byte, the
-    /// SHA-256 ([`sha256_hex`]) listed for it, else it is `Err` as
-    /// `<path>: SHA-256 differs from the SHA256SUMS the recording run
-    /// verified`, the path that of the case's `input.txt` under
-    /// `corpus_dir` ([`corpus_input_path`]). An input this run does not
-    /// list is accepted, as [`load_corpus_run`] verifies only the files
-    /// listed, and an absent run accepts any input. Each text is hashed at
-    /// most once, only when this run lists it, and each path is built only
-    /// for its error.
+    /// the input may never hold one. As for [`load_corpus_case`], on Linux
+    /// the corpus folder is held once for the call and both texts are read
+    /// through it, so they come from one corpus folder. A transcript so
+    /// admitted that does hold a `\r` is kept only once the corpus folder
+    /// read marks the case so itself: its own `run-summary.txt`, read
+    /// through the same hold, within its 64 KiB budget, UTF-8 and free of
+    /// `\r` as [`load_corpus_run`] reads it, and with the errors of that
+    /// read, such as `<corpus_dir>/run-summary.txt: missing`, must hold
+    /// exactly one case line for the case, its lines told apart as
+    /// [`load_corpus_run`] tells them, with the status exactly
+    /// `QUARANTINED`, and exactly one `export_sha256=` line whose value is
+    /// this run's, else the transcript is `Err` as `<path>: carriage
+    /// return`. So the `\r` is never admitted from a folder whose own
+    /// summary does not mark the case, though a folder holding the same
+    /// case files and a summary with those same lines is not told apart
+    /// from the one this run was read from. No summary is read for a case
+    /// this run does not mark or a transcript free of `\r`. The very texts
+    /// read are then held to this run, and no file is read but that
+    /// summary: the listing this run verified is the one used, so
+    /// `SHA256SUMS` is read once per run however many cases are loaded
+    /// against it. After reading the transcript, this method applies the
+    /// same transcript-presence and digest checks as
+    /// [`CorpusRun::confirm_case`], with the same
+    /// `<path>: <cause>` errors; an absent run rejects a present
+    /// transcript. Then, when this run lists the case's `input.txt`, the
+    /// input text read must have, byte for byte, the SHA-256
+    /// ([`sha256_hex`]) listed for it, else it is `Err` as `<path>: SHA-256
+    /// differs from the SHA256SUMS the recording run verified`, the path
+    /// that of the case's `input.txt` under `corpus_dir`
+    /// ([`corpus_input_path`]). An input this run does not list is
+    /// accepted, as [`load_corpus_run`] verifies only the files listed, and
+    /// an absent run accepts any input. Last, the corpus folder's path must
+    /// still name the folder held, else it is `Err` as
+    /// `<corpus_dir>: changed while read`. Each text is hashed at most
+    /// once, only when this run lists it, and each path is built only for
+    /// its error.
     pub fn load_case(&self, corpus_dir: &Path, case_id: &str) -> Result<CorpusCase, String> {
-        let (input, transcript) =
-            read_corpus_case_texts(corpus_dir, case_id, self.marks_quarantined(case_id))?;
+        let root = hold_case_root(corpus_dir, case_id)?;
+        let quarantined = self.marks_quarantined(case_id);
+        let (input, transcript) = read_corpus_case_texts(&root, case_id, quarantined)?;
+        if quarantined
+            && transcript
+                .as_deref()
+                .is_some_and(|text| text.contains('\r'))
+        {
+            self.confirm_quarantine(&root, case_id)?;
+        }
         let listed_input = self.hold_transcript(corpus_dir, case_id, transcript.as_deref())?;
-        match listed_input {
-            Some(digest) if sha256_hex(input.as_bytes()) != digest => Err(format!(
+        if listed_input.is_some_and(|digest| sha256_hex(input.as_bytes()) != digest) {
+            return Err(format!(
                 "{}: SHA-256 differs from the SHA256SUMS the recording run verified",
                 corpus_input_path(corpus_dir, case_id).display()
-            )),
-            _ => Ok(CorpusCase {
-                id: case_id.to_string(),
-                inputs: split_input_lines(&input),
-                transcript,
-            }),
+            ));
         }
+        root.confirm()?;
+        Ok(CorpusCase {
+            id: case_id.to_string(),
+            inputs: split_input_lines(&input),
+            transcript,
+        })
     }
 
     /// Holds `transcript`, case `case_id`'s transcript text or `None` when
@@ -2288,6 +2503,48 @@ impl CorpusRun {
         }
     }
 
+    /// Confirms, for [`CorpusRun::load_case`], that the corpus folder `root`
+    /// holds, through which it has just read case `case_id`'s transcript
+    /// holding a `\r` that this run's `QUARANTINED` mark admitted, marks the
+    /// case so itself, so that the `\r` is never admitted from a folder
+    /// whose own summary does not vouch for it. That folder's own
+    /// [`RUN_SUMMARY`] is read through the very hold the transcript was
+    /// read through ([`read_run_file`]), with that function's errors, such
+    /// as `<corpus_dir>/run-summary.txt: missing`. Its lines told apart as
+    /// [`parse_run_summary`] tells them ([`summary_line`]), it must hold
+    /// exactly one case line for `case_id`, its status exactly
+    /// `QUARANTINED`, and exactly one `export_sha256=` line, its value this
+    /// run's `export_sha256`; no other line is judged. Otherwise, and for
+    /// [`CorpusRun::Absent`], which marks no case, it is `Err` as
+    /// `<path>: carriage return`, the path that of the case's transcript
+    /// ([`TRANSCRIPT`]) under the corpus folder as the caller gave it.
+    fn confirm_quarantine(&self, root: &CorpusRoot<'_>, case_id: &str) -> Result<(), String> {
+        let refused = || {
+            Err(format!(
+                "{}: carriage return",
+                root.dir.join(case_id).join(TRANSCRIPT).display()
+            ))
+        };
+        let CorpusRun::Recorded { export_sha256, .. } = self else {
+            return refused();
+        };
+        let summary = read_run_file(root, RUN_SUMMARY)?;
+        let mut statuses = Vec::new();
+        let mut exports = Vec::new();
+        for line in summary.split('\n') {
+            match summary_line(line) {
+                SummaryLine::Case { id, status } if id == case_id => statuses.push(status),
+                SummaryLine::ExportSha256(value) => exports.push(value),
+                _ => {}
+            }
+        }
+        if statuses == ["QUARANTINED"] && exports == [export_sha256.as_str()] {
+            Ok(())
+        } else {
+            refused()
+        }
+    }
+
     /// Whether this run's `run-summary.txt` marks case `case_id`
     /// `QUARANTINED`, as its `quarantined` records: never for
     /// [`CorpusRun::Absent`]. That status alone decides whether the case's
@@ -2334,9 +2591,17 @@ fn inputs_have_digest(inputs: &[String], digest: &str) -> bool {
 /// folder, at a case folder or at a file this function reads is `Err` as
 /// `<path>: symbolic link`, and a text that is not the regular file
 /// standing at its path once read is `Err` as `<path>: changed while read`.
-/// On Linux each file is looked up through an open handle of its folder as
-/// found, so a folder swapped for a link during the read is never followed
-/// and no file outside the folder given is hashed or vouched for.
+/// On Linux the corpus folder found at `corpus_dir` is held once, before
+/// any file is read or any recording evidence probed: every run file is
+/// read through that hold, every case folder is reached through it, and
+/// each case file is looked up through an open handle of its case folder
+/// as found, so a folder swapped for a link during the read is never
+/// followed, and the summary whose `QUARANTINED` status admits a `\r`, the
+/// listing and every file hashed all come from that one folder, never from
+/// a tree renamed into its path meanwhile. Before the run, or
+/// [`CorpusRun::Absent`] once the folder is held, is returned, `corpus_dir`
+/// must still name the folder held, else it is `Err` as
+/// `<corpus_dir>: changed while read`.
 /// A missing corpus folder, or
 /// one holding no `transcript.txt` for any of `case_ids` and none of
 /// `meta.txt`, `SHA256SUMS` and `run-summary.txt`, is
@@ -2396,6 +2661,12 @@ pub fn load_corpus_run(corpus_dir: &Path, case_ids: &[String]) -> Result<CorpusR
         Folder::Absent => return Ok(CorpusRun::Absent),
         Folder::Uninspectable(cause) => return Err(cause),
     }
+    // Held before the probes below, which judge paths and only decide
+    // whether a recording exists, admitting no byte: every file is read
+    // through the hold. The final confirmation catches a corpus folder
+    // replaced and not put back before it, but not one swapped and restored
+    // while the probes ran.
+    let root = CorpusRoot::hold(corpus_dir)?;
     let recorded: Vec<&str> = case_ids
         .iter()
         .map(String::as_str)
@@ -2406,11 +2677,12 @@ pub fn load_corpus_run(corpus_dir: &Path, case_ids: &[String]) -> Result<CorpusR
             .into_iter()
             .any(|name| stands(&corpus_dir.join(name)))
     {
+        root.confirm()?;
         return Ok(CorpusRun::Absent);
     }
-    let meta_text = read_run_file(corpus_dir, META)?;
-    let sums_text = read_run_file(corpus_dir, SHA256SUMS)?;
-    let summary_text = read_run_file(corpus_dir, RUN_SUMMARY)?;
+    let meta_text = read_run_file(&root, META)?;
+    let sums_text = read_run_file(&root, SHA256SUMS)?;
+    let summary_text = read_run_file(&root, RUN_SUMMARY)?;
     let meta = parse_corpus_meta(&meta_text)
         .map_err(|cause| format!("{}: {cause}", corpus_dir.join(META).display()))?;
     let known: HashSet<&str> = case_ids.iter().map(String::as_str).collect();
@@ -2419,13 +2691,7 @@ pub fn load_corpus_run(corpus_dir: &Path, case_ids: &[String]) -> Result<CorpusR
         (META, meta_text.as_str()),
         (RUN_SUMMARY, summary_text.as_str()),
     ];
-    let listed = verify_sha256sums(
-        corpus_dir,
-        &sums_text,
-        &known,
-        &retained,
-        &summary.quarantined,
-    )?;
+    let listed = verify_sha256sums(&root, &sums_text, &known, &retained, &summary.quarantined)?;
     if let Some(id) = recorded.into_iter().find(|id| {
         !listed
             .transcripts
@@ -2437,6 +2703,7 @@ pub fn load_corpus_run(corpus_dir: &Path, case_ids: &[String]) -> Result<CorpusR
             corpus_dir.join(id).join(TRANSCRIPT).display()
         ));
     }
+    root.confirm()?;
     Ok(CorpusRun::Recorded {
         meta,
         quarantined: summary.quarantined,
@@ -2482,11 +2749,13 @@ pub fn corpus_transcript_exists(corpus_dir: &Path, case_id: &str) -> bool {
     }
 }
 
-/// The run file `name` of `corpus_dir`, which must exist and pass
-/// [`read_corpus_text`], a `\r` included: no run file is exempt.
-fn read_run_file(corpus_dir: &Path, name: &'static str) -> Result<String, String> {
-    read_corpus_text(corpus_dir, name, false)?
-        .ok_or_else(|| format!("{}: missing", corpus_dir.join(name).display()))
+/// The run file `name` of the corpus folder `root` holds, read through that
+/// hold itself, which must exist and pass [`read_corpus_text`] with
+/// carriage returns disallowed: no run file is exempt. A missing one is
+/// `Err` as `<corpus_dir>/<name>: missing`.
+fn read_run_file(root: &CorpusRoot<'_>, name: &'static str) -> Result<String, String> {
+    read_corpus_text(root, None, name, false)?
+        .ok_or_else(|| format!("{}: missing", root.dir.join(name).display()))
 }
 
 /// Whether `text` is a SHA-256 digest as `shasum -a 256` prints it: 64
@@ -2523,54 +2792,57 @@ fn parse_run_summary(path: &Path, text: &str, case_ids: &[String]) -> Result<Run
     let mut first_diff: Option<usize> = None;
     for (index, line) in text.split('\n').enumerate() {
         let number = index.saturating_add(1);
-        if line.trim().is_empty() {
-            continue;
-        }
-        if let Some(value) = line.strip_prefix("exports=") {
-            identity_line(&path, number, "exports", value, &mut exports)?;
-        } else if let Some(value) = line.strip_prefix("runs=") {
-            identity_line(&path, number, "runs", value, &mut runs)?;
-        } else if let Some(value) = line.strip_prefix("export_sha256=") {
-            if export_sha256.replace(value).is_some() {
-                return Err(format!("{path}: line {number}: repeated export_sha256="));
+        match summary_line(line) {
+            SummaryLine::Blank => {}
+            SummaryLine::Exports(value) => {
+                identity_line(&path, number, "exports", value, &mut exports)?;
             }
-            if !is_sha256_hex(value) {
-                return Err(format!(
-                    "{path}: line {number}: export_sha256 is not 64 lower-case hex digits"
-                ));
+            SummaryLine::Runs(value) => {
+                identity_line(&path, number, "runs", value, &mut runs)?;
             }
-        } else if let Some(subject) = line.strip_prefix("DIFF\t") {
-            // A DIFF line is a difference the run collected, which
-            // `record_corpus.sh` writes only beside a DIFFERENT identity
-            // line. Its subject must be the export or one of the cases, and
-            // the first one is held until the identity lines are known.
-            if subject != "export" && !known.contains(subject) {
-                return Err(format!(
-                    "{path}: line {number}: DIFF names neither the export nor a case: {subject}"
-                ));
-            }
-            first_diff.get_or_insert(number);
-        } else if let Some((id, rest)) = line.split_once('\t') {
-            // Only the id and the status are read: the two exit statuses
-            // after them are evidence for people, never for a verdict.
-            let status = rest.split('\t').next().unwrap_or_default();
-            if !known.contains(id) {
-                return Err(format!("{path}: line {number}: unexpected case {id}"));
-            }
-            if !cases.insert(id) {
-                return Err(format!("{path}: line {number}: repeated case {id}"));
-            }
-            match status {
-                "RECORDED" => {}
-                "QUARANTINED" => quarantined.push(id.to_string()),
-                _ => {
+            SummaryLine::ExportSha256(value) => {
+                if export_sha256.replace(value).is_some() {
+                    return Err(format!("{path}: line {number}: repeated export_sha256="));
+                }
+                if !is_sha256_hex(value) {
                     return Err(format!(
-                        "{path}: line {number}: status {status} is neither RECORDED nor QUARANTINED"
+                        "{path}: line {number}: export_sha256 is not 64 lower-case hex digits"
                     ));
                 }
             }
-        } else {
-            return Err(format!("{path}: line {number}: not recognised"));
+            SummaryLine::Diff(subject) => {
+                // A DIFF line is a difference the run collected, which
+                // `record_corpus.sh` writes only beside a DIFFERENT identity
+                // line. Its subject must be the export or one of the cases,
+                // and the first one is held until the identity lines are
+                // known.
+                if subject != "export" && !known.contains(subject) {
+                    return Err(format!(
+                        "{path}: line {number}: DIFF names neither the export nor a case: {subject}"
+                    ));
+                }
+                first_diff.get_or_insert(number);
+            }
+            SummaryLine::Case { id, status } => {
+                if !known.contains(id) {
+                    return Err(format!("{path}: line {number}: unexpected case {id}"));
+                }
+                if !cases.insert(id) {
+                    return Err(format!("{path}: line {number}: repeated case {id}"));
+                }
+                match status {
+                    "RECORDED" => {}
+                    "QUARANTINED" => quarantined.push(id.to_string()),
+                    _ => {
+                        return Err(format!(
+                            "{path}: line {number}: status {status} is neither RECORDED nor QUARANTINED"
+                        ));
+                    }
+                }
+            }
+            SummaryLine::Unrecognised => {
+                return Err(format!("{path}: line {number}: not recognised"));
+            }
         }
     }
     if !exports {
@@ -2619,14 +2891,70 @@ fn identity_line(
     Ok(())
 }
 
+/// One line of a `run-summary.txt` told apart by its form alone
+/// ([`summary_line`]): the one home of that rule, which
+/// [`parse_run_summary`] applies to verify a summary and
+/// [`CorpusRun::confirm_quarantine`] to read one again. Each form borrows
+/// its value from the line.
+enum SummaryLine<'a> {
+    /// A line of whitespace only, which is ignored.
+    Blank,
+    /// `exports=<value>`.
+    Exports(&'a str),
+    /// `runs=<value>`.
+    Runs(&'a str),
+    /// `export_sha256=<value>`.
+    ExportSha256(&'a str),
+    /// `DIFF\t<subject>`.
+    Diff(&'a str),
+    /// `<id>\t<status>`, split at the line's first tab, the status running
+    /// to the next tab or the line's end. Only the id and the status are
+    /// read: the two exit statuses after them are evidence for people,
+    /// never for a verdict.
+    Case {
+        /// The text before the first tab.
+        id: &'a str,
+        /// The field after it.
+        status: &'a str,
+    },
+    /// Any other line.
+    Unrecognised,
+}
+
+/// The form of `line`, one line of a `run-summary.txt` ([`SummaryLine`]),
+/// tried in this order: whitespace only, then `exports=`, `runs=`,
+/// `export_sha256=` and `DIFF` and a tab as prefixes, then a line holding
+/// a tab as a case line, and else none of these. So a line starting with
+/// one of those prefixes is never a case line, whatever follows it.
+fn summary_line(line: &str) -> SummaryLine<'_> {
+    if line.trim().is_empty() {
+        SummaryLine::Blank
+    } else if let Some(value) = line.strip_prefix("exports=") {
+        SummaryLine::Exports(value)
+    } else if let Some(value) = line.strip_prefix("runs=") {
+        SummaryLine::Runs(value)
+    } else if let Some(value) = line.strip_prefix("export_sha256=") {
+        SummaryLine::ExportSha256(value)
+    } else if let Some(subject) = line.strip_prefix("DIFF\t") {
+        SummaryLine::Diff(subject)
+    } else if let Some((id, rest)) = line.split_once('\t') {
+        SummaryLine::Case {
+            id,
+            status: rest.split('\t').next().unwrap_or_default(),
+        }
+    } else {
+        SummaryLine::Unrecognised
+    }
+}
+
 /// One file a `SHA256SUMS` line may list, borrowed from the line: the case
 /// id of a case file (`None` for a run file in the corpus folder itself)
 /// and the file's name. No path is held: a member's folder is built only
-/// when the member is read or named in an error ([`RunMember::folder`]),
-/// so a walk allocates nothing for a member its visitor passes over. The
-/// file at that path is read, like every corpus file, only through
-/// [`read_corpus_text`], which rejects a link found at its path and
-/// confirms what it reads.
+/// when the member is named in an error ([`RunMember::folder`]), so a walk
+/// allocates nothing for a member its visitor passes over. The file is
+/// read, like every corpus file, only through [`read_corpus_text`], which
+/// looks it up through the corpus folder held for the call, rejects a link
+/// found at its path and confirms what it reads.
 struct RunMember<'a> {
     case: Option<&'a str>,
     name: &'static str,
@@ -2757,27 +3085,32 @@ struct ListedCaseFiles<'a> {
     inputs: Vec<(&'a str, &'a str)>,
 }
 
-/// Verifies `text`, the `SHA256SUMS` of `corpus_dir`, by the rules of
-/// [`load_corpus_run`] for the cases `case_ids`, and gives the case files
-/// it lists, each transcript and each input with the digest listed for
-/// it, in listing order ([`ListedCaseFiles`]). Its lines are walked by
-/// [`walk_sha256sums`] with the ids of `case_ids` allowed. `retained`
-/// pairs each run file the caller has already read and parsed with that
-/// text: a listed path equal to one of those names is hashed from that
-/// very text and never read again, so the digest covers the bytes the
-/// caller parsed. Every other listed file is read here, its case folder
-/// built once for that read, and a member's path is shown only in an
-/// error. `quarantined` holds the ids the run's parsed `run-summary.txt`
-/// marks `QUARANTINED`: a listed `<id>/transcript.txt` of one of them is
-/// read admitting a `\r`, and every other listed file is read rejecting
-/// one, each under every other rule here.
+/// Verifies `text`, the `SHA256SUMS` of the corpus folder `root` holds, by
+/// the rules of [`load_corpus_run`] for the cases `case_ids`, and gives the
+/// case files it lists, each transcript and each input with the digest
+/// listed for it, in listing order ([`ListedCaseFiles`]). Its lines are
+/// walked by [`walk_sha256sums`] with the ids of `case_ids` allowed.
+/// `retained` pairs each run file the caller has already read and parsed
+/// with that text: a listed path equal to one of those names is hashed from
+/// that very text and never read again, so the digest covers the bytes the
+/// caller parsed. Every other listed file is read here through the corpus
+/// folder held ([`read_corpus_text`]), a run file through the hold itself
+/// and a case file through its case folder reached through it, so on Linux
+/// every file hashed stands in the folder the caller's summary and listing
+/// came from, and a member's path is shown only in an error. `quarantined`
+/// holds the ids the run's parsed `run-summary.txt` marks `QUARANTINED`: a
+/// listed `<id>/transcript.txt` of one of them is read admitting a `\r`,
+/// and every other listed file is read rejecting one, each under every
+/// other rule here. The caller is still to confirm the corpus folder
+/// ([`CorpusRoot::confirm`]).
 fn verify_sha256sums<'a>(
-    corpus_dir: &Path,
+    root: &CorpusRoot<'_>,
     text: &'a str,
     case_ids: &HashSet<&str>,
     retained: &[(&str, &str)],
     quarantined: &[String],
 ) -> Result<ListedCaseFiles<'a>, String> {
+    let corpus_dir = root.dir;
     let mut transcripts: Vec<(&str, &str)> = Vec::new();
     let mut inputs: Vec<(&str, &str)> = Vec::new();
     walk_sha256sums(
@@ -2786,19 +3119,23 @@ fn verify_sha256sums<'a>(
         |id| case_ids.contains(id),
         |line| {
             let member = line.member;
-            let folder = member.folder(corpus_dir);
-            let file_path = || folder.join(member.name).display().to_string();
+            let file_path = || member.path(corpus_dir).display().to_string();
             let transcript_of = member.transcript_of();
             let admit_carriage_return =
                 transcript_of.is_some_and(|id| quarantined.iter().any(|marked| marked == id));
             let content = match retained.iter().find(|(name, _)| *name == line.listed) {
                 Some(&(_, kept)) => std::borrow::Cow::Borrowed(kept),
-                None => match read_corpus_text(&folder, member.name, admit_carriage_return)? {
-                    Some(read) => std::borrow::Cow::Owned(read),
-                    None => {
-                        return Err(format!("{}: listed in SHA256SUMS but missing", file_path()));
+                None => {
+                    match read_corpus_text(root, member.case, member.name, admit_carriage_return)? {
+                        Some(read) => std::borrow::Cow::Owned(read),
+                        None => {
+                            return Err(format!(
+                                "{}: listed in SHA256SUMS but missing",
+                                file_path()
+                            ));
+                        }
                     }
-                },
+                }
             };
             if transcript_of.is_some() && content.is_empty() {
                 return Err(format!("{}: empty", file_path()));
