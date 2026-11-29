@@ -21,7 +21,8 @@
 //! - BOUNDARY: the case is class BOUNDARY, outside equivalence;
 //! - NOT COMPARED: the recording run or the case fails an integrity check,
 //!   or the case has no transcript capture;
-//! - QUARANTINED: the run summary marks the case as showing a paging prompt;
+//! - QUARANTINED: the run summary marks the case as showing a paging or list
+//!   pause prompt, and only such a case's transcript may hold a `\r`;
 //! - MATCH: the capture equals the Rust transcript byte for byte;
 //! - MISMATCH: any other capture, with its first differing line.
 //!
@@ -4013,6 +4014,19 @@ fn corpus_reader_mismatch_first_line() {
 /// export or a case fails the run beside exports=IDENTICAL and
 /// runs=IDENTICAL, naming its line, and beside a DIFFERENT identity line,
 /// before or after it, the identity line fails the run.
+/// A `\r` is admitted in the transcript of a case the summary marks
+/// QUARANTINED, and nowhere else. A run holding such transcripts loads as
+/// recorded with no integrity failure: a quarantined BOUNDARY case stays
+/// BOUNDARY, a quarantined CP or CR case is QUARANTINED, and a case beside
+/// them still matches. Bound to that run, each such case loads byte for
+/// byte and is confirmed, while the free case reader, an absent run and an
+/// id the run marks RECORDED refuse it as `carriage return`. The same
+/// transcript for a case marked RECORDED, and a `\r` beside a quarantined
+/// transcript in its `input.txt`, `meta.txt`, `run-summary.txt`,
+/// `BASE.txt` or `SHA256SUMS`, fail the run, naming the file. A quarantined
+/// transcript holding a `\r` still fails on its listed digest, UTF-8, its
+/// 1 MiB budget, which it may fill exactly, emptiness, its listing and, on
+/// Unix, a symbolic link.
 #[test]
 fn corpus_reader_quarantined() {
     let mut folder = TempCorpus::new("quarantined");
@@ -4272,6 +4286,406 @@ fn corpus_reader_quarantined() {
             Some(summary),
         );
         assert_run_fails(&folder, "run-summary.txt", fragment);
+    }
+
+    // Carriage returns. The transcript of a case the summary marks
+    // QUARANTINED, and no other file, may hold a `\r`. One verified run
+    // holds such transcripts for CE-18 (BOUNDARY), CP-003 and CR-02, beside
+    // CP-004 recorded with its Rust transcript. Each row is id, class,
+    // status, transcript bytes and verdict: the run loads as recorded, no
+    // integrity failure is shown, CE-18 stays BOUNDARY, CP-003 and CR-02
+    // are QUARANTINED and outside m, and CP-004 is still MATCH.
+    let carriage = b"SYNTHETIC\r\nQUARANTINED CAPTURE\r\n".to_vec();
+    let carriage_rows = [
+        (
+            "CE-18",
+            CLASS_BOUNDARY,
+            "QUARANTINED",
+            carriage.clone(),
+            BOUNDARY,
+        ),
+        (
+            "CP-003",
+            CLASS_CP,
+            "QUARANTINED",
+            carriage.clone(),
+            QUARANTINED,
+        ),
+        (
+            "CR-02",
+            CLASS_CR,
+            "QUARANTINED",
+            carriage.clone(),
+            QUARANTINED,
+        ),
+        (
+            "CP-004",
+            CLASS_CP,
+            "RECORDED",
+            rust_transcript(&committed_inputs("CP-004")).into_bytes(),
+            MATCH,
+        ),
+    ];
+    let mut carriage_folder = TempCorpus::new("quarantined-carriage-return");
+    let carriage_root = carriage_folder.path().to_path_buf();
+    let mut carriage_entries = Vec::new();
+    for (id, class, _, bytes, _) in &carriage_rows {
+        let case_inputs = committed_inputs(id);
+        carriage_folder.input(id, &case_inputs);
+        carriage_folder.write_bytes(&format!("{id}/transcript.txt"), bytes);
+        let gc = (*class == CLASS_CR).then(|| cr_case(id).0);
+        carriage_entries.push(entry(id, class, &case_inputs, gc));
+    }
+    let carriage_statuses: Vec<(&str, &str)> = carriage_rows
+        .iter()
+        .map(|(id, _, status, _, _)| (*id, *status))
+        .collect();
+    carriage_folder.run(&carriage_statuses);
+    let carriage_ids: Vec<String> = carriage_statuses
+        .iter()
+        .map(|(id, _)| id.to_string())
+        .collect();
+    let run = match load_corpus_run(&carriage_root, &carriage_ids) {
+        Ok(run) => run,
+        Err(cause) => panic!("quarantined transcripts holding \\r failed the run: {cause}"),
+    };
+    match &run {
+        CorpusRun::Recorded { quarantined, .. } => assert_eq!(
+            quarantined,
+            &["CE-18", "CP-003", "CR-02"],
+            "the run must record CE-18, CP-003 and CR-02 as quarantined"
+        ),
+        CorpusRun::Absent => panic!("the run must load as recorded"),
+    }
+    let judgement = judge(&carriage_folder, &carriage_entries);
+    assert!(
+        judgement.integrity.is_empty(),
+        "integrity: {:?}",
+        judgement.integrity
+    );
+    assert!(
+        judgement
+            .run_line
+            .starts_with("Recording run: image_digest=")
+            && !judgement.run_line.contains("INTEGRITY FAIL"),
+        "run line: {}",
+        judgement.run_line
+    );
+    for (id, _, _, _, wanted) in &carriage_rows {
+        let verdict = verdict_of(&judgement, id);
+        assert_eq!(
+            (verdict.verdict, verdict.detail.as_str(), verdict.recorded),
+            (*wanted, NO_DETAIL, true),
+            "{id} verdict, detail and recorded"
+        );
+    }
+    assert_eq!(
+        world_of(verdict_of(&judgement, "CR-02")).label,
+        WORLD_DEPENDENT,
+        "CR-02 keeps its world label"
+    );
+    assert_eq!(
+        (judgement.matched, judgement.in_scope),
+        (1, 1),
+        "MATCHED n OF m counts CP-004 only"
+    );
+
+    // Bound to that run, each case loads with its transcript byte for byte
+    // and is confirmed by the run. The free case reader, which reads no run
+    // summary, still refuses each quarantined transcript.
+    let carriage_cause = |id: &str| {
+        format!(
+            "{}: carriage return",
+            carriage_root.join(id).join("transcript.txt").display()
+        )
+    };
+    for (id, _, status, bytes, _) in &carriage_rows {
+        let case = match run.load_case(&carriage_root, id) {
+            Ok(case) => case,
+            Err(cause) => panic!("{id} must load bound to the run: {cause}"),
+        };
+        assert_eq!(
+            case.transcript.as_deref().map(str::as_bytes),
+            Some(bytes.as_slice()),
+            "{id}: the transcript, byte for byte"
+        );
+        assert_eq!(
+            run.confirm_case(&carriage_root, &case),
+            Ok(()),
+            "{id}: the run vouches for the case it loaded"
+        );
+        let expected = if *status == "QUARANTINED" {
+            Err(carriage_cause(id))
+        } else {
+            Ok(())
+        };
+        assert_eq!(
+            load_corpus_case(&carriage_root, id).map(|_| ()),
+            expected,
+            "{id}: the free case reader"
+        );
+    }
+    // The status alone admits the `\r`. Each of these is refused as
+    // `carriage return`: the CE-18 case loaded above, confirmed against an
+    // absent run or under the id of CP-004, which the run marks RECORDED;
+    // CP-004 loaded after its transcript is rewritten with a `\r`; and
+    // CE-18 loaded against an absent run.
+    let quarantined_case = match run.load_case(&carriage_root, "CE-18") {
+        Ok(case) => case,
+        Err(cause) => panic!("CE-18 must load bound to the run: {cause}"),
+    };
+    assert_eq!(
+        CorpusRun::Absent.confirm_case(&carriage_root, &quarantined_case),
+        Err(carriage_cause("CE-18")),
+        "an absent run marks no case QUARANTINED"
+    );
+    let mut unmarked = quarantined_case.clone();
+    unmarked.id = "CP-004".to_string();
+    assert_eq!(
+        run.confirm_case(&carriage_root, &unmarked),
+        Err(carriage_cause("CP-004")),
+        "the same transcript under an id the run marks RECORDED"
+    );
+    carriage_folder.write_bytes("CP-004/transcript.txt", &carriage);
+    assert_eq!(
+        run.load_case(&carriage_root, "CP-004"),
+        Err(carriage_cause("CP-004")),
+        "CP-004, marked RECORDED, rewritten with a \\r after the run was read"
+    );
+    assert_eq!(
+        CorpusRun::Absent.load_case(&carriage_root, "CE-18"),
+        Err(carriage_cause("CE-18")),
+        "CE-18 read against an absent run"
+    );
+
+    // The same transcript for a case the summary marks RECORDED fails the
+    // run, naming it, so each non-BOUNDARY case is NOT COMPARED for the
+    // run's failure, the free case reader adds the case's own cause, and
+    // CE-18 stays BOUNDARY. Each row is id, class, verdict and detail.
+    let recorded_rows = [
+        ("CP-003", CLASS_CP, NOT_COMPARED, RUN_INTEGRITY_FAILURE),
+        ("CE-18", CLASS_BOUNDARY, BOUNDARY, NO_DETAIL),
+        ("CR-02", CLASS_CR, NOT_COMPARED, RUN_INTEGRITY_FAILURE),
+    ];
+    for (id, class, wanted, detail) in recorded_rows {
+        let mut folder = TempCorpus::new(&format!("quarantined-carriage-return-recorded-{id}"));
+        let case_inputs = committed_inputs(id);
+        folder.input(id, &case_inputs);
+        folder.write_bytes(&format!("{id}/transcript.txt"), &carriage);
+        folder.run(&[(id, "RECORDED")]);
+        let cause = format!(
+            "{}: carriage return",
+            folder.path().join(id).join("transcript.txt").display()
+        );
+        assert_eq!(
+            load_corpus_run(folder.path(), &[id.to_string()]),
+            Err(cause.clone()),
+            "{id} marked RECORDED"
+        );
+        let gc = (class == CLASS_CR).then(|| cr_case(id).0);
+        let judgement = judge(&folder, &[entry(id, class, &case_inputs, gc)]);
+        let cause = crate_relative(&cause);
+        assert_eq!(
+            judgement.integrity,
+            [cause.clone(), cause.clone()],
+            "{id}: the run's cause, then the case's"
+        );
+        assert_eq!(judgement.run_line, integrity_line(&cause), "{id} run line");
+        let verdict = verdict_of(&judgement, id);
+        assert_eq!(
+            (verdict.verdict, verdict.detail.as_str(), verdict.recorded),
+            (wanted, detail, true),
+            "{id} verdict, detail and recorded"
+        );
+    }
+
+    // Beside a quarantined CE-18 transcript holding a `\r`, a `\r` in
+    // CE-18's input.txt, in meta.txt, in an identity line of
+    // run-summary.txt, in BASE.txt or in SHA256SUMS fails the run, naming
+    // that file, while CE-18 stays BOUNDARY. Each row is the file and its
+    // bytes, written before the digest list; the SHA256SUMS row (`None`)
+    // is the digest list itself with `\r\n` line ends.
+    let boundary_inputs = committed_inputs("CE-18");
+    let boundary_cr_input: String = boundary_inputs
+        .iter()
+        .map(|input| format!("{input}\r\n"))
+        .collect();
+    let meta_cr = format!(
+        "image_digest=synthetic\r\nsnapshot_id=synthetic\nsource_revision=synthetic\n\
+         context={SYNTHETIC_CONTEXT}\nstart_command={SYNTHETIC_START}\n"
+    );
+    let summary_cr = format!(
+        "exports=IDENTICAL\r\n{SUMMARY_DIGEST}\nruns=IDENTICAL\nCE-18\tQUARANTINED\t0\t0\n"
+    );
+    let base_cr = "synthetic=written by tests/equivalence.rs, not a snapshot\r\n\
+                   snapshot_image=synthetic\nsnapshot_id=synthetic\n";
+    let leak_rows = [
+        ("CE-18/input.txt", Some(boundary_cr_input.into_bytes())),
+        ("meta.txt", Some(meta_cr.into_bytes())),
+        ("run-summary.txt", Some(summary_cr.into_bytes())),
+        ("BASE.txt", Some(base_cr.as_bytes().to_vec())),
+        (SUMS_NAME, None),
+    ];
+    for (index, (file, bytes)) in leak_rows.into_iter().enumerate() {
+        let mut folder = TempCorpus::new(&format!("quarantined-carriage-return-leak-{index}"));
+        folder.input("CE-18", &boundary_inputs);
+        folder.write_bytes("CE-18/transcript.txt", &carriage);
+        folder.run_files(&[("CE-18", "QUARANTINED")]);
+        match bytes {
+            Some(bytes) => {
+                folder.write_bytes(file, &bytes);
+                folder.sums();
+            }
+            None => {
+                let mut listed = folder.written.clone();
+                listed.sort();
+                let text: String = listed
+                    .iter()
+                    .map(|(relative, digest)| format!("{digest}  {relative}\r\n"))
+                    .collect();
+                folder.write(SUMS_NAME, &text);
+            }
+        }
+        let cause = format!("{}: carriage return", folder.path().join(file).display());
+        assert_eq!(
+            load_corpus_run(folder.path(), &["CE-18".to_string()]),
+            Err(cause.clone()),
+            "{file} holding \\r beside a quarantined transcript"
+        );
+        let judgement = judge(
+            &folder,
+            &[entry("CE-18", CLASS_BOUNDARY, &boundary_inputs, None)],
+        );
+        assert_eq!(
+            judgement.run_line,
+            integrity_line(&crate_relative(&cause)),
+            "{file}: run line"
+        );
+        assert_eq!(
+            verdict_of(&judgement, "CE-18").verdict,
+            BOUNDARY,
+            "{file}: CE-18 verdict"
+        );
+    }
+
+    // Only the `\r` rule is relaxed. A quarantined CP-003 transcript holding
+    // one still fails the run, naming it, when its listed digest differs,
+    // it is not UTF-8, it is over its 1 MiB budget, it is empty, or it was
+    // written after the digest list, which leaves it out; one of exactly
+    // 1 MiB, its `\r` included, verifies. Each row is a name, the bytes
+    // written before the digest list, those written after it, and the
+    // cause (`None` for a run that loads).
+    let cp_inputs = committed_inputs("CP-003");
+    let still_rows = [
+        (
+            "digest",
+            Some(carriage.clone()),
+            Some(b"SYNTHETIC\r\nEDITED CAPTURE\r\n".to_vec()),
+            Some("SHA-256 differs from SHA256SUMS"),
+        ),
+        (
+            "utf8",
+            Some(b"SYNTHETIC\r\n\xff CAPTURE\n".to_vec()),
+            None,
+            Some("not UTF-8"),
+        ),
+        (
+            "over-budget",
+            Some(format!("\r{}", "A".repeat(1_048_576)).into_bytes()),
+            None,
+            Some("larger than 1048576 bytes"),
+        ),
+        (
+            "at-budget",
+            Some(format!("\r{}", "A".repeat(1_048_575)).into_bytes()),
+            None,
+            None,
+        ),
+        ("empty", Some(Vec::new()), None, Some("empty")),
+        (
+            "unlisted",
+            None,
+            Some(carriage.clone()),
+            Some("not listed in SHA256SUMS"),
+        ),
+    ];
+    for (name, before, after, cause) in still_rows {
+        let mut folder = TempCorpus::new(&format!("quarantined-carriage-return-{name}"));
+        folder.input("CP-003", &cp_inputs);
+        if let Some(bytes) = &before {
+            folder.write_bytes("CP-003/transcript.txt", bytes);
+        }
+        folder.run(&[("CP-003", "QUARANTINED")]);
+        if let Some(bytes) = &after {
+            folder.write_bytes("CP-003/transcript.txt", bytes);
+        }
+        let wanted = cause.map(|cause| {
+            format!(
+                "{}: {cause}",
+                folder
+                    .path()
+                    .join("CP-003")
+                    .join("transcript.txt")
+                    .display()
+            )
+        });
+        let loaded = load_corpus_run(folder.path(), &["CP-003".to_string()]);
+        match (&loaded, &wanted) {
+            (Err(found), Some(expected)) => assert_eq!(found, expected, "{name} row"),
+            (Ok(CorpusRun::Recorded { quarantined, .. }), None) => {
+                assert_eq!(quarantined, &["CP-003"], "{name} row: quarantined")
+            }
+            _ => panic!("{name} row: {loaded:?}, expected {wanted:?}"),
+        }
+        let judgement = judge(&folder, &[entry("CP-003", CLASS_CP, &cp_inputs, None)]);
+        let verdict = verdict_of(&judgement, "CP-003");
+        let (verdict_wanted, detail_wanted) = match &wanted {
+            Some(cause) => {
+                assert_eq!(
+                    judgement.run_line,
+                    integrity_line(&crate_relative(cause)),
+                    "{name} row: run line"
+                );
+                (NOT_COMPARED, RUN_INTEGRITY_FAILURE)
+            }
+            None => {
+                assert!(
+                    judgement.integrity.is_empty(),
+                    "{name} row: integrity: {:?}",
+                    judgement.integrity
+                );
+                (QUARANTINED, NO_DETAIL)
+            }
+        };
+        assert_eq!(
+            (verdict.verdict, verdict.detail.as_str()),
+            (verdict_wanted, detail_wanted),
+            "{name} row: CP-003 verdict and detail"
+        );
+    }
+    // A quarantined transcript reached through a symbolic link is refused
+    // as the link, whatever its target holds. Unix only, where a test can
+    // link.
+    #[cfg(unix)]
+    {
+        let mut target = TempCorpus::new("quarantined-carriage-return-link-target");
+        target.write_bytes("CP-003/transcript.txt", &carriage);
+        let mut folder = TempCorpus::new("quarantined-carriage-return-link");
+        folder.input("CP-003", &cp_inputs);
+        folder.link("CP-003/transcript.txt", &target, "CP-003/transcript.txt");
+        folder.run(&[("CP-003", "QUARANTINED")]);
+        assert_eq!(
+            load_corpus_run(folder.path(), &["CP-003".to_string()]),
+            Err(format!(
+                "{}: symbolic link",
+                folder
+                    .path()
+                    .join("CP-003")
+                    .join("transcript.txt")
+                    .display()
+            )),
+            "a linked quarantined transcript holding \\r"
+        );
     }
 }
 

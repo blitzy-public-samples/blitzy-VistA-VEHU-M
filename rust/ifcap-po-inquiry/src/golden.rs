@@ -1490,7 +1490,10 @@ pub fn default_dir() -> PathBuf {
 // `corpus_gen` writes the inputs, `load_corpus.sh` writes `BASE.txt` and
 // `record_corpus.sh` writes the rest. The rules below are the five-case
 // reader's rules applied to the corpus: every file is read within its
-// budget, a present file must be UTF-8 and free of `\r`, and a reader's
+// budget, a present file must be UTF-8 and free of `\r` (save the
+// `transcript.txt` of a case the run's `run-summary.txt` marks
+// `QUARANTINED`, which a reader that has read that status admits with a
+// `\r`, every other rule still applying), and a reader's
 // failure is `<path>: <cause>`, naming the file or folder at fault, or
 // `<id>: not a corpus case id` for an id outside the series. A cause may
 // quote a value read from a file as it stands, and `parse_corpus_meta`,
@@ -1819,9 +1822,17 @@ fn confirm_standing(
 /// swapped in at the file during its read never yields its target's bytes.
 /// A file that is present but unreadable or over budget is `Err` with the
 /// cause [`CaptureFile::read`] gives, one that is not UTF-8 with the cause
-/// `not UTF-8`, and one holding a `\r` with the cause `carriage return`.
+/// `not UTF-8`, and one holding a `\r` with the cause `carriage return`
+/// unless `admit_carriage_return` holds. Only a caller reading the
+/// `transcript.txt` of a case the recording run's `run-summary.txt` marks
+/// `QUARANTINED` sets it, and that file must still pass every other check
+/// here, in the same order.
 /// Every path shown is `name` under `dir`, never the handle's entry.
-fn read_corpus_text(dir: &Path, name: &'static str) -> Result<Option<String>, String> {
+fn read_corpus_text(
+    dir: &Path,
+    name: &'static str,
+    admit_carriage_return: bool,
+) -> Result<Option<String>, String> {
     let Some(held) = hold_folder(dir, name)? else {
         return Ok(None);
     };
@@ -1841,7 +1852,7 @@ fn read_corpus_text(dir: &Path, name: &'static str) -> Result<Option<String>, St
     // are refused as such whatever they hold.
     confirm_standing(&held, dir, name, &bytes)?;
     let text = String::from_utf8(bytes).map_err(|_| format!("{path}: not UTF-8"))?;
-    if text.contains('\r') {
+    if !admit_carriage_return && text.contains('\r') {
         return Err(format!("{path}: carriage return"));
     }
     Ok(Some(text))
@@ -1882,7 +1893,7 @@ pub fn read_corpus_input(corpus_dir: &Path, case_id: &str) -> Result<String, Str
         Folder::Uninspectable(cause) => return Err(cause),
     }
     let path = case_dir.join(INPUT);
-    let Some(text) = read_corpus_text(&case_dir, INPUT)? else {
+    let Some(text) = read_corpus_text(&case_dir, INPUT, false)? else {
         return Err(format!("{}: missing", path.display()));
     };
     if text.is_empty() {
@@ -1920,7 +1931,10 @@ pub struct CorpusCase {
 /// point it at any corpus folder. The inputs are [`read_corpus_input`]'s,
 /// with its errors. A missing `transcript.txt` leaves the case unrecorded;
 /// a present one must be readable within its 1 MiB budget, UTF-8, free of
-/// `\r` and not empty, else the case is `Err` as `<path>: <cause>`. As for
+/// `\r` and not empty, else the case is `Err` as `<path>: <cause>`. This
+/// reader reads no `run-summary.txt`, so it knows no `QUARANTINED` status
+/// and admits a `\r` in no transcript: [`CorpusRun::load_case`] reads a
+/// case against the run whose summary grants that exemption. As for
 /// the input, links found at the inspected paths are rejected: a symbolic
 /// link at the corpus folder, the case folder, `transcript.txt` or
 /// `SHA256SUMS`, dangling or not, is `Err` as `<path>: symbolic link`, and
@@ -1956,7 +1970,7 @@ pub struct CorpusCase {
 /// again, or holds a case already loaded to that listing with
 /// [`CorpusRun::confirm_case`].
 pub fn load_corpus_case(corpus_dir: &Path, case_id: &str) -> Result<CorpusCase, String> {
-    let (input, transcript) = read_corpus_case_texts(corpus_dir, case_id)?;
+    let (input, transcript) = read_corpus_case_texts(corpus_dir, case_id, false)?;
     if transcript.is_some() || stands(&corpus_dir.join(SHA256SUMS)) {
         bind_case_to_sums(corpus_dir, case_id, &input, transcript.as_deref())?;
     }
@@ -1972,14 +1986,18 @@ pub fn load_corpus_case(corpus_dir: &Path, case_id: &str) -> Result<CorpusCase, 
 /// in this order: the input as [`read_corpus_input`] gives it, with its
 /// errors, then the case's `transcript.txt` read by [`read_corpus_text`],
 /// `None` when nothing is at its path and `Err` as `<path>: empty` when it
-/// is empty. Neither text is hashed or bound to a listing here.
+/// is empty. The transcript may hold a `\r` only when `quarantined` holds,
+/// which a caller sets only for a case the recording run's
+/// `run-summary.txt` marks `QUARANTINED`; the input never may. Neither
+/// text is hashed or bound to a listing here.
 fn read_corpus_case_texts(
     corpus_dir: &Path,
     case_id: &str,
+    quarantined: bool,
 ) -> Result<(String, Option<String>), String> {
     let input = read_corpus_input(corpus_dir, case_id)?;
     let case_dir = corpus_dir.join(case_id);
-    let transcript = read_corpus_text(&case_dir, TRANSCRIPT)?;
+    let transcript = read_corpus_text(&case_dir, TRANSCRIPT, quarantined)?;
     if transcript.as_deref() == Some("") {
         return Err(format!("{}: empty", case_dir.join(TRANSCRIPT).display()));
     }
@@ -2098,7 +2116,9 @@ pub enum CorpusRun {
         /// The run's `meta.txt`.
         meta: CorpusMeta,
         /// The ids `run-summary.txt` marks `QUARANTINED`, in file order:
-        /// cases whose transcript shows a paging prompt.
+        /// cases whose transcript shows a paging prompt or a list pause
+        /// prompt. Each such case's `transcript.txt`, and no other corpus
+        /// file, may hold a `\r`.
         quarantined: Vec<String>,
         /// The SHA-256 of the export taken before the run, as
         /// `run-summary.txt` records it: 64 lower-case hex digits.
@@ -2123,10 +2143,16 @@ impl CorpusRun {
     /// cases against this run reads each one with [`CorpusRun::load_case`],
     /// which holds the texts it reads to the transcript rule below, or
     /// confirms each one already loaded here. The transcript comes
-    /// first: the case must hold no transcript while this run lists none
-    /// for it, or hold the transcript whose SHA-256 ([`sha256_hex`]) this
-    /// run lists for it. Otherwise it is `Err` as `<path>: <cause>`, the
-    /// path that of the case's `transcript.txt` under `corpus_dir`:
+    /// first. A transcript holding a `\r` is `Err` as
+    /// `<path>: carriage return` before any other rule on it, unless this
+    /// run marks the case `QUARANTINED` (the `quarantined` of
+    /// [`CorpusRun::Recorded`]), which [`CorpusRun::Absent`] never does:
+    /// only that status, read from `run-summary.txt`, admits it, as in
+    /// [`load_corpus_run`]. Then the case must hold no transcript while
+    /// this run lists none for it, or hold the transcript whose SHA-256
+    /// ([`sha256_hex`]) this run lists for it. Otherwise it is `Err` as
+    /// `<path>: <cause>`, the path, as for the carriage return, that of the
+    /// case's `transcript.txt` under `corpus_dir`:
     ///
     /// - `present though the recording run was read as absent`, for any
     ///   transcript when this run is [`CorpusRun::Absent`];
@@ -2148,6 +2174,17 @@ impl CorpusRun {
     /// only the files listed, and an absent run, which vouches for no file,
     /// accepts any input. Each path is built only for its error.
     pub fn confirm_case(&self, corpus_dir: &Path, case: &CorpusCase) -> Result<(), String> {
+        if case
+            .transcript
+            .as_deref()
+            .is_some_and(|transcript| transcript.contains('\r'))
+            && !self.marks_quarantined(&case.id)
+        {
+            return Err(format!(
+                "{}: carriage return",
+                corpus_dir.join(&case.id).join(TRANSCRIPT).display()
+            ));
+        }
         let listed_input =
             self.hold_transcript(corpus_dir, &case.id, case.transcript.as_deref())?;
         match listed_input {
@@ -2165,7 +2202,12 @@ impl CorpusRun {
     /// errors: the input as [`read_corpus_input`] gives it, then a
     /// `transcript.txt` that, when present, must be readable within its
     /// 1 MiB budget, UTF-8, free of `\r` and not empty, under the same link
-    /// and changed-while-read rules. The very texts read are then held to
+    /// and changed-while-read rules. Only when this run marks the case
+    /// `QUARANTINED` (the `quarantined` of [`CorpusRun::Recorded`]) may that
+    /// transcript hold a `\r`, every other rule still applying, so against
+    /// [`CorpusRun::Absent`] or for any other case a `\r` there is
+    /// `Err` as `<path>: carriage return`, as [`load_corpus_case`] gives it;
+    /// the input may never hold one. The very texts read are then held to
     /// this run, and no other file is read: the listing this run verified is
     /// the one used, so `SHA256SUMS` is read once per run however many cases
     /// are loaded against it. The transcript must pass the rule
@@ -2182,7 +2224,8 @@ impl CorpusRun {
     /// most once, only when this run lists it, and each path is built only
     /// for its error.
     pub fn load_case(&self, corpus_dir: &Path, case_id: &str) -> Result<CorpusCase, String> {
-        let (input, transcript) = read_corpus_case_texts(corpus_dir, case_id)?;
+        let (input, transcript) =
+            read_corpus_case_texts(corpus_dir, case_id, self.marks_quarantined(case_id))?;
         let listed_input = self.hold_transcript(corpus_dir, case_id, transcript.as_deref())?;
         match listed_input {
             Some(digest) if sha256_hex(input.as_bytes()) != digest => Err(format!(
@@ -2242,6 +2285,17 @@ impl CorpusRun {
             (None, Some(_)) => {
                 failure("listed in the SHA256SUMS the recording run verified but missing")
             }
+        }
+    }
+
+    /// Whether this run's `run-summary.txt` marks case `case_id`
+    /// `QUARANTINED`, as its `quarantined` records: never for
+    /// [`CorpusRun::Absent`]. That status alone decides whether the case's
+    /// `transcript.txt` may hold a `\r`.
+    fn marks_quarantined(&self, case_id: &str) -> bool {
+        match self {
+            CorpusRun::Absent => false,
+            CorpusRun::Recorded { quarantined, .. } => quarantined.iter().any(|id| id == case_id),
         }
     }
 }
@@ -2311,7 +2365,11 @@ fn inputs_have_digest(inputs: &[String], digest: &str) -> bool {
 ///   `<id>/input.txt` or `<id>/transcript.txt` for an id of `case_ids`,
 ///   listed once. Each listed file must exist, be readable within its
 ///   budget, UTF-8, free of `\r`, not empty when it is a transcript, and
-///   have that SHA-256 ([`sha256_hex`]). A listed `meta.txt` or
+///   have that SHA-256 ([`sha256_hex`]). The one exception to the `\r`
+///   rule is the `<id>/transcript.txt` of a case the `run-summary.txt`
+///   parsed above marks `QUARANTINED`, which may hold a `\r` and must
+///   pass every other rule here; every other listed file holding one is
+///   `Err` as `<path>: carriage return`. A listed `meta.txt` or
 ///   `run-summary.txt` is checked against the very bytes parsed above,
 ///   which are read once, so the run returned comes from the bytes the
 ///   listing covers. The listing need not name `BASE.txt`, `meta.txt` or
@@ -2361,7 +2419,13 @@ pub fn load_corpus_run(corpus_dir: &Path, case_ids: &[String]) -> Result<CorpusR
         (META, meta_text.as_str()),
         (RUN_SUMMARY, summary_text.as_str()),
     ];
-    let listed = verify_sha256sums(corpus_dir, &sums_text, &known, &retained)?;
+    let listed = verify_sha256sums(
+        corpus_dir,
+        &sums_text,
+        &known,
+        &retained,
+        &summary.quarantined,
+    )?;
     if let Some(id) = recorded.into_iter().find(|id| {
         !listed
             .transcripts
@@ -2419,9 +2483,9 @@ pub fn corpus_transcript_exists(corpus_dir: &Path, case_id: &str) -> bool {
 }
 
 /// The run file `name` of `corpus_dir`, which must exist and pass
-/// [`read_corpus_text`].
+/// [`read_corpus_text`], a `\r` included: no run file is exempt.
 fn read_run_file(corpus_dir: &Path, name: &'static str) -> Result<String, String> {
-    read_corpus_text(corpus_dir, name)?
+    read_corpus_text(corpus_dir, name, false)?
         .ok_or_else(|| format!("{}: missing", corpus_dir.join(name).display()))
 }
 
@@ -2703,12 +2767,16 @@ struct ListedCaseFiles<'a> {
 /// very text and never read again, so the digest covers the bytes the
 /// caller parsed. Every other listed file is read here, its case folder
 /// built once for that read, and a member's path is shown only in an
-/// error.
+/// error. `quarantined` holds the ids the run's parsed `run-summary.txt`
+/// marks `QUARANTINED`: a listed `<id>/transcript.txt` of one of them is
+/// read admitting a `\r`, and every other listed file is read rejecting
+/// one, each under every other rule here.
 fn verify_sha256sums<'a>(
     corpus_dir: &Path,
     text: &'a str,
     case_ids: &HashSet<&str>,
     retained: &[(&str, &str)],
+    quarantined: &[String],
 ) -> Result<ListedCaseFiles<'a>, String> {
     let mut transcripts: Vec<(&str, &str)> = Vec::new();
     let mut inputs: Vec<(&str, &str)> = Vec::new();
@@ -2720,16 +2788,18 @@ fn verify_sha256sums<'a>(
             let member = line.member;
             let folder = member.folder(corpus_dir);
             let file_path = || folder.join(member.name).display().to_string();
+            let transcript_of = member.transcript_of();
+            let admit_carriage_return =
+                transcript_of.is_some_and(|id| quarantined.iter().any(|marked| marked == id));
             let content = match retained.iter().find(|(name, _)| *name == line.listed) {
                 Some(&(_, kept)) => std::borrow::Cow::Borrowed(kept),
-                None => match read_corpus_text(&folder, member.name)? {
+                None => match read_corpus_text(&folder, member.name, admit_carriage_return)? {
                     Some(read) => std::borrow::Cow::Owned(read),
                     None => {
                         return Err(format!("{}: listed in SHA256SUMS but missing", file_path()));
                     }
                 },
             };
-            let transcript_of = member.transcript_of();
             if transcript_of.is_some() && content.is_empty() {
                 return Err(format!("{}: empty", file_path()));
             }
