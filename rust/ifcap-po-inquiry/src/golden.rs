@@ -1498,7 +1498,10 @@ pub fn default_dir() -> PathBuf {
 // applying; and `BASE.txt`, never read while it is the only run file,
 // is held to these rules once a recording exists, and a present one must
 // then be listed in `SHA256SUMS`, as `meta.txt` and `run-summary.txt`
-// always must), and a reader's
+// always must: once every file read has passed its rules and every
+// transcript is found listed, `load_corpus_run` reports the first of
+// `BASE.txt`, `meta.txt` and `run-summary.txt` the listing leaves out,
+// in that order, as `<path>: not listed in SHA256SUMS`), and a reader's
 // failure is `<path>: <cause>`, naming the file or folder at fault, or
 // `<id>: not a corpus case id` for an id outside the series. A cause may
 // quote a value read from a file as it stands, and `parse_corpus_meta`,
@@ -2147,7 +2150,7 @@ pub struct CorpusCase {
 ///   `<id>/input.txt` is listed, must have the listed SHA-256
 ///   ([`sha256_hex`]) of their raw bytes, else the cause is
 ///   `SHA-256 differs from SHA256SUMS`. An unlisted input is accepted, as
-///   [`load_corpus_run`] verifies only the files listed.
+///   [`load_corpus_run`] does not require an `input.txt` to be listed.
 ///
 /// With neither, `SHA256SUMS` is not read and the case is unrecorded.
 /// The listing is read afresh on every call, so a caller judging against a
@@ -2366,9 +2369,9 @@ impl CorpusRun {
     /// match. Otherwise it is `Err` as `<path>: SHA-256 differs from the
     /// SHA256SUMS the recording run verified`, the path that of the case's
     /// `input.txt` under `corpus_dir` ([`corpus_input_path`]). An input
-    /// this run does not list is accepted, as [`load_corpus_run`] verifies
-    /// only the files listed, and an absent run, which vouches for no file,
-    /// accepts any input. Each path is built only for its error.
+    /// this run does not list is accepted, as [`load_corpus_run`] does not
+    /// require an `input.txt` to be listed, and an absent run, which vouches
+    /// for no file, accepts any input. Each path is built only for its error.
     pub fn confirm_case(&self, corpus_dir: &Path, case: &CorpusCase) -> Result<(), String> {
         if case
             .transcript
@@ -2433,9 +2436,9 @@ impl CorpusRun {
     /// differs from the SHA256SUMS the recording run verified`, the path
     /// that of the case's `input.txt` under `corpus_dir`
     /// ([`corpus_input_path`]). An input this run does not list is
-    /// accepted, as [`load_corpus_run`] verifies only the files listed, and
-    /// an absent run accepts any input. Last, the corpus folder's path must
-    /// still name the folder held, else it is `Err` as
+    /// accepted, as [`load_corpus_run`] does not require an `input.txt` to
+    /// be listed, and an absent run accepts any input. Last, the corpus
+    /// folder's path must still name the folder held, else it is `Err` as
     /// `<corpus_dir>: changed while read`. Each text is hashed at most
     /// once, only when this run lists it, and each path is built only for
     /// its error.
@@ -2711,9 +2714,10 @@ pub fn load_corpus_run(corpus_dir: &Path, case_ids: &[String]) -> Result<CorpusR
     let known: HashSet<&str> = case_ids.iter().map(String::as_str).collect();
     let summary = parse_run_summary(&corpus_dir.join(RUN_SUMMARY), &summary_text, case_ids)?;
     // A present `BASE.txt` is read under every rule, `\r` refused, before
-    // its listing is checked, so a cause found reading it comes first; it
-    // is hashed from these very bytes and must be listed. With a recording
-    // it may still be absent, and then needs no line.
+    // its listing is checked, so a cause found reading it comes first. A
+    // listed one is hashed from these very bytes; an unlisted one is never
+    // hashed, and the listing check below refuses it. With a recording it
+    // may still be absent, and then needs no line.
     let base_text = read_corpus_text(&root, None, BASE_FILE, false)?;
     let mut retained = vec![
         (META, meta_text.as_str()),
@@ -3150,9 +3154,9 @@ struct ListedCaseFiles<'a> {
 /// Verifies `text`, the `SHA256SUMS` of the corpus folder `root` holds, by
 /// the rules of [`load_corpus_run`] for the cases `case_ids`, and gives the
 /// case files it lists, each transcript and each input with the digest
-/// listed for it, in listing order, and the run files it lists
-/// ([`ListedCaseFiles`]). Its lines are
+/// listed for it, in listing order ([`ListedCaseFiles`]). Its lines are
 /// walked by [`walk_sha256sums`] with the ids of `case_ids` allowed.
+/// It also gives the names of the run files `text` lists.
 /// `retained` pairs each run file the caller has already read, and parsed
 /// when it is one the run is taken from, with that text: a listed path
 /// equal to one of those names is hashed from that very text and never
