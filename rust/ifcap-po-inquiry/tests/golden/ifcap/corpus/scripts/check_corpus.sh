@@ -38,8 +38,10 @@
 #      only once a check has measured it within its own budget, and any other is reported as not
 #      hashed;
 #   9. every transcript.txt the walk of step 4 found is listed in SHA256SUMS, and so are the run
-#      files meta.txt and run-summary.txt, and BASE.txt when an entry stands at its path, as the
-#      corpus reader requires; a BASE.txt that is absent need not be listed.
+#      files meta.txt and run-summary.txt, and BASE.txt when an entry stands at its path; a
+#      BASE.txt that is absent need not be listed; each file not listed is a problem,
+#      <path>: not listed in SHA256SUMS, the transcripts first, then BASE.txt, meta.txt and
+#      run-summary.txt, in that order; step 5 also reports a missing meta.txt or run-summary.txt.
 # A PASS does not cover the corpus reader's input rules (input.txt is not empty, and its last line
 # begins with ^) or the equivalence harness's comparison of each committed input.txt with the
 # generated model; cargo test --offline --locked applies both.
@@ -596,22 +598,28 @@ check_transcripts_listed() {
   done
 }
 
-# check_run_files_listed: step 9's rule for the run files, after the transcripts, the rule of
-# golden::load_corpus_run. meta.txt and run-summary.txt must each be among LISTED whether or not
-# they exist, as step 5 reports a missing one, and BASE.txt too when any entry stands at its path,
-# of any kind, a symbolic link included; a BASE.txt that is absent need not be listed. Each one
-# not listed is reported, in the order BASE.txt, meta.txt, run-summary.txt. The presence test
-# looks at the path only and opens nothing.
+# check_run_files_listed: step 9's rule for the run files, after the transcripts. meta.txt and
+# run-summary.txt must each be among LISTED whether or not they exist, as step 5 reports a missing
+# one, and BASE.txt too when any entry stands at its path, of any kind, a symbolic link included,
+# live or dangling; a BASE.txt that is absent need not be listed. Each one not listed is reported,
+# in the order BASE.txt, meta.txt, run-summary.txt, beside any earlier problem. The presence test
+# looks at the path only and opens nothing, and it tests for a link before testing existence, so a
+# link at BASE.txt is never followed. golden::load_corpus_run differs: it reads a present BASE.txt
+# under its rules first, so a BASE.txt that is a link, over its budget, not UTF-8 or holding a
+# carriage return fails there with that cause; it requires the listing only of a BASE.txt it has
+# read; and it returns only the first file not listed, once every earlier check has passed, where
+# this reports every one.
 check_run_files_listed() {
-  local name
+  local name path
   for name in BASE.txt meta.txt run-summary.txt; do
-    if [ "$name" = BASE.txt ] && [ ! -e "$C/$name" ] && [ ! -L "$C/$name" ]; then
+    path="$C/$name"
+    if [ "$name" = BASE.txt ] && [ ! -L "$path" ] && [ ! -e "$path" ]; then
       continue
     fi
     case "$LISTED" in
       *"$NL$name$NL"*) continue ;;
     esac
-    add_problem "$C/$name: not listed in SHA256SUMS"
+    add_problem "$path: not listed in SHA256SUMS"
   done
 }
 

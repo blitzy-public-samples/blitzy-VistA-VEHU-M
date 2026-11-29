@@ -5137,16 +5137,23 @@ fn corpus_reader_quarantined() {
 /// `..`, absolute, starting `./`, an unknown id, another file name or a
 /// bare id), holds a line that is not a digest and a path, or lists a path
 /// twice. A line for a corpus case outside the run's cases fails the run
-/// only, and a binary-mode line is accepted. A listing that leaves out a
-/// present `BASE.txt`, `meta.txt` or `run-summary.txt`, every other line
-/// valid, fails the run as not listed in `SHA256SUMS`, naming that file,
-/// and leaves CP-001 NOT COMPARED.
+/// only, and a binary-mode line is accepted.
 /// A missing `meta.txt` or `run-summary.txt`, the other files present and
 /// hashed, fails the run the same way, naming that file, and so does a
-/// correctly hashed summary that breaks any of its rules, while a run
-/// without `BASE.txt`, which then needs no line, loads. Markup that a
+/// correctly hashed summary that breaks any of its rules. Markup that a
 /// rejected run file holds and its cause quotes, an image, an HTML element,
 /// a link or a backtick run, stays inside the run line's code span.
+///
+/// A listing that leaves out a present `BASE.txt`, `meta.txt` or
+/// `run-summary.txt`, every other line valid, fails the run as not listed
+/// in `SHA256SUMS`, naming that file, and leaves CP-001 NOT COMPARED, while
+/// the case reader, which compares only its own case's lines, still loads
+/// CP-001. Leaving out several names the first in `BASE.txt`, `meta.txt`,
+/// `run-summary.txt` order. A listing that also leaves out the transcript,
+/// or lists a run file with a digest that differs, fails on that earlier
+/// cause instead. Without `BASE.txt`, leaving out `meta.txt` or
+/// `run-summary.txt` still fails the run, naming it.
+/// An otherwise valid run with no `BASE.txt` and no entry for it still loads.
 #[test]
 fn corpus_reader_missing_sha256sums() {
     let mut folder = TempCorpus::new("missing-sums");
@@ -5308,52 +5315,147 @@ fn corpus_reader_missing_sha256sums() {
         "CP-001 with its transcript unlisted"
     );
 
-    // A listing that leaves out one present run file, every other line
-    // valid: the run refuses that file as unlisted, and judging CP-001
-    // shows that cause alone, in the run line, with CP-001 NOT COMPARED.
-    // Each row is the run file left out and the cause.
-    let unlisted_run_files = ["BASE.txt", "meta.txt", "run-summary.txt"].map(|file| {
+    // A listing that leaves out present run files, every other line valid:
+    // the run refuses the first one left out, in the order `BASE.txt`,
+    // `meta.txt`, `run-summary.txt`, as not listed. One that also leaves out
+    // the transcript, or lists a run file with a digest that differs, is
+    // refused for that earlier cause instead. The case reader compares only
+    // its own case's lines, so it loads CP-001 beside every run file left
+    // out or differing, and refuses only an unlisted CP-001 transcript, with
+    // the run's cause. Judging CP-001 shows the run's cause, and the case
+    // reader's when it refuses, with the run line escaped for display and
+    // CP-001 NOT COMPARED. Each row is a name, the paths left out, the path
+    // listed with the digest of other bytes (`None` for none), the path the
+    // cause names and the cause.
+    let other_digest = sha256_hex(b"not the bytes written as meta.txt");
+    assert_ne!(
+        other_digest,
+        digest_of("meta.txt"),
+        "the other digest must differ from the meta.txt digest"
+    );
+    let omission_rows: [(_, &[&str], _, _, _); 7] = [
         (
-            file,
-            format!(
-                "{}: not listed in SHA256SUMS",
-                listing.path().join(file).display()
-            ),
-        )
-    });
-    for (file, cause) in unlisted_run_files {
+            "BASE.txt",
+            &["BASE.txt"],
+            None,
+            "BASE.txt",
+            "not listed in SHA256SUMS",
+        ),
+        (
+            "meta.txt",
+            &["meta.txt"],
+            None,
+            "meta.txt",
+            "not listed in SHA256SUMS",
+        ),
+        (
+            "run-summary.txt",
+            &["run-summary.txt"],
+            None,
+            "run-summary.txt",
+            "not listed in SHA256SUMS",
+        ),
+        (
+            "every-run-file",
+            &["BASE.txt", "meta.txt", "run-summary.txt"],
+            None,
+            "BASE.txt",
+            "not listed in SHA256SUMS",
+        ),
+        (
+            "meta-and-summary",
+            &["meta.txt", "run-summary.txt"],
+            None,
+            "meta.txt",
+            "not listed in SHA256SUMS",
+        ),
+        (
+            "transcript-and-run-files",
+            &[
+                "BASE.txt",
+                "meta.txt",
+                "run-summary.txt",
+                "CP-001/transcript.txt",
+            ],
+            None,
+            "CP-001/transcript.txt",
+            "not listed in SHA256SUMS",
+        ),
+        (
+            "meta-digest-differs",
+            &["BASE.txt", "run-summary.txt"],
+            Some("meta.txt"),
+            "meta.txt",
+            "SHA-256 differs from SHA256SUMS",
+        ),
+    ];
+    for (name, left_out, differing, named, cause) in omission_rows {
         let lines: Vec<String> = valid
             .iter()
-            .filter(|line| !line.ends_with(&format!("  {file}")))
-            .cloned()
+            .filter(|line| {
+                !left_out
+                    .iter()
+                    .any(|path| line.ends_with(&format!("  {path}")))
+            })
+            .map(|line| match differing {
+                Some(path) if line.ends_with(&format!("  {path}")) => {
+                    format!("{other_digest}  {path}")
+                }
+                _ => line.clone(),
+            })
             .collect();
-        assert_eq!(lines.len(), 4, "{file}: one line must be left out");
+        assert_eq!(
+            lines.len(),
+            valid.len() - left_out.len(),
+            "{name} row: one line must be left out per path"
+        );
+        if let Some(path) = differing {
+            assert!(
+                lines.contains(&format!("{other_digest}  {path}")),
+                "{name} row: {path} must be listed with the other digest"
+            );
+        }
         listing.write(SUMS_NAME, &listing_text(&lines));
+        let expected = format!(
+            "{}: {cause}",
+            named
+                .split('/')
+                .fold(listing.path().to_path_buf(), |path, part| path.join(part))
+                .display()
+        );
         assert_eq!(
             load_corpus_run(listing.path(), &cp_ids),
-            Err(cause.clone()),
-            "run with {file} unlisted"
+            Err(expected.clone()),
+            "{name} row: run"
+        );
+        let case_refused = named.starts_with("CP-001/");
+        let wanted_case = if case_refused {
+            Err(expected.clone())
+        } else {
+            Ok(Some(rust.clone()))
+        };
+        assert_eq!(
+            load_corpus_case(listing.path(), "CP-001").map(|case| case.transcript),
+            wanted_case,
+            "{name} row: CP-001 read alone"
         );
         let judgement = judge(&listing, &[entry("CP-001", CLASS_CP, &inputs, None)]);
-        let cause = crate_relative(&cause);
+        let relative = crate_relative(&expected);
         assert_eq!(
             judgement.integrity,
-            std::slice::from_ref(&cause),
-            "{file} unlisted: integrity"
+            vec![relative.clone(); if case_refused { 2 } else { 1 }],
+            "{name} row: integrity"
         );
         assert_eq!(
             judgement.run_line,
-            integrity_line(&cause),
-            "{file} unlisted: run line"
+            escape_format(&integrity_line(&relative)),
+            "{name} row: run line"
         );
         let verdict = verdict_of(&judgement, "CP-001");
-        assert_eq!(
-            verdict.verdict, NOT_COMPARED,
-            "{file} unlisted: CP-001 verdict"
-        );
+        assert_eq!(verdict.verdict, NOT_COMPARED, "{name} row: CP-001 verdict");
         assert_eq!(
             verdict.detail, RUN_INTEGRITY_FAILURE,
-            "{file} unlisted: CP-001 detail"
+            "{name} row: CP-001 detail"
         );
     }
 
@@ -5452,7 +5554,7 @@ fn corpus_reader_missing_sha256sums() {
     }
     // An absent `BASE.txt`, and so one the listing leaves out, needs no
     // line: the run loads, CP-001 MATCH and CE-17 BOUNDARY.
-    let folder = recorded_pair("missing-sums-no-BASE.txt", "BASE.txt", None);
+    let mut folder = recorded_pair("missing-sums-no-BASE.txt", "BASE.txt", None);
     let pair_ids = ["CP-001".to_string(), "CE-17".to_string()];
     assert!(
         matches!(
@@ -5477,6 +5579,81 @@ fn corpus_reader_missing_sha256sums() {
         BOUNDARY,
         "without BASE.txt: CE-17 verdict"
     );
+    // Without `BASE.txt`, `meta.txt` and `run-summary.txt` must still be
+    // listed: a listing of that folder that leaves out either, every other
+    // line valid, fails the run as not listed, naming it, with CP-001 NOT
+    // COMPARED for the run, CE-17 still BOUNDARY and nothing in m. Each row
+    // is the run file left out.
+    let mut pair_written: Vec<(String, String)> = folder
+        .written
+        .iter()
+        .filter(|(relative, _)| relative != SUMS_NAME)
+        .cloned()
+        .collect();
+    pair_written.sort();
+    assert!(
+        !pair_written
+            .iter()
+            .any(|(relative, _)| relative == "BASE.txt"),
+        "without BASE.txt: written {pair_written:?}"
+    );
+    let pair_valid: Vec<String> = pair_written
+        .iter()
+        .map(|(relative, digest)| format!("{digest}  {relative}"))
+        .collect();
+    for file in ["meta.txt", "run-summary.txt"] {
+        let lines: Vec<String> = pair_valid
+            .iter()
+            .filter(|line| !line.ends_with(&format!("  {file}")))
+            .cloned()
+            .collect();
+        assert_eq!(
+            lines.len(),
+            pair_valid.len() - 1,
+            "without BASE.txt, {file} row: one line must be left out"
+        );
+        folder.write(SUMS_NAME, &listing_text(&lines));
+        let cause = format!(
+            "{}: not listed in SHA256SUMS",
+            folder.path().join(file).display()
+        );
+        assert_eq!(
+            load_corpus_run(folder.path(), &pair_ids),
+            Err(cause.clone()),
+            "without BASE.txt, {file} row: run"
+        );
+        let judgement = judge(&folder, &pair_entries());
+        let cause = crate_relative(&cause);
+        assert_eq!(
+            judgement.integrity,
+            std::slice::from_ref(&cause),
+            "without BASE.txt, {file} row: integrity"
+        );
+        assert_eq!(
+            judgement.run_line,
+            escape_format(&integrity_line(&cause)),
+            "without BASE.txt, {file} row: run line"
+        );
+        let verdict = verdict_of(&judgement, "CP-001");
+        assert_eq!(
+            verdict.verdict, NOT_COMPARED,
+            "without BASE.txt, {file} row: CP-001 verdict"
+        );
+        assert_eq!(
+            verdict.detail, RUN_INTEGRITY_FAILURE,
+            "without BASE.txt, {file} row: CP-001 detail"
+        );
+        assert_eq!(
+            verdict_of(&judgement, "CE-17").verdict,
+            BOUNDARY,
+            "without BASE.txt, {file} row: CE-17 verdict"
+        );
+        assert_eq!(
+            (judgement.matched, judgement.in_scope),
+            (0, 0),
+            "without BASE.txt, {file} row: MATCHED n OF m"
+        );
+    }
     // Each summary below breaks one rule, and its digest is listed afresh.
     let head = format!("exports=IDENTICAL\n{SUMMARY_DIGEST}\nruns=IDENTICAL\n");
     let cases = "CP-001\tRECORDED\t0\t0\nCE-17\tRECORDED\t0\t0\n";
