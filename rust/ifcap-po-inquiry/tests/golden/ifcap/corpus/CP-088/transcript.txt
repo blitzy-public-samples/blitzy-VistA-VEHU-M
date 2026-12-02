@@ -1,0 +1,44 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP088  02-29-24  IF   Pending Accountable Officer Sig.  
+             FCP: 437     $ 0.01[5i[6w[4i[?5i[?3h[6w
+PURCHASE ORDER: 500-CP088            STATUS: Pending Accountable Officer Sig.
+M.O.P.: IMPREST FUNDS/CASHIER        LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: REHAB MEDICINE
+VENDOR:  ABBOTT LABORATORIES                    SHIP TO: FISCAL
+         920 EIGHTH AVENUE E.                            V.A. Medical Center 
+         KING OF PRUSSIA, PA  19406                      113 HOLLAND AVE
+         1-800-222-6883                                  ALBANY, NY  12205
+
+                                                         DELIVERY HOURS:
+         FMS Vendor Code: 123456789                      8-4:30
+
+ CONFIRMATION COPY
+                                      DELIVERY LOCATION: LVD C4 C
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: 6CZSIGB NSRMJG   |AUTHORITY: 
+COST CENTER: 8591            |          M2               |  TEST
+TYPE: DELIVERY ORDER         |                           |AGENT:
+DELIVER ON/BEFORE 2/29/2024  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 2/29/2024
+APP: 1-437                   |                           |
+                             |                           |TOTAL:     0.01
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  KE6 ZH9 Y                          411  BA       N/C        7424.70
+        BOC: 9592
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

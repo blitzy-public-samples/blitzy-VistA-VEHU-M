@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP169  12-31-99  CI   Obligated - 1358  
+             FCP: 131     $ 1.00 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP169                  STATUS: Obligated - 1358
+M.O.P.: CERTIFIED INVOICE            LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: SURGERY
+VENDOR:  SHERWOOD MEDICAL/ST LOUIS              SHIP TO: FISCAL
+                                                         V.A. Medical Center 
+                                                         113 HOLLAND AVE
+                                                         ALBANY, NY  12205
+
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: T                |AUTHORITY: 
+COST CENTER: 8533            |                           |  FS
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 12/31/1999 |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 12/31/1999
+APP: 9692-131                |                           |
+                             |                           |TOTAL:     1.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  VMP DB 6 G2F                      90.8  AY   676.5576       17573.75
+        STK#: 4V157YG
+        BOC: 6627
+
+    2  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

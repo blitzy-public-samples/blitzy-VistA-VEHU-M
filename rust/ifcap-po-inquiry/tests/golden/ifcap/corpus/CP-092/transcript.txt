@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP092  10-01-26  CI   Partial Issue Delivered  
+             FCP: 498     $ 12345.68[5i[6w[4i[?5i[?3h[6w
+PURCHASE ORDER: 500-CP092            STATUS: Partial Issue Delivered
+M.O.P.: CERTIFIED INVOICE            LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: INTERMEDIATE MEDICINE
+VENDOR:  XACT DOSE INC                          SHIP TO: 
+         5378 MAINSAIL DRIVE                             V.A. Medical Center 
+         ROSCO , IL  61073                                    
+         800-851-1256
+
+
+
+
+
+                                      DELIVERY LOCATION: WRBY5NKL ZJYX0J
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: 026L5R KUY8ZCIQ  |AUTHORITY: 
+COST CENTER: 9359            |          BVH C5 I45J2JDA  |  VADC,JWOD,OGA
+TYPE: DELIVERY ORDER         |          5J5I VZ0N OW3BG  |AGENT:
+DELIVER ON/BEFORE 10/1/2026  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 10/1/2026
+APP: 4-498                   |                           |
+                             |                           |TOTAL: 12345.68
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  0SO8 RO5 VDBO0 8                  50.4       3947.00        19800.74
+        STK#: AYOF6BEA
+        NSN:  2584-KL-0XM-2117
+        BOC: 2393
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

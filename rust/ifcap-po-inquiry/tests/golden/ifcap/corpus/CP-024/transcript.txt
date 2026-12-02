@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP024  01-01-99  DD   Assigned to PPM Clerk  
+             FCP: 334     $ 0.00[5i[6w[4i[?5i[?3h[6w
+PURCHASE ORDER: 500-CP024            STATUS: Assigned to PPM Clerk
+M.O.P.: GUARANTEED DELIVERY          LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: MEDICINE
+VENDOR:  MEAD JOHNSON & CO                      SHIP TO: 
+         2404 WEST PENNSYLVANIA STREET                   V.A. Medical Center 
+         EVANSVILLE, IN  47721                                
+         800-457-3550
+
+
+
+
+ VERBAL PURCHASE ORDER
+                                      DELIVERY LOCATION: DQ1778 CS S BHN
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL:                  |AUTHORITY: 
+COST CENTER: 4469            |                           |  
+TYPE: DELIVERY ORDER         |                           |AGENT:
+DELIVER ON/BEFORE 1/1/1999   |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 1/1/1999
+APP: 8-334                   |                           |
+                             |                           |TOTAL:     0.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  SQAWMOE 0KJ RC                    68.5  AT   67.903         75896.08
+        STK#: K
+        BOC: 4228
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

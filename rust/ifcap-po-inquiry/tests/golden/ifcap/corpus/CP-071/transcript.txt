@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP071  --  CI   Pending Completion by Requestor  
+             FCP: 993     $ -1000.00 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP071             STATUS: Pending Completion by Requestor
+M.O.P.: CERTIFIED INVOICE            LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: 
+VENDOR:  INMED CORP                             SHIP TO: 
+         2950 PACIFIC DRIVE                              V.A. Medical Center 
+         NORCROSS, GA  30071                                  
+         800-241-1926
+
+
+
+
+
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: YLZ04ZV 8R       |AUTHORITY: 
+COST CENTER: 8076            |          D6R1N1 E6 LT1    |  FAR 13,CON,IFB
+TYPE: DELIVERY ORDER         |          SCWSYZ9E HG 7GP  |BUYER:
+DELIVER ON/BEFORE            |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 
+APP: 6071681957-993          |                           |
+                             |                           |TOTAL: -1000.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  QI01 YXS8O                        61.6  BE   730.6085       40751.54
+        STK#: 2
+        BOC: 6077
+
+    2  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

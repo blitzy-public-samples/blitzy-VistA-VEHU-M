@@ -1,0 +1,50 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP059  --  DD   Returned to Supply (Pending Signat  
+             FCP: 498     $ -1000.00 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP059             STATUS: Returned to Supply (Pending Signat
+M.O.P.: GUARANTEED DELIVERY          LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: 
+VENDOR:  LELAND PAPER CO                        SHIP TO: 
+         178 MAPLE STREET                                V.A. Medical Center 
+         GLENS FALLS, NY  12801                               
+         518-792-0949
+
+
+
+
+
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: MC GT JQBY1 Y Z  |AUTHORITY: 
+COST CENTER: 8315            |          VQHNMNS KOOBKR5  |  CON,IFB,RFP
+TYPE: DELIVERY ORDER         |          EA ZZ1AD5U       |BUYER:
+DELIVER ON/BEFORE            |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 
+APP: 8354951650-498          |                           |
+                             |                           |TOTAL: -1000.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  M JDIN KCU BVD L 5FE              20.7  BE   5231.00        89225.72
+        STK#: BX01W
+        NSN:  7588-0F-C58-2688
+        BOC: 5206
+
+    2  1UEM9R5D 0J9 IBZE24E4               31  BG    116.16        2264.10
+        FOOD GROUP: 6
+        BOC: 1859
+
+    3  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

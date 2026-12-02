@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP185  01-01-26  DD   Reconciled - Amended  
+             FCP: 757     $ 2.00[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP185                  STATUS: Reconciled - Amended
+M.O.P.: GUARANTEED DELIVERY          LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: 
+VENDOR:  MERCK SHARP & DOHME                    SHIP TO: 
+         40A STREET                                      V.A. Medical Center 
+         NEEDHAM HEIGHTS, MA  02194                           
+         800-225-4536
+
+
+
+
+
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: PA 9PI1NX        |AUTHORITY: 
+COST CENTER: 5282            |          IS7EO89 NTIYK3   |  OGA,OAC,MCC
+TYPE: DELIVERY ORDER         |          V 8 WD           |BUYER:
+DELIVER ON/BEFORE 1/1/2026   |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 1/1/2026
+APP: 8260-757                |                           |
+                             |                           |TOTAL:     2.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  5W                                86.7  AY   870.809        21629.77
+        STK#: D6L
+        FOOD GROUP: 2
+        BOC: 6127
+
+    2  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

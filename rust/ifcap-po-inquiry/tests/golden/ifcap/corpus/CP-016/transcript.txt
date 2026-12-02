@@ -1,0 +1,63 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP016  02-29-24  PIA   Partial Order Received (Amended)  
+             FCP: 255     $ 0.01[5i[6w[4i[?5i[?3h[6w
+PURCHASE ORDER: 500-CP016            STATUS: Partial Order Received (Amended)
+M.O.P.: PAYMENT IN ADVANCE           LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: REHAB MEDICINE
+VENDOR:  POPPER & SONS INC                      SHIP TO: FISCAL
+         300 DENTON AVENUE                               V.A. Medical Center 
+         PO BOX 128                                      113 HOLLAND AVE
+         NEW HYDE PARK, NY  11040                        ALBANY, NY  12205
+         516-248-0300
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+                                      DELIVERY LOCATION: YN0T K OZQ91
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: B 7AKKK PI1M5LD  |AUTHORITY: 
+COST CENTER: 3020            |          K                |  OGA
+TYPE: DELIVERY ORDER         |                           |AGENT:
+DELIVER ON/BEFORE 2/29/2024  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 2/29/2024
+APP: 3-255                   |                           |
+                             |                           |TOTAL:     0.01
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  NHNWZEY 69WDD54S GJ9Y B            447  AM   685.7664       1620.40
+        NSN:  6850-8L-9SI-7997
+        Items per AM: 56
+        BOC: 3424
+
+    2  S3J3 JRFQX Q81FM V O7URH          34.8  AT   925.8978       13242.29
+        STK#: Q5KK0VYW
+        BOC: 3843
+
+    3  9Z PZ24M PK OI30AD Q5 M4E          592  AY       N/C        8616.30
+        BOC: 5514
+
+    4  C267JIKF I7Q5TL FGQ17 AG C        62.2  BA     49.00        81696.74
+        STK#: 89KZGG4
+        NSN:  2081-RJ-EB9-1077
+        BOC: 7998
+
+    5  U6OHP58 ZO5ZIL6D HPYWD6L RT        574  BD     75.92        7100.10
+        FOOD GROUP: 1
+        Items per BD: 39
+        BOC: 2875
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

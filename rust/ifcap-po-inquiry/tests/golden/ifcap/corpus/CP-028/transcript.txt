@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP028  02-29-24  ST   Sent to eCMS (P&C)  
+             FCP: 213     $ 0.01[5i[6w[4i[?5i[?3h[6w
+PURCHASE ORDER: 500-CP028            STATUS: Sent to eCMS (P&C)
+M.O.P.: INVOICE/RECEIVING REPORT     LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: REHAB MEDICINE
+VENDOR:  PENNWALT CORP                          SHIP TO: FISCAL
+         PRESCRIPTION DIV                                V.A. Medical Center 
+         755 JEFFERSON ROAD                              113 HOLLAND AVE
+         ROCHESTER, NY  14603                            ALBANY, NY  12205
+         716-475-9000
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+                                      DELIVERY LOCATION: FVH2 U JVJAAQ 93S KA
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: TPM9IB8P 5HF W1  |AUTHORITY: 
+COST CENTER: 9005            |          N                |  JWOD
+TYPE: DELIVERY ORDER         |                           |AGENT:
+DELIVER ON/BEFORE 2/29/2024  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 2/29/2024
+APP: 6-213                   |                           |
+                             |                           |TOTAL:     0.01
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  J2J D H4 ZTMZVX 0K07 IAWK          499  AT    302.76        1427.10
+        FOOD GROUP: 1
+        BOC: 6480
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

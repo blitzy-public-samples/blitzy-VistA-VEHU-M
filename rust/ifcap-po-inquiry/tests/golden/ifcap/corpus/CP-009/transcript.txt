@@ -1,0 +1,44 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP009  10-15-26  PIA   Pending C P Official's Signature  
+             FCP: 578     $ 123456789.50 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP009                  STATUS: Pending C P Official's Signature
+M.O.P.: PAYMENT IN ADVANCE           LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: NEUROLOGY
+VENDOR:  SHERWOOD MEDICAL/ST LOUIS              SHIP TO: WAREHOUSE
+                                                         V.A. Medical Center 
+                                                         113 HOLLAND AVENUE
+                                                         ALBANY, NY  12208
+
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ VERBAL PURCHASE ORDER
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL: MBV 7 4SVVF1C    |AUTHORITY: 
+COST CENTER: 3951            |          TC NH 20NH       |  
+TYPE: DELIVERY ORDER         |          QLANW FKAA 8     |BUYER:
+DELIVER ON/BEFORE 10/15/2026 |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 10/15/2026
+APP: 3973-578                |                           |
+                             |                           |TOTAL: 123456789.50
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  5OXZE 2UNH8RM                      189  AT       N/C        1986.10
+        BOC: 3854
+
+    2  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

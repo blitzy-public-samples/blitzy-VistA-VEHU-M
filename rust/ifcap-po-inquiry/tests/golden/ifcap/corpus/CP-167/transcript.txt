@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP167  --  IS   Held in P&C Pending Return of Quot  
+             FCP: 210     $ -1000.00[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP167             STATUS: Held in P&C Pending Return of Quot
+M.O.P.: ISSUES                       LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: 
+VENDOR:  WILLEN DRUG CO                         SHIP TO: 
+         18 NORTH HIGH STREET                            V.A. Medical Center 
+         BALTIMORE                                            
+            MD  21201
+         800-336-7000
+
+
+
+
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: W52OI1 OD P      |AUTHORITY: 
+COST CENTER: 1193            |          5WFNDB0B U VJ    |  FPI/U,VAFS,FS
+TYPE: DELIVERY ORDER         |          V5SBQOQW T3QHF   |BUYER:
+DELIVER ON/BEFORE            |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 
+APP: 8221692467-210          |                           |
+                             |                           |TOTAL: -1000.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  KL 8VQTAXZ                         2.5  AM   255.699        86693.27
+        STK#: YSLM
+        BOC: 4424
+
+    2  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

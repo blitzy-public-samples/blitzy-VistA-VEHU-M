@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP114  01-15-26  PIA   Partial Payment (Not Received) - A  
+             FCP: 157     $ 0.50[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP114                  STATUS: Partial Payment (Not Received) - A
+M.O.P.: PAYMENT IN ADVANCE           LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: MEDICINE
+VENDOR:  ALLERGAN PHARMACEUTICALS               SHIP TO: WAREHOUSE
+         DEPT 50387                                      V.A. Medical Center 
+         LOS ANGELES, CA  90088                          113 HOLLAND AVENUE
+         714-752-4522                                    ALBANY, NY  12208
+
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ VERBAL PURCHASE ORDER
+                                      DELIVERY LOCATION: LLG ODCXF0 5UU 7H
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL: 7 OXO N7EHF9     |AUTHORITY: 
+COST CENTER: 6014            |          YIGYC Q6GXJ MK   |  
+TYPE: DELIVERY ORDER         |          J1 4             |BUYER:
+DELIVER ON/BEFORE 1/15/2026  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 1/15/2026
+APP: 1735308-157             |                           |
+                             |                           |TOTAL:     0.50
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       MIDBFHH7 B58X0 SG XFFU0HB                                   8025.10
+        FOOD GROUP: 3
+        BOC: 5213
+
+    2  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

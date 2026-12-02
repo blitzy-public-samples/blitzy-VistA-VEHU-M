@@ -1,0 +1,47 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP025  12-31-99  IF   Issue Request Pending Fiscal Actio  
+             FCP: 415     $ 1.00[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP025                  STATUS: Issue Request Pending Fiscal Actio
+M.O.P.: IMPREST FUNDS/CASHIER        LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: SURGERY
+VENDOR:  MERCK SHARP & DOHME                    SHIP TO: FISCAL
+         40A STREET                                      V.A. Medical Center 
+         NEEDHAM HEIGHTS, MA  02194                      113 HOLLAND AVE
+         800-225-4536                                    ALBANY, NY  12205
+
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: 0                |AUTHORITY: 
+COST CENTER: 2703            |                           |  VAFS
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 12/31/1999 |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 12/31/1999
+APP: 3174-415                |                           |
+                             |                           |TOTAL:     1.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  26 22SJ3 A7 I 2                    498  AY   631.2288       1031.30
+        NSN:  8450-WV-J0M-2279
+        FOOD GROUP: 5
+        Items per AY: 87
+        BOC: 8457
+
+    2  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP060  01-01-99  IF   Pending Completion by Requestor  
+             FCP: 415     $ 0.00 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PURCHASE ORDER: 500-CP060            STATUS: Pending Completion by Requestor
+M.O.P.: IMPREST FUNDS/CASHIER        LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: MEDICINE
+VENDOR:  AMERICAN STERILIZER CO                 SHIP TO: WAREHOUSE
+         PO BOX 1290                                     V.A. Medical Center 
+         2820 WEST 23RD STREET                           113 HOLLAND AVENUE
+         ERIE, PA  16514                                 ALBANY, NY  12208
+         800-458-0506
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ VERBAL PURCHASE ORDER
+                                      DELIVERY LOCATION: QFE2 XP 0
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL:                  |AUTHORITY: 
+COST CENTER: 3525            |                           |  
+TYPE: DELIVERY ORDER         |                           |AGENT:
+DELIVER ON/BEFORE 1/1/1999   |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 1/1/1999
+APP: 4-415                   |                           |
+                             |                           |TOTAL:     0.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  DJ54Z TW0 AQV6ST 4Y NH             7.2  BK   607.488        44896.81
+        STK#: BCI0
+        BOC: 8756
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

@@ -1,0 +1,55 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP064  02-29-24  CI   Cancelled - 1358  
+             FCP: 784     $ 0.01 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PURCHASE ORDER: 500-CP064            STATUS: Cancelled - 1358
+M.O.P.: CERTIFIED INVOICE            LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: REHAB MEDICINE
+VENDOR:  MEAD JOHNSON & CO                      SHIP TO: FISCAL
+         2404 WEST PENNSYLVANIA STREET                   V.A. Medical Center 
+         EVANSVILLE, IN  47721                           113 HOLLAND AVE
+         800-457-3550                                    ALBANY, NY  12205
+
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+                                      DELIVERY LOCATION: 4 R0 NQPC50R S LO3
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: 7IRT RUT         |AUTHORITY: 
+COST CENTER: 7627            |          SI3HIRON         |  VAFS
+TYPE: DELIVERY ORDER         |                           |AGENT:
+DELIVER ON/BEFORE 2/29/2024  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 2/29/2024
+APP: 9-784                   |                           |
+                             |                           |TOTAL:     0.01
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  PM62MV4 43BU0 1IJZO P3 5 N        91.6  AM   6095.00        48325.81
+        STK#: 6A73EOH
+        NSN:  2329-2I-OS9-8570
+        FOOD GROUP: 3
+        BOC: 9793
+
+    2  5FXVKI FL PXIKZA ILNCG85S D        301  AT    364.86         404.60
+        Items per AT: 63
+        BOC: 9284
+
+    3  OV8 6 MUP7 VA4A Z8WSGETI S7B      29.1  AY   522.294        91157.92
+        STK#: SHXXX6J
+        BOC: 2325
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

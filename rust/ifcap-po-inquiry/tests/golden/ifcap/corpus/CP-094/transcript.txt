@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP094  12-31-26  DD   To IFCAP Ordering Officer  
+             FCP: 495     $ -5.25[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP094                  STATUS: To IFCAP Ordering Officer
+M.O.P.: GUARANTEED DELIVERY          LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: REHAB MEDICINE
+VENDOR:  MCNEIL LABORATORIES                    SHIP TO: 
+         CONSUMER PRODUCTS CO                            V.A. Medical Center 
+         CAMP HILL ROAD                                       
+         FORT WASHINGTON, PA  19304
+         800-523-6225
+         ACCT # M123456
+
+
+ CONFIRMATION COPY
+                                      DELIVERY LOCATION: 9
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: QA RK O          |AUTHORITY: 
+COST CENTER: 4859            |          CLNN2GAR         |  OGA
+TYPE: DELIVERY ORDER         |          KHYRX3R8 DD FZ8  |BUYER:
+DELIVER ON/BEFORE 12/31/2026 |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 12/31/2026
+APP: 7522792-495             |                           |
+                             |                           |TOTAL:    -5.25
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       QRJRN TX4GXD 2I QR                                          59500.38
+        STK#: QLHPJ
+        BOC: 7700
+
+    2  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

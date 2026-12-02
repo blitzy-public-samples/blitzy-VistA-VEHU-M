@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP041  01-01-26  IS   Ordered (No Fiscal Action)-Amended  
+             FCP: 636     $ 2.00[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP041                  STATUS: Ordered (No Fiscal Action)-Amended
+M.O.P.: ISSUES                       LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: 
+VENDOR:  OMNIS COMPUTER SUPPLIES                SHIP TO: 
+         128 ERIE BLVD                                   V.A. Medical Center 
+         SCHENECTADY, NY  12305                               
+         518-372-7829
+         ACCT # H5758669;U5758669;A6785598
+
+
+
+
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: 6 F3U MP7T       |AUTHORITY: 
+COST CENTER: 9322            |          OC41PQ4F OEYJS   |  JWOD,OGA,OAC
+TYPE: DELIVERY & PURCHASE ORDER|        FR2VL            |BUYER:
+DELIVER ON/BEFORE 1/1/2026   |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 1/1/2026
+APP: 6196-636                |                           |
+                             |                           |TOTAL:     2.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  7 YHXL1Z2 HF                      57.6  BR   898.193        88784.07
+        STK#: NHQD
+        BOC: 7434
+
+    2  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP095  --  IF   Transaction Complete (Amended)  
+             FCP: 566     $ -1000.00[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP095             STATUS: Transaction Complete (Amended)
+M.O.P.: IMPREST FUNDS/CASHIER        LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: 
+VENDOR:  CHESEBROUGH-POND'S INC                 SHIP TO: 
+         HEALTH & BEAUTY AIDS                            V.A. Medical Center 
+         PO B0X 550                                           
+         CLINTON, CT  06413
+         800-242-0203
+
+
+
+
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: 2YTMIZ4T CRO9MP  |AUTHORITY: 
+COST CENTER: 9332            |          X98BFA0 00E      |  OAC,MCC,FAR 13
+TYPE: DELIVERY ORDER         |          JHN98F 3         |BUYER:
+DELIVER ON/BEFORE            |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 
+APP: 1894597426-566          |                           |
+                             |                           |TOTAL: -1000.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  WWNKKGH0 QISNM8 BYJ                416  AY   561.9607        653.30
+        NSN:  8604-NY-O3Z-9791
+        Items per AY: 44
+        BOC: 4790
+
+    2  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

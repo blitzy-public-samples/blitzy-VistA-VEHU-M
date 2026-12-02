@@ -1,0 +1,68 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP075  11-09-11  RQ   Returned to Service by Fiscal  
+             FCP: 944     $ 1000.00[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP075             STATUS: Returned to Service by Fiscal
+M.O.P.: REQUISITION                  LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: NEUROLOGY
+VENDOR:  INTERMED INC                           SHIP TO: WAREHOUSE
+         PO BOX 923                                      V.A. Medical Center 
+         SPARTA, NJ  07871                               113 HOLLAND AVENUE
+         800-631-3689                                    ALBANY, NY  12208
+
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ VERBAL PURCHASE ORDER
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL: MHXUD 80R IGKU   |AUTHORITY: 
+COST CENTER: 2590            |          1                |  
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 11/9/2011  |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 11/9/2011
+APP: 9717047918-944          |                           |
+                             |                           |TOTAL:  1000.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  EG9KZZJ 0 P2 G                    98.8  BR   32.876         23894.05
+        STK#: O
+        FOOD GROUP: 5
+        BOC: 6110
+
+    2  R KASJY SSCZ HT                     22       993.8994       1690.70
+        NSN:  6096-DI-3IA-7130
+        Items per : 19
+        BOC: 3738
+
+    3  G5XIWUX5 L BJH 5                  15.5  AM   148.2773       81576.85
+        STK#: 9
+        BOC: 9100
+
+    4  SA9 2E2VV N CN4HR                  320  AT       N/C        9376.40
+        BOC: 8740
+
+    5  XC4NA Y RCR3C5EI 1                 3.1  AY   1114.00        53001.81
+        STK#: EK
+        NSN:  9172-DZ-5JQ-8932
+        BOC: 4793
+
+    6  JQ1Y45 1IWB PF5K ZD                509  BA    907.77         743.80
+        FOOD GROUP: 3
+        Items per BA: 3
+        BOC: 6766
+
+    7  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

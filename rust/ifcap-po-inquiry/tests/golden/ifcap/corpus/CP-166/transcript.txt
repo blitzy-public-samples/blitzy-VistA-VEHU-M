@@ -1,0 +1,58 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP166  12-31-26  RQ   Returned to Service by eCMS (P&C)  
+             FCP: 962     $ -5.25[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP166                  STATUS: Returned to Service by eCMS (P&C)
+M.O.P.: REQUISITION                  LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: REHAB MEDICINE
+VENDOR:  **RUSCH INC                            SHIP TO: FISCAL
+         53 WEST 23RD STREET                             V.A. Medical Center 
+         NEW YORK, NY  10010                             113 HOLLAND AVE
+         212-675-5556                                    ALBANY, NY  12205
+
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+                                      DELIVERY LOCATION: R XR78ON
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: 3 T8D 7E9WE4D    |AUTHORITY: 
+COST CENTER: 3362            |          35S R2 W SB11A   |  TEST
+TYPE: PURCHASE ORDER         |          W7 TQES27 O9R11  |BUYER:
+DELIVER ON/BEFORE 12/31/2026 |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 12/31/2026
+APP: 3433091-962             |                           |
+                             |                           |TOTAL:    -5.25
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       1DNJRQ                                                      36619.83
+        STK#: A9
+        BOC: 5311
+
+       P9GNGWN                                                     6021.80
+        BOC: 1988
+
+       428 YS T                                                    18483.67
+        STK#: A3DO86M
+        NSN:  3882-8B-Q9M-7470
+        BOC: 7434
+
+       Z3VROO JL                                                   4095.10
+        FOOD GROUP: 4
+        BOC: 1742
+
+    5  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP168  01-01-99  ST   Assigned to Purchasing Agent  
+             FCP: 741     $ 0.00[5i[6w[4i[?5i[?3h[6w
+PURCHASE ORDER: 500-CP168            STATUS: Assigned to Purchasing Agent
+M.O.P.: INVOICE/RECEIVING REPORT     LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: MEDICINE
+VENDOR:  ABBOTT LABORATORIES                    SHIP TO: WAREHOUSE
+         920 EIGHTH AVENUE E.                            V.A. Medical Center 
+         KING OF PRUSSIA, PA  19406                      113 HOLLAND AVENUE
+         1-800-222-6883                                  ALBANY, NY  12208
+
+                                                         DELIVERY HOURS:
+         FMS Vendor Code: 123456789                      8-4:30
+
+ VERBAL PURCHASE ORDER
+                                      DELIVERY LOCATION: X 238E 6XCR2M 6 2QE
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL:                  |AUTHORITY: 
+COST CENTER: 5472            |                           |  
+TYPE: DELIVERY ORDER         |                           |AGENT:
+DELIVER ON/BEFORE 1/1/1999   |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 1/1/1999
+APP: 6-741                   |                           |
+                             |                           |TOTAL:     0.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  B SHZ IDS 3                        660  AT   49.3827        3374.40
+        NSN:  1102-JV-F45-5735
+        Items per AT: 78
+        BOC: 4970
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

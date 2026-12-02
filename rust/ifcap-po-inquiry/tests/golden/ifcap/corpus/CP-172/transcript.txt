@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP172  02-29-24  IF   Paid (Not Received)  
+             FCP: 935     $ 0.01[5i[6w[4i[?5i[?3h[6w
+PURCHASE ORDER: 500-CP172            STATUS: Paid (Not Received)
+M.O.P.: IMPREST FUNDS/CASHIER        LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: REHAB MEDICINE
+VENDOR:  XACT DOSE INC                          SHIP TO: FISCAL
+         5378 MAINSAIL DRIVE                             V.A. Medical Center 
+         ROSCO , IL  61073                               113 HOLLAND AVE
+         800-851-1256                                    ALBANY, NY  12205
+
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+                                      DELIVERY LOCATION: CM FS2IJ6X S L
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: ZZHC JPSM9S PA6  |AUTHORITY: 
+COST CENTER: 7356            |          0                |  OGA
+TYPE: DELIVERY ORDER         |                           |AGENT:
+DELIVER ON/BEFORE 2/29/2024  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 2/29/2024
+APP: 2-935                   |                           |
+                             |                           |TOTAL:     0.01
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  S M TNU3H XJ 833                  46.4  BG   822.786        86148.28
+        STK#: DY5SA7F3
+        BOC: 8676
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

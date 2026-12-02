@@ -1,0 +1,54 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP086  02-29-00  PIA   Awaiting Payment  
+             FCP: 658     $ 251.00[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP086                  STATUS: Awaiting Payment
+M.O.P.: PAYMENT IN ADVANCE           LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: INTERMEDIATE MEDICINE
+VENDOR:  **RUSCH INC                            SHIP TO: 
+         53 WEST 23RD STREET                             V.A. Medical Center 
+         NEW YORK, NY  10010                                  
+         212-675-5556
+
+
+
+
+
+                                      DELIVERY LOCATION: UURVVF 3444X9 N10T
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: UTB5B TIK HC07L  |AUTHORITY: 
+COST CENTER: 2529            |                           |  IFB,RFP,TEST
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 2/29/2000  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 2/29/2000
+APP: 5535876-658             |                           |
+                             |                           |TOTAL:   251.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       I0BJD                                                       3015.50
+        BOC: 9123
+
+       GYD5 Y                                                      99169.93
+        STK#: NJ3CDO
+        BOC: 6661
+
+       TH65V S                                                     6120.30
+        NSN:  2311-BX-5D4-1566
+        FOOD GROUP: 5
+        BOC: 3498
+
+    4  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

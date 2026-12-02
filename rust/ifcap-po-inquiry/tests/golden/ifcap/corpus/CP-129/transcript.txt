@@ -1,0 +1,63 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP129  10-15-26  DD   Cancelled - 1358  
+             FCP: 784     $ 123456789.50 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP129                  STATUS: Cancelled - 1358
+M.O.P.: GUARANTEED DELIVERY          LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: NEUROLOGY
+VENDOR:  SHERWOOD MEDICAL/ST LOUIS              SHIP TO: 
+                                                         V.A. Medical Center 
+                                                              
+
+
+
+
+
+ VERBAL PURCHASE ORDER
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL: PE5FNF WG8 Z8    |AUTHORITY: 
+COST CENTER: 5752            |          SAR7Q 1J6A       |  
+TYPE: DELIVERY & PURCHASE ORDER|        QLLK5 CNYDV      |BUYER:
+DELIVER ON/BEFORE 10/15/2026 |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 10/15/2026
+APP: 3635-784                |                           |
+                             |                           |TOTAL: 123456789.50
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  ZK 1 GQEXWUW 0                    23.5  BG   554.975        26683.04
+        STK#: 4YJK5WUO
+        BOC: 4872
+
+    2  T TK DX IOMVAHY                    730  BK   708.5576       6910.80
+        NSN:  2542-MX-77O-1503
+        Items per BK: 16
+        BOC: 6701
+
+    3  UKA3D7 H019LTD F                  22.3  BO   278.8313       62309.55
+        STK#: OHPCTFP
+        BOC: 1191
+
+    4  PK1 FPQDOMU 4F 9O                  226  BR       N/C        1226.40
+        BOC: 4334
+
+    5  5SUPB 322FB6 R2J D                21.1       3440.00        67731.37
+        STK#: L5V
+        NSN:  2562-3G-UMY-8651
+        FOOD GROUP: 4
+        BOC: 1729
+
+    6  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

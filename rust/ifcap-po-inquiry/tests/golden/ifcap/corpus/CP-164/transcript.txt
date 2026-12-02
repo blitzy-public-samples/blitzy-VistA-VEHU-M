@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP164  10-01-26  DD   Request Clarification by Service f  
+             FCP: 168     $ 12345.68[5i[6w[4i[?5i[?3h[6w
+PURCHASE ORDER: 500-CP164            STATUS: Request Clarification by Service f
+M.O.P.: GUARANTEED DELIVERY          LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: INTERMEDIATE MEDICINE
+VENDOR:  AMERICAN MCGAW LABORATORIES            SHIP TO: 
+         DIV OF AMERICAN HOSPITL SUPPLY                  V.A. Medical Center 
+         KING STORAGE WHSE INC                                
+         WAVEL STREET
+         INDUSTRIAL PARK
+         SYRACUSE, NY  13206
+         800-241-7703
+
+
+                                      DELIVERY LOCATION: 19M 5RT
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: S7W5ZX5L         |AUTHORITY: 
+COST CENTER: 7290            |          O9PTLYP          |  IFB,RFP,TEST
+TYPE:                        |          LYYSELYQ ZLF     |AGENT:
+DELIVER ON/BEFORE 10/1/2026  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 10/1/2026
+APP: 3-168                   |                           |
+                             |                           |TOTAL: 12345.68
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  N XA                              61.9  BE   571.199        77437.89
+        STK#: L8UEB
+        FOOD GROUP: 4
+        BOC: 2373
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

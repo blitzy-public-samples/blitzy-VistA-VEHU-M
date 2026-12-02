@@ -1,0 +1,48 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP145  12-31-99  RQ   Partial Order Received  
+             FCP: 464     $ 1.00[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP145                  STATUS: Partial Order Received
+M.O.P.: REQUISITION                  LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: SURGERY
+VENDOR:  MERCK SHARP & DOHME                    SHIP TO: FISCAL
+         40A STREET                                      V.A. Medical Center 
+         NEEDHAM HEIGHTS, MA  02194                      113 HOLLAND AVE
+         800-225-4536                                    ALBANY, NY  12205
+
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: U                |AUTHORITY: 
+COST CENTER: 1321            |                           |  JWOD
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 12/31/1999 |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 12/31/1999
+APP: 6534-464                |                           |
+                             |                           |TOTAL:     1.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  D7A7 JDO                          70.6       495.3473       73778.32
+        STK#: 4
+        BOC: 6389
+
+    2  8J O 127R                          743  AM       N/C        1248.90
+        BOC: 6523
+
+    3  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

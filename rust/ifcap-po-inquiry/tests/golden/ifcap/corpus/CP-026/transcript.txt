@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP026  02-29-00  RQ   Issue Pending Delivery From Wareho  
+             FCP: 127     $ 251.00[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP026                  STATUS: Issue Pending Delivery From Wareho
+M.O.P.: REQUISITION                  LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: INTERMEDIATE MEDICINE
+VENDOR:  HILL & MARKES INC                      SHIP TO: 
+         EDSON STREET                                    V.A. Medical Center 
+         AMSTERDAM, NY  12010                                 
+         800 558-5877
+
+
+
+
+
+                                      DELIVERY LOCATION: 35S3S37 ZLCB 6OC14B
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: JCBV02 GUM UAXQ  |AUTHORITY: 
+COST CENTER: 5116            |                           |  FS,VADC,JWOD
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 2/29/2000  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 2/29/2000
+APP: 7302966-127             |                           |
+                             |                           |TOTAL:   251.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       6 WK27VR R 31ZPC                                            85440.59
+        STK#: 5
+        BOC: 4439
+
+    2  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

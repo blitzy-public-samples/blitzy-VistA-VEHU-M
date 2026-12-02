@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP003  11-09-11  DD   Ordered (No Fiscal Action Required  
+             FCP: 547     $ 1000.00[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP003             STATUS: Ordered (No Fiscal Action Required
+M.O.P.: GUARANTEED DELIVERY          LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: NEUROLOGY
+VENDOR:  SANDERSON-MAC LEOD                     SHIP TO: 
+         199 SOUTH MAIN STREET                           V.A. Medical Center 
+         PALMER, MA  01069                                    
+         413-283-3481
+
+
+
+
+ VERBAL PURCHASE ORDER
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL: QZ28J SML76      |AUTHORITY: 
+COST CENTER: 4927            |          KZ97             |  
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 11/9/2011  |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 11/9/2011
+APP: 1156155205-547          |                           |
+                             |                           |TOTAL:  1000.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  9XN 7                              605  BD   13.1415        8901.60
+        NSN:  2811-LH-N28-4172
+        BOC: 1636
+
+    2  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

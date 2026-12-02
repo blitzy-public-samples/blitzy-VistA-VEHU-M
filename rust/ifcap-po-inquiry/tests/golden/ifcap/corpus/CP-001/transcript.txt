@@ -1,0 +1,51 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP001  12-31-99  CI   Pending PPM Clerk Signature  
+             FCP: 807     $ 1.00 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP001                  STATUS: Pending PPM Clerk Signature
+M.O.P.: CERTIFIED INVOICE            LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: SURGERY
+VENDOR:  OMNIS COMPUTER SUPPLIES                SHIP TO: FISCAL
+         128 ERIE BLVD                                   V.A. Medical Center 
+         SCHENECTADY, NY  12305                          113 HOLLAND AVE
+         518-372-7829                                    ALBANY, NY  12205
+         ACCT # H5758669;U5758669;A6785598
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: S                |AUTHORITY: 
+COST CENTER: 9177            |                           |  VADC
+TYPE: PURCHASE ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 12/31/1999 |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 12/31/1999
+APP: 7085-807                |                           |
+                             |                           |TOTAL:     1.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  WS                                19.2  AT   5976.00        47903.38
+        STK#: RO6FSW79
+        NSN:  2401-M1-SVZ-1017
+        FOOD GROUP: 5
+        BOC: 9068
+
+    2  K B                                223  AY    987.95        1651.90
+        Items per AY: 3
+        BOC: 8024
+
+    3  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

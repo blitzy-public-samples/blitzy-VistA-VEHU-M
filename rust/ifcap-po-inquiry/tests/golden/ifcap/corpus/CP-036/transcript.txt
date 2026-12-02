@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP036  01-01-99  CI   Returned to Service by eCMS (P&C)  
+             FCP: 701     $ 0.00[5i[6w[4i[?5i[?3h[6w
+PURCHASE ORDER: 500-CP036            STATUS: Returned to Service by eCMS (P&C)
+M.O.P.: CERTIFIED INVOICE            LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: MEDICINE
+VENDOR:  BARD PARKER                            SHIP TO: WAREHOUSE
+         DIV BECTON DICKINSON CO                         V.A. Medical Center 
+         BOX 300                                         113 HOLLAND AVENUE
+         LINCOLN PARK, NJ  07035                         ALBANY, NY  12208
+         201-848-6900
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ VERBAL PURCHASE ORDER
+                                      DELIVERY LOCATION: NQQ 2X
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL:                  |AUTHORITY: 
+COST CENTER: 5387            |                           |  
+TYPE: DELIVERY ORDER         |                           |AGENT:
+DELIVER ON/BEFORE 1/1/1999   |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 1/1/1999
+APP: 6-701                   |                           |
+                             |                           |TOTAL:     0.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  C3HM                              78.9  AT    844.00        98815.55
+        STK#: U1XOR
+        NSN:  8895-RC-OUD-6997
+        BOC: 7926
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

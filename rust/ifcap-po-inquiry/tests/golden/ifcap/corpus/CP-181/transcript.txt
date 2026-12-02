@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP181  12-31-99  IS   Partial Payment (Partial Rec)-Amen  
+             FCP: 647     $ 1.00[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP181                  STATUS: Partial Payment (Partial Rec)-Amen
+M.O.P.: ISSUES                       LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: SURGERY
+VENDOR:  HALBRAND INC                           SHIP TO: FISCAL
+         4413 HAMANN PARKWAY                             V.A. Medical Center 
+         WILLOUGHBY, OH  44094                           113 HOLLAND AVE
+         800-321-3654                                    ALBANY, NY  12205
+
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: W                |AUTHORITY: 
+COST CENTER: 2209            |                           |  VAFS
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 12/31/1999 |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 12/31/1999
+APP: 8729-647                |                           |
+                             |                           |TOTAL:     1.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  3Y0Y3 4G2AEQ WCQ4PH L OTAPZQ      57.4  BK   588.246        78567.19
+        STK#: 54XZCQZ
+        BOC: 5945
+
+    2  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

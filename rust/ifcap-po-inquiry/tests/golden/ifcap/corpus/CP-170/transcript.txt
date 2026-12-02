@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP170  02-29-00  PIA   Cancelled - 1358  
+             FCP: 451     $ 251.00 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP170                  STATUS: Cancelled - 1358
+M.O.P.: PAYMENT IN ADVANCE           LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: INTERMEDIATE MEDICINE
+VENDOR:  **MARION LABORATORIES                  SHIP TO: 
+         10236 BUNKER RIDGE ROAD                         V.A. Medical Center 
+         KANSAS CITY, MO  64137                               
+         816-966-5000
+
+
+
+
+
+                                      DELIVERY LOCATION: U5RWO
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: NE 13OMSC4 VEW6  |AUTHORITY: 
+COST CENTER: 4209            |                           |  VADC,JWOD,OGA
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 2/29/2000  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 2/29/2000
+APP: 4631604-451             |                           |
+                             |                           |TOTAL:   251.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       M J IJDTVDL 1                                               7522.50
+        BOC: 2887
+
+    2  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

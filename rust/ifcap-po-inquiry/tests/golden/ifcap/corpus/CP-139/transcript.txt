@@ -1,0 +1,53 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP139  06-30-26  IS   Pending C P Official's Signature  
+             FCP: 727     $ 99.99 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP139             STATUS: Pending C P Official's Signature
+M.O.P.: ISSUES                       LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: SURGERY
+VENDOR:  LELAND PAPER CO                        SHIP TO: FISCAL
+         178 MAPLE STREET                                V.A. Medical Center 
+         GLENS FALLS, NY  12801                          113 HOLLAND AVE
+         518-792-0949                                    ALBANY, NY  12205
+
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: 0H6 JDVRXIMG     |AUTHORITY: 
+COST CENTER: 5680            |          QZ2ZI 2C64A2 DL  |  RFP
+TYPE: DELIVERY ORDER         |          KHVR             |BUYER:
+DELIVER ON/BEFORE 6/30/2026  |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 6/30/2026
+APP: 9083860287-727          |                           |
+                             |                           |TOTAL:    99.99
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  K 8 Q1Z KZ7NEMZV DYRR I41A G3      952           N/C        9787.70
+        BOC: 7463
+
+    2  L8AY ITK9G5 U9A6M WVA0WVOU YOR    21.3  AM   5901.00        18399.29
+        STK#: O2897PR
+        NSN:  8179-LZ-NRD-4235
+        BOC: 3150
+
+    3  MDVD71 SORBFTXO PE8UK1AW L HPU7    309  AT    536.62        1276.90
+        Items per AT: 18
+        BOC: 5502
+
+    4  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

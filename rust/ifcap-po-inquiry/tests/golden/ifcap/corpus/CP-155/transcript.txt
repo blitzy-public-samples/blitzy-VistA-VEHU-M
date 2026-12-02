@@ -1,0 +1,58 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP155  --  CI   Issue Request Pending Fiscal Actio  
+             FCP: 341     $ -1000.00[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP155             STATUS: Issue Request Pending Fiscal Actio
+M.O.P.: CERTIFIED INVOICE            LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: 
+VENDOR:  INTERMED INC                           SHIP TO: 
+         PO BOX 923                                      V.A. Medical Center 
+         SPARTA, NJ  07871                                    
+         800-631-3689
+
+
+
+
+
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: QL9T75 T ZS91N   |AUTHORITY: 
+COST CENTER: 2920            |          Z ART4UNI        |  VAFS,FS,VADC
+TYPE: PURCHASE ORDER         |          FAREGGB L52GS    |BUYER:
+DELIVER ON/BEFORE            |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 
+APP: 2583765259-341          |                           |
+                             |                           |TOTAL: -1000.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  EMLCX WP62G6 EC3 1H0H              619  AT       N/C        6896.80
+        FOOD GROUP: 5
+        BOC: 3971
+
+    2  8E7V02HI IM0T0ASQ 5XJZ            61.4  AY   7813.00        69501.27
+        STK#: PCBC
+        NSN:  1015-BK-4R4-1031
+        BOC: 6479
+
+    3  V7P T2EZ HN85FQU I5 T 6            488  BA    117.85        4103.70
+        Items per BA: 64
+        BOC: 2994
+
+    4  IEL 1VKGS00 XDZL Y1R A 1          68.8  BD   684.674        13109.64
+        STK#: 9U9NKRI
+        BOC: 7573
+
+    5  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

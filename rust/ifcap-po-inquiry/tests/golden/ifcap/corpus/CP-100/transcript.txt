@@ -1,0 +1,44 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP100  02-29-24  PIA   Returned To Service by P&C  
+             FCP: 923     $ 0.01[5i[6w[4i[?5i[?3h[6w
+PURCHASE ORDER: 500-CP100            STATUS: Returned To Service by P&C
+M.O.P.: PAYMENT IN ADVANCE           LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: REHAB MEDICINE
+VENDOR:  AMERICAN STERILIZER CO                 SHIP TO: FISCAL
+         PO BOX 1290                                     V.A. Medical Center 
+         2820 WEST 23RD STREET                           113 HOLLAND AVE
+         ERIE, PA  16514                                 ALBANY, NY  12205
+         800-458-0506
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+                                      DELIVERY LOCATION: BF
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: 0P AJX65         |AUTHORITY: 
+COST CENTER: 4664            |          WJ5ECDE8         |  RFP
+TYPE: PURCHASE ORDER         |                           |AGENT:
+DELIVER ON/BEFORE 2/29/2024  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 2/29/2024
+APP: 8-923                   |                           |
+                             |                           |TOTAL:     0.01
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  8                                  551  BE       N/C         546.90
+        BOC: 2386
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

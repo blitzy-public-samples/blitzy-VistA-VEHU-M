@@ -1,0 +1,58 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP011  --  IF   Partial Received But Not Obligated  
+             FCP: 370     $ -1000.00[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP011             STATUS: Partial Received But Not Obligated
+M.O.P.: IMPREST FUNDS/CASHIER        LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: 
+VENDOR:  ALBANY MEDICAL CENTER PHYSICIANS       SHIP TO: 
+                                                         V.A. Medical Center 
+                                                              
+
+
+
+
+
+
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: H0RJA DLA O      |AUTHORITY: 
+COST CENTER: 9254            |          VYHJ 6 M9HMYD    |  FPI/U,VAFS,FS
+TYPE: DELIVERY ORDER         |          MDEU2 QVV6KPSY   |BUYER:
+DELIVER ON/BEFORE            |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 
+APP: 8613874336-370          |                           |
+                             |                           |TOTAL: -1000.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  U D U P IJO J83                    309  BA    498.88        8357.60
+        Items per BA: 20
+        BOC: 7213
+
+    2  PZNS6I42 X Q P S                  27.9  BD   146.583        90639.38
+        STK#: NN9E0E
+        BOC: 2200
+
+    3  888K220 XHEMXGF 4                  117  BE   171.5726         16.30
+        NSN:  7156-H7-EAI-9645
+        FOOD GROUP: 2
+        BOC: 1509
+
+    4  P1Z1E7 JFC ERA5T 4                64.3  BG   711.7771       13219.94
+        STK#: NWR5UNK
+        BOC: 4677
+
+    5  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

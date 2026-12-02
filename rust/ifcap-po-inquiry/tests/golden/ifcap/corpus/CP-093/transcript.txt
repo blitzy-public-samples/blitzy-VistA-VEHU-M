@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP093  10-15-26  PIA   Sent to eCMS (P&C)  
+             FCP: 950     $ 123456789.50[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP093                  STATUS: Sent to eCMS (P&C)
+M.O.P.: PAYMENT IN ADVANCE           LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: NEUROLOGY
+VENDOR:  ALBANY MEDICAL CENTER                  SHIP TO: WAREHOUSE
+         NEW SCOTLAND AVENUE                             V.A. Medical Center 
+         ALBANY, NY  12208                               113 HOLLAND AVENUE
+                                                         ALBANY, NY  12208
+
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ VERBAL PURCHASE ORDER
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL: WGUU9 0ZL 8      |AUTHORITY: 
+COST CENTER: 1539            |          9IQGVN2 U        |  
+TYPE: DELIVERY ORDER         |          Q7SQ6F45         |BUYER:
+DELIVER ON/BEFORE 10/15/2026 |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 10/15/2026
+APP: 7951-950                |                           |
+                             |                           |TOTAL: 123456789.50
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  1NQOL45 74HTFM2 Q                  323  AM    356.18        9253.50
+        FOOD GROUP: 2
+        BOC: 9885
+
+    2  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

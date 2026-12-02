@@ -1,0 +1,8 @@
+snapshot_image=vehu-snap:corpus-base
+snapshot_id=sha256:3563214d993c7a392eba4bf158077d43f176a4f3a9da0f598326023023ccf4ae
+base_image=vehu-snap:gc-base
+roots=^PRC(411 ^PRC(411.2 ^PRCD(420.5 ^PRCD(420.8 ^PRC(440 ^PRCD(442.3 ^PRC(442.4 ^PRCD(442.5 ^PRC(442.8 ^DIC(5 ^DIC(49 ^PRC(442 ^VA(200,.5 ^DIC(4,500
+export_command=docker exec -i vehu-corpus su - vehu -c "mumps -run %XCMD 'zwrite ^PRC(411,*) zwrite ^PRC(411.2,*) zwrite ^PRCD(420.5,*) zwrite ^PRCD(420.8,*) zwrite ^PRC(440,*) zwrite ^PRCD(442.3,*) zwrite ^PRC(442.4,*) zwrite ^PRCD(442.5,*) zwrite ^PRC(442.8,*) zwrite ^DIC(5,*) zwrite ^DIC(49,*) zwrite ^PRC(442,*) zwrite ^VA(200,.5,*) zwrite ^DIC(4,500,*)'"
+export_sha256=3f9e58e9a69ee2476d2fd84e01ac0c7a27f01dbc473e62050cd681a811ad8f93
+export_bytes=1353116
+corpus_zwr_sha256=0649eba9499887d3dc7285e409ad00dad957916498af53f780beb0511e84b97f

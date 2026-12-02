@@ -1,0 +1,53 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP176  10-01-26  CI   Paid (Complete Order Received)  
+             FCP: 244     $ 12345.68[5i[6w[4i[?5i[?3h[6w
+PURCHASE ORDER: 500-CP176            STATUS: Paid (Complete Order Received)
+M.O.P.: CERTIFIED INVOICE            LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: INTERMEDIATE MEDICINE
+VENDOR:  POPPER & SONS INC                      SHIP TO: 
+         300 DENTON AVENUE                               V.A. Medical Center 
+         PO BOX 128                                           
+         NEW HYDE PARK, NY  11040
+         516-248-0300
+
+
+
+
+                                      DELIVERY LOCATION: EO1DK K MW BGR7
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: GQALKV5          |AUTHORITY: 
+COST CENTER: 7806            |          0Y53ANW4 0       |  CON,IFB,RFP
+TYPE: DELIVERY ORDER         |          GMTHM67 KY51LA   |AGENT:
+DELIVER ON/BEFORE 10/1/2026  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 10/1/2026
+APP: 4-244                   |                           |
+                             |                           |TOTAL: 12345.68
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  ZAEQG0ZG S1 F 66 8EU              67.4       6037.00        59884.99
+        STK#: OW
+        NSN:  8557-JR-809-8493
+        BOC: 5331
+
+    2  FU CZVE1M 355GQSMT 1G                8  AM    647.39        7948.20
+        BOC: 5791
+
+    3  JGKTQ XY1WO8 5 812FZ0E            33.4  AT   392.902        61767.78
+        STK#: DN5P48Z
+        BOC: 6924
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

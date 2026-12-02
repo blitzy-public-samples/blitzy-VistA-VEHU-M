@@ -1,0 +1,58 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP091  06-30-26  ST   Issue Pending Delivery From Wareho  
+             FCP: 648     $ 99.99[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP091             STATUS: Issue Pending Delivery From Wareho
+M.O.P.: INVOICE/RECEIVING REPORT     LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: SURGERY
+VENDOR:  ALBANY MEDICAL CENTER PHYSICIANS       SHIP TO: FISCAL
+                                                         V.A. Medical Center 
+                                                         113 HOLLAND AVE
+                                                         ALBANY, NY  12205
+
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: A5 68M 3R8Z7 E   |AUTHORITY: 
+COST CENTER: 3834            |          ZYU X9U5WBTN VF  |  FS
+TYPE: DELIVERY ORDER         |          ZR               |BUYER:
+DELIVER ON/BEFORE 6/30/2026  |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 6/30/2026
+APP: 8804878408-648          |                           |
+                             |                           |TOTAL:    99.99
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  E7 KP ZXN OW                      13.2  BG   846.554        29262.84
+        STK#: QWJW
+        FOOD GROUP: 4
+        BOC: 3615
+
+    2  D2WNUCU 7G 6F                      925  BK   293.2059       4021.70
+        NSN:  7333-3R-AI4-4614
+        BOC: 4017
+
+    3  0X47S2 G1 TP S                    25.5  BO   657.2896       51199.49
+        STK#: 8W
+        BOC: 9539
+
+    4  NQJW767P HEF SL                    321  BR       N/C         923.80
+        Items per BR: 92
+        BOC: 4571
+
+    5  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

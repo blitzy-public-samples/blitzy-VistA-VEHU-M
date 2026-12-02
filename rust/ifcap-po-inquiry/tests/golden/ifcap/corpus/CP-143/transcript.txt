@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP143  --  DD   Ordered and Obligated  
+             FCP: 120     $ -1000.00[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP143             STATUS: Ordered and Obligated
+M.O.P.: GUARANTEED DELIVERY          LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: 
+VENDOR:  LUSCO PAPER CO                         SHIP TO: 
+         1401 5TH AVENUE                                 V.A. Medical Center 
+         TROY, NY  12180                                      
+         (518)274-4061
+
+
+         FMS Vendor Code: 897654398
+
+
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: BB LG9 4Q9UOCNC  |AUTHORITY: 
+COST CENTER: 5494            |          50YK OQHG4JQ     |  FS,VADC,JWOD
+TYPE: DELIVERY ORDER         |          5JJL MH3L        |BUYER:
+DELIVER ON/BEFORE            |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 
+APP: 6240350448-120          |                           |
+                             |                           |TOTAL: -1000.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  W 4                                237  BE       N/C        1798.20
+        Items per BE: 49
+        BOC: 5748
+
+    2  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP087  11-09-11  DD   Cancelled Order  
+             FCP: 943     $ 1000.00[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP087             STATUS: Cancelled Order
+M.O.P.: GUARANTEED DELIVERY          LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: NEUROLOGY
+VENDOR:  WILLEN DRUG CO                         SHIP TO: 
+         18 NORTH HIGH STREET                            V.A. Medical Center 
+         BALTIMORE                                            
+            MD  21201
+         800-336-7000
+
+
+
+ VERBAL PURCHASE ORDER
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL: SP6X45JT 43      |AUTHORITY: 
+COST CENTER: 8725            |          W96E             |  
+TYPE:                        |                           |BUYER:
+DELIVER ON/BEFORE 11/9/2011  |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 11/9/2011
+APP: 6255222805-943          |                           |
+                             |                           |TOTAL:  1000.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  1KZTRYQL                          42.8  AY   2.6492         95250.88
+        STK#: TAF7H9
+        BOC: 1109
+
+    2  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

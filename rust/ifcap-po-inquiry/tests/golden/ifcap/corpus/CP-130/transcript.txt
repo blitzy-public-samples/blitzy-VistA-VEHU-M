@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP130  12-31-26  IF   Order Not Completely Prepared  
+             FCP: 321     $ -5.25 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP130                  STATUS: Order Not Completely Prepared
+M.O.P.: IMPREST FUNDS/CASHIER        LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: REHAB MEDICINE
+VENDOR:  **MARION LABORATORIES                  SHIP TO: FISCAL
+         10236 BUNKER RIDGE ROAD                         V.A. Medical Center 
+         KANSAS CITY, MO  64137                          113 HOLLAND AVE
+         816-966-5000                                    ALBANY, NY  12205
+
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+                                      DELIVERY LOCATION: S6M U0O 9 4AY
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: 4578MF9C         |AUTHORITY: 
+COST CENTER: 9225            |          9PMEM40W 1BHLK   |  FS
+TYPE: DELIVERY ORDER         |          T1Q2Y4 4T        |BUYER:
+DELIVER ON/BEFORE 12/31/2026 |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 12/31/2026
+APP: 1298136-321             |                           |
+                             |                           |TOTAL:    -5.25
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       4NDLFDB TTD M K8OJA                                         8684.90
+        BOC: 6570
+
+    2  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP061  12-31-99  RQ   Pending Completion by C P Clerk  
+             FCP: 444     $ 1.00 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP061                  STATUS: Pending Completion by C P Clerk
+M.O.P.: REQUISITION                  LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: SURGERY
+VENDOR:  HALBRAND INC                           SHIP TO: FISCAL
+         4413 HAMANN PARKWAY                             V.A. Medical Center 
+         WILLOUGHBY, OH  44094                           113 HOLLAND AVE
+         800-321-3654                                    ALBANY, NY  12205
+
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: H                |AUTHORITY: 
+COST CENTER: 1554            |                           |  RFP
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 12/31/1999 |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 12/31/1999
+APP: 1518-444                |                           |
+                             |                           |TOTAL:     1.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  7L1 H5JLJRE3 OL3SD 08JB             79  BO   79.5036         897.30
+        NSN:  3524-3Q-EGE-2987
+        Items per BO: 55
+        BOC: 5309
+
+    2  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

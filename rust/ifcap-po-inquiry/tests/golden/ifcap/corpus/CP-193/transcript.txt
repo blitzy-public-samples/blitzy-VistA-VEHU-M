@@ -1,0 +1,48 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP193  12-31-99  IF   Obligated - 1358  
+             FCP: 962     $ 1.00 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP193                  STATUS: Obligated - 1358
+M.O.P.: IMPREST FUNDS/CASHIER        LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: SURGERY
+VENDOR:  POLAROID CORP                          SHIP TO: FISCAL
+         WEST 95 CENTURY ROAD                            V.A. Medical Center 
+         PO BOX 607                                      113 HOLLAND AVE
+         PARAMUS, NJ  07652                              ALBANY, NY  12205
+         800-631-0920
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: F                |AUTHORITY: 
+COST CENTER: 1268            |                           |  FPI/U
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 12/31/1999 |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 12/31/1999
+APP: 5020-962                |                           |
+                             |                           |TOTAL:     1.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  Y6UCMIR I5F C                      345  AY    537.88        4502.90
+        BOC: 2321
+
+    2  FZ905 3 AQ 4JH                    30.7  BA   752.714        18509.27
+        STK#: VSM
+        BOC: 4174
+
+    3  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP099  11-09-11  CI   Request Clarification by Service f  
+             FCP: 858     $ 1000.00[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP099             STATUS: Request Clarification by Service f
+M.O.P.: CERTIFIED INVOICE            LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: NEUROLOGY
+VENDOR:  LELAND PAPER CO                        SHIP TO: WAREHOUSE
+         178 MAPLE STREET                                V.A. Medical Center 
+         GLENS FALLS, NY  12801                          113 HOLLAND AVENUE
+         518-792-0949                                    ALBANY, NY  12208
+
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ VERBAL PURCHASE ORDER
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL: NURQ6 U5M6KAIW   |AUTHORITY: 
+COST CENTER: 8195            |          X                |  
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 11/9/2011  |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 11/9/2011
+APP: 7462592630-858          |                           |
+                             |                           |TOTAL:  1000.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  Q9UIPOJZ O4 MRMFDEB WTK18BW 6JIQ  87.1  BD   723.3763       90414.34
+        STK#: A
+        FOOD GROUP: 1
+        BOC: 1806
+
+    2  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

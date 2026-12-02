@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP014  02-29-00  ST   Ordered and Obligated (Amended)  
+             FCP: 905     $ 251.00[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP014                  STATUS: Ordered and Obligated (Amended)
+M.O.P.: INVOICE/RECEIVING REPORT     LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: INTERMEDIATE MEDICINE
+VENDOR:  MCNEIL LABORATORIES                    SHIP TO: 
+         CONSUMER PRODUCTS CO                            V.A. Medical Center 
+         CAMP HILL ROAD                                       
+         FORT WASHINGTON, PA  19304
+         800-523-6225
+         ACCT # M123456
+
+
+
+                                      DELIVERY LOCATION: 4
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: 0 JSMU07 W1ZZ H  |AUTHORITY: 
+COST CENTER: 2165            |                           |  VADC,JWOD,OGA
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 2/29/2000  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 2/29/2000
+APP: 5803662-905             |                           |
+                             |                           |TOTAL:   251.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       E9HEK9 P LV6P C SRVKW                                       9992.70
+        BOC: 1926
+
+    2  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

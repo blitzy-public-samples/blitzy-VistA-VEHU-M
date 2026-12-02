@@ -1,0 +1,44 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP109  12-31-99  IF   Paid (Partial Receipt)  
+             FCP: 623     $ 1.00[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP109                  STATUS: Paid (Partial Receipt)
+M.O.P.: IMPREST FUNDS/CASHIER        LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: SURGERY
+VENDOR:  PHARMACEUTICAL ASSC INC                SHIP TO: FISCAL
+         P O BOX 128                                     V.A. Medical Center 
+                                                         113 HOLLAND AVE
+         CONESTEE, SC  29636                             ALBANY, NY  12205
+         800-845-8210
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: V                |AUTHORITY: 
+COST CENTER: 6887            |                           |  MCC
+TYPE:                        |                           |BUYER:
+DELIVER ON/BEFORE 12/31/1999 |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 12/31/1999
+APP: 6969-623                |                           |
+                             |                           |TOTAL:     1.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  OYAZ BW 0FK4G                      431  BG       N/C        2052.20
+        BOC: 2096
+
+    2  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

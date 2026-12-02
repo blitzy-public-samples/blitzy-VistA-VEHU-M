@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP089  01-01-26  RQ   Assigned to PPM Clerk  
+             FCP: 177     $ 2.00[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP089                  STATUS: Assigned to PPM Clerk
+M.O.P.: REQUISITION                  LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: 
+VENDOR:  SHERWOOD MEDICAL/ST LOUIS              SHIP TO: 
+                                                         V.A. Medical Center 
+                                                              
+
+
+
+
+
+
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: SEJ 1AL 28       |AUTHORITY: 
+COST CENTER: 7024            |          Q5CBJ0B 7TPD1DV  |  FPI/U,VAFS,FS
+TYPE: PURCHASE ORDER         |          73 Z             |BUYER:
+DELIVER ON/BEFORE 1/1/2026   |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 1/1/2026
+APP: 7174-177                |                           |
+                             |                           |TOTAL:     2.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  J5 5 UEHYX                        74.2  BD   9170.00        29141.81
+        STK#: 1
+        NSN:  7319-U9-8JF-2010
+        BOC: 3851
+
+    2  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

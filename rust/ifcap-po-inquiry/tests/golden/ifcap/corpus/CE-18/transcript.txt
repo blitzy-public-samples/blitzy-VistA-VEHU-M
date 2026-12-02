@@ -1,0 +1,97 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.: 
+    Answer with PROCUREMENT & ACCOUNTING TRANSACTIONS
+        PURCHASE ORDER NUMBER, or METHOD OF PROCESSING, or
+        DEPOT VOUCHER NO., or SUPPLY STATUS, or SUPPLY STATUS ORDER, or
+        FCP, or VENDOR, or PURCHASE CARD HOLDER, or
+        REQUISITION NO.(SUPPLY), or ISSUE VOUCHER NO.(SUPPLY), or
+        ISSUE VOUCHER NO.(FISCAL), or INVENTORY/DISTRIBUTION POINT, or
+        ISMS ORDER NO.
+   Choose from:
+   CP001      500-CP001  12-31-99  CI   Pending PPM Clerk Signature  
+             FCP: 807     $ 1.00
+   CP002      500-CP002  02-29-00  PIA   Pending Contracting Officers Signa  
+             FCP: 894     $ 251.00
+   CP003      500-CP003  11-09-11  DD   Ordered (No Fiscal Action Required  
+             FCP: 547     $ 1000.00
+   CP004      500-CP004  02-29-24  IF   Partial Received (No Fiscal Action  
+             FCP: 120     $ 0.01
+   CP005      500-CP005  01-01-26  RQ   Returned to Supply (Pending Signat  
+             FCP: 212     $ 2.00
+   CP006      500-CP006  01-15-26  IS   Pending Completion by Requestor  
+             FCP: 694     $ 0.50
+   CP007      500-CP007  06-30-26  ST   Pending Fiscal Action  
+             FCP: 590     $ 99.99
+   Type <Enter> to continue or '^' to exit:                                                CP008      500-CP008  10-01-26  CI   Pending Completion by C P Clerk  
+             FCP: 205     $ 12345.68
+   CP009      500-CP009  10-15-26  PIA   Pending C P Official's Signature  
+             FCP: 578     $ 123456789.50
+   CP010      500-CP010  12-31-26  DD   Returned to Service by Fiscal  
+             FCP: 409     $ -5.25
+   CP011      500-CP011  --  IF   Partial Received But Not Obligated  
+             FCP: 370     $ -1000.00
+   CP012      500-CP012  01-01-99  RQ   Complete Order Received But Not Ob  
+             FCP: 413     $ 0.00
+   CP013      500-CP013  12-31-99  IS   Ordered and Obligated  
+             FCP: 222     $ 1.00
+   CP014      500-CP014  02-29-00  ST   Ordered and Obligated (Amended)  
+             FCP: 905     $ 251.00
+   CP015      500-CP015  11-09-11  CI   Partial Order Received  
+             FCP: 425     $ 1000.00
+   CP016      500-CP016  02-29-24  PIA   Partial Order Received (Amended)  
+             FCP: 255     $ 0.01
+   CP017      500-CP017  01-01-26  DD   Complete Order Received  
+             FCP: 400     $ 2.00
+   CP018      500-CP018  01-15-26  IF   Complete Order Received (Amended)  
+             FCP: 591     $ 0.50
+   Type <Enter> to continue or '^' to exit:                                                CP019      500-CP019  06-30-26  RQ   Transaction Complete  
+             FCP: 324     $ 99.99
+   CP020      500-CP020  10-01-26  IS   Obligated - Awaiting Invoice  
+             FCP: 935     $ 12345.68
+   CP021      500-CP021  10-15-26  ST   Awaiting Payment  
+             FCP: 528     $ 123456789.50
+   CP022      500-CP022  12-31-26  CI   Cancelled Order  
+             FCP: 459     $ -5.25
+   CP023      500-CP023  --  PIA   Pending Accountable Officer Sig.  
+             FCP: 552     $ -1000.00
+   CP024      500-CP024  01-01-99  DD   Assigned to PPM Clerk  
+             FCP: 334     $ 0.00
+   CP025      500-CP025  12-31-99  IF   Issue Request Pending Fiscal Actio  
+             FCP: 415     $ 1.00
+   CP026      500-CP026  02-29-00  RQ   Issue Pending Delivery From Wareho  
+             FCP: 127     $ 251.00
+   CP027      500-CP027  11-09-11  IS   Partial Issue Delivered  
+             FCP: 642     $ 1000.00
+   CP028      500-CP028  02-29-24  ST   Sent to eCMS (P&C)  
+             FCP: 213     $ 0.01
+   CP029      500-CP029  01-01-26  CI   To IFCAP Ordering Officer  
+             FCP: 302     $ 2.00
+   Type <Enter> to continue or '^' to exit:                                                CP030      500-CP030  01-15-26  PIA   Transaction Complete (Amended)  
+             FCP: 465     $ 0.50
+   CP031      500-CP031  06-30-26  DD   Held for Review in Personal Prop.  
+             FCP: 730     $ 99.99
+   CP032      500-CP032  10-01-26  IF   Returned to Service by PPM  
+             FCP: 263     $ 12345.68
+   CP033      500-CP033  10-15-26  RQ   Forward to Imprest Funds Agent  
+             FCP: 140     $ 123456789.50
+   CP034      500-CP034  12-31-26  IS   Request Clarification by Service f  
+             FCP: 656     $ -5.25
+   CP035      500-CP035  --  ST   Returned To Service by P&C  
+             FCP: 590     $ -1000.00
+   CP036      500-CP036  01-01-99  CI   Returned to Service by eCMS (P&C)  
+             FCP: 701     $ 0.00
+   CP037      500-CP037  12-31-99  PIA   Held in P&C Pending Return of Quot  
+             FCP: 277     $ 1.00
+   CP038      500-CP038  02-29-00  DD   Assigned to Purchasing Agent  
+             FCP: 284     $ 251.00
+   CP039      500-CP039  11-09-11  IF   Obligated - 1358  
+             FCP: 535     $ 1000.00
+   CP040      500-CP040  02-29-24  RQ   Cancelled - 1358  
+             FCP: 179     $ 0.01
+   Type <Enter> to continue or '^' to exit:                                                
+P.O./REQ.NO.: 

@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP046  12-31-26  IF   Paid (Complete Order Received)  
+             FCP: 745     $ -5.25[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP046                  STATUS: Paid (Complete Order Received)
+M.O.P.: IMPREST FUNDS/CASHIER        LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: REHAB MEDICINE
+VENDOR:  **RUSCH INC                            SHIP TO: FISCAL
+         53 WEST 23RD STREET                             V.A. Medical Center 
+         NEW YORK, NY  10010                             113 HOLLAND AVE
+         212-675-5556                                    ALBANY, NY  12205
+
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+                                      DELIVERY LOCATION: C24 6FSUH 5 5 Y W
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: U 7ZBUCR SBA     |AUTHORITY: 
+COST CENTER: 8159            |          SRD IKIQI0AH     |  CON
+TYPE: DELIVERY ORDER         |          NKTYVEH FJV3     |BUYER:
+DELIVER ON/BEFORE 12/31/2026 |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 12/31/2026
+APP: 3177789-745             |                           |
+                             |                           |TOTAL:    -5.25
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       R38C9SZ OET G6P8 IJ 7                                       5876.60
+        BOC: 4728
+
+    2  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

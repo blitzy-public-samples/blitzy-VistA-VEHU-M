@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP007  06-30-26  ST   Pending Fiscal Action  
+             FCP: 590     $ 99.99[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP007             STATUS: Pending Fiscal Action
+M.O.P.: INVOICE/RECEIVING REPORT     LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: SURGERY
+VENDOR:  WILLEN DRUG CO                         SHIP TO: FISCAL
+         18 NORTH HIGH STREET                            V.A. Medical Center 
+         BALTIMORE                                       113 HOLLAND AVE
+            MD  21201                                    ALBANY, NY  12205
+         800-336-7000
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: 16P4R OC1SA00S   |AUTHORITY: 
+COST CENTER: 3854            |          E 4OZ YJG71 7J6  |  CON
+TYPE: DELIVERY ORDER         |          DI               |BUYER:
+DELIVER ON/BEFORE 6/30/2026  |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 6/30/2026
+APP: 9941747755-590          |                           |
+                             |                           |TOTAL:    99.99
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  6YJL04M EKD                        808       562.9984       8108.40
+        NSN:  3014-RT-HC7-1562
+        Items per : 3
+        BOC: 4713
+
+    2  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

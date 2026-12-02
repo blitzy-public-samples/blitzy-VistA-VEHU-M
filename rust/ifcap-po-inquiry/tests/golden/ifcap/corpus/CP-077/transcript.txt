@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP077  01-01-26  ST   Complete Order Received But Not Ob  
+             FCP: 271     $ 2.00[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP077                  STATUS: Complete Order Received But Not Ob
+M.O.P.: INVOICE/RECEIVING REPORT     LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: 
+VENDOR:  RIKER LABORATORIES INC                 SHIP TO: 
+         19901 NORDHOFF STREET                           V.A. Medical Center 
+         P O BOX 1                                            
+         NORTHRIDGE, CA  91328
+         800-423-5197
+
+
+
+
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: OK1IS W42BE      |AUTHORITY: 
+COST CENTER: 8499            |          NA30IDN R29U9    |  VAFS,FS,VADC
+TYPE: DELIVERY ORDER         |          AUI 8            |BUYER:
+DELIVER ON/BEFORE 1/1/2026   |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 1/1/2026
+APP: 7403-271                |                           |
+                             |                           |TOTAL:     2.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  9 G V8UB1NL4 BDKS2V9A              849  BE   95.3075        4761.30
+        NSN:  9625-7E-5Z6-9780
+        BOC: 2918
+
+    2  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

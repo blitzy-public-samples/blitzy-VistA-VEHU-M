@@ -1,0 +1,5 @@
+image_digest=worldvista/vehu@sha256:e0710df4ab487831ad84d0383637488da2baa37168ce8ac8e71e8cd039590622
+snapshot_id=sha256:3563214d993c7a392eba4bf158077d43f176a4f3a9da0f598326023023ccf4ae
+source_revision=dd3fd0f3124c8178657d9fff4173c324da30f7ae
+context={"DUZ":".5","IOF":"#","IOSL":"60","STATION":"500"}
+start_command=docker exec -i vehu-corpus su - vehu -c "source /home/vehu/etc/env && yottadb -run %XCMD "S U=\$C(94),DTIME=300,DT=\$\$DT^XLFDT D DUZ^XUP(.5) D EN3^PRCHRPT""

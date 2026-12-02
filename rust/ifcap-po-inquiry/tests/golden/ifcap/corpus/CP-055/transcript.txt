@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP055  06-30-26  IS   Reconciled - Amended  
+             FCP: 913     $ 99.99[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP055             STATUS: Reconciled - Amended
+M.O.P.: ISSUES                       LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: SURGERY
+VENDOR:  CHESEBROUGH-POND'S INC                 SHIP TO: FISCAL
+         HEALTH & BEAUTY AIDS                            V.A. Medical Center 
+         PO B0X 550                                      113 HOLLAND AVE
+         CLINTON, CT  06413                              ALBANY, NY  12205
+         800-242-0203
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: 58I5 HN7Z92U     |AUTHORITY: 
+COST CENTER: 5267            |          CL4DL6E JDKU 16  |  OGA
+TYPE: DELIVERY ORDER         |          1E9J             |BUYER:
+DELIVER ON/BEFORE 6/30/2026  |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 6/30/2026
+APP: 5869829854-913          |                           |
+                             |                           |TOTAL:    99.99
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  BQSVDYGL 4M 84AZ                  49.7  AT   195.664        49401.53
+        STK#: QW12D
+        FOOD GROUP: 4
+        BOC: 3421
+
+    2  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

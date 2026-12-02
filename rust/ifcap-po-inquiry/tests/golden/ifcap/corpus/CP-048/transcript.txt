@@ -1,0 +1,68 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP048  01-01-99  IS   Partial Payment (Not Received)  
+             FCP: 828     $ 0.00[5i[6w[4i[?5i[?3h[6w
+PURCHASE ORDER: 500-CP048            STATUS: Partial Payment (Not Received)
+M.O.P.: ISSUES                       LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: MEDICINE
+VENDOR:  ABBOTT LABORATORIES                    SHIP TO: WAREHOUSE
+         920 EIGHTH AVENUE E.                            V.A. Medical Center 
+         KING OF PRUSSIA, PA  19406                      113 HOLLAND AVENUE
+         1-800-222-6883                                  ALBANY, NY  12208
+
+                                                         DELIVERY HOURS:
+         FMS Vendor Code: 123456789                      8-4:30
+
+ VERBAL PURCHASE ORDER
+                                      DELIVERY LOCATION: 86Q8RL
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL:                  |AUTHORITY: 
+COST CENTER: 3871            |                           |  
+TYPE: DELIVERY ORDER         |                           |AGENT:
+DELIVER ON/BEFORE 1/1/1999   |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 1/1/1999
+APP: 5-828                   |                           |
+                             |                           |TOTAL:     0.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  IM34HV V9HG FK2PIEFW 2R            736  BR     56.27        7883.50
+        FOOD GROUP: 2
+        Items per BR: 77
+        BOC: 4236
+
+    2  ILFL41 4I6HLZ V FUUS 2BS          82.1       10.093         52186.35
+        STK#: 0QN42TI
+        BOC: 4214
+
+    3  A B63P H60M8R5E 1LJ5ZP 3K          254  AM   78.4016        1300.60
+        NSN:  9392-RW-X2C-9550
+        BOC: 5132
+
+    4  HCET SJ5SZ197 DAK9M2I 9I3D        47.7  AT   877.4954       74996.47
+        STK#: 3
+        BOC: 4453
+
+    5  51JBHVGY BSQY1JEB M V1AT 8T        231  AY       N/C        9870.70
+        Items per AY: 95
+        BOC: 2967
+
+    6  4 2 Z6 U84Z FZIJFM1R QN TL5L      15.1  BA   5268.00        47850.26
+        STK#: 256P1EG
+        NSN:  5311-KT-RR8-1120
+        FOOD GROUP: 1
+        BOC: 9446
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

@@ -1,0 +1,55 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP150  01-15-26  DD   Obligated - Awaiting Invoice  
+             FCP: 841     $ 0.50[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP150                  STATUS: Obligated - Awaiting Invoice
+M.O.P.: GUARANTEED DELIVERY          LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: MEDICINE
+VENDOR:  PILLING CO                             SHIP TO: 
+         PO BOX 7514                                     V.A. Medical Center 
+         420 DELAWARE DRIVE                                   
+         FORT WASHINGTON, PA  19034-2794
+         800-523-6507
+
+
+
+ VERBAL PURCHASE ORDER
+                                      DELIVERY LOCATION: F4 NTWC
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL: T8ZK FDN21 N     |AUTHORITY: 
+COST CENTER: 2719            |          51H0MB 44        |  
+TYPE: DELIVERY ORDER         |          IK4UCR OL        |BUYER:
+DELIVER ON/BEFORE 1/15/2026  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 1/15/2026
+APP: 8071644-841             |                           |
+                             |                           |TOTAL:     0.50
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       YE ZA0Y0 GMHCR                                              81183.28
+        STK#: 8GZ0Y1F
+        BOC: 4568
+
+       W RR5 J50QCTO D                                             8902.40
+        BOC: 8450
+
+       RLZVKU MIONL RGY                                            57180.62
+        STK#: G3RX
+        NSN:  7001-KA-58D-6755
+        FOOD GROUP: 6
+        BOC: 9762
+
+    4  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

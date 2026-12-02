@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP052  02-29-24  DD   Partial Payment (Complete Rec)  
+             FCP: 795     $ 0.01[5i[6w[4i[?5i[?3h[6w
+PURCHASE ORDER: 500-CP052            STATUS: Partial Payment (Complete Rec)
+M.O.P.: GUARANTEED DELIVERY          LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: REHAB MEDICINE
+VENDOR:  XACT DOSE INC                          SHIP TO: 
+         5378 MAINSAIL DRIVE                             V.A. Medical Center 
+         ROSCO , IL  61073                                    
+         800-851-1256
+
+
+
+
+ CONFIRMATION COPY
+                                      DELIVERY LOCATION: QIEDF9KH F3 FP8R95U
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: 1DTWL9 YAL MA0C  |AUTHORITY: 
+COST CENTER: 6220            |          4                |  FS
+TYPE: DELIVERY & PURCHASE ORDER|                         |AGENT:
+DELIVER ON/BEFORE 2/29/2024  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 2/29/2024
+APP: 5-795                   |                           |
+                             |                           |TOTAL:     0.01
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  C3MX U                            49.5  AY   65.4938        39421.09
+        STK#: G76S69I
+        FOOD GROUP: 2
+        BOC: 4719
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

@@ -1,0 +1,66 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP017  01-01-26  DD   Complete Order Received  
+             FCP: 400     $ 2.00[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP017                  STATUS: Complete Order Received
+M.O.P.: GUARANTEED DELIVERY          LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: 
+VENDOR:  DIAMOND CRYSTAL SALT CO                SHIP TO: 
+         PACKETS PRODUCTS DIV                            V.A. Medical Center 
+         10 BURLINGTON AVENUE                                 
+         WILMINGTON, MA  01887
+         800-225-0592
+
+
+
+
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: 5Y06C21D BDYQ7E  |AUTHORITY: 
+COST CENTER: 1632            |          Q6N LUU7YO J5NG  |  OAC,MCC,FAR 13
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 1/1/2026   |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 1/1/2026
+APP: 3104-400                |                           |
+                             |                           |TOTAL:     2.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  7KP3 CTQ46Y 7 6 LOX8M65 UZ61      37.3  BE   434.569        27505.97
+        STK#: H9RN85C
+        BOC: 1362
+
+    2  21GQ 2PO0UI1V 64FX6 8Y 3 IZ6O      860  BG   304.5724       3725.50
+        NSN:  6151-2L-T8Q-6676
+        BOC: 7034
+
+    3  M3TQ3O TYRS0Z4X 7ZAYHTE W0V WG    89.3  BK   777.6018       83005.84
+        STK#: VQECJRE
+        BOC: 3616
+
+    4  BRKI58 A N0BF8R4 XHWME L7ZE5T 5    935  BO       N/C        3865.10
+        Items per BO: 73
+        BOC: 3293
+
+    5  ASJE78 J1OY4 C2014EYU 8O0PGXD VZ  89.4  BR   5456.00        24493.65
+        STK#: ECBLLEE
+        NSN:  3496-TU-RN4-2812
+        FOOD GROUP: 3
+        BOC: 3240
+
+    6  S                                  754        814.83        4473.90
+        BOC: 2413
+
+    7  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

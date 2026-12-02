@@ -1,0 +1,44 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP063  11-09-11  ST   Obligated - 1358  
+             FCP: 820     $ 1000.00 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP063             STATUS: Obligated - 1358
+M.O.P.: INVOICE/RECEIVING REPORT     LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: NEUROLOGY
+VENDOR:  LUSCO PAPER CO                         SHIP TO: WAREHOUSE
+         1401 5TH AVENUE                                 V.A. Medical Center 
+         TROY, NY  12180                                 113 HOLLAND AVENUE
+         (518)274-4061                                   ALBANY, NY  12208
+
+                                                         DELIVERY HOURS:
+         FMS Vendor Code: 897654398                      8-4:30
+
+ VERBAL PURCHASE ORDER
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL: 6NG0 TF69W79B    |AUTHORITY: 
+COST CENTER: 8044            |          E7               |  
+TYPE: DELIVERY & PURCHASE ORDER|                         |BUYER:
+DELIVER ON/BEFORE 11/9/2011  |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 11/9/2011
+APP: 3562802563-820          |                           |
+                             |                           |TOTAL:  1000.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  8HTCV53L VYOL7V0 B6OQK BT          558           N/C        5339.20
+        BOC: 5556
+
+    2  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

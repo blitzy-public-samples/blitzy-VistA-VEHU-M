@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP194  02-29-00  RQ   Cancelled - 1358  
+             FCP: 947     $ 251.00 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP194                  STATUS: Cancelled - 1358
+M.O.P.: REQUISITION                  LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: INTERMEDIATE MEDICINE
+VENDOR:  ALLERGAN PHARMACEUTICALS               SHIP TO: 
+         DEPT 50387                                      V.A. Medical Center 
+         LOS ANGELES, CA  90088                               
+         714-752-4522
+
+
+
+
+
+                                      DELIVERY LOCATION: 26SG INVE6 QQR0
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: 2R ED L6 V9 T G  |AUTHORITY: 
+COST CENTER: 7688            |                           |  VAFS,FS,VADC
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 2/29/2000  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 2/29/2000
+APP: 5369130-947             |                           |
+                             |                           |TOTAL:   251.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       BY DESEN0 2WF E                                             2938.30
+        NSN:  2486-R4-JQ6-2690
+        BOC: 3222
+
+    2  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

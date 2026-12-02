@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP125  01-01-26  IS   Pending Completion by Requestor  
+             FCP: 868     $ 2.00 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP125                  STATUS: Pending Completion by Requestor
+M.O.P.: ISSUES                       LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: 
+VENDOR:  HOLLISTER INC                          SHIP TO: 
+         P O BOX 250                                     V.A. Medical Center 
+         2000 HOLLISTER DRIVE                                 
+         LIBERTYVILLE, IL  60048
+         800-323-4060
+
+
+
+
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: 5 46AD O4D QBSA  |AUTHORITY: 
+COST CENTER: 1498            |          424 E9 TWGWX333  |  IFB,RFP,TEST
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 1/1/2026   |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 1/1/2026
+APP: 1579-868                |                           |
+                             |                           |TOTAL:     2.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  OJV E 3                            754        945.94        1047.50
+        Items per : 94
+        BOC: 5525
+
+    2  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

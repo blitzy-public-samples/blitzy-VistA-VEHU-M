@@ -1,0 +1,44 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP184  02-29-24  PIA   Reconciled  
+             FCP: 700     $ 0.01[5i[6w[4i[?5i[?3h[6w
+PURCHASE ORDER: 500-CP184            STATUS: Reconciled
+M.O.P.: PAYMENT IN ADVANCE           LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: REHAB MEDICINE
+VENDOR:  MEAD JOHNSON & CO                      SHIP TO: FISCAL
+         2404 WEST PENNSYLVANIA STREET                   V.A. Medical Center 
+         EVANSVILLE, IN  47721                           113 HOLLAND AVE
+         800-457-3550                                    ALBANY, NY  12205
+
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+                                      DELIVERY LOCATION: 2R6 XVBX NF9DR75C C2
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: XSAREQIX RVXG    |AUTHORITY: 
+COST CENTER: 9143            |          4V3              |  JWOD
+TYPE: DELIVERY & PURCHASE ORDER|                         |AGENT:
+DELIVER ON/BEFORE 2/29/2024  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 2/29/2024
+APP: 6-700                   |                           |
+                             |                           |TOTAL:     0.01
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  X                                   42  AT    483.49        1632.60
+        BOC: 1802
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

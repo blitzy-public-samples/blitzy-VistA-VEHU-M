@@ -1,0 +1,58 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP128  10-01-26  PIA   Obligated - 1358  
+             FCP: 732     $ 12345.68 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PURCHASE ORDER: 500-CP128            STATUS: Obligated - 1358
+M.O.P.: PAYMENT IN ADVANCE           LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: INTERMEDIATE MEDICINE
+VENDOR:  ABBOTT LABORATORIES                    SHIP TO: 
+         920 EIGHTH AVENUE E.                            V.A. Medical Center 
+         KING OF PRUSSIA, PA  19406                           
+         1-800-222-6883
+
+
+         FMS Vendor Code: 123456789
+
+
+                                      DELIVERY LOCATION: 0
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: 4Z3I FPD QRJ8D9  |AUTHORITY: 
+COST CENTER: 8107            |          TKJ3038 BF8      |  FPI/U,VAFS,FS
+TYPE: DELIVERY ORDER         |          7SWY AIRVBHT     |AGENT:
+DELIVER ON/BEFORE 10/1/2026  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 10/1/2026
+APP: 8-732                   |                           |
+                             |                           |TOTAL: 12345.68
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  7RYFJR4 6I                        52.8  AY   663.8511       92713.09
+        STK#: 4
+        BOC: 7716
+
+    2  B72XY F D G                        457  BA       N/C        9112.10
+        Items per BA: 92
+        BOC: 4041
+
+    3  QH3CNFO8 B K                      95.1  BD   9551.00        40128.24
+        STK#: I
+        NSN:  1051-R1-2ZL-6412
+        BOC: 3356
+
+    4  Y QH06H2 C OT                      582  BE    941.24        5331.70
+        FOOD GROUP: 4
+        BOC: 6973
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

@@ -1,0 +1,51 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP134  02-29-00  CI   Partial Received (No Fiscal Action  
+             FCP: 346     $ 251.00[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP134                  STATUS: Partial Received (No Fiscal Action
+M.O.P.: CERTIFIED INVOICE            LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: INTERMEDIATE MEDICINE
+VENDOR:  MCNEIL LABORATORIES                    SHIP TO: 
+         CONSUMER PRODUCTS CO                            V.A. Medical Center 
+         CAMP HILL ROAD                                       
+         FORT WASHINGTON, PA  19304
+         800-523-6225
+         ACCT # M123456
+
+
+
+                                      DELIVERY LOCATION: 6 X2
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: EU0UHAZV QLZ H7  |AUTHORITY: 
+COST CENTER: 8049            |                           |  OAC,MCC,FAR 13
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 2/29/2000  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 2/29/2000
+APP: 4698049-346             |                           |
+                             |                           |TOTAL:   251.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       V21 VS ORG HS54LRWZ 2LD                                     3000.90
+        FOOD GROUP: 5
+        BOC: 6010
+
+       PDRTM0 CNCR5 5K P DT6V20                                    97773.04
+        STK#: ED9VJ9
+        NSN:  1456-PA-NY9-2265
+        BOC: 9503
+
+    3  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

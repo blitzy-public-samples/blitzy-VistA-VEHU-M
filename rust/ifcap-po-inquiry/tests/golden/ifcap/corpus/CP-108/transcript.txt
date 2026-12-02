@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP108  01-01-99  DD   Paid (Not Received) - Amended  
+             FCP: 993     $ 0.00[5i[6w[4i[?5i[?3h[6w
+PURCHASE ORDER: 500-CP108            STATUS: Paid (Not Received) - Amended
+M.O.P.: GUARANTEED DELIVERY          LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: MEDICINE
+VENDOR:  PENNWALT CORP                          SHIP TO: 
+         PRESCRIPTION DIV                                V.A. Medical Center 
+         755 JEFFERSON ROAD                                   
+         ROCHESTER, NY  14603
+         716-475-9000
+
+
+
+ VERBAL PURCHASE ORDER
+                                      DELIVERY LOCATION: U7 WG6R T 24 4 LJSY
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL:                  |AUTHORITY: 
+COST CENTER: 1191            |                           |  
+TYPE: DELIVERY ORDER         |                           |AGENT:
+DELIVER ON/BEFORE 1/1/1999   |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 1/1/1999
+APP: 2-993                   |                           |
+                             |                           |TOTAL:     0.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  MOBYNB 7S OY                      85.1  BE   691.7516       70357.22
+        STK#: 3NC09TF
+        BOC: 9652
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

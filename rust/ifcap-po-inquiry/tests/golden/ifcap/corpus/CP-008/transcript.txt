@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP008  10-01-26  CI   Pending Completion by C P Clerk  
+             FCP: 205     $ 12345.68 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PURCHASE ORDER: 500-CP008            STATUS: Pending Completion by C P Clerk
+M.O.P.: CERTIFIED INVOICE            LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: INTERMEDIATE MEDICINE
+VENDOR:  ABBOTT LABORATORIES                    SHIP TO: 
+         920 EIGHTH AVENUE E.                            V.A. Medical Center 
+         KING OF PRUSSIA, PA  19406                           
+         1-800-222-6883
+
+
+         FMS Vendor Code: 123456789
+
+
+                                      DELIVERY LOCATION: YJBU38Q
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: 0PY9SVW B        |AUTHORITY: 
+COST CENTER: 7169            |          06FB48L6 SPZK    |  IFB,RFP,TEST
+TYPE: DELIVERY & PURCHASE ORDER|        WCHM GS          |AGENT:
+DELIVER ON/BEFORE 10/1/2026  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 10/1/2026
+APP: 5-205                   |                           |
+                             |                           |TOTAL: 12345.68
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  VDFMDS I5 I6                      67.9  AM   155.3563       76405.96
+        STK#: EER3L
+        FOOD GROUP: 6
+        BOC: 7714
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

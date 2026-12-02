@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP074  02-29-00  IF   Pending C P Official's Signature  
+             FCP: 452     $ 251.00 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP074                  STATUS: Pending C P Official's Signature
+M.O.P.: IMPREST FUNDS/CASHIER        LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: INTERMEDIATE MEDICINE
+VENDOR:  ALLERGAN PHARMACEUTICALS               SHIP TO: 
+         DEPT 50387                                      V.A. Medical Center 
+         LOS ANGELES, CA  90088                               
+         714-752-4522
+
+
+
+
+
+                                      DELIVERY LOCATION: HO
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: IASI972I O9OOC4  |AUTHORITY: 
+COST CENTER: 2497            |                           |  RFP,TEST,FPI/U
+TYPE: DELIVERY & PURCHASE ORDER|                         |BUYER:
+DELIVER ON/BEFORE 2/29/2000  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 2/29/2000
+APP: 9020743-452             |                           |
+                             |                           |TOTAL:   251.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       GKO 45GGIJ4 S                                               7570.70
+        BOC: 1664
+
+    2  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

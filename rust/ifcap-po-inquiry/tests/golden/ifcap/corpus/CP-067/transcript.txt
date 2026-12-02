@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP067  06-30-26  IF   Pending Contracting Officers Signa  
+             FCP: 722     $ 99.99 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP067             STATUS: Pending Contracting Officers Signa
+M.O.P.: IMPREST FUNDS/CASHIER        LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: SURGERY
+VENDOR:  A.H.ROBINS                             SHIP TO: FISCAL
+         7500 DARBYTOWN ROAD                             V.A. Medical Center 
+         RICHMOND, VA  23231                             113 HOLLAND AVE
+         800-446-9824                                    ALBANY, NY  12205
+
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ CONFIRMATION COPY
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: CR69QFX          |AUTHORITY: 
+COST CENTER: 8414            |          DV1GI9S9         |  JWOD
+TYPE: PURCHASE ORDER         |          XYPY2VIV UBJ     |BUYER:
+DELIVER ON/BEFORE 6/30/2026  |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 6/30/2026
+APP: 2080792716-722          |                           |
+                             |                           |TOTAL:    99.99
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  VW                                34.9  BO   997.146        19080.99
+        STK#: P
+        BOC: 2097
+
+    2  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

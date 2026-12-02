@@ -1,0 +1,63 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP113  01-01-26  CI   Partial Payment (Not Received)  
+             FCP: 943     $ 2.00[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP113                  STATUS: Partial Payment (Not Received)
+M.O.P.: CERTIFIED INVOICE            LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: 
+VENDOR:  POLAROID CORP                          SHIP TO: 
+         WEST 95 CENTURY ROAD                            V.A. Medical Center 
+         PO BOX 607                                           
+         PARAMUS, NJ  07652
+         800-631-0920
+
+
+
+
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: 72OH5CT 3LG B    |AUTHORITY: 
+COST CENTER: 3367            |          MG RE AGSA80     |  RFP,TEST,FPI/U
+TYPE: DELIVERY ORDER         |          N4WM             |BUYER:
+DELIVER ON/BEFORE 1/1/2026   |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 1/1/2026
+APP: 1165-943                |                           |
+                             |                           |TOTAL:     2.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  CDU SBM DHB Q78 7TGI              17.7  AY   6187.00        78902.38
+        STK#: 1VO8ORIH
+        NSN:  9402-SF-4NN-1413
+        FOOD GROUP: 2
+        BOC: 3067
+
+    2  9J 9CAZ7 HZZ5 7RYSLZK              517  BA     59.91        4318.70
+        BOC: 1600
+
+    3  J6J3 JZ7DWMTX OLI PXD2            55.2  BD   995.434        53361.19
+        STK#: TGGJ
+        BOC: 2201
+
+    4  IMP J14 QUB 2YI3 B DMX0            689  BE   189.7886       5518.30
+        NSN:  8520-3S-J8X-6126
+        Items per BE: 84
+        BOC: 2631
+
+    5  7GMLB4 QCDPE LV45YJU H6Z           5.6  BG   437.3498       14712.27
+        STK#: 6I47
+        BOC: 5977
+
+    6  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

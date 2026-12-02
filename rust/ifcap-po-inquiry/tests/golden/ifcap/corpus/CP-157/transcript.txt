@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP157  12-31-99  DD   Partial Issue Delivered  
+             FCP: 953     $ 1.00[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP157                  STATUS: Partial Issue Delivered
+M.O.P.: GUARANTEED DELIVERY          LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: SURGERY
+VENDOR:  RIKER LABORATORIES INC                 SHIP TO: 
+         19901 NORDHOFF STREET                           V.A. Medical Center 
+         P O BOX 1                                            
+         NORTHRIDGE, CA  91328
+         800-423-5197
+
+
+
+ CONFIRMATION COPY
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: 4                |AUTHORITY: 
+COST CENTER: 1651            |                           |  VADC
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 12/31/1999 |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 12/31/1999
+APP: 1500-953                |                           |
+                             |                           |TOTAL:     1.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  5JW5PG3 74 59 EYA DN78 M S        13.3  BG   820.6627       40565.29
+        STK#: 57
+        FOOD GROUP: 5
+        BOC: 8971
+
+    2  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

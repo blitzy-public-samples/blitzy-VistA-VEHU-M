@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP053  01-01-26  IF   Partial Payment (Complete Rec)-Ame  
+             FCP: 376     $ 2.00[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP053                  STATUS: Partial Payment (Complete Rec)-Ame
+M.O.P.: IMPREST FUNDS/CASHIER        LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: 
+VENDOR:  ALBANY MEDICAL CENTER                  SHIP TO: 
+         NEW SCOTLAND AVENUE                             V.A. Medical Center 
+         ALBANY, NY  12208                                    
+
+
+
+
+
+
+________________________________________________________________________________
+FOB POINT:                   |PROPOSAL: C3 PTGEJKV Z RB  |AUTHORITY: 
+COST CENTER: 9125            |          GXN3ULE6 2IE G8  |  VADC,JWOD,OGA
+TYPE: DELIVERY ORDER         |                           |BUYER:
+DELIVER ON/BEFORE 1/1/2026   |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 1/1/2026
+APP: 1374-376                |                           |
+                             |                           |TOTAL:     2.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  HC ZKJK                            833  BA       N/C         515.10
+        Items per BA: 42
+        BOC: 5350
+
+    2  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

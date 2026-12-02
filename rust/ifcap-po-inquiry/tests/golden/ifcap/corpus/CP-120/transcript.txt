@@ -1,0 +1,46 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP120  01-01-99  CI   Reconciled - Amended  
+             FCP: 618     $ 0.00[5i[6w[4i[?5i[?3h[6w
+PURCHASE ORDER: 500-CP120            STATUS: Reconciled - Amended
+M.O.P.: CERTIFIED INVOICE            LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: MEDICINE
+VENDOR:  HOSPITAL MARKETING SERVICES CO INC     SHIP TO: WAREHOUSE
+         PO BOX 1217                                     V.A. Medical Center 
+         162 GREAT HILL ROAD                             113 HOLLAND AVENUE
+         NAUGATUCK, CT  06770                            ALBANY, NY  12208
+         800-243-5094
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ VERBAL PURCHASE ORDER
+                                      DELIVERY LOCATION: W06
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL:                  |AUTHORITY: 
+COST CENTER: 2093            |                           |  
+TYPE:                        |                           |AGENT:
+DELIVER ON/BEFORE 1/1/1999   |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 1/1/1999
+APP: 4-618                   |                           |
+                             |                           |TOTAL:     0.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  QY67U FYJPSW 5D0E6QW 3L7TG9KL RT  70.5  BA   2120.00        31485.74
+        STK#: PYWQ6I
+        NSN:  9466-MI-B4F-7792
+        BOC: 3474
+
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

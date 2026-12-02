@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP045  10-15-26  DD   Paid (Partial Receipt) - Amended  
+             FCP: 578     $ 123456789.50[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP045                  STATUS: Paid (Partial Receipt) - Amended
+M.O.P.: GUARANTEED DELIVERY          LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: NEUROLOGY
+VENDOR:  HOLLISTER INC                          SHIP TO: 
+         P O BOX 250                                     V.A. Medical Center 
+         2000 HOLLISTER DRIVE                                 
+         LIBERTYVILLE, IL  60048
+         800-323-4060
+
+
+
+ VERBAL PURCHASE ORDER
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL: OSWV FXI4RW      |AUTHORITY: 
+COST CENTER: 8375            |          6GTM 8 Y26I86    |  
+TYPE: PURCHASE ORDER         |          ZQ 9 8UAPP5T     |BUYER:
+DELIVER ON/BEFORE 10/15/2026 |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 10/15/2026
+APP: 6718-578                |                           |
+                             |                           |TOTAL: 123456789.50
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  FVMP FF8N X2CNHMK9 Y              73.6  BG   749.2373       18787.41
+        STK#: A3
+        BOC: 6992
+
+    2  EST. SHIPPING AND/OR HANDLING                         0.50
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

@@ -1,0 +1,45 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP195  11-09-11  IS   Order Not Completely Prepared  
+             FCP: 711     $ 1000.00 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+DELIVER ORDER: 500-CP195             STATUS: Order Not Completely Prepared
+M.O.P.: ISSUES                       LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: NEUROLOGY
+VENDOR:  INTERMED INC                           SHIP TO: WAREHOUSE
+         PO BOX 923                                      V.A. Medical Center 
+         SPARTA, NJ  07871                               113 HOLLAND AVENUE
+         800-631-3689                                    ALBANY, NY  12208
+
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ VERBAL PURCHASE ORDER
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL: I1A8SY J BQXH3   |AUTHORITY: 
+COST CENTER: 8671            |          0                |  
+TYPE: DELIVERY & PURCHASE ORDER|                         |BUYER:
+DELIVER ON/BEFORE 11/9/2011  |CONTRACT:                  |   
+DISCOUNT TERM:               |                           |DATE: 11/9/2011
+APP: 2282462877-711          |                           |
+                             |                           |TOTAL:  1000.00
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+    1  O PQ 7 DJG 7X RO                  69.4  BE   298.5213       46392.28
+        STK#: YJI
+        BOC: 1416
+
+    2  EST. SHIPPING AND/OR HANDLING                      1000.00
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

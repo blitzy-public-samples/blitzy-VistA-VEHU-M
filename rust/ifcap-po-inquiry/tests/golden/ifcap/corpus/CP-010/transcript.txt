@@ -1,0 +1,47 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP010  12-31-26  DD   Returned to Service by Fiscal  
+             FCP: 409     $ -5.25[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP010                  STATUS: Returned to Service by Fiscal
+M.O.P.: GUARANTEED DELIVERY          LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: REHAB MEDICINE
+VENDOR:  **MARION LABORATORIES                  SHIP TO: 
+         10236 BUNKER RIDGE ROAD                         V.A. Medical Center 
+         KANSAS CITY, MO  64137                               
+         816-966-5000
+
+
+
+
+ CONFIRMATION COPY
+                                      DELIVERY LOCATION: XKFV5XZ 9HDKDOG
+________________________________________________________________________________
+FOB POINT: DESTINATION       |PROPOSAL: 4C9C ULINZ       |AUTHORITY: 
+COST CENTER: 1046            |          L0XLK6KQ BBWUG4  |  TEST
+TYPE:                        |          1O 8BR3TB RI7    |BUYER:
+DELIVER ON/BEFORE 12/31/2026 |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 12/31/2026
+APP: 8571853-409             |                           |
+                             |                           |TOTAL:    -5.25
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       6ZRJH O7 P BRN                                              40233.27
+        STK#: X8RHM
+        NSN:  4224-AN-9P2-9844
+        BOC: 8236
+
+    2  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 

@@ -1,0 +1,47 @@
+
+
+
+Select STATION NUMBER ('^' TO EXIT): 500//       CAMP MASTER
+
+
+P.O./REQ.NO.:   500-CP138  01-15-26  RQ   Pending Completion by C P Clerk  
+             FCP: 848     $ 0.50 >>> Status makes this record non-specifiable here.[5i[6w[4i[?5i[?3h[6w
+PC ORDER: 500-CP138                  STATUS: Pending Completion by C P Clerk
+M.O.P.: REQUISITION                  LAST PARTIAL RECD.: 
+                                     REQUESTING SERVICE: MEDICINE
+VENDOR:  **GRAPHIC CONTROL                      SHIP TO: WAREHOUSE
+         189 VAN RENSSELAER ST                           V.A. Medical Center 
+         P O BOX 1274                                    113 HOLLAND AVENUE
+         BUFFALO, NY  14240                              ALBANY, NY  12208
+         716-853-7500 E7604
+                                                         DELIVERY HOURS:
+                                                         8-4:30
+
+ VERBAL PURCHASE ORDER
+                                      DELIVERY LOCATION: QKV3 U A4D2 D
+________________________________________________________________________________
+FOB POINT: ORIGIN            |PROPOSAL: ZOQF204X 5YLHM   |AUTHORITY: 
+COST CENTER: 8623            |          XQ1UYA WKNBZ     |  
+TYPE: DELIVERY ORDER         |          RKPR             |BUYER:
+DELIVER ON/BEFORE 1/15/2026  |CONTRACT:                  |   POSTMASTER
+DISCOUNT TERM:               |                           |DATE: 1/15/2026
+APP: 6100099-848             |                           |
+                             |                           |TOTAL:     0.50
+--------------------------------------------------------------------------------
+        ENTER '^' TO HALT: 
+
+
+                                                       UNIT           TOTAL
+ITEM           DESCRIPTION                QTY UNIT     COST           COST
+--------------------------------------------------------------------------------
+       FPJ15 XJNBY MKJJSXK6 L9DT N2                                53135.15
+        STK#: JWRNRZ
+        FOOD GROUP: 5
+        BOC: 5741
+
+    2  EST. SHIPPING AND/OR HANDLING                        12.35
+
+END OF DISPLAY--PRESS RETURN OR ENTER '^' TO HALT: 
+
+
+P.O./REQ.NO.: 
