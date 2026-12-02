@@ -254,7 +254,7 @@ async function send() {
   try {
     let res;
     try {
-      res = await fetch("/api/" + backend + "/session", {
+      res = await fetch("/api/" + (backend === "modern-rust" ? "rust" : backend) + "/session", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ inputs: inputs }),
