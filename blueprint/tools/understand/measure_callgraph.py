@@ -36,15 +36,20 @@ static count of 18 beside an exercised count of 5 is not a contradiction: the st
 follows every branch the closure reaches, the exercised closure is what the recorded cases
 drive.
 
-Entry points. An IFCAP option is a ^DIC(19,<ien>,0) record whose fifth piece is 11740; its
-entry point is the ^DIC(19,<ien>,25) value. A value carrying a caret splits into tag and
-routine at the first caret. A value with no caret names the routine itself: 176 of the 593
-values at the base commit are of that form and every one of them names an existing routine.
-Three values carry a parenthesised argument list (EN^SCMCCV6(0,0), MAIN^SCMCHL(1),
-PRNTONLY^GMRCIR(120)); they are kept verbatim, so they resolve to no file and say so, rather
-than being trimmed into a routine name the export does not state in that column. Only a
-caretless value naming no existing routine is reported as "entry point without a routine
-name", a case the base commit does not reach.
+Entry points. An IFCAP option is a ^DIC(19,<ien>,0) record whose first piece begins with PRC,
+the prefix Packages.csv registers for the package; piece 5 is field 3.6 CREATOR, a pointer to
+file 200, and piece 12 is field 12 PACKAGE, empty on OPTION 1901 itself, so neither can stand in
+for the prefix. An option's entry point is the ^DIC(19,<ien>,25) value, or the ^DIC(19,<ien>,20)
+entry action when field 25 is empty, resolved exactly as options.csv resolves it: a value
+carrying a caret splits into tag and routine at the first caret, a value with no caret names the
+routine itself, and a longer line of M takes the routine its last caret reference names. At the
+base commit the 1,035 PRC options carry 670 distinct entry points, 584 derived from field 25 and
+86 from field 20, of which 272 have no caret. Three values carry a parenthesised argument list
+(EN^SCMCCV6(0,0), MAIN^SCMCHL(1), PRNTONLY^GMRCIR(120)); they are kept verbatim, so they resolve
+to no file and say so, rather than being trimmed into a routine name the export does not state in
+that column. A caretless value naming no existing routine is reported as "entry point without a
+routine name"; five do, and they are the same five routines options.csv names without a file
+under Packages/ (PRC, PRCMDOC, PRCMRD, PRCMTR and RC).
 
 Grammar. Each source line is masked in one pass: a ';' outside a double-quoted string ends the
 statement, and every character inside a string becomes NUL. Quoted data therefore never yields
@@ -83,8 +88,10 @@ CALLER_SUBDIR = os.path.join("Packages", CALLER_PACKAGE, "Routines")
 OPTION_ZWR = os.path.join("Packages", "Kernel", "Globals", "19+OPTION.zwr")
 DATA_SUBDIR = os.path.join("blueprint", "understand", "data")
 
-# Pointer value of the IFCAP package in the OPTION file's fifth piece.
-IFCAP_POINTER = "11740"
+# Name prefix that Packages.csv registers for the IFCAP package, applied to piece 1 of the zero
+# node.  Neither pointer piece can stand in for it: piece 5 is field 3.6 CREATOR, a pointer to
+# file 200, and piece 12 is field 12 PACKAGE, which is empty on OPTION 1901 itself.
+IFCAP_PREFIX = "PRC"
 
 EDGES_CSV = "call-edges.csv"
 EDGES_HEADER = (
@@ -206,6 +213,12 @@ KEYWORD_FOLLOW = frozenset(" :^$@%")
 CALL_ELEMENT = re.compile(r"^\+?([A-Za-z0-9%]*)\^([A-Za-z0-9%]+)(?:\(.*\))?$")
 OPTION_ZERO = re.compile(r'^\^DIC\(19,(\d+),0\)=("(?:[^"]|"")*")$')
 OPTION_ENTRY = re.compile(r'^\^DIC\(19,(\d+),25\)=("(?:[^"]|"")*")$')
+OPTION_ENTRY_ACTION = re.compile(r'^\^DIC\(19,(\d+),20\)=("(?:[^"]|"")*")$')
+# The three shapes an option's action value can take, tested in this order: a bare routine name,
+# a whole TAG^ROUTINE value, or a longer line of M naming its routine after one or more carets.
+ENTRY_BARE_ROUTINE = re.compile(r"^[%A-Za-z][%A-Za-z0-9]*$")
+ENTRY_TAG_ROUTINE = re.compile(r"^[%A-Za-z][%A-Za-z0-9]*\^[%A-Za-z][%A-Za-z0-9]*$")
+ENTRY_ROUTINE_REFERENCE = re.compile(r"\^([%A-Za-z][%A-Za-z0-9]*)")
 MASK_CHAR = "\x00"
 
 
@@ -404,15 +417,37 @@ def piece(value, number):
     return parts[number - 1]
 
 
-def read_entry_points(root):
-    """Return {entry_point: [IEN, ...]} for every IFCAP option carrying a non-empty entry point.
+def entry_point_name(source):
+    """Resolve one OPTION action value to the entry point its closure is computed from.
 
-    An IFCAP option is a ^DIC(19,<ien>,0) record whose fifth piece is 11740; its entry point is
-    the ^DIC(19,<ien>,25) value. The export holds bytes that are not UTF-8 and no measurement
-    here uses an option name, so it is decoded with errors="replace".
+    A bare routine name is its own entry point and a whole TAG^ROUTINE value keeps both halves.
+    Anything else -- an entry action such as S PRCHDELV=1 or D VENEDITS^PRCHUTL -- names its
+    routine after a caret, and the last such reference is the one the session ends in. A value
+    naming no routine resolves to nothing rather than to a guess.
+    """
+    if not source:
+        return ""
+    if ENTRY_BARE_ROUTINE.match(source) or ENTRY_TAG_ROUTINE.match(source):
+        return source
+    references = ENTRY_ROUTINE_REFERENCE.findall(source)
+    if references:
+        return references[-1]
+    return ""
+
+
+def read_entry_points(root):
+    """Return {entry_point: [IEN, ...]} for every IFCAP option carrying an entry point.
+
+    An IFCAP option is a ^DIC(19,<ien>,0) record whose first piece begins with PRC, the prefix
+    Packages.csv registers for the package. Its entry point is the ^DIC(19,<ien>,25) value, or,
+    when field 25 is empty, the entry action in ^DIC(19,<ien>,20); both are resolved the same
+    way, so this function's entry points are exactly the non-empty entry_point values of
+    options.csv. The export holds bytes that are not UTF-8 and no measurement here uses an
+    option name, so it is decoded with errors="replace".
     """
     options = {}
     entry_nodes = {}
+    entry_actions = {}
     try:
         with open(os.path.join(root, OPTION_ZWR), encoding="utf-8", errors="replace") as handle:
             for line in handle:
@@ -424,13 +459,17 @@ def read_entry_points(root):
                 match = OPTION_ENTRY.match(text)
                 if match:
                     entry_nodes[match.group(1)] = unquote(match.group(2))
+                    continue
+                match = OPTION_ENTRY_ACTION.match(text)
+                if match:
+                    entry_actions[match.group(1)] = unquote(match.group(2))
     except OSError as error:
         fail("cannot read %s: %s" % (OPTION_ZWR, error.strerror or error))
     grouped = {}
     for ien, zero_node in options.items():
-        if piece(zero_node, 5) != IFCAP_POINTER:
+        if not piece(zero_node, 1).startswith(IFCAP_PREFIX):
             continue
-        entry_point = entry_nodes.get(ien, "")
+        entry_point = entry_point_name(entry_nodes.get(ien, "") or entry_actions.get(ien, ""))
         if not entry_point:
             continue
         grouped.setdefault(entry_point, []).append(int(ien))
