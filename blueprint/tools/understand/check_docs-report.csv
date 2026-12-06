@@ -26,7 +26,7 @@ check,path,line,result,detail
 1,blueprint/plan/24-pricing.md,,SKIP,absent at this commit
 1,blueprint/understand/00-index.md,,SKIP,absent at this commit
 1,blueprint/understand/01-application-inventory.md,,PASS,named document present
-1,blueprint/understand/02-codebase-technical-documentation.md,,SKIP,absent at this commit
+1,blueprint/understand/02-codebase-technical-documentation.md,,PASS,named document present
 1,blueprint/understand/03-current-state-architecture-diagrams.md,,SKIP,absent at this commit
 1,blueprint/understand/04-current-state-functional-specification.md,,SKIP,absent at this commit
 1,blueprint/understand/05-component-dependency-maps.md,,SKIP,absent at this commit
@@ -40,6 +40,12 @@ check,path,line,result,detail
 2,blueprint/understand/01-application-inventory.md,34,PASS,how produced introduced by 'how produced': ## How produced
 2,blueprint/understand/01-application-inventory.md,47,PASS,assumptions introduced by 'assumptions': ## Assumptions
 2,blueprint/understand/01-application-inventory.md,58,PASS,open questions introduced by 'open questions': ## Open questions
+2,blueprint/understand/02-codebase-technical-documentation.md,1,PASS,heading carries the number and all name tokens of the file name: # 02 Codebase technical documentation (P1-02)
+2,blueprint/understand/02-codebase-technical-documentation.md,5,PASS,purpose/scope introduced by 'purpose and scope': ## Purpose and scope
+2,blueprint/understand/02-codebase-technical-documentation.md,13,PASS,sources read introduced by 'sources read': ## Sources read
+2,blueprint/understand/02-codebase-technical-documentation.md,36,PASS,how produced introduced by 'how produced': ## How produced
+2,blueprint/understand/02-codebase-technical-documentation.md,48,PASS,assumptions introduced by 'assumptions': ## Assumptions
+2,blueprint/understand/02-codebase-technical-documentation.md,58,PASS,open questions introduced by 'open questions': ## Open questions
 3,blueprint/understand/01-application-inventory.md,26,PASS,"rust/ifcap-po-inquiry/src/inquiry.rs:117-122 -> rust/ifcap-po-inquiry/src/inquiry.rs, every cited line non-empty"
 3,blueprint/understand/01-application-inventory.md,30,PASS,"rust/ifcap-po-inquiry/SPEC.md:9-16 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
 3,blueprint/understand/01-application-inventory.md,30,PASS,"rust/ifcap-po-inquiry/SPEC.md:1281-1306 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
@@ -92,6 +98,138 @@ check,path,line,result,detail
 3,blueprint/understand/01-application-inventory.md,419,PASS,"rust/ifcap-po-inquiry/SPEC.md:1303 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
 3,blueprint/understand/01-application-inventory.md,420,PASS,"rust/ifcap-po-inquiry/SPEC.md:4086 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
 3,blueprint/understand/01-application-inventory.md,421,PASS,"rust/ifcap-po-inquiry/SPEC.md:4088 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,31,PASS,"rust/ifcap-po-inquiry/SPEC.md:70-104 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,31,PASS,"rust/ifcap-po-inquiry/SPEC.md:1051-1060 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,32,PASS,"Packages/Kernel/Globals/19+OPTION.zwr:14687-14693 -> Packages/Kernel/Globals/19+OPTION.zwr, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,32,PASS,"Packages/Kernel/Globals/19+OPTION.zwr:81148-81154 -> Packages/Kernel/Globals/19+OPTION.zwr, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,34,PASS,"blueprint/understand/01-application-inventory.md:406 -> blueprint/understand/01-application-inventory.md, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,95,PASS,"PRCHRPT.m:1 -> Packages/IFCAP/Routines/PRCHRPT.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,126,PASS,"PRCNTICM.m:1 -> Packages/Equipment Turn-In Request/Routines/PRCNTICM.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,126,PASS,"PRCNTICM.m:2 -> Packages/Equipment Turn-In Request/Routines/PRCNTICM.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,160,PASS,"PRCHLO4.m:1 -> Packages/IFCAP/Routines/PRCHLO4.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,160,PASS,"PRCHRPT.m:1 -> Packages/IFCAP/Routines/PRCHRPT.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,161,PASS,"PRCFAC4.m:31 -> Packages/IFCAP/Routines/PRCFAC4.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,161,PASS,"19+OPTION.zwr:14691 -> Packages/Kernel/Globals/19+OPTION.zwr, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,163,PASS,"PRCHRPT.m:70 -> Packages/IFCAP/Routines/PRCHRPT.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,163,PASS,"PRCHRPT.m:75 -> Packages/IFCAP/Routines/PRCHRPT.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,163,PASS,"PRCHRPT.m:13 -> Packages/IFCAP/Routines/PRCHRPT.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,163,PASS,"PRCHRPT.m:74 -> Packages/IFCAP/Routines/PRCHRPT.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,163,PASS,"rust/ifcap-po-inquiry/SPEC.md:70 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,169,PASS,"PRCPLO.m:1 -> Packages/IFCAP/Routines/PRCPLO.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,169,PASS,"PRCPLO2A.m:1 -> Packages/IFCAP/Routines/PRCPLO2A.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,170,PASS,"PRCPLO1.m:59 -> Packages/IFCAP/Routines/PRCPLO1.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,176,PASS,"PRCFDO.m:1 -> Packages/IFCAP/Routines/PRCFDO.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,177,PASS,"PRCESOE.m:191 -> Packages/IFCAP/Routines/PRCESOE.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,183,PASS,"PRCSEA.m:1 -> Packages/IFCAP/Routines/PRCSEA.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,183,PASS,"PRCSEA.m:21 -> Packages/IFCAP/Routines/PRCSEA.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,184,PASS,"PRCSEA.m:23 -> Packages/IFCAP/Routines/PRCSEA.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,190,PASS,"PRCOEDI1.m:1 -> Packages/IFCAP/Routines/PRCOEDI1.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,190,PASS,"PRCOESE.m:1 -> Packages/IFCAP/Routines/PRCOESE.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,191,PASS,"PRCOESE.m:15 -> Packages/IFCAP/Routines/PRCOESE.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,197,PASS,"PRCBP.m:1 -> Packages/IFCAP/Routines/PRCBP.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,197,PASS,"PRCBP.m:4 -> Packages/IFCAP/Routines/PRCBP.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,198,PASS,"PRCB1A2.m:18 -> Packages/IFCAP/Routines/PRCB1A2.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,204,PASS,"PRCUFC0.m:1 -> Packages/IFCAP/Routines/PRCUFC0.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,204,PASS,"PRCUFC0.m:6 -> Packages/IFCAP/Routines/PRCUFC0.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,205,PASS,"PRCUFC0.m:28 -> Packages/IFCAP/Routines/PRCUFC0.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,211,PASS,"PRCESOE.m:1 -> Packages/IFCAP/Routines/PRCESOE.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,211,PASS,"PRCESOE.m:13 -> Packages/IFCAP/Routines/PRCESOE.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,212,PASS,"PRCFFERT.m:87 -> Packages/IFCAP/Routines/PRCFFERT.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,218,PASS,"PRCVMON.m:1 -> Packages/IFCAP/Routines/PRCVMON.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,218,PASS,"PRCVMON.m:6 -> Packages/IFCAP/Routines/PRCVMON.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,219,PASS,"PRCVSUB.m:56 -> Packages/IFCAP/Routines/PRCVSUB.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,225,PASS,"PRXAI004.m:5 -> Packages/IFCAP/Routines/PRXAI004.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,225,PASS,"PRXAI004.m:4 -> Packages/IFCAP/Routines/PRXAI004.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,225,PASS,"PRXAPST.m:1 -> Packages/IFCAP/Routines/PRXAPST.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,226,PASS,"PRXAI001.m:1 -> Packages/IFCAP/Routines/PRXAI001.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,227,PASS,"PRXAINI3.m:10 -> Packages/IFCAP/Routines/PRXAINI3.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,233,PASS,"PRC5129.m:1 -> Packages/IFCAP/Routines/PRC5129.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,233,PASS,"PRC5CON1.m:1 -> Packages/IFCAP/Routines/PRC5CON1.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,234,PASS,"PRC5CON.m:30 -> Packages/IFCAP/Routines/PRC5CON.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,240,PASS,"PRCGARP1.m:1 -> Packages/IFCAP/Routines/PRCGARP1.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,241,PASS,"PRCGARP1.m:14 -> Packages/IFCAP/Routines/PRCGARP1.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,247,PASS,"PRCTMES1.m:1 -> Packages/IFCAP/Routines/PRCTMES1.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,247,PASS,"PRCTREAD.m:1 -> Packages/IFCAP/Routines/PRCTREAD.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,248,PASS,"PRCTBAR.m:10 -> Packages/IFCAP/Routines/PRCTBAR.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,254,PASS,"PRCX1P1.m:1 -> Packages/IFCAP/Routines/PRCX1P1.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,255,PASS,"PRCX1P1.m:47 -> Packages/IFCAP/Routines/PRCX1P1.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,261,PASS,"PRC0B.m:1 -> Packages/IFCAP/Routines/PRC0B.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,261,PASS,"PRC0B.m:13 -> Packages/IFCAP/Routines/PRC0B.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,261,PASS,"PRC0B.m:35 -> Packages/IFCAP/Routines/PRC0B.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,262,PASS,"PRCD1D.m:11 -> Packages/IFCAP/Routines/PRCD1D.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,268,PASS,"PRCD1C.m:1 -> Packages/IFCAP/Routines/PRCD1C.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,268,PASS,"PRCD1D.m:1 -> Packages/IFCAP/Routines/PRCD1D.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,269,PASS,"PRCB1A1.m:26 -> Packages/IFCAP/Routines/PRCB1A1.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,275,PASS,"PRC153P.m:1 -> Packages/IFCAP/Routines/PRC153P.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,275,PASS,"PRC153P.m:9 -> Packages/IFCAP/Routines/PRC153P.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,275,PASS,"PRC153P.m:35 -> Packages/IFCAP/Routines/PRC153P.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,276,PASS,"PRC153P.m:45 -> Packages/IFCAP/Routines/PRC153P.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,276,PASS,"PRC153P.m:9 -> Packages/IFCAP/Routines/PRC153P.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,282,PASS,"PRXKNTEG.m:1 -> Packages/IFCAP/Routines/PRXKNTEG.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,282,PASS,"PRXKO001.m:3 -> Packages/IFCAP/Routines/PRXKO001.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,283,PASS,"PRXKNTEG.m:8 -> Packages/IFCAP/Routines/PRXKNTEG.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,283,PASS,"PRXKONIT.m:7 -> Packages/IFCAP/Routines/PRXKONIT.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,296,PASS,"PRCHRPT.m:13 -> Packages/IFCAP/Routines/PRCHRPT.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,297,PASS,"PRCFARR.m:78 -> Packages/IFCAP/Routines/PRCFARR.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,298,PASS,"PRCHRPT.m:6 -> Packages/IFCAP/Routines/PRCHRPT.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,299,PASS,"PRCVSUB.m:56 -> Packages/IFCAP/Routines/PRCVSUB.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,300,PASS,"PRC5B1.m:76 -> Packages/IFCAP/Routines/PRC5B1.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,301,PASS,"PRCFAC0.m:20 -> Packages/IFCAP/Routines/PRCFAC0.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,303,PASS,"PRC4ICST.m:15 -> Packages/IFCAP/Routines/PRC4ICST.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,303,PASS,"PRCTLAB.m:15 -> Packages/IFCAP/Routines/PRCTLAB.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,304,PASS,"PRXAINI1.m:11 -> Packages/IFCAP/Routines/PRXAINI1.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,310,PASS,"PRCHRPT.m:5 -> Packages/IFCAP/Routines/PRCHRPT.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,316,PASS,"PRCD1D.m:7 -> Packages/IFCAP/Routines/PRCD1D.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,316,PASS,"PRCUFC0.m:6 -> Packages/IFCAP/Routines/PRCUFC0.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,317,PASS,"PRCHRPT.m:51 -> Packages/IFCAP/Routines/PRCHRPT.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,317,PASS,"PRCHRPT.m:93 -> Packages/IFCAP/Routines/PRCHRPT.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,318,PASS,"PRC153P.m:9 -> Packages/IFCAP/Routines/PRC153P.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,318,PASS,"PRCPLO.m:8 -> Packages/IFCAP/Routines/PRCPLO.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,318,PASS,"PRCSEA.m:21 -> Packages/IFCAP/Routines/PRCSEA.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,319,PASS,"PRC0B.m:13 -> Packages/IFCAP/Routines/PRC0B.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,319,PASS,"PRC0B.m:35 -> Packages/IFCAP/Routines/PRC0B.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,330,PASS,"Packages/Kernel/Globals/19+OPTION.zwr:14687-14693 -> Packages/Kernel/Globals/19+OPTION.zwr, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,331,PASS,"Packages/Kernel/Globals/19+OPTION.zwr:81148-81154 -> Packages/Kernel/Globals/19+OPTION.zwr, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,333,PASS,"PRCHPAT.m:80 -> Packages/IFCAP/Routines/PRCHPAT.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,333,PASS,"PRCHRPT.m:11 -> Packages/IFCAP/Routines/PRCHRPT.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,333,PASS,"Packages/Kernel/Globals/19+OPTION.zwr:81151 -> Packages/Kernel/Globals/19+OPTION.zwr, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,343,PASS,"PRC0B.m:22 -> Packages/IFCAP/Routines/PRC0B.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,344,PASS,"PRC0B.m:45 -> Packages/IFCAP/Routines/PRC0B.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,344,PASS,"PRCOESE.m:224 -> Packages/IFCAP/Routines/PRCOESE.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,345,PASS,"PRC0A.m:20 -> Packages/IFCAP/Routines/PRC0A.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,346,PASS,"PRC7A.m:13 -> Packages/IFCAP/Routines/PRC7A.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,347,PASS,"PRCPRDIN.m:8 -> Packages/IFCAP/Routines/PRCPRDIN.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,348,PASS,"PRC0B2.m:26 -> Packages/IFCAP/Routines/PRC0B2.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,349,PASS,"PRCOER.m:22 -> Packages/IFCAP/Routines/PRCOER.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,350,PASS,"PRCHQ1.m:32 -> Packages/IFCAP/Routines/PRCHQ1.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,352,PASS,"PRCHAAC1.m:11 -> Packages/IFCAP/Routines/PRCHAAC1.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,353,PASS,"PRC153P.m:129 -> Packages/IFCAP/Routines/PRC153P.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,355,PASS,"PRCPRDIN.m:8 -> Packages/IFCAP/Routines/PRCPRDIN.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,355,PASS,"PRCPREME.m:7 -> Packages/IFCAP/Routines/PRCPREME.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,355,PASS,"PRCPRSSR.m:17 -> Packages/IFCAP/Routines/PRCPRSSR.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,355,PASS,"PRCPRSSR.m:30 -> Packages/IFCAP/Routines/PRCPRSSR.m, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,361,PASS,"rust/ifcap-po-inquiry/Cargo.toml:20 -> rust/ifcap-po-inquiry/Cargo.toml, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,361,PASS,"rust/ifcap-po-inquiry/Cargo.toml:4 -> rust/ifcap-po-inquiry/Cargo.toml, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,367,PASS,"rust/ifcap-po-inquiry/src/lib.rs:9 -> rust/ifcap-po-inquiry/src/lib.rs, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,368,PASS,"rust/ifcap-po-inquiry/src/store.rs:176 -> rust/ifcap-po-inquiry/src/store.rs, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,369,PASS,"rust/ifcap-po-inquiry/src/mumps.rs:544 -> rust/ifcap-po-inquiry/src/mumps.rs, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,370,PASS,"rust/ifcap-po-inquiry/src/inquiry.rs:156 -> rust/ifcap-po-inquiry/src/inquiry.rs, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,371,PASS,"rust/ifcap-po-inquiry/src/golden.rs:1348 -> rust/ifcap-po-inquiry/src/golden.rs, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,372,PASS,"rust/ifcap-po-inquiry/src/corpus.rs:220 -> rust/ifcap-po-inquiry/src/corpus.rs, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,373,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:169 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,374,PASS,"rust/ifcap-po-inquiry/src/bin/bridge.rs:44 -> rust/ifcap-po-inquiry/src/bin/bridge.rs, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,375,PASS,"rust/ifcap-po-inquiry/src/bin/corpus_gen.rs:86 -> rust/ifcap-po-inquiry/src/bin/corpus_gen.rs, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,377,PASS,"rust/ifcap-po-inquiry/src/lib.rs:13 -> rust/ifcap-po-inquiry/src/lib.rs, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,377,PASS,"rust/ifcap-po-inquiry/src/lib.rs:20 -> rust/ifcap-po-inquiry/src/lib.rs, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,377,PASS,"rust/ifcap-po-inquiry/src/lib.rs:17 -> rust/ifcap-po-inquiry/src/lib.rs, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,379,PASS,"rust/ifcap-po-inquiry/src/inquiry.rs:117 -> rust/ifcap-po-inquiry/src/inquiry.rs, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,379,PASS,"rust/ifcap-po-inquiry/src/inquiry.rs:122 -> rust/ifcap-po-inquiry/src/inquiry.rs, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,395,PASS,"rust/ifcap-po-inquiry/tests/equivalence.rs:621 -> rust/ifcap-po-inquiry/tests/equivalence.rs, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,396,PASS,"rust/ifcap-po-inquiry/tests/equivalence.rs:622 -> rust/ifcap-po-inquiry/tests/equivalence.rs, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,397,PASS,"rust/ifcap-po-inquiry/tests/equivalence.rs:623 -> rust/ifcap-po-inquiry/tests/equivalence.rs, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,398,PASS,"rust/ifcap-po-inquiry/tests/equivalence.rs:624 -> rust/ifcap-po-inquiry/tests/equivalence.rs, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,399,PASS,"rust/ifcap-po-inquiry/tests/equivalence.rs:93 -> rust/ifcap-po-inquiry/tests/equivalence.rs, every cited line non-empty"
+3,blueprint/understand/02-codebase-technical-documentation.md,401,PASS,"rust/ifcap-po-inquiry/SPEC.md:1287 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
 4,blueprint/understand/01-application-inventory.md,17,PASS,Tag column 5: all 14 rows carry a valid tag
 4,blueprint/understand/01-application-inventory.md,38,PASS,Tag column 4: all 4 rows carry a valid tag
 4,blueprint/understand/01-application-inventory.md,70,PASS,Tag column 4: all 11 rows carry a valid tag
@@ -102,6 +240,19 @@ check,path,line,result,detail
 4,blueprint/understand/01-application-inventory.md,373,PASS,Tag column 4: all 6 rows carry a valid tag
 4,blueprint/understand/01-application-inventory.md,390,PASS,Tag column 4: all 9 rows carry a valid tag
 4,blueprint/understand/01-application-inventory.md,410,PASS,Tag column 4: all 10 rows carry a valid tag
+4,blueprint/understand/02-codebase-technical-documentation.md,17,PASS,Tag column 5: all 16 rows carry a valid tag
+4,blueprint/understand/02-codebase-technical-documentation.md,40,PASS,Tag column 4: all 5 rows carry a valid tag
+4,blueprint/understand/02-codebase-technical-documentation.md,71,PASS,Tag column 4: all 9 rows carry a valid tag
+4,blueprint/understand/02-codebase-technical-documentation.md,99,PASS,Tag column 4: all 5 rows carry a valid tag
+4,blueprint/understand/02-codebase-technical-documentation.md,113,PASS,Tag column 4: all 6 rows carry a valid tag
+4,blueprint/understand/02-codebase-technical-documentation.md,134,PASS,Tag column 5: all 18 rows carry a valid tag
+4,blueprint/understand/02-codebase-technical-documentation.md,294,PASS,Tag column 6: all 9 rows carry a valid tag
+4,blueprint/understand/02-codebase-technical-documentation.md,314,PASS,Tag column 3: all 5 rows carry a valid tag
+4,blueprint/understand/02-codebase-technical-documentation.md,328,PASS,Tag column 6: all 2 rows carry a valid tag
+4,blueprint/understand/02-codebase-technical-documentation.md,341,PASS,Tag column 6: all 11 rows carry a valid tag
+4,blueprint/understand/02-codebase-technical-documentation.md,365,PASS,Tag column 5: all 9 rows carry a valid tag
+4,blueprint/understand/02-codebase-technical-documentation.md,383,PASS,Tag column 5: all 3 rows carry a valid tag
+4,blueprint/understand/02-codebase-technical-documentation.md,393,PASS,Tag column 4: all 5 rows carry a valid tag
 5,blueprint/understand/01-application-inventory.md,,PASS,distinct package names in Packages.csv: 205 stated
 5,blueprint/understand/01-application-inventory.md,,PASS,distinct directory names in Packages.csv: 205 stated
 5,blueprint/understand/01-application-inventory.md,,PASS,Packages/*/ directories on disk: 177 stated
@@ -117,10 +268,16 @@ check,path,line,result,detail
 7,blueprint/understand/01-application-inventory.md,22,PASS,"exemption (h) in a table row that names a measurement CSV: 3 figure(s), e.g. 8084"
 7,blueprint/understand/01-application-inventory.md,81,PASS,"exemption (e) part of a dotted version, image tag, digest or date: 775 figure(s), e.g. 041392"
 7,blueprint/understand/01-application-inventory.md,81,PASS,"exemption (d) on a line carrying INFERRED, NOT VERIFIED or derivation: 22 figure(s), e.g. 1640"
-SUMMARY,,,PASS,"check 1 (names): examined 35 document names; PASS 2, FAIL 0, SKIP 33"
-SUMMARY,,,PASS,"check 2 (opening block): examined 1 artifact; PASS 6, FAIL 0, SKIP 0"
-SUMMARY,,,PASS,"check 3 (citation liveness): examined 52 citations; PASS 52, FAIL 0, SKIP 0; 1 documents carry citations; each cited file streamed once; run records not graded"
-SUMMARY,,,PASS,"check 4 (tag vocabulary): examined 10 Tag tables; PASS 10, FAIL 0, SKIP 0; a document with no Tag table is not a failure"
+7,blueprint/understand/02-codebase-technical-documentation.md,,PASS,"114 figure(s) examined, every one backed or exempt"
+7,blueprint/understand/02-codebase-technical-documentation.md,3,PASS,"exemption (a) inside inline code or a fenced code block: 78 figure(s), e.g. 7157"
+7,blueprint/understand/02-codebase-technical-documentation.md,25,PASS,"exemption (h) in a table row that names a measurement CSV: 14 figure(s), e.g. 1803"
+7,blueprint/understand/02-codebase-technical-documentation.md,32,PASS,"exemption (f) present in a committed measurement CSV: 16 figure(s), e.g. 1901"
+7,blueprint/understand/02-codebase-technical-documentation.md,60,PASS,"exemption (d) on a line carrying INFERRED, NOT VERIFIED or derivation: 5 figure(s), e.g. 8994"
+7,blueprint/understand/02-codebase-technical-documentation.md,161,PASS,"exemption (b) inside a routine.m:line or path:line citation: 1 figure(s), e.g. 14691"
+SUMMARY,,,PASS,"check 1 (names): examined 35 document names; PASS 3, FAIL 0, SKIP 32"
+SUMMARY,,,PASS,"check 2 (opening block): examined 2 artifacts; PASS 12, FAIL 0, SKIP 0"
+SUMMARY,,,PASS,"check 3 (citation liveness): examined 184 citations; PASS 184, FAIL 0, SKIP 0; 2 documents carry citations; each cited file streamed once; run records not graded"
+SUMMARY,,,PASS,"check 4 (tag vocabulary): examined 23 Tag tables; PASS 23, FAIL 0, SKIP 0; a document with no Tag table is not a failure"
 SUMMARY,,,PASS,"check 5 (artifact-01 recount): examined 7 figures; PASS 7, FAIL 0, SKIP 0; recounted from Packages.csv and Packages/, never from a committed CSV"
 SUMMARY,,,PASS,"check 6 (option and closure coverage): examined 0 options; PASS 1, FAIL 0, SKIP 1; 774 options of type R or A; entry points: 670 in options.csv, 670 in closures.csv"
-SUMMARY,,,PASS,"check 7 (unbacked numbers): examined 1040 figures; PASS 6, FAIL 0, SKIP 0; exemption classes used: a 51, b 0, g 0, e 775, c 0, d 22, h 3, f 189; run records not graded"
+SUMMARY,,,PASS,"check 7 (unbacked numbers): examined 1154 figures; PASS 12, FAIL 0, SKIP 0; exemption classes used: a 129, b 1, g 0, e 775, c 0, d 27, h 17, f 205; run records not graded"

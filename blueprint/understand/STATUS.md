@@ -5,7 +5,7 @@ This ledger tracks the eight Step 2 artifacts under `blueprint/understand/` — 
 | ID | File | State | Cause | Missing items | Commit | Log IDs |
 |---|---|---|---|---|---|---|
 | P1-01 | `01-application-inventory.md` | COMPLETE | — | — | `Blueprint Step 2 (carried over): 01 Application inventory (P1-01)` | — |
-| P1-02 | `02-codebase-technical-documentation.md` | NOT STARTED | No Understand run: written in this run | routine layout and namespaces; entry points and their tags; FileMan and Kernel call patterns; one section per IFCAP namespace; the crate's module descriptions | — | — |
+| P1-02 | `02-codebase-technical-documentation.md` | COMPLETE | — | — | `Blueprint Step 2 (carried over): 02 Codebase technical documentation (P1-02)` | — |
 | P1-03 | `03-current-state-architecture-diagrams.md` | NOT STARTED | No Understand run: written in this run | the VistA-wide Mermaid diagram; the IFCAP Mermaid diagram; paired fences with every subgraph closed | — | — |
 | P1-05 | `04-current-state-functional-specification.md` | NOT STARTED | No Understand run: written in this run | one entry per package; an entry for every IFCAP option of type R or A with its entry point; a read-only or writing marking with evidence per option; the `data/options.csv` summary and link | — | — |
 | P1-06 | `05-component-dependency-maps.md` | NOT STARTED | No Understand run: written in this run | routine-to-routine call edges; package rollups; global roots read and written; the call closure of every IFCAP option entry point; the `data/call-edges.csv` and `data/closures.csv` summaries and links | — | — |
