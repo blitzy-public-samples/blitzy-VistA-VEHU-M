@@ -30,7 +30,7 @@ check,path,line,result,detail
 1,blueprint/understand/03-current-state-architecture-diagrams.md,,SKIP,absent at this commit
 1,blueprint/understand/04-current-state-functional-specification.md,,SKIP,absent at this commit
 1,blueprint/understand/05-component-dependency-maps.md,,SKIP,absent at this commit
-1,blueprint/understand/06-api-and-integration-catalog.md,,SKIP,absent at this commit
+1,blueprint/understand/06-api-and-integration-catalog.md,,PASS,named document present
 1,blueprint/understand/07-business-rules-catalog.md,,SKIP,absent at this commit
 1,blueprint/understand/08-security-and-vulnerability-assessment.md,,SKIP,absent at this commit
 1,blueprint/understand/STATUS.md,,PASS,"run record, not a document: deliberately not flagged"
@@ -46,6 +46,12 @@ check,path,line,result,detail
 2,blueprint/understand/02-codebase-technical-documentation.md,36,PASS,how produced introduced by 'how produced': ## How produced
 2,blueprint/understand/02-codebase-technical-documentation.md,48,PASS,assumptions introduced by 'assumptions': ## Assumptions
 2,blueprint/understand/02-codebase-technical-documentation.md,58,PASS,open questions introduced by 'open questions': ## Open questions
+2,blueprint/understand/06-api-and-integration-catalog.md,1,PASS,heading carries the number and all name tokens of the file name: # 06 API and integration catalog (P1-08)
+2,blueprint/understand/06-api-and-integration-catalog.md,5,PASS,purpose/scope introduced by 'purpose and scope': ## Purpose and scope
+2,blueprint/understand/06-api-and-integration-catalog.md,13,PASS,sources read introduced by 'sources read': ## Sources read
+2,blueprint/understand/06-api-and-integration-catalog.md,38,PASS,how produced introduced by 'how produced': ## How produced
+2,blueprint/understand/06-api-and-integration-catalog.md,44,PASS,assumptions introduced by 'assumptions': ## Assumptions
+2,blueprint/understand/06-api-and-integration-catalog.md,55,PASS,open questions introduced by 'open questions': ## Open questions
 3,blueprint/understand/01-application-inventory.md,26,PASS,"rust/ifcap-po-inquiry/src/inquiry.rs:117-122 -> rust/ifcap-po-inquiry/src/inquiry.rs, every cited line non-empty"
 3,blueprint/understand/01-application-inventory.md,30,PASS,"rust/ifcap-po-inquiry/SPEC.md:9-16 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
 3,blueprint/understand/01-application-inventory.md,30,PASS,"rust/ifcap-po-inquiry/SPEC.md:1281-1306 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
@@ -230,6 +236,123 @@ check,path,line,result,detail
 3,blueprint/understand/02-codebase-technical-documentation.md,398,PASS,"rust/ifcap-po-inquiry/tests/equivalence.rs:624 -> rust/ifcap-po-inquiry/tests/equivalence.rs, every cited line non-empty"
 3,blueprint/understand/02-codebase-technical-documentation.md,399,PASS,"rust/ifcap-po-inquiry/tests/equivalence.rs:93 -> rust/ifcap-po-inquiry/tests/equivalence.rs, every cited line non-empty"
 3,blueprint/understand/02-codebase-technical-documentation.md,401,PASS,"rust/ifcap-po-inquiry/SPEC.md:1287 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,57,PASS,"IBY770PO.m:132 -> Packages/Integrated Billing/Routines/IBY770PO.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,57,PASS,"MPIFWSC.m:68 -> Packages/Master Patient Index VistA/Routines/MPIFWSC.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,57,PASS,"XOBWLIB.m:158 -> Packages/Web Services Client/Routines/XOBWLIB.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,58,PASS,"XOBWLIB.m:15 -> Packages/Web Services Client/Routines/XOBWLIB.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,131,PASS,"rust/ifcap-po-inquiry/src/lib.rs:13 -> rust/ifcap-po-inquiry/src/lib.rs, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,162,PASS,"PRCH7PA4.m:74 -> Packages/IFCAP/Routines/PRCH7PA4.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,162,PASS,"XWBRPC.m:102 -> Packages/RPC Broker/Routines/XWBRPC.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,163,PASS,"PRCHL4.m:31 -> Packages/IFCAP/Routines/PRCHL4.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,164,PASS,"PRCHL5.m:12 -> Packages/IFCAP/Routines/PRCHL5.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,165,PASS,"PRCHL6.m:24 -> Packages/IFCAP/Routines/PRCHL6.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,167,PASS,"Packages/RPC Broker/Globals/8994+REMOTE PROCEDURE.zwr:4931 -> Packages/RPC Broker/Globals/8994+REMOTE PROCEDURE.zwr, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,175,PASS,"XWBRPC.m:102 -> Packages/RPC Broker/Routines/XWBRPC.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,175,PASS,"XWBRPC.m:7 -> Packages/RPC Broker/Routines/XWBRPC.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,176,PASS,"XWBSEC.m:5 -> Packages/RPC Broker/Routines/XWBSEC.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,177,PASS,"IBMHPMPY3.m:78 -> Packages/Integrated Billing/Routines/IBMHPMPY3.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,177,PASS,"ORWRPL.m:98 -> Packages/Order Entry Results Reporting/Routines/ORWRPL.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,177,PASS,"XWBDRPC.m:5 -> Packages/RPC Broker/Routines/XWBDRPC.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,178,PASS,"IBECEA37.m:106 -> Packages/Integrated Billing/Routines/IBECEA37.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,178,PASS,"IBOMTLTC.m:39 -> Packages/Integrated Billing/Routines/IBOMTLTC.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,178,PASS,"XWB2HL7.m:15 -> Packages/RPC Broker/Routines/XWB2HL7.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,179,PASS,"MAGBVAL.m:90 -> Packages/Imaging/Routines/MAGBVAL.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,179,PASS,"XWBLIB.m:7 -> Packages/RPC Broker/Routines/XWBLIB.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,189,PASS,"Packages/Health Level Seven/Globals/869.1+HL LOWER LEVEL PROTOCOL TYPE.zwr:4 -> Packages/Health Level Seven/Globals/869.1+HL LOWER LEVEL PROTOCOL TYPE.zwr, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,190,PASS,"869.1+HL LOWER LEVEL PROTOCOL TYPE.zwr:6 -> Packages/Health Level Seven/Globals/869.1+HL LOWER LEVEL PROTOCOL TYPE.zwr, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,191,PASS,"869.1+HL LOWER LEVEL PROTOCOL TYPE.zwr:8 -> Packages/Health Level Seven/Globals/869.1+HL LOWER LEVEL PROTOCOL TYPE.zwr, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,192,PASS,"869.1+HL LOWER LEVEL PROTOCOL TYPE.zwr:10 -> Packages/Health Level Seven/Globals/869.1+HL LOWER LEVEL PROTOCOL TYPE.zwr, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,196,PASS,"Packages/VA FileMan/Globals/DD.zwr:690258 -> Packages/VA FileMan/Globals/DD.zwr, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,371,PASS,"HLCS.m:27 -> Packages/Health Level Seven/Routines/HLCS.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,373,PASS,"Packages/VA FileMan/Globals/DD.zwr:648615 -> Packages/VA FileMan/Globals/DD.zwr, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,377,PASS,"HLCS.m:27 -> Packages/Health Level Seven/Routines/HLCS.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,377,PASS,"HLMA.m:4 -> Packages/Health Level Seven/Routines/HLMA.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,377,PASS,"HLMA.m:4 -> Packages/Health Level Seven/Routines/HLMA.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,378,PASS,"HLOAPI.m:91 -> Packages/Health Level Seven/Routines/HLOAPI.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,662,PASS,"Packages/Health Level Seven/Globals/771+HL7 APPLICATION PARAMETER.zwr:452 -> Packages/Health Level Seven/Globals/771+HL7 APPLICATION PARAMETER.zwr, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,662,PASS,"Packages/Kernel/Globals/101+PROTOCOL.zwr:37253 -> Packages/Kernel/Globals/101+PROTOCOL.zwr, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,662,PASS,"Packages/VA FileMan/Globals/DD.zwr:231627 -> Packages/VA FileMan/Globals/DD.zwr, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,670,PASS,"HLMA.m:4 -> Packages/Health Level Seven/Routines/HLMA.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,670,PASS,"PRCHAAC1.m:106 -> Packages/IFCAP/Routines/PRCHAAC1.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,670,PASS,"PRCPHLFM.m:109 -> Packages/IFCAP/Routines/PRCPHLFM.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,670,PASS,"PRCPHLQU.m:36 -> Packages/IFCAP/Routines/PRCPHLQU.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,670,PASS,"PRCPHLSO.m:72 -> Packages/IFCAP/Routines/PRCPHLSO.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,671,PASS,"HLOAPI.m:5 -> Packages/Health Level Seven/Routines/HLOAPI.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,671,PASS,"PRCHJS06.m:42 -> Packages/IFCAP/Routines/PRCHJS06.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,671,PASS,"PRCHJS06.m:35 -> Packages/IFCAP/Routines/PRCHJS06.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,672,PASS,"HLCS.m:5 -> Packages/Health Level Seven/Routines/HLCS.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,672,PASS,"HLCS.m:27 -> Packages/Health Level Seven/Routines/HLCS.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,673,PASS,"HLCS.m:84 -> Packages/Health Level Seven/Routines/HLCS.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,673,PASS,"HLTP0.m:3 -> Packages/Health Level Seven/Routines/HLTP0.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,679,PASS,"Packages/VA FileMan/Globals/DD.zwr:55580 -> Packages/VA FileMan/Globals/DD.zwr, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,679,PASS,"Packages/VA FileMan/Globals/DD.zwr:55989 -> Packages/VA FileMan/Globals/DD.zwr, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,679,PASS,"XOBWLIB.m:158 -> Packages/Web Services Client/Routines/XOBWLIB.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,683,PASS,"XOBWLIB.m:12 -> Packages/Web Services Client/Routines/XOBWLIB.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,706,PASS,"IBY770PO.m:132 -> Packages/Integrated Billing/Routines/IBY770PO.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,706,PASS,"MPIFWSC.m:68 -> Packages/Master Patient Index VistA/Routines/MPIFWSC.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,706,PASS,"XOBWLIB.m:15 -> Packages/Web Services Client/Routines/XOBWLIB.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,708,PASS,"Packages/VA FileMan/Globals/DD.zwr:56027 -> Packages/VA FileMan/Globals/DD.zwr, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,708,PASS,"Packages/Web Services Client/Globals/18.13+WEB SERVER LOOKUP KEY.zwr:4 -> Packages/Web Services Client/Globals/18.13+WEB SERVER LOOKUP KEY.zwr, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,708,PASS,"XOBWLIB.m:170 -> Packages/Web Services Client/Routines/XOBWLIB.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,712,PASS,"Packages/VA FileMan/Globals/DD.zwr:55823 -> Packages/VA FileMan/Globals/DD.zwr, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,716,PASS,"XOBVRPC.m:10 -> Packages/VistALink/Routines/XOBVRPC.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,716,PASS,"XOBVRPC.m:18 -> Packages/VistALink/Routines/XOBVRPC.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,717,PASS,"XOBSCI.m:1 -> Packages/VistALink Security/Routines/XOBSCI.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,718,PASS,"XOBVSYSI.m:1 -> Packages/VistALink/Routines/XOBVSYSI.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,719,PASS,"XOBVTCPL.m:7 -> Packages/VistALink/Routines/XOBVTCPL.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,720,PASS,"Packages/VistALink/Globals/18.03+VISTALINK LISTENER CONFIGURATION.zwr:4 -> Packages/VistALink/Globals/18.03+VISTALINK LISTENER CONFIGURATION.zwr, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,722,PASS,"XOBVRPC.m:21 -> Packages/VistALink/Routines/XOBVRPC.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,726,PASS,"rust/ifcap-po-inquiry/SPEC.md:1033 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,730,PASS,"rust/ifcap-po-inquiry/src/bin/bridge.rs:42 -> rust/ifcap-po-inquiry/src/bin/bridge.rs, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,730,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:18 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,730,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:169 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,732,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:814 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,736,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:1205 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,740,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:1224 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,741,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:1225 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,742,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:1226 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,743,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:1266 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,744,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:1280 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,745,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:1279 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,746,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:1281 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,747,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:1217 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,749,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:1282 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,749,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:5312 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,755,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:69 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,756,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:71 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,757,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:82 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,758,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:67 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,759,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:64 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,760,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:98 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,761,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:109 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,762,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:116 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,763,PASS,"rust/ifcap-po-inquiry/src/mumps.rs:544 -> rust/ifcap-po-inquiry/src/mumps.rs, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,765,PASS,"rust/ifcap-po-inquiry/SPEC.md:1459 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,765,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:1840 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,769,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:1934 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,769,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:30 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,769,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:174 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,769,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:142 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,769,PASS,"rust/ifcap-po-inquiry/src/inquiry.rs:117 -> rust/ifcap-po-inquiry/src/inquiry.rs, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,769,PASS,"rust/ifcap-po-inquiry/src/inquiry.rs:114 -> rust/ifcap-po-inquiry/src/inquiry.rs, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,769,PASS,"rust/ifcap-po-inquiry/src/lib.rs:13 -> rust/ifcap-po-inquiry/src/lib.rs, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,769,PASS,"rust/ifcap-po-inquiry/src/store.rs:345 -> rust/ifcap-po-inquiry/src/store.rs, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,771,PASS,"rust/ifcap-po-inquiry/SPEC.md:1273 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,771,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:2245 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,783,PASS,"PRCHAAC1.m:106 -> Packages/IFCAP/Routines/PRCHAAC1.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,783,PASS,"PRCPHLFM.m:109 -> Packages/IFCAP/Routines/PRCPHLFM.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,783,PASS,"PRCPHLQU.m:36 -> Packages/IFCAP/Routines/PRCPHLQU.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,783,PASS,"PRCPHLSO.m:72 -> Packages/IFCAP/Routines/PRCPHLSO.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,783,PASS,"PRCVEE1.m:106 -> Packages/IFCAP/Routines/PRCVEE1.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,783,PASS,"PRCVIMF.m:22 -> Packages/IFCAP/Routines/PRCVIMF.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,783,PASS,"PRCVMON.m:189 -> Packages/IFCAP/Routines/PRCVMON.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,783,PASS,"PRCVPOSD.m:24 -> Packages/IFCAP/Routines/PRCVPOSD.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,783,PASS,"PRCVVMF.m:18 -> Packages/IFCAP/Routines/PRCVVMF.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,784,PASS,"PRCHJS06.m:35 -> Packages/IFCAP/Routines/PRCHJS06.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,785,PASS,"HLCSUTL.m:55 -> Packages/Health Level Seven/Routines/HLCSUTL.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,785,PASS,"PRCVRCG.m:35 -> Packages/IFCAP/Routines/PRCVRCG.m, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,790,PASS,"rust/ifcap-po-inquiry/SPEC.md:1033 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/understand/06-api-and-integration-catalog.md,791,PASS,"rust/ifcap-po-inquiry/SPEC.md:2680 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
 4,blueprint/understand/01-application-inventory.md,17,PASS,Tag column 5: all 14 rows carry a valid tag
 4,blueprint/understand/01-application-inventory.md,38,PASS,Tag column 4: all 4 rows carry a valid tag
 4,blueprint/understand/01-application-inventory.md,70,PASS,Tag column 4: all 11 rows carry a valid tag
@@ -253,6 +376,20 @@ check,path,line,result,detail
 4,blueprint/understand/02-codebase-technical-documentation.md,365,PASS,Tag column 5: all 9 rows carry a valid tag
 4,blueprint/understand/02-codebase-technical-documentation.md,383,PASS,Tag column 5: all 3 rows carry a valid tag
 4,blueprint/understand/02-codebase-technical-documentation.md,393,PASS,Tag column 4: all 5 rows carry a valid tag
+4,blueprint/understand/06-api-and-integration-catalog.md,17,PASS,Tag column 5: all 18 rows carry a valid tag
+4,blueprint/understand/06-api-and-integration-catalog.md,111,PASS,Tag column 5: all 22 rows carry a valid tag
+4,blueprint/understand/06-api-and-integration-catalog.md,148,PASS,Tag column 4: all 7 rows carry a valid tag
+4,blueprint/understand/06-api-and-integration-catalog.md,160,PASS,Tag column 6: all 4 rows carry a valid tag
+4,blueprint/understand/06-api-and-integration-catalog.md,173,PASS,Tag column 6: all 5 rows carry a valid tag
+4,blueprint/understand/06-api-and-integration-catalog.md,187,PASS,Tag column 6: all 4 rows carry a valid tag
+4,blueprint/understand/06-api-and-integration-catalog.md,196,PASS,Tag column 4: all 10 rows carry a valid tag
+4,blueprint/understand/06-api-and-integration-catalog.md,375,PASS,Tag column 6: all 2 rows carry a valid tag
+4,blueprint/understand/06-api-and-integration-catalog.md,668,PASS,Tag column 6: all 6 rows carry a valid tag
+4,blueprint/understand/06-api-and-integration-catalog.md,681,PASS,Tag column 6: all 22 rows carry a valid tag
+4,blueprint/understand/06-api-and-integration-catalog.md,714,PASS,Tag column 6: all 5 rows carry a valid tag
+4,blueprint/understand/06-api-and-integration-catalog.md,738,PASS,Tag column 6: all 8 rows carry a valid tag
+4,blueprint/understand/06-api-and-integration-catalog.md,753,PASS,Tag column 4: all 9 rows carry a valid tag
+4,blueprint/understand/06-api-and-integration-catalog.md,779,PASS,Tag column 4: all 11 rows carry a valid tag
 5,blueprint/understand/01-application-inventory.md,,PASS,distinct package names in Packages.csv: 205 stated
 5,blueprint/understand/01-application-inventory.md,,PASS,distinct directory names in Packages.csv: 205 stated
 5,blueprint/understand/01-application-inventory.md,,PASS,Packages/*/ directories on disk: 177 stated
@@ -274,10 +411,15 @@ check,path,line,result,detail
 7,blueprint/understand/02-codebase-technical-documentation.md,32,PASS,"exemption (f) present in a committed measurement CSV: 16 figure(s), e.g. 1901"
 7,blueprint/understand/02-codebase-technical-documentation.md,60,PASS,"exemption (d) on a line carrying INFERRED, NOT VERIFIED or derivation: 5 figure(s), e.g. 8994"
 7,blueprint/understand/02-codebase-technical-documentation.md,161,PASS,"exemption (b) inside a routine.m:line or path:line citation: 1 figure(s), e.g. 14691"
-SUMMARY,,,PASS,"check 1 (names): examined 35 document names; PASS 3, FAIL 0, SKIP 32"
-SUMMARY,,,PASS,"check 2 (opening block): examined 2 artifacts; PASS 12, FAIL 0, SKIP 0"
-SUMMARY,,,PASS,"check 3 (citation liveness): examined 184 citations; PASS 184, FAIL 0, SKIP 0; 2 documents carry citations; each cited file streamed once; run records not graded"
-SUMMARY,,,PASS,"check 4 (tag vocabulary): examined 23 Tag tables; PASS 23, FAIL 0, SKIP 0; a document with no Tag table is not a failure"
+7,blueprint/understand/06-api-and-integration-catalog.md,,PASS,"118 figure(s) examined, every one backed or exempt"
+7,blueprint/understand/06-api-and-integration-catalog.md,3,PASS,"exemption (a) inside inline code or a fenced code block: 108 figure(s), e.g. 7157"
+7,blueprint/understand/06-api-and-integration-catalog.md,29,PASS,"exemption (f) present in a committed measurement CSV: 7 figure(s), e.g. 8994"
+7,blueprint/understand/06-api-and-integration-catalog.md,35,PASS,"exemption (h) in a table row that names a measurement CSV: 1 figure(s), e.g. 1803"
+7,blueprint/understand/06-api-and-integration-catalog.md,48,PASS,"exemption (e) part of a dotted version, image tag, digest or date: 2 figure(s), e.g. 8994"
+SUMMARY,,,PASS,"check 1 (names): examined 35 document names; PASS 4, FAIL 0, SKIP 31"
+SUMMARY,,,PASS,"check 2 (opening block): examined 3 artifacts; PASS 18, FAIL 0, SKIP 0"
+SUMMARY,,,PASS,"check 3 (citation liveness): examined 301 citations; PASS 301, FAIL 0, SKIP 0; 3 documents carry citations; each cited file streamed once; run records not graded"
+SUMMARY,,,PASS,"check 4 (tag vocabulary): examined 37 Tag tables; PASS 37, FAIL 0, SKIP 0; a document with no Tag table is not a failure"
 SUMMARY,,,PASS,"check 5 (artifact-01 recount): examined 7 figures; PASS 7, FAIL 0, SKIP 0; recounted from Packages.csv and Packages/, never from a committed CSV"
 SUMMARY,,,PASS,"check 6 (option and closure coverage): examined 0 options; PASS 1, FAIL 0, SKIP 1; 774 options of type R or A; entry points: 670 in options.csv, 670 in closures.csv"
-SUMMARY,,,PASS,"check 7 (unbacked numbers): examined 1154 figures; PASS 12, FAIL 0, SKIP 0; exemption classes used: a 129, b 1, g 0, e 775, c 0, d 27, h 17, f 205; run records not graded"
+SUMMARY,,,PASS,"check 7 (unbacked numbers): examined 1272 figures; PASS 17, FAIL 0, SKIP 0; exemption classes used: a 237, b 1, g 0, e 777, c 0, d 27, h 18, f 212; run records not graded"
