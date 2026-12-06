@@ -9,9 +9,10 @@ Two CSVs are written under <repository-root>/blueprint/understand/data/:
                   routine, the caller's package, the label before the caret, the callee
                   routine, the callee's package, whether the export carries a file of that
                   name, and the first line of the caller where the pair appears.
-  closures.csv    one row per distinct IFCAP option entry point, carrying the static closure
-                  computed from the IFCAP edges and, for the one entry point that has a source
-                  contract, the declared exercised closure.
+  closures.csv    one row per IFCAP-namespace option that resolves an entry routine, carrying
+                  that option's routine closure to a fixed depth: the routine and line counts,
+                  the routines the export does not carry, the deepest level reached and the
+                  frontier the depth cap left.
 
 Caller scope. call-edges.csv covers the whole export: callers are every routine under every
 Packages/<package>/Routines/ (39,621 files in 175 folders at the base commit), because plan
@@ -30,15 +31,20 @@ the IFCAP code calls but the export does not carry would misstate what it reache
 
 Two closures, two different numbers. The DECLARED-EXERCISED closure of EN3^PRCHRPT is the five
 routines and 455 lines of M that the source contract exercises. It is declared in
-DECLARED_EXERCISED with one citation per routine, measured from the tree and ASSERTED, because
-the tier calibration (option 1901 must classify as Tier 1) and the parity artifacts rest on
-that figure. The STATIC closure is the transitive closure of every resolved IFCAP-to-IFCAP
-edge reachable from the entry routine. It is a different and larger number -- a prototype over
-a slightly different grammar measured 18 routines and 1,725 lines for this same entry point --
-it depends on this extractor's grammar, and it is therefore reported and never asserted. A
-static count of 18 beside an exercised count of 5 is not a contradiction: the static closure
-follows every branch the closure reaches, the exercised closure is what the recorded cases
-drive.
+DECLARED_EXERCISED with one citation per routine and ASSERTED on every run, because the tier
+calibration (option 1901 must classify as Tier 1) and the parity artifacts rest on that figure;
+it is never written to closures.csv, because no static rule reproduces it and a static count
+printed beside it would read as a contradiction. The closure closures.csv carries is the STATIC
+one: a breadth-first walk over the routine-level adjacency this run builds from every routine in
+the export, and it is a larger number for the same entry point.
+
+Depth. The walk starts at depth 0 with the root itself and expands every node below DEPTH_LIMIT,
+so a root's direct callees are depth 1. Unbounded, the closure of M saturates -- from PRCHRPT
+alone it reaches 7,454 routines at depth 40, because FileMan and Kernel reach nearly everything --
+so the cap, not convenience, is what keeps the figure discriminating between options instead of
+converging on the whole repository. A node the export carries no file for is still visited: it
+adds no lines and is counted in missing_routine_count, so frontier_at_limit = 0 states that a
+closure was exhausted inside the cap rather than that a value is absent.
 
 Entry points. An IFCAP option is a ^DIC(19,<ien>,0) record whose first piece begins with PRC,
 the prefix Packages.csv registers for the package; piece 5 is field 3.6 CREATOR, a pointer to
@@ -47,13 +53,14 @@ for the prefix. An option's entry point is the ^DIC(19,<ien>,25) value, or the ^
 entry action when field 25 is empty, resolved exactly as options.csv resolves it: a value
 carrying a caret splits into tag and routine at the first caret, a value with no caret names the
 routine itself, and a longer line of M takes the routine its last caret reference names. At the
-base commit the 1,035 PRC options carry 670 distinct entry points, 584 derived from field 25 and
-86 from field 20, of which 272 have no caret. Three values carry a parenthesised argument list
-(EN^SCMCCV6(0,0), MAIN^SCMCHL(1), PRNTONLY^GMRCIR(120)); they are kept verbatim, so they resolve
-to no file and say so, rather than being trimmed into a routine name the export does not state in
-that column. A caretless value naming no existing routine is reported as "entry point without a
-routine name"; five do, and they are the same five routines options.csv names without a file
-under Packages/ (PRC, PRCMDOC, PRCMRD, PRCMTR and RC).
+base commit the 1,035 PRC options name 670 distinct entry points, 584 reached through field 25
+and 86 through field 20. A value carrying a parenthesised argument list (EN^SCMCCV6(0,0),
+MAIN^SCMCHL(1), PRNTONLY^GMRCIR(120)) is reduced to the routine name it states, exactly as
+options.csv records it, because the argument list belongs to the call and not to the option's
+entry point. An option that names no routine at all gets no row: 195 of the 1,035 name none, so
+closures.csv carries 840 rows and never a padded one. A routine the export carries no file for
+still gets its row, with root_exists = no; the five are PRC, PRCMDOC, PRCMRD, PRCMTR and RC,
+which are the same five options.csv names without a file under Packages/.
 
 Edge grammar. call-edges.csv applies its rule exactly. A line is first cleaned by walking it
 once: every character inside a double-quoted string is dropped (a doubled "" is an escaped
@@ -68,7 +75,8 @@ reference followed by one names a global's subscript. Filtering both forms costs
 $$TAG^RTN(args) call (122,616 rows instead of 193,183); filtering neither admits every global
 root as a callee (245,429 rows, with DD, LA, LR, PS, VA and XG among them).
 
-Closure grammar. The closure pass reads the IFCAP lines with the wider grammar a closure needs:
+Closure grammar. The closure pass reads every routine's lines with the wider grammar a closure
+needs:
 a keyword counts only at a command position (index 0, or a character before it of space, '.' or
 ')', and a character after it of space, ':', '^', '$', '@', '%' or end of line, which rejects
 the D of DIC= and of $D(); the argument list runs to the first space outside parentheses; an
@@ -94,6 +102,7 @@ import re
 import string
 import sys
 import tempfile
+from collections import deque
 
 ROUTINES_ROOT = "Packages"
 CALLER_PACKAGE = "IFCAP"
@@ -119,26 +128,30 @@ EDGES_HEADER = (
 
 CLOSURES_CSV = "closures.csv"
 CLOSURES_HEADER = (
+    "option_ien",
+    "option_name",
+    "option_type",
     "entry_point",
-    "entry_tag",
-    "entry_routine",
-    "option_iens",
-    "option_count",
-    "basis",
-    "exercised_routine_count",
-    "exercised_line_count",
-    "exercised_routines",
-    "static_routine_count",
-    "static_line_count",
-    "static_routines",
-    "unresolved_targets",
-    "detail",
+    "root_routine",
+    "root_exists",
+    "depth_limit",
+    "routine_count",
+    "line_count",
+    "missing_routine_count",
+    "max_depth",
+    "frontier_at_limit",
 )
 
-# The one entry point whose exercised closure the source contract states, with the citation for
-# each routine's place in that closure. Asserted: a mismatch means the tree is not the tree the
-# parity artifacts describe, and no CSV is written.
+# The closure is taken to a fixed depth: the root at 0, its direct callees at 1. Unbounded the
+# walk saturates the repository, so a cap that is too deep stops discriminating between options.
+DEPTH_LIMIT = 3
+
+# The one option and entry point whose exercised closure the source contract states, with the
+# citation for each routine's place in that closure. Asserted: a mismatch means the tree is not
+# the tree the parity artifacts describe, and no CSV is written.
+DECLARED_OPTION_IEN = 1901
 DECLARED_ENTRY_POINT = "EN3^PRCHRPT"
+DECLARED_ROOT_ROUTINE = "PRCHRPT"
 DECLARED_EXERCISED_LINES = 455
 DECLARED_EXERCISED = (
     ("PRCHRPT", 139, "entry routine; option nodes 19+OPTION.zwr:14687-14691 and :81148-81153"),
@@ -489,33 +502,39 @@ def piece(value, number):
     return parts[number - 1]
 
 
-def entry_point_name(source):
-    """Resolve one OPTION action value to the entry point its closure is computed from.
+def entry_point_reference(source):
+    """Resolve one OPTION entry value to (entry point, routine), or ("", "") when it names none.
 
-    A bare routine name is its own entry point and a whole TAG^ROUTINE value keeps both halves.
-    Anything else -- an entry action such as S PRCHDELV=1 or D VENEDITS^PRCHUTL -- names its
-    routine after a caret, and the last such reference is the one the session ends in. A value
-    naming no routine resolves to nothing rather than to a guess.
+    A bare routine name is its own entry point and a whole TAG^ROUTINE value keeps both halves,
+    which is how options.csv names an entry point too. Anything else -- an entry action such as
+    S PRCHDELV=1 or D VENEDITS^PRCHUTL -- leaves the routine in the last caret reference of the
+    value, and that routine is the entry point as well, because no tag of a longer line of M can
+    be attributed to the option. A value carrying a parenthesised argument list keeps only the
+    routine name. A value naming no routine resolves to nothing rather than to a guess.
     """
-    if not source:
-        return ""
-    if ENTRY_BARE_ROUTINE.match(source) or ENTRY_TAG_ROUTINE.match(source):
-        return source
-    references = ENTRY_ROUTINE_REFERENCE.findall(source)
+    text = source.strip()
+    if not text:
+        return "", ""
+    if ENTRY_BARE_ROUTINE.match(text):
+        return text, text
+    if ENTRY_TAG_ROUTINE.match(text):
+        return text, text.split("^", 1)[1]
+    references = ENTRY_ROUTINE_REFERENCE.findall(text)
     if references:
-        return references[-1]
-    return ""
+        return references[-1], references[-1]
+    return "", ""
 
 
-def read_entry_points(root):
-    """Return {entry_point: [IEN, ...]} for every IFCAP option carrying an entry point.
+def read_option_population(root):
+    """Return [(ien, name, type, entry_point, root_routine)] in ascending option IEN order.
 
     An IFCAP option is a ^DIC(19,<ien>,0) record whose first piece begins with PRC, the prefix
-    Packages.csv registers for the package. Its entry point is the ^DIC(19,<ien>,25) value, or,
-    when field 25 is empty, the entry action in ^DIC(19,<ien>,20); both are resolved the same
-    way, so this function's entry points are exactly the non-empty entry_point values of
-    options.csv. The export holds bytes that are not UTF-8 and no measurement here uses an
-    option name, so it is decoded with errors="replace".
+    Packages.csv registers for the package. Its entry value is the ^DIC(19,<ien>,25) value, or,
+    when field 25 is empty, the entry action in ^DIC(19,<ien>,20); both resolve the same way, so
+    this function's entry points are exactly the non-empty entry_point values of options.csv, and
+    the routine it returns is that file's entry_routine. An option naming no routine is left out
+    rather than given a placeholder row. No measurement here uses an option name, so bytes that
+    are not UTF-8 are decoded with errors="replace".
     """
     options = {}
     entry_nodes = {}
@@ -537,17 +556,19 @@ def read_entry_points(root):
                     entry_actions[match.group(1)] = unquote(match.group(2))
     except OSError as error:
         fail("cannot read %s: %s" % (OPTION_ZWR, error.strerror or error))
-    grouped = {}
+    population = []
     for ien, zero_node in options.items():
-        if not piece(zero_node, 1).startswith(IFCAP_PREFIX):
+        name = piece(zero_node, 1)
+        if not name.startswith(IFCAP_PREFIX):
             continue
-        entry_point = entry_point_name(entry_nodes.get(ien, "") or entry_actions.get(ien, ""))
-        if not entry_point:
+        entry_point, routine = entry_point_reference(
+            entry_nodes.get(ien, "") or entry_actions.get(ien, "")
+        )
+        if not routine:
             continue
-        grouped.setdefault(entry_point, []).append(int(ien))
-    for iens in grouped.values():
-        iens.sort()
-    return grouped
+        population.append((int(ien), name, piece(zero_node, 4), entry_point, routine))
+    population.sort()
+    return population
 
 
 def build_routine_index(root):
@@ -604,34 +625,6 @@ def resolve_target(target, index, declared):
     return package if declared[path] == target else ""
 
 
-def count_source_lines(path, shown):
-    """Number of logical lines in a routine: newline count plus a final unterminated line."""
-    try:
-        with open(path, "rb") as handle:
-            data = handle.read()
-    except OSError as error:
-        fail("cannot read %s: %s" % (shown, error.strerror or error))
-    if not data:
-        return 0
-    lines = data.count(b"\n")
-    if not data.endswith(b"\n"):
-        lines += 1
-    return lines
-
-
-def read_caller_routines(root):
-    """Return {routine: path} for every routine under the caller directory."""
-    caller_dir = os.path.join(root, CALLER_SUBDIR)
-    try:
-        names = sorted(os.listdir(caller_dir))
-    except OSError as error:
-        fail("cannot list %s: %s" % (CALLER_SUBDIR, error.strerror or error))
-    routines = {}
-    for name in names:
-        path = os.path.join(caller_dir, name)
-        if name.endswith(".m") and os.path.isfile(path):
-            routines[name[:-2]] = path
-    return routines
 
 
 def collect_reference_edges(root, index):
@@ -671,120 +664,108 @@ def collect_reference_edges(root, index):
     return rows
 
 
-def collect_closure_edges(root, routines, index):
-    """Return ({routine: [(target, resolved)]}, {routine: {(line, tag, target)}}) for IFCAP.
+def collect_closure_graph(root, index):
+    """Return (adjacency, line counts, {IFCAP routine: {(line, tag, target)}}) in one pass.
 
-    Every occurrence is kept, because check_guards pins the line of each known reference and the
-    static closure needs reachability rather than one row per pair. Targets resolve through
-    resolve_target, which is the closure's own resolution and not the edge table's file-name
-    join.
+    The adjacency a closure needs reaches past the IFCAP slice, because a walk confined to it
+    would report an option's own calls and nothing those calls reach, so every routine in the
+    export is a node. A node is the routine a reference names, canonicalised to the file that
+    declares it: a target written %ZIS is the ZIS.m node, resolved through resolve_target's
+    declaration check rather than by file name alone. A target the export carries no file for
+    keeps the name as written, which is what missing_routine_count reports. A file's line count
+    is its number of newline bytes, which is what wc -l reports; every routine in the export
+    ends with one. Occurrences are kept for the IFCAP routines only, because check_guards pins
+    the line of each known reference.
     """
-    callers = {}
+    adjacency = {}
+    line_counts = {}
     per_routine = {}
     declared = {}
-    for routine in sorted(routines):
-        path = routines[routine]
+    for routine in sorted(index):
+        package, path = index[routine]
         try:
-            with open(path, encoding="utf-8", errors="replace") as handle:
-                source = handle.read().split("\n")
+            with open(path, "rb") as handle:
+                data = handle.read()
         except OSError as error:
             fail("cannot read %s: %s" % (os.path.relpath(path, root), error.strerror or error))
+        line_counts[routine] = data.count(b"\n")
+        source = data.decode("utf-8", errors="replace").split("\n")
         if source and source[-1] == "":
             source.pop()
+        targets = set()
         seen = set()
-        targets = callers.setdefault(routine, [])
         for number, line in enumerate(source, 1):
             for _kind, tag, target in edges_from_line(mask_line(line)):
-                targets.append((target, bool(resolve_target(target, index, declared))))
-                seen.add((number, tag, target))
-        per_routine[routine] = seen
-    return callers, per_routine
+                if resolve_target(target, index, declared) and target not in index:
+                    targets.add(target[1:])
+                else:
+                    targets.add(target)
+                if package == CALLER_PACKAGE:
+                    seen.add((number, tag, target))
+        adjacency[routine] = sorted(targets)
+        if package == CALLER_PACKAGE:
+            per_routine[routine] = seen
+    return adjacency, line_counts, per_routine
 
 
-def static_closure(entry, callers, ifcap_routines):
-    """Return (routines reached, unresolved targets) for an entry routine inside the slice.
+def closure_metrics(root_routine, adjacency, line_counts):
+    """Return (routine_count, line_count, missing, max_depth, frontier) for one closure.
 
-    Only targets that resolve inside the IFCAP slice are traversed: an out-of-slice target is
-    recorded on its edge and never dragged into the closure.
+    The walk starts at depth 0 with the root itself and expands every node whose depth is below
+    DEPTH_LIMIT, following each node's neighbours in sorted order so the frontier count is stable
+    from run to run. A node with no file is visited, adds no lines and is counted as missing;
+    frontier_at_limit is the number of nodes discovered exactly at the cap.
     """
-    reached = {entry}
-    unresolved = set()
-    queue = [entry]
+    depths = {root_routine: 0}
+    queue = deque([(root_routine, 0)])
+    max_depth = 0
     while queue:
-        current = queue.pop()
-        for target, resolved in callers.get(current, ()):
-            if not resolved:
-                unresolved.add(target)
-            elif target in ifcap_routines and target not in reached:
-                reached.add(target)
-                queue.append(target)
-    return reached, unresolved
+        node, depth = queue.popleft()
+        if depth == DEPTH_LIMIT:
+            continue
+        for target in adjacency.get(node, ()):
+            if target in depths:
+                continue
+            depths[target] = depth + 1
+            if depth + 1 > max_depth:
+                max_depth = depth + 1
+            queue.append((target, depth + 1))
+    line_count = sum(line_counts.get(node, 0) for node in depths)
+    missing = sum(1 for node in depths if node not in line_counts)
+    frontier = sum(1 for depth in depths.values() if depth == DEPTH_LIMIT)
+    return len(depths), line_count, missing, max_depth, frontier
 
 
-def build_closure_rows(grouped, callers, index, line_counts):
-    """Return the closures.csv data rows, sorted by entry point."""
-    ifcap_routines = {name for name, (package, _) in index.items() if package == CALLER_PACKAGE}
-    declared_routines = sorted(routine for routine, _, _ in DECLARED_EXERCISED)
+def build_closure_rows(population, adjacency, line_counts):
+    """Return the closures.csv data rows, in ascending option IEN order."""
     rows = []
-    for entry_point in sorted(grouped):
-        iens = grouped[entry_point]
-        has_caret = "^" in entry_point
-        if has_caret:
-            entry_tag, entry_routine = entry_point.split("^", 1)
-        else:
-            entry_tag, entry_routine = "", entry_point
-        entry_tag = entry_tag.strip()
-        entry_routine = entry_routine.strip()
-        static_routines = []
-        static_lines = ""
-        unresolved = set()
-        detail = ""
-        if not entry_routine:
-            detail = "entry point without a routine name"
-        elif entry_routine in ifcap_routines:
-            reached, unresolved = static_closure(entry_routine, callers, ifcap_routines)
-            static_routines = sorted(reached)
-            static_lines = str(sum(line_counts[name] for name in static_routines))
-        elif not has_caret and entry_routine not in index:
-            detail = "entry point without a routine name"
-        else:
-            detail = "entry routine outside the IFCAP slice; no closure computed"
-        if entry_point == DECLARED_ENTRY_POINT:
-            basis = "DECLARED-EXERCISED"
-            exercised_count = str(len(declared_routines))
-            exercised_lines = str(sum(line_counts[name] for name in declared_routines))
-            exercised_names = ";".join(declared_routines)
-            detail = "declared exercised closure, asserted"
-        else:
-            basis = "STATIC"
-            exercised_count = ""
-            exercised_lines = ""
-            exercised_names = ""
+    for ien, name, option_type, entry_point, root_routine in population:
+        routine_count, line_count, missing, max_depth, frontier = closure_metrics(
+            root_routine, adjacency, line_counts
+        )
         rows.append(
             (
+                ien,
+                name,
+                option_type,
                 entry_point,
-                entry_tag,
-                entry_routine,
-                ";".join(str(ien) for ien in iens),
-                str(len(iens)),
-                basis,
-                exercised_count,
-                exercised_lines,
-                exercised_names,
-                str(len(static_routines)) if static_routines else "",
-                static_lines,
-                ";".join(static_routines),
-                ";".join(sorted(unresolved)),
-                detail,
+                root_routine,
+                "yes" if root_routine in line_counts else "no",
+                DEPTH_LIMIT,
+                routine_count,
+                line_count,
+                missing,
+                max_depth,
+                frontier,
             )
         )
     return rows
 
 
-def check_declared(line_counts, routines):
+def check_declared(line_counts, index):
     """Assert the declared exercised closure of EN3^PRCHRPT against the tree."""
     for routine, declared_lines, citation in DECLARED_EXERCISED:
-        if routine not in routines:
+        if routine not in index:
             fail("declared exercised routine %s has no file under %s (%s)"
                  % (routine, CALLER_SUBDIR, citation))
         measured = line_counts[routine]
@@ -865,25 +846,28 @@ def main(argv):
     if duplicates:
         fail("routine basenames are not unique, so target resolution would be ambiguous: %s"
              % ", ".join(duplicates[:5]))
-    routines = read_caller_routines(root)
-    line_counts = {
-        name: count_source_lines(path, "%s/%s.m" % (CALLER_SUBDIR, name))
-        for name, path in routines.items()
-    }
-    grouped = read_entry_points(root)
-    if DECLARED_ENTRY_POINT not in grouped:
-        fail("declared entry point %s is not an IFCAP option entry point" % DECLARED_ENTRY_POINT)
-    check_declared(line_counts, routines)
-    callers, per_routine = collect_closure_edges(root, routines, index)
+    adjacency, line_counts, per_routine = collect_closure_graph(root, index)
+    population = read_option_population(root)
+    if not population:
+        fail("no %s-named option in %s names an entry routine" % (IFCAP_PREFIX, OPTION_ZWR))
+    declared = [row for row in population if row[0] == DECLARED_OPTION_IEN]
+    if not declared:
+        fail("option %d, the option the source contract covers, has no measured row"
+             % DECLARED_OPTION_IEN)
+    if (declared[0][3], declared[0][4]) != (DECLARED_ENTRY_POINT, DECLARED_ROOT_ROUTINE):
+        fail("declared entry point changed: option %d enters %s -> %s, declared %s -> %s"
+             % (DECLARED_OPTION_IEN, declared[0][3], declared[0][4],
+                DECLARED_ENTRY_POINT, DECLARED_ROOT_ROUTINE))
+    check_declared(line_counts, index)
     check_guards(per_routine)
-    closure_rows = build_closure_rows(grouped, callers, index, line_counts)
+    closure_rows = build_closure_rows(population, adjacency, line_counts)
     edge_rows = collect_reference_edges(root, index)
     write_csvs(root, edge_rows, closure_rows)
     joined = sum(1 for row in edge_rows if row[5] == "yes")
-    declared = sum(1 for row in closure_rows if row[5] == "DECLARED-EXERCISED")
+    no_root = sum(1 for row in closure_rows if row[5] == "no")
     sys.stdout.write(
         "%s: %d edges (%d with a routine file, %d without), %d callers; "
-        "%s: %d entry points, %d declared -> %s\n"
+        "%s: %d options at depth %d, %d with a root the export does not carry -> %s\n"
         % (
             EDGES_CSV,
             len(edge_rows),
@@ -892,7 +876,8 @@ def main(argv):
             len({row[0] for row in edge_rows}),
             CLOSURES_CSV,
             len(closure_rows),
-            declared,
+            DEPTH_LIMIT,
+            no_root,
             DATA_SUBDIR,
         )
     )

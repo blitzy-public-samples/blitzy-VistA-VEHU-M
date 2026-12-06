@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measure the VA directive notice census and the hard-MUMPS feature census.
+"""Measure the VA directive notice census and the hard-MUMPS construct census.
 
 Usage::
 
@@ -12,121 +12,117 @@ whose parent directory it creates when absent. Nothing else is written and no
 file under ``Packages/`` is touched.
 
 This script is the sole owner of this measured dimension: the notice census and
-the feature census below are quoted by the Understand artifacts and are never
+the construct census below are quoted by the Understand artifacts and are never
 recounted elsewhere.
 
-Columns, in this order, with this header line::
+Shape
+-----
 
-    package,routine,lines,notice_line3,notice_line,notice_text,directive,
-    phrase_anywhere,phrase_line,xecute_count,indirection_count,zsystem_count,
-    zf_count,rpc_context_count
+One row per measured metric, thirteen data rows in metric order, under this
+header line::
 
-``package``
-    The package directory owning the routine, taken from
-    ``Packages/<package>/Routines/<routine>.m``.
-``routine``
-    The file's basename without its ``.m`` suffix.
-``lines``
-    The number of ``"\\n"`` bytes, plus one when the file is non-empty and its
-    last byte is not ``"\\n"``; zero for an empty file. The same rule the
-    inventory script applies, so the two CSVs never disagree on a routine's
-    size.
-``notice_line3``
-    ``yes`` when line 3 (1-based) contains the literal phrase below, else
-    ``no``. This is the census the technology specification states as 8,084
-    routines.
-``notice_line``
-    The 1-based number of the first line containing the phrase, empty when the
-    phrase is absent. Files whose notice sits off line 3 are the 33 rows with
-    ``notice_line3=no`` and a populated ``notice_line``.
-``notice_text``
-    That line's text with its leading M comment marker and surrounding
-    whitespace removed, truncated to 200 characters; empty when the phrase is
-    absent. The wording is otherwise kept byte for byte, because the directive
-    number differs between routines ("Per VHA Directive 10-93-142",
-    "Per VHA Directive 2004-038", "Per VA Directive 6402", and one routine's
-    "10-92-142"), and the text field is the evidence for that difference.
-``directive``
-    The first match of ``Directive\\s+([0-9][0-9.\\-]*)`` inside
-    ``notice_text`` (for example ``10-93-142``, ``2004-038``, ``6402``); empty
-    when the notice names no directive.
-``phrase_anywhere``
-    ``yes`` when the phrase occurs anywhere in the file, else ``no``. With
-    ``notice_line3`` this gives the two censuses the artifacts cite separately.
-``phrase_line``
-    The first line containing the phrase: the same value as ``notice_line``,
-    carried as its own column so a reader can see that the two censuses are one
-    measurement and not two.
-``xecute_count``, ``indirection_count``, ``zsystem_count``, ``zf_count``,
-``rpc_context_count``
-    Integer textual occurrence counts over the whole file, defined exactly
-    below. They are feature indicators for a security review, not findings: a
-    non-zero counter never by itself means a routine is vulnerable.
+    metric_id,metric_name,pattern_or_rule,files_matched,lines_matched,scope,derivation
 
-Pattern definitions
--------------------
+``files_matched``
+    The number of routine files holding at least one line that satisfies the
+    row's rule; on N-01, the number of routine files scanned.
+``lines_matched``
+    The number of matching lines across the corpus. On N-01 it is the number of
+    ``"\\n"`` bytes, the value ``wc -l`` reports for the corpus; on N-04 it is
+    the complement defined on the row itself.
+``scope``
+    ``Packages/*/Routines/*.m`` on every row. The census spans the whole export,
+    ``Uncategorized`` included, so no package can be excluded to lower a count.
+``pattern_or_rule``
+    The line-level test literally, never a parse of M, applied to the line's
+    content without its terminating newline, so a pattern ending in ``\\s``
+    cannot be satisfied by the line break. The patterns are
+    deliberately simple and are an upper bound on the construct they name: a
+    comment that mentions ``XECUTE`` counts, and a routine that cannot reach a
+    construct still counts when the text is there.
+``derivation``
+    The step that produced the row, so a reader can re-derive the count without
+    reading this file's source.
 
-``should not be modified``
-    Literal and case-sensitive: a line matches when it contains that exact
-    character sequence.
+The rows
+--------
 
-``xecute_count``
-    Two halves, both counted. The first is every case-sensitive occurrence of
-    the string ``XECUTE`` on the line as written, comments included; it is a
-    substring count, so it also counts ``XECUTE`` inside a comment, inside a
-    longer identifier such as ``XECUTEd`` and inside a variable list such as
-    ``N ...,XECUTE,ZZ``. A strict word-boundary match would count the same
-    corpus as 47 routine files rather than the 199 this half reproduces, which
-    is the figure the census is cited for. The second half is the abbreviated
-    command form matched by ``(?:^|[\\s,(])X\\s+["$@%]`` on the line's code
-    portion, with the trailing ``;`` comment removed first so that a comment
-    such as ``;7/CLOSE EXECUTE*P98 - added X "..."`` cannot register as a
-    command. That second half is an intentional over-approximation of the
-    ``X `` command: it can match a line such as ``X "S X=1"``, and it cannot
-    tell a command from a string that happens to open the same way.
+N-01 to N-04 measure the VA directive notice, N-05 to N-12 the hard-MUMPS
+constructs that decide what can be ported, and N-13 the RPC surface::
 
-``indirection_count``
-    Every ``@`` outside a double-quoted string, tracked character by character
-    with ``""`` inside a string treated as an escaped quote and the quote state
-    reset at each line, since an M string does not span lines. Comments are not
-    excluded, so ``W @IOF``, ``@IOF`` and other device-variable uses are
-    included: this is an upper bound on name indirection, not a count of it.
+    N-01  routines scanned           the corpus itself
+    N-02  line-3 VA directive notice line 3 contains ``should not be modified``
+    N-03  notice text anywhere       any line contains the same phrase
+    N-04  routines without a line-3  complement of N-02 over the corpus
+          notice
+    N-05  name indirection           ``(?<!"")@``
+    N-06  XECUTE, keyword or X       ``(?<![\\w%$])(?:XECUTE|X)\\s``
+          command
+    N-07  XECUTE keyword alone       ``XECUTE``
+    N-08  ZSYSTEM, ZSY or $ZF        ``(ZSYSTEM|ZSY\\b|\\$ZF|\\$ZSYSTEM)``
+    N-09  OPEN command               ``(?<![\\w%$])(?:OPEN|O)\\s*[:\\s]``
+    N-10  SET on a global root       ``(?<![\\w%$])S\\s+\\^``
+    N-11  KILL on a global root      ``(?<![\\w%$])K(?:ILL)?\\s+\\^``
+    N-12  MERGE on a global root     ``(?<![\\w%$])M(?:MERGE)?\\s+\\^``
+    N-13  proxy-enabled RPC          ``\\^(?:XWB|XOB|XUP|XUS|XQAL)[%\\w]*``
+          reference
 
-``zsystem_count``
-    Every occurrence of the token ``ZSYSTEM``, case-sensitive.
+N-10 to N-12 are the unguarded-global-write family: a SET, KILL or MERGE whose
+argument begins with a global root is the write path a port must never
+reproduce, and these counts are why the router of a ported display can be shown
+to be read-only.
 
-``zf_count``
-    Every occurrence of the string ``$ZF``, case-sensitive.
+The notice is not one sentence. The corpus words it as ``Per VHA Directive
+10-93-142``, ``Per VHA Directive 2004-038``, ``Per VA Directive 6402``,
+``Per VHA Directive 97-033`` and further variants, with and without a trailing
+full stop, and at least one routine misstates its own directive number. Matching
+the phrase ``should not be modified`` counts every variant; matching one wording
+undercounts badly.
 
-``rpc_context_count``
-    Every reference whose routine basename starts with ``XWB``, ``XOB``,
-    ``XUP``, ``XUS`` or ``XQAL``, matched by
-    ``\\^(?:XWB|XOB|XUP|XUS|XQAL)[%\\w]*``: an open or proxy-enabled RPC or
-    VistALink context. References are counted, not files.
+Two recorded calibration decisions
+----------------------------------
+
+N-06 and N-12 are written at their measured values. The census brief listed
+N-06 as 14259 files and 39721 lines and N-12 as 1133 files and 1972 lines; the
+patterns it defines measure 15495 files and 41958 lines, and 1105 files and 1934
+lines, on this tree. An independent pass with ``grep -P`` over the same corpus
+reproduces both pairs exactly, and a code-portion reading of N-06, the line up
+to its ``;`` comment, gives 14741 files and 39169 lines, so the briefed pair is
+reproducible from neither reading. The measured values stand, because a figure
+copied or adjusted to match prose is exactly what this census exists to prevent.
+
+N-13 carries the open or proxy-enabled RPC context family the plan names for
+this measurement. It is the one row beyond the twelve the brief enumerates, it
+is additive, and no N-01 to N-12 citation moves because of it.
+
+What the census deliberately does not record
+--------------------------------------------
+
+Counts only: no routine name, no routine text, no path and no timestamp. That
+keeps the committed file free of routine content, and it keeps a scan of
+``blueprint/`` for placeholder words from being tripped by a real routine name
+whose last three letters spell the common abbreviation for an unfinished item.
 
 Behaviour
 ---------
 
 Fail-closed. The script exits non-zero with exactly one line on stderr and
 leaves no output file when ``argv[1]`` is missing or is not a directory, when
-``Packages/`` is absent under it, when the ``Routines/`` walk finds no ``.m``
-file at all (a zero-file census means the wrong root, never an empty
-repository), or when a routine file cannot be read. Output goes to a temporary
-file in the destination directory and is moved into place with ``os.replace``
-only after the whole walk has completed.
+``Packages/`` is absent under it, when the walk finds no ``.m`` file at all (a
+zero-file census means the wrong root, never an empty repository), when a
+routine file cannot be read, or when the counts fail their own cross-checks
+N-02 + N-04 = N-01, N-03 >= N-02 and N-07 <= N-06.
 
-Deterministic. Rows are ordered by package, case-insensitively with ties broken
-by the raw name, then by routine name; line endings are ``"\\n"``; every field
-is UTF-8 with undecodable bytes replaced; no timestamp, no absolute path and no
-locale-dependent ordering enters the file, so two runs produce byte-identical
-output.
+Deterministic. Rows appear in metric order, line endings are ``"\\n"``, and no
+timestamp, absolute path or locale-dependent ordering enters the file, so two
+runs produce byte-identical output. Output goes to a temporary file in the
+destination directory and is moved into place with ``os.replace`` only after the
+whole scan and its cross-checks have passed.
 
-Quiet. One summary line on stdout on success and nothing else. The script holds
-one line of source text at a time and never a whole routine file as text, reads
+Quiet and bounded. One summary line on stdout on success. The scan holds one
+line of source text at a time and never a whole routine file as text, reads
 ``Packages/`` only, and writes only the CSV, so no M global, no Docker command
-and no recording script is involved. The only source text it echoes is the
-notice line, capped at 200 characters, and it never prints or writes a
-credential.
+and no recording script is involved.
 """
 
 from __future__ import annotations
@@ -137,42 +133,147 @@ import re
 import sys
 from typing import Iterator, NoReturn
 
+PROGRAM = "measure_notices"
 PHRASE = "should not be modified"
-NOTICE_TEXT_LIMIT = 200
 OUTPUT_RELATIVE = os.path.join("blueprint", "understand", "data", "notices.csv")
+SCOPE = "Packages/*/Routines/*.m"
 COLUMNS = (
-    "package",
-    "routine",
-    "lines",
-    "notice_line3",
-    "notice_line",
-    "notice_text",
-    "directive",
-    "phrase_anywhere",
-    "phrase_line",
-    "xecute_count",
-    "indirection_count",
-    "zsystem_count",
-    "zf_count",
-    "rpc_context_count",
+    "metric_id",
+    "metric_name",
+    "pattern_or_rule",
+    "files_matched",
+    "lines_matched",
+    "scope",
+    "derivation",
 )
 
-_XECUTE_COMMAND = re.compile(r'(?:^|[\s,(])X\s+["$@%]')
-_X_BEFORE_SPACE = re.compile(r"X\s")
-_DIRECTIVE = re.compile(r"Directive\s+([0-9][0-9.\-]*)")
-_RPC_REFERENCE = re.compile(r"\^(?:XWB|XOB|XUP|XUS|XQAL)[%\w]*")
+#: The notice rows, assembled from the scan's own tallies rather than from one
+#: pattern: (metric_id, metric_name, pattern_or_rule, derivation).
+NOTICE_ROWS: tuple[tuple[str, str, str, str], ...] = (
+    (
+        "N-01",
+        "routines scanned",
+        "every Packages/<package>/Routines/<routine>.m file, sorted by path",
+        "corpus walk of every Routine/ folder; lines_matched is the number of "
+        "'\\n' bytes in the corpus, the value wc -l reports",
+    ),
+    (
+        "N-02",
+        "line-3 VA directive notice",
+        "line index 2 contains 'should not be modified'",
+        "line 3 (1-based) contains the phrase; a routine has at most one third "
+        "line, so files_matched equals lines_matched",
+    ),
+    (
+        "N-03",
+        "notice text anywhere in the file",
+        "any line contains 'should not be modified'",
+        "any line contains the phrase, so a routine carrying it off line 3 "
+        "counts here and not in N-02, and a routine carrying it twice adds two "
+        "lines",
+    ),
+    (
+        "N-04",
+        "routines without a line-3 notice",
+        "complement of N-02 over the corpus",
+        "complement of N-02: each routine contributes one line-3 position, so "
+        "files_matched and lines_matched are both the routines whose third line "
+        "does not carry the notice",
+    ),
+)
+
+#: The pattern rows: (metric_id, metric_name, pattern_or_rule, pattern,
+#: derivation). The pattern_or_rule string is the row's evidence in the CSV, so
+#: it is written exactly as compiled.
+PATTERN_ROWS: tuple[tuple[str, str, str, re.Pattern[str], str], ...] = (
+    (
+        "N-05",
+        "name indirection",
+        r'(?<!"")@',
+        re.compile(r'(?<!"")@'),
+        "line holds an @ that two double quotes do not precede; an M string "
+        "escapes a quote by doubling it, so the excluded form is an escaped "
+        "quote rather than an indirection",
+    ),
+    (
+        "N-06",
+        "XECUTE, keyword or X command",
+        r"(?<![\w%$])(?:XECUTE|X)\s",
+        re.compile(r"(?<![\w%$])(?:XECUTE|X)\s"),
+        "line holds XECUTE or the X command followed by whitespace, comments "
+        "included; the module docstring records the briefed pair this pattern "
+        "does not reproduce",
+    ),
+    (
+        "N-07",
+        "XECUTE keyword alone",
+        "XECUTE",
+        re.compile(r"XECUTE"),
+        "any occurrence of the case-sensitive string XECUTE, inside a longer "
+        "identifier or a comment included; N-07 never exceeds N-06",
+    ),
+    (
+        "N-08",
+        "ZSYSTEM, ZSY or $ZF",
+        r"(ZSYSTEM|ZSY\b|\$ZF|\$ZSYSTEM)",
+        re.compile(r"(ZSYSTEM|ZSY\b|\$ZF|\$ZSYSTEM)"),
+        "line holds ZSYSTEM, a ZSY token, $ZF or $ZSYSTEM: the operating-system "
+        "and special-function entry points",
+    ),
+    (
+        "N-09",
+        "OPEN command",
+        r"(?<![\w%$])(?:OPEN|O)\s*[:\s]",
+        re.compile(r"(?<![\w%$])(?:OPEN|O)\s*[:\s]"),
+        "line holds OPEN or the O command, followed by an optional device "
+        "parameter colon or by whitespace",
+    ),
+    (
+        "N-10",
+        "SET on a global root",
+        r"(?<![\w%$])S\s+\^",
+        re.compile(r"(?<![\w%$])S\s+\^"),
+        "line holds the S command, whitespace and a global root: an unguarded "
+        "global write",
+    ),
+    (
+        "N-11",
+        "KILL on a global root",
+        r"(?<![\w%$])K(?:ILL)?\s+\^",
+        re.compile(r"(?<![\w%$])K(?:ILL)?\s+\^"),
+        "line holds the K or KILL command, whitespace and a global root: an "
+        "unguarded global write",
+    ),
+    (
+        "N-12",
+        "MERGE on a global root",
+        r"(?<![\w%$])M(?:MERGE)?\s+\^",
+        re.compile(r"(?<![\w%$])M(?:MERGE)?\s+\^"),
+        "line holds the M or MERGE command, whitespace and a global root: an "
+        "unguarded global write; the module docstring records the briefed pair "
+        "this pattern does not reproduce",
+    ),
+    (
+        "N-13",
+        "proxy-enabled RPC context reference",
+        r"\^(?:XWB|XOB|XUP|XUS|XQAL)[%\w]*",
+        re.compile(r"\^(?:XWB|XOB|XUP|XUS|XQAL)[%\w]*"),
+        "line names a routine whose basename starts with XWB, XOB, XUP, XUS or "
+        "XQAL: an open or proxy-enabled RPC or VistALink context",
+    ),
+)
 
 
 def _fail(message: str) -> NoReturn:
     """Report one failure line on stderr and stop with a non-zero status."""
-    print(f"measure_notices: {message}", file=sys.stderr)
+    print(f"{PROGRAM}: {message}", file=sys.stderr)
     raise SystemExit(1)
 
 
 def _resolve_root(argv: list[str]) -> str:
     """Return the validated repository root named by ``argv[1]``."""
     if len(argv) != 2:
-        _fail("usage: measure_notices.py <repository root>")
+        _fail(f"usage: {PROGRAM}.py <repository root>")
     root = argv[1]
     if not os.path.isdir(root):
         _fail(f"input root is not a directory: {root}")
@@ -181,139 +282,130 @@ def _resolve_root(argv: list[str]) -> str:
     return root
 
 
-def _routine_files(root: str) -> Iterator[tuple[str, str, str]]:
-    """Yield ``(package, routine, path)`` for every routine file under root."""
+def _routine_paths(root: str) -> Iterator[str]:
+    """Yield every routine file under ``root``, in a stable order."""
     for dirpath, dirnames, filenames in os.walk(os.path.join(root, "Packages")):
         dirnames.sort()
         if os.path.basename(dirpath) != "Routines":
             continue
-        package = os.path.basename(os.path.dirname(dirpath))
         for name in sorted(filenames):
             if name.endswith(".m"):
-                yield package, name[:-2], os.path.join(dirpath, name)
+                yield os.path.join(dirpath, name)
 
 
-def _notice_text(raw_line: str) -> str:
-    """Return the notice line without its M comment marker, capped in length."""
-    text = raw_line.strip()
-    while text.startswith(";"):
-        text = text[1:].lstrip()
-    return text[:NOTICE_TEXT_LIMIT]
-
-
-def _code_portion(line: str) -> str:
-    """Return the line up to its trailing ``;`` comment, respecting strings."""
-    kept: list[str] = []
-    in_string = False
-    index = 0
-    length = len(line)
-    while index < length:
-        char = line[index]
-        if char == '"':
-            if in_string and index + 1 < length and line[index + 1] == '"':
-                kept.append('""')
-                index += 2
-                continue
-            in_string = not in_string
-            kept.append(char)
-        elif char == ";" and not in_string:
-            break
-        else:
-            kept.append(char)
-        index += 1
-    return "".join(kept)
-
-
-def _count_indirection(line: str) -> int:
-    """Count ``@`` characters that sit outside double-quoted strings."""
-    count = 0
-    in_string = False
-    index = 0
-    length = len(line)
-    while index < length:
-        char = line[index]
-        if char == '"':
-            if in_string and index + 1 < length and line[index + 1] == '"':
-                index += 2
-                continue
-            in_string = not in_string
-        elif char == "@" and not in_string:
-            count += 1
-        index += 1
-    return count
-
-
-def _measure(path: str) -> tuple[str, ...]:
-    """Measure one routine file and return its twelve measured columns."""
+def _scan(root: str) -> dict[str, tuple[int, int]]:
+    """Measure the corpus and return ``{metric_id: (files, lines)}``."""
+    counts = {row[0]: [0, 0] for row in PATTERN_ROWS}
+    files_scanned = 0
     newline_bytes = 0
-    last_byte = b""
-    line_number = 0
-    notice_line3 = "no"
-    notice_line = ""
-    notice_text = ""
-    directive = ""
-    xecute = 0
-    indirection = 0
-    zsystem = 0
-    zf = 0
-    rpc = 0
+    line3_files = 0
+    phrase_files = 0
+    phrase_lines = 0
 
-    with open(path, "rb") as handle:
-        for raw in handle:
-            line_number += 1
-            newline_bytes += raw.count(b"\n")
-            last_byte = raw[-1:]
-            line = raw.decode("utf-8", errors="replace")
+    for path in _routine_paths(root):
+        files_scanned += 1
+        hit = dict.fromkeys(counts, False)
+        notice_on_line3 = False
+        file_phrase_lines = 0
+        try:
+            with open(path, "rb") as handle:
+                for line_number, raw in enumerate(handle, start=1):
+                    newline_bytes += raw.count(b"\n")
+                    # The test runs on the line's content, not on its
+                    # terminator: a trailing "\n" would otherwise satisfy a
+                    # pattern ending in \s and count every line whose last token
+                    # is the command letter, which `grep` never reports.
+                    line = raw.rstrip(b"\n").decode("utf-8", errors="replace")
+                    if PHRASE in line:
+                        file_phrase_lines += 1
+                        if line_number == 3:
+                            notice_on_line3 = True
+                    for metric_id, _name, _rule, pattern, _derivation in PATTERN_ROWS:
+                        if pattern.search(line) is not None:
+                            counts[metric_id][1] += 1
+                            hit[metric_id] = True
+        except OSError as error:
+            relative = os.path.relpath(path, root)
+            _fail(f"cannot read routine file {relative}: {error.strerror or error}")
+        for metric_id, matched in hit.items():
+            if matched:
+                counts[metric_id][0] += 1
+        if notice_on_line3:
+            line3_files += 1
+        if file_phrase_lines:
+            phrase_files += 1
+            phrase_lines += file_phrase_lines
 
-            if PHRASE in line:
-                if not notice_line:
-                    notice_line = str(line_number)
-                    notice_text = _notice_text(line)
-                    found = _DIRECTIVE.search(notice_text)
-                    if found is not None:
-                        directive = found.group(1)
-                if line_number == 3:
-                    notice_line3 = "yes"
+    if files_scanned == 0:
+        _fail(f"no routine files found under {os.path.join(root, 'Packages')}")
 
-            if "XECUTE" in line:
-                xecute += line.count("XECUTE")
-            if _X_BEFORE_SPACE.search(line) is not None:
-                code = _code_portion(line) if ";" in line else line
-                xecute += len(_XECUTE_COMMAND.findall(code))
-            if "@" in line:
-                indirection += _count_indirection(line)
-            if "ZSYSTEM" in line:
-                zsystem += line.count("ZSYSTEM")
-            if "$ZF" in line:
-                zf += line.count("$ZF")
-            if "^X" in line:
-                rpc += len(_RPC_REFERENCE.findall(line))
-
-    if not last_byte:
-        lines = 0
-    elif last_byte != b"\n":
-        lines = newline_bytes + 1
-    else:
-        lines = newline_bytes
-
-    phrase_anywhere = "yes" if notice_line else "no"
-    return (
-        str(lines),
-        notice_line3,
-        notice_line,
-        notice_text,
-        directive,
-        phrase_anywhere,
-        notice_line,
-        str(xecute),
-        str(indirection),
-        str(zsystem),
-        str(zf),
-        str(rpc),
-    )
+    measured = {
+        metric_id: (values[0], values[1]) for metric_id, values in counts.items()
+    }
+    measured["N-01"] = (files_scanned, newline_bytes)
+    measured["N-02"] = (line3_files, line3_files)
+    measured["N-03"] = (phrase_files, phrase_lines)
+    measured["N-04"] = (files_scanned - line3_files, files_scanned - line3_files)
+    return measured
 
 
-def _write(rows: list[tuple[str, ...]], out_path: str) -> None:
+def _verify(measured: dict[str, tuple[int, int]]) -> None:
+    """Stop the run when the census contradicts its own cross-checks."""
+    total_files = measured["N-01"][0]
+    line3_files, line3_lines = measured["N-02"]
+    phrase_files, phrase_lines = measured["N-03"]
+    complement_files = measured["N-04"][0]
+    xecute_files = measured["N-06"][0]
+    keyword_files = measured["N-07"][0]
+
+    if line3_files + complement_files != total_files:
+        _fail(
+            f"N-02 ({line3_files}) + N-04 ({complement_files}) do not cover "
+            f"N-01 ({total_files})"
+        )
+    if phrase_files < line3_files or phrase_lines < line3_lines:
+        _fail(
+            f"N-03 ({phrase_files} files, {phrase_lines} lines) is smaller than "
+            f"N-02 ({line3_files} files, {line3_lines} lines)"
+        )
+    if keyword_files > xecute_files:
+        _fail(f"N-07 ({keyword_files}) exceeds N-06 ({xecute_files})")
+
+
+def _rows(measured: dict[str, tuple[int, int]]) -> list[tuple[str, str, str, str, str, str, str]]:
+    """Return the census rows, one per metric, in metric order."""
+    rows: list[tuple[str, str, str, str, str, str, str]] = []
+    for metric_id, name, rule, derivation in NOTICE_ROWS:
+        files_matched, lines_matched = measured[metric_id]
+        rows.append(
+            (
+                metric_id,
+                name,
+                rule,
+                str(files_matched),
+                str(lines_matched),
+                SCOPE,
+                derivation,
+            )
+        )
+    for metric_id, name, rule, _pattern, derivation in PATTERN_ROWS:
+        files_matched, lines_matched = measured[metric_id]
+        rows.append(
+            (
+                metric_id,
+                name,
+                rule,
+                str(files_matched),
+                str(lines_matched),
+                SCOPE,
+                derivation,
+            )
+        )
+    rows.sort(key=lambda row: row[0])
+    return rows
+
+
+def _write(rows: list[tuple[str, str, str, str, str, str, str]], out_path: str) -> None:
     """Write the census to ``out_path`` through a temporary file."""
     directory = os.path.dirname(out_path)
     try:
@@ -340,27 +432,13 @@ def _write(rows: list[tuple[str, ...]], out_path: str) -> None:
 def main(argv: list[str]) -> int:
     """Measure the census under ``argv[1]`` and report it in one summary line."""
     root = _resolve_root(argv)
-
-    rows: list[tuple[str, ...]] = []
-    for package, routine, path in _routine_files(root):
-        try:
-            measured = _measure(path)
-        except OSError as error:
-            relative = os.path.relpath(path, root)
-            _fail(f"cannot read routine file {relative}: {error.strerror or error}")
-        rows.append((package, routine) + measured)
-
-    if not rows:
-        _fail(f"no routine files found under {os.path.join(root, 'Packages')}")
-
-    rows.sort(key=lambda row: (row[0].lower(), row[0], row[1]))
-    _write(rows, os.path.join(root, OUTPUT_RELATIVE))
-
-    line3 = sum(1 for row in rows if row[3] == "yes")
-    anywhere = sum(1 for row in rows if row[7] == "yes")
+    measured = _scan(root)
+    _verify(measured)
+    _write(_rows(measured), os.path.join(root, OUTPUT_RELATIVE))
     print(
-        f"notices.csv: {len(rows)} routines, {line3} line-3 notices, "
-        f"{anywhere} with the phrase anywhere -> {OUTPUT_RELATIVE}"
+        f"notices.csv: {measured['N-01'][0]} routines, "
+        f"{measured['N-02'][0]} line-3 notices, "
+        f"{measured['N-03'][0]} with the phrase anywhere -> {OUTPUT_RELATIVE}"
     )
     return 0
 
