@@ -24,7 +24,7 @@ check,path,line,result,detail
 1,blueprint/plan/22-customer-responsibilities.md,,SKIP,absent at this commit
 1,blueprint/plan/23-validation-and-acceptance-framework.md,,SKIP,absent at this commit
 1,blueprint/plan/24-pricing.md,,SKIP,absent at this commit
-1,blueprint/understand/00-index.md,,SKIP,absent at this commit
+1,blueprint/understand/00-index.md,,PASS,named document present
 1,blueprint/understand/01-application-inventory.md,,PASS,named document present
 1,blueprint/understand/02-codebase-technical-documentation.md,,PASS,named document present
 1,blueprint/understand/03-current-state-architecture-diagrams.md,,PASS,named document present
@@ -34,6 +34,7 @@ check,path,line,result,detail
 1,blueprint/understand/07-business-rules-catalog.md,,PASS,named document present
 1,blueprint/understand/08-security-and-vulnerability-assessment.md,,PASS,named document present
 1,blueprint/understand/STATUS.md,,PASS,"run record, not a document: deliberately not flagged"
+2,blueprint/understand/00-index.md,,SKIP,"index file: no opening block is defined for it, so it is graded by checks 1, 3, 4 and 7 only"
 2,blueprint/understand/01-application-inventory.md,1,PASS,heading carries the number and all name tokens of the file name: # 01 Application inventory (P1-01)
 2,blueprint/understand/01-application-inventory.md,5,PASS,purpose/scope introduced by 'purpose and scope': ## Purpose and scope
 2,blueprint/understand/01-application-inventory.md,13,PASS,sources read introduced by 'sources read': ## Sources read
@@ -82,6 +83,7 @@ check,path,line,result,detail
 2,blueprint/understand/08-security-and-vulnerability-assessment.md,31,PASS,how produced introduced by 'how produced': ## How produced
 2,blueprint/understand/08-security-and-vulnerability-assessment.md,39,PASS,assumptions introduced by 'assumptions': ## Assumptions
 2,blueprint/understand/08-security-and-vulnerability-assessment.md,48,PASS,open questions introduced by 'open questions': ## Open questions
+3,blueprint/understand/00-index.md,,SKIP,no routine.m:line or path:line citation found
 3,blueprint/understand/01-application-inventory.md,26,PASS,"rust/ifcap-po-inquiry/src/inquiry.rs:117-122 -> rust/ifcap-po-inquiry/src/inquiry.rs, every cited line non-empty"
 3,blueprint/understand/01-application-inventory.md,30,PASS,"rust/ifcap-po-inquiry/SPEC.md:9-16 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
 3,blueprint/understand/01-application-inventory.md,30,PASS,"rust/ifcap-po-inquiry/SPEC.md:1281-1306 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
@@ -1950,6 +1952,7 @@ check,path,line,result,detail
 3,blueprint/understand/08-security-and-vulnerability-assessment.md,192,PASS,"blueprint/understand/data/closures.csv:824 -> blueprint/understand/data/closures.csv, every cited line non-empty"
 3,blueprint/understand/08-security-and-vulnerability-assessment.md,194,PASS,"PRCFQ1.m:38 -> Packages/IFCAP/Routines/PRCFQ1.m, every cited line non-empty"
 3,blueprint/understand/08-security-and-vulnerability-assessment.md,197,PASS,"blueprint/understand/data/closures.csv:796 -> blueprint/understand/data/closures.csv, every cited line non-empty"
+4,blueprint/understand/00-index.md,,SKIP,no table with a Tag column
 4,blueprint/understand/01-application-inventory.md,17,PASS,Tag column 5: all 14 rows carry a valid tag
 4,blueprint/understand/01-application-inventory.md,38,PASS,Tag column 4: all 4 rows carry a valid tag
 4,blueprint/understand/01-application-inventory.md,70,PASS,Tag column 4: all 11 rows carry a valid tag
@@ -2842,6 +2845,8 @@ check,path,line,result,detail
 6,blueprint/understand/04-current-state-functional-specification.md,1273,PASS,option 13346 of type R stated with an access marker
 6,blueprint/understand/04-current-state-functional-specification.md,1274,PASS,option 13347 of type R stated with an access marker
 6,blueprint/understand/data/closures.csv,,PASS,entry points match: 670 in options.csv and 670 in closures.csv
+7,blueprint/understand/00-index.md,,PASS,"1 figure(s) examined, every one backed or exempt"
+7,blueprint/understand/00-index.md,3,PASS,"exemption (a) inside inline code or a fenced code block: 1 figure(s), e.g. 7157"
 7,blueprint/understand/01-application-inventory.md,,PASS,"1040 figure(s) examined, every one backed or exempt"
 7,blueprint/understand/01-application-inventory.md,3,PASS,"exemption (a) inside inline code or a fenced code block: 51 figure(s), e.g. 71573"
 7,blueprint/understand/01-application-inventory.md,7,PASS,"exemption (f) present in a committed measurement CSV: 189 figure(s), e.g. 39621"
@@ -2877,10 +2882,10 @@ check,path,line,result,detail
 7,blueprint/understand/07-business-rules-catalog.md,9,PASS,"exemption (a) inside inline code or a fenced code block: 72 figure(s), e.g. 21534"
 7,blueprint/understand/08-security-and-vulnerability-assessment.md,,PASS,"67 figure(s) examined, every one backed or exempt"
 7,blueprint/understand/08-security-and-vulnerability-assessment.md,20,PASS,"exemption (a) inside inline code or a fenced code block: 67 figure(s), e.g. 39621"
-SUMMARY,,,PASS,"check 1 (names): examined 35 document names; PASS 9, FAIL 0, SKIP 26"
-SUMMARY,,,PASS,"check 2 (opening block): examined 8 artifacts; PASS 48, FAIL 0, SKIP 0"
-SUMMARY,,,PASS,"check 3 (citation liveness): examined 1868 citations; PASS 1868, FAIL 0, SKIP 0; 8 documents carry citations; each cited file streamed once; run records not graded"
-SUMMARY,,,PASS,"check 4 (tag vocabulary): examined 110 Tag tables; PASS 110, FAIL 0, SKIP 0; a document with no Tag table is not a failure"
+SUMMARY,,,PASS,"check 1 (names): examined 35 document names; PASS 10, FAIL 0, SKIP 25"
+SUMMARY,,,PASS,"check 2 (opening block): examined 8 artifacts; PASS 48, FAIL 0, SKIP 1"
+SUMMARY,,,PASS,"check 3 (citation liveness): examined 1868 citations; PASS 1868, FAIL 0, SKIP 1; 8 documents carry citations; each cited file streamed once; run records not graded"
+SUMMARY,,,PASS,"check 4 (tag vocabulary): examined 110 Tag tables; PASS 110, FAIL 0, SKIP 1; a document with no Tag table is not a failure"
 SUMMARY,,,PASS,"check 5 (artifact-01 recount): examined 7 figures; PASS 7, FAIL 0, SKIP 0; recounted from Packages.csv and Packages/, never from a committed CSV"
 SUMMARY,,,PASS,"check 6 (option and closure coverage): examined 774 options; PASS 775, FAIL 0, SKIP 0; 774 options of type R or A; entry points: 670 in options.csv, 670 in closures.csv"
-SUMMARY,,,PASS,"check 7 (unbacked numbers): examined 4454 figures; PASS 35, FAIL 0, SKIP 0; exemption classes used: a 2520, b 1, g 0, e 777, c 0, d 30, h 33, f 1093; run records not graded"
+SUMMARY,,,PASS,"check 7 (unbacked numbers): examined 4455 figures; PASS 37, FAIL 0, SKIP 0; exemption classes used: a 2521, b 1, g 0, e 777, c 0, d 30, h 33, f 1093; run records not graded"
