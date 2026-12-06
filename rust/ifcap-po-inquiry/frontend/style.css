@@ -311,3 +311,66 @@ button,
     animation: reject-shake 300ms linear;
   }
 }
+
+[data-mode="modern-rust"] {
+  color-scheme: light dark;
+  background-color: Canvas;
+  color: CanvasText;
+}
+
+[data-mode="modern-rust"] body {
+  background-color: Canvas;
+  font-family: system-ui, sans-serif;
+}
+
+[data-mode="modern-rust"] .terminal {
+  gap: 1rem;
+  padding: 1rem;
+}
+
+[data-mode="modern-rust"] :is(.title, .controls, .entry, .status) {
+  max-inline-size: calc(100cqi - 2rem);
+}
+
+[data-mode="modern-rust"] :is(.controls, .entry) {
+  gap: 1rem;
+}
+
+[data-mode="modern-rust"] :is(input, select, button) {
+  appearance: auto;
+  border: 1px solid GrayText;
+  border-radius: 0.5rem;
+  color: FieldText;
+  background-color: Field;
+}
+
+[data-mode="modern-rust"] button {
+  color: ButtonText;
+  background-color: ButtonFace;
+}
+
+[data-mode="modern-rust"] .entry input {
+  caret-color: auto;
+}
+
+[data-mode="modern-rust"] :is(input, select, button, .screen):focus-visible {
+  outline-color: CanvasText;
+  outline-color: AccentColor;
+}
+
+[data-mode="modern-rust"] .screen {
+  border: 1px solid GrayText;
+  border-radius: 0.5rem;
+  font-family: ui-monospace, monospace;
+  background-color: Canvas;
+  scrollbar-color: auto;
+}
+
+[data-mode="modern-rust"] .cursor {
+  display: none;
+}
+
+[data-mode="modern-rust"] ::selection {
+  background-color: CanvasText;
+  color: Canvas;
+}
