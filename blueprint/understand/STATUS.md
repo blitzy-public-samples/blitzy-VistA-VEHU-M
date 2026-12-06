@@ -11,6 +11,6 @@ This ledger tracks the eight Step 2 artifacts under `blueprint/understand/` — 
 | P1-06 | `05-component-dependency-maps.md` | COMPLETE | — | — | `Blueprint Step 2 (carried over): 05 Component dependency maps (P1-06)` | — |
 | P1-08 | `06-api-and-integration-catalog.md` | COMPLETE | — | — | `Blueprint Step 2 (carried over): 06 API and integration catalog (P1-08)` | — |
 | P1-04 | `07-business-rules-catalog.md` | COMPLETE | — | — | `Blueprint Step 2 (carried over): 07 Business rules catalog (P1-04)` | — |
-| P2-04 | `08-security-and-vulnerability-assessment.md` | NOT STARTED | No Understand run: written in this run | findings with severity, CWE, location and remediation; the statement of what was not assessed; credential records by location and type only; the `data/notices.csv` summary and link | — | — |
+| P2-04 | `08-security-and-vulnerability-assessment.md` | COMPLETE | — | — | `Blueprint Step 2 (carried over): 08 Security and vulnerability assessment (P2-04)` | — |
 
 Row P1-01 is `COMPLETE` here because this ledger travels in the commit that completes `01-application-inventory.md`; each later Step 2 commit updates exactly one row from `NOT STARTED` to `COMPLETE` and fills its `Commit` column, and no commit adds an artifact without updating its row.

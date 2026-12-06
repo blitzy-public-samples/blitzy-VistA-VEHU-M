@@ -32,7 +32,7 @@ check,path,line,result,detail
 1,blueprint/understand/05-component-dependency-maps.md,,PASS,named document present
 1,blueprint/understand/06-api-and-integration-catalog.md,,PASS,named document present
 1,blueprint/understand/07-business-rules-catalog.md,,PASS,named document present
-1,blueprint/understand/08-security-and-vulnerability-assessment.md,,SKIP,absent at this commit
+1,blueprint/understand/08-security-and-vulnerability-assessment.md,,PASS,named document present
 1,blueprint/understand/STATUS.md,,PASS,"run record, not a document: deliberately not flagged"
 2,blueprint/understand/01-application-inventory.md,1,PASS,heading carries the number and all name tokens of the file name: # 01 Application inventory (P1-01)
 2,blueprint/understand/01-application-inventory.md,5,PASS,purpose/scope introduced by 'purpose and scope': ## Purpose and scope
@@ -76,6 +76,12 @@ check,path,line,result,detail
 2,blueprint/understand/07-business-rules-catalog.md,30,PASS,how produced introduced by 'how produced': ## How produced
 2,blueprint/understand/07-business-rules-catalog.md,38,PASS,assumptions introduced by 'assumptions': ## Assumptions
 2,blueprint/understand/07-business-rules-catalog.md,47,PASS,open questions introduced by 'open questions': ## Open questions
+2,blueprint/understand/08-security-and-vulnerability-assessment.md,1,PASS,heading carries the number and all name tokens of the file name: # 08 Security and vulnerability assessment (P2-04)
+2,blueprint/understand/08-security-and-vulnerability-assessment.md,5,PASS,purpose/scope introduced by 'purpose and scope': ## Purpose and scope
+2,blueprint/understand/08-security-and-vulnerability-assessment.md,13,PASS,sources read introduced by 'sources read': ## Sources read
+2,blueprint/understand/08-security-and-vulnerability-assessment.md,31,PASS,how produced introduced by 'how produced': ## How produced
+2,blueprint/understand/08-security-and-vulnerability-assessment.md,39,PASS,assumptions introduced by 'assumptions': ## Assumptions
+2,blueprint/understand/08-security-and-vulnerability-assessment.md,48,PASS,open questions introduced by 'open questions': ## Open questions
 3,blueprint/understand/01-application-inventory.md,26,PASS,"rust/ifcap-po-inquiry/src/inquiry.rs:117-122 -> rust/ifcap-po-inquiry/src/inquiry.rs, every cited line non-empty"
 3,blueprint/understand/01-application-inventory.md,30,PASS,"rust/ifcap-po-inquiry/SPEC.md:9-16 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
 3,blueprint/understand/01-application-inventory.md,30,PASS,"rust/ifcap-po-inquiry/SPEC.md:1281-1306 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
@@ -1830,6 +1836,120 @@ check,path,line,result,detail
 3,blueprint/understand/07-business-rules-catalog.md,274,PASS,"PRC229.m:111 -> Packages/IFCAP/Routines/PRC229.m, every cited line non-empty"
 3,blueprint/understand/07-business-rules-catalog.md,275,PASS,"PRC216P.m:14 -> Packages/IFCAP/Routines/PRC216P.m, every cited line non-empty"
 3,blueprint/understand/07-business-rules-catalog.md,275,PASS,"PRC216P.m:17 -> Packages/IFCAP/Routines/PRC216P.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,22,PASS,"Packages/VA FileMan/Globals/DD.zwr:56538-56539 -> Packages/VA FileMan/Globals/DD.zwr, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,22,PASS,"Packages/VA FileMan/Globals/DD.zwr:56690 -> Packages/VA FileMan/Globals/DD.zwr, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,23,PASS,"Packages/Kernel/Globals/19+OPTION.zwr:14687-14691 -> Packages/Kernel/Globals/19+OPTION.zwr, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,23,PASS,"Packages/Kernel/Globals/19+OPTION.zwr:81148-81153 -> Packages/Kernel/Globals/19+OPTION.zwr, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,24,PASS,"blueprint/understand/data/closures.csv:349 -> blueprint/understand/data/closures.csv, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,24,PASS,"blueprint/understand/data/closures.csv:796 -> blueprint/understand/data/closures.csv, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,24,PASS,"blueprint/understand/data/closures.csv:824 -> blueprint/understand/data/closures.csv, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,28,PASS,"rust/ifcap-po-inquiry/SPEC.md:1266 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,28,PASS,"rust/ifcap-po-inquiry/SPEC.md:4086 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,29,PASS,"blueprint/understand/07-business-rules-catalog.md:89 -> blueprint/understand/07-business-rules-catalog.md, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,29,PASS,"blueprint/understand/07-business-rules-catalog.md:113 -> blueprint/understand/07-business-rules-catalog.md, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,44,PASS,"rust/ifcap-po-inquiry/SPEC.md:1266 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,52,PASS,"PRCHITM3.m:18 -> Packages/IFCAP/Routines/PRCHITM3.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,61,PASS,"blueprint/understand/data/notices.csv:2 -> blueprint/understand/data/notices.csv, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,62,PASS,"blueprint/understand/data/notices.csv:3 -> blueprint/understand/data/notices.csv, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,63,PASS,"blueprint/understand/data/notices.csv:4 -> blueprint/understand/data/notices.csv, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,64,PASS,"blueprint/understand/data/notices.csv:5 -> blueprint/understand/data/notices.csv, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,65,PASS,"blueprint/understand/data/notices.csv:6 -> blueprint/understand/data/notices.csv, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,66,PASS,"blueprint/understand/data/notices.csv:7 -> blueprint/understand/data/notices.csv, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,67,PASS,"blueprint/understand/data/notices.csv:8 -> blueprint/understand/data/notices.csv, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,68,PASS,"blueprint/understand/data/notices.csv:9 -> blueprint/understand/data/notices.csv, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,69,PASS,"blueprint/understand/data/notices.csv:10 -> blueprint/understand/data/notices.csv, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,70,PASS,"blueprint/understand/data/notices.csv:11 -> blueprint/understand/data/notices.csv, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,71,PASS,"blueprint/understand/data/notices.csv:12 -> blueprint/understand/data/notices.csv, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,72,PASS,"blueprint/understand/data/notices.csv:13 -> blueprint/understand/data/notices.csv, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,73,PASS,"blueprint/understand/data/notices.csv:14 -> blueprint/understand/data/notices.csv, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,75,PASS,"blueprint/understand/data/notices.csv:3 -> blueprint/understand/data/notices.csv, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,75,PASS,"blueprint/understand/data/notices.csv:4 -> blueprint/understand/data/notices.csv, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,75,PASS,"blueprint/understand/data/notices.csv:2 -> blueprint/understand/data/notices.csv, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,77,PASS,"blueprint/understand/07-business-rules-catalog.md:66 -> blueprint/understand/07-business-rules-catalog.md, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,99,PASS,"blueprint/understand/data/closures.csv:349 -> blueprint/understand/data/closures.csv, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,99,PASS,"blueprint/understand/data/notices.csv:6 -> blueprint/understand/data/notices.csv, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,99,PASS,"blueprint/understand/data/notices.csv:7 -> blueprint/understand/data/notices.csv, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,103,PASS,"PRCTLAB.m:15 -> Packages/IFCAP/Routines/PRCTLAB.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,104,PASS,"PRCTLAB.m:4 -> Packages/IFCAP/Routines/PRCTLAB.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,105,PASS,"PRCTLAB.m:17 -> Packages/IFCAP/Routines/PRCTLAB.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,109,PASS,"blueprint/understand/data/notices.csv:10 -> blueprint/understand/data/notices.csv, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,113,PASS,"PRCHLO4.m:352 -> Packages/IFCAP/Routines/PRCHLO4.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,113,PASS,"PRCHLO4.m:351 -> Packages/IFCAP/Routines/PRCHLO4.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,113,PASS,"PRCHLO4.m:412 -> Packages/IFCAP/Routines/PRCHLO4.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,113,PASS,"PRCHLO4.m:429 -> Packages/IFCAP/Routines/PRCHLO4.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,113,PASS,"PRCHLO4A.m:128 -> Packages/IFCAP/Routines/PRCHLO4A.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,113,PASS,"PRCHLO4A.m:155 -> Packages/IFCAP/Routines/PRCHLO4A.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,113,PASS,"PRCHLO4A.m:175 -> Packages/IFCAP/Routines/PRCHLO4A.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,113,PASS,"PRCHLO4A.m:235 -> Packages/IFCAP/Routines/PRCHLO4A.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,113,PASS,"PRCHLO4A.m:303 -> Packages/IFCAP/Routines/PRCHLO4A.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,113,PASS,"PRCHLO4A.m:320 -> Packages/IFCAP/Routines/PRCHLO4A.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,113,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:2044 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,114,PASS,"PRCHITM3.m:26 -> Packages/IFCAP/Routines/PRCHITM3.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,114,PASS,"PRCHITM3.m:15 -> Packages/IFCAP/Routines/PRCHITM3.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,114,PASS,"PRCHITM3.m:18 -> Packages/IFCAP/Routines/PRCHITM3.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,114,PASS,"PRCHITM3.m:19 -> Packages/IFCAP/Routines/PRCHITM3.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,114,PASS,"PRCHLO4.m:62 -> Packages/IFCAP/Routines/PRCHLO4.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,114,PASS,"PRCHLO4.m:16 -> Packages/IFCAP/Routines/PRCHLO4.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,118,PASS,"PRC5129.m:44 -> Packages/IFCAP/Routines/PRC5129.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,118,PASS,"PRCFAC3.m:25 -> Packages/IFCAP/Routines/PRCFAC3.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,118,PASS,"PRCFQ1.m:38 -> Packages/IFCAP/Routines/PRCFQ1.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,122,PASS,"PRCHPAT.m:80 -> Packages/IFCAP/Routines/PRCHPAT.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,122,PASS,"PRCHRPT.m:70 -> Packages/IFCAP/Routines/PRCHRPT.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,122,PASS,"PRCHRPT.m:70 -> Packages/IFCAP/Routines/PRCHRPT.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,122,PASS,"Packages/Kernel/Globals/19+OPTION.zwr:14687 -> Packages/Kernel/Globals/19+OPTION.zwr, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,122,PASS,"Packages/Kernel/Globals/19+OPTION.zwr:81148 -> Packages/Kernel/Globals/19+OPTION.zwr, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,122,PASS,"Packages/VA FileMan/Globals/DD.zwr:56539 -> Packages/VA FileMan/Globals/DD.zwr, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,122,PASS,"rust/ifcap-po-inquiry/src/inquiry.rs:117 -> rust/ifcap-po-inquiry/src/inquiry.rs, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,123,PASS,"PRCFAC3.m:25 -> Packages/IFCAP/Routines/PRCFAC3.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,123,PASS,"PRCFQ1.m:38 -> Packages/IFCAP/Routines/PRCFQ1.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,128,PASS,"PRCHLO4.m:296 -> Packages/IFCAP/Routines/PRCHLO4.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,128,PASS,"PRCHLO4A.m:36 -> Packages/IFCAP/Routines/PRCHLO4A.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,132,PASS,"PRCHLO4.m:296 -> Packages/IFCAP/Routines/PRCHLO4.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,132,PASS,"PRCHLO4.m:296 -> Packages/IFCAP/Routines/PRCHLO4.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,132,PASS,"PRCHLO4.m:298 -> Packages/IFCAP/Routines/PRCHLO4.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,132,PASS,"PRCPLO4.m:177 -> Packages/IFCAP/Routines/PRCPLO4.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,133,PASS,"PRCHLO4.m:312 -> Packages/IFCAP/Routines/PRCHLO4.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,133,PASS,"PRCHLO4.m:312 -> Packages/IFCAP/Routines/PRCHLO4.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,133,PASS,"PRCHLO4.m:394 -> Packages/IFCAP/Routines/PRCHLO4.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,133,PASS,"PRCHLO4.m:401 -> Packages/IFCAP/Routines/PRCHLO4.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,134,PASS,"PRCPLO4.m:180 -> Packages/IFCAP/Routines/PRCPLO4.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,134,PASS,"PRCPLO4.m:168 -> Packages/IFCAP/Routines/PRCPLO4.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,134,PASS,"PRCPLO4.m:177 -> Packages/IFCAP/Routines/PRCPLO4.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,134,PASS,"PRCPLO4.m:180 -> Packages/IFCAP/Routines/PRCPLO4.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,138,PASS,"rust/ifcap-po-inquiry/src/golden.rs:2145-2152 -> rust/ifcap-po-inquiry/src/golden.rs, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,142,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:2053 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,142,PASS,"rust/ifcap-po-inquiry/src/golden.rs:1551 -> rust/ifcap-po-inquiry/src/golden.rs, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,142,PASS,"rust/ifcap-po-inquiry/src/golden.rs:2145-2152 -> rust/ifcap-po-inquiry/src/golden.rs, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,142,PASS,"rust/ifcap-po-inquiry/src/golden.rs:1467 -> rust/ifcap-po-inquiry/src/golden.rs, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,142,PASS,"rust/ifcap-po-inquiry/src/golden.rs:3433 -> rust/ifcap-po-inquiry/src/golden.rs, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,143,PASS,"rust/ifcap-po-inquiry/src/store.rs:236 -> rust/ifcap-po-inquiry/src/store.rs, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,147,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:18 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,151,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:18 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,151,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:842 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,151,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:877 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,159,PASS,"rust/ifcap-po-inquiry/src/bin/bridge.rs:42 -> rust/ifcap-po-inquiry/src/bin/bridge.rs, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,160,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:842 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,161,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:877 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,161,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:28 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,162,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:673 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,163,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:82 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,164,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:2055 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,165,PASS,"rust/ifcap-po-inquiry/src/golden.rs:2145 -> rust/ifcap-po-inquiry/src/golden.rs, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,166,PASS,"rust/ifcap-po-inquiry/src/lib.rs:9 -> rust/ifcap-po-inquiry/src/lib.rs, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,167,PASS,"rust/ifcap-po-inquiry/src/store.rs:1 -> rust/ifcap-po-inquiry/src/store.rs, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,168,PASS,"rust/ifcap-po-inquiry/src/mumps.rs:544 -> rust/ifcap-po-inquiry/src/mumps.rs, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,169,PASS,"rust/ifcap-po-inquiry/tests/equivalence.rs:647 -> rust/ifcap-po-inquiry/tests/equivalence.rs, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,175,PASS,"rust/ifcap-po-inquiry/Cargo.toml:20 -> rust/ifcap-po-inquiry/Cargo.toml, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,179,PASS,"Packages/IFCAP/Globals/442+PROCUREMENT & ACCOUNTING TRANSACTIONS.zwr:3 -> Packages/IFCAP/Globals/442+PROCUREMENT & ACCOUNTING TRANSACTIONS.zwr, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,179,PASS,"PRCHPAT.m:80 -> Packages/IFCAP/Routines/PRCHPAT.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,179,PASS,"PRCHRPT.m:11 -> Packages/IFCAP/Routines/PRCHRPT.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,179,PASS,"Packages/VA FileMan/Globals/DD.zwr:514205 -> Packages/VA FileMan/Globals/DD.zwr, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,188,PASS,"blueprint/understand/data/closures.csv:349 -> blueprint/understand/data/closures.csv, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,189,PASS,"blueprint/understand/data/closures.csv:349 -> blueprint/understand/data/closures.csv, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,190,PASS,"blueprint/understand/data/closures.csv:349 -> blueprint/understand/data/closures.csv, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,192,PASS,"blueprint/understand/data/closures.csv:824 -> blueprint/understand/data/closures.csv, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,194,PASS,"PRCFQ1.m:38 -> Packages/IFCAP/Routines/PRCFQ1.m, every cited line non-empty"
+3,blueprint/understand/08-security-and-vulnerability-assessment.md,197,PASS,"blueprint/understand/data/closures.csv:796 -> blueprint/understand/data/closures.csv, every cited line non-empty"
 4,blueprint/understand/01-application-inventory.md,17,PASS,Tag column 5: all 14 rows carry a valid tag
 4,blueprint/understand/01-application-inventory.md,38,PASS,Tag column 4: all 4 rows carry a valid tag
 4,blueprint/understand/01-application-inventory.md,70,PASS,Tag column 4: all 11 rows carry a valid tag
@@ -1929,6 +2049,17 @@ check,path,line,result,detail
 4,blueprint/understand/07-business-rules-catalog.md,200,PASS,Tag column 5: all 26 rows carry a valid tag
 4,blueprint/understand/07-business-rules-catalog.md,231,PASS,Tag column 5: all 26 rows carry a valid tag
 4,blueprint/understand/07-business-rules-catalog.md,267,PASS,Tag column 4: all 7 rows carry a valid tag
+4,blueprint/understand/08-security-and-vulnerability-assessment.md,17,PASS,Tag column 5: all 11 rows carry a valid tag
+4,blueprint/understand/08-security-and-vulnerability-assessment.md,59,PASS,Tag column 4: all 13 rows carry a valid tag
+4,blueprint/understand/08-security-and-vulnerability-assessment.md,83,PASS,Tag column 3: all 3 rows carry a valid tag
+4,blueprint/understand/08-security-and-vulnerability-assessment.md,101,PASS,Tag column 9: all 3 rows carry a valid tag
+4,blueprint/understand/08-security-and-vulnerability-assessment.md,111,PASS,Tag column 9: all 2 rows carry a valid tag
+4,blueprint/understand/08-security-and-vulnerability-assessment.md,120,PASS,Tag column 9: all 2 rows carry a valid tag
+4,blueprint/understand/08-security-and-vulnerability-assessment.md,130,PASS,Tag column 9: all 3 rows carry a valid tag
+4,blueprint/understand/08-security-and-vulnerability-assessment.md,140,PASS,Tag column 9: all 2 rows carry a valid tag
+4,blueprint/understand/08-security-and-vulnerability-assessment.md,149,PASS,Tag column 9: all 1 rows carry a valid tag
+4,blueprint/understand/08-security-and-vulnerability-assessment.md,157,PASS,Tag column 4: all 11 rows carry a valid tag
+4,blueprint/understand/08-security-and-vulnerability-assessment.md,186,PASS,Tag column 6: all 13 rows carry a valid tag
 5,blueprint/understand/01-application-inventory.md,,PASS,distinct package names in Packages.csv: 205 stated
 5,blueprint/understand/01-application-inventory.md,,PASS,distinct directory names in Packages.csv: 205 stated
 5,blueprint/understand/01-application-inventory.md,,PASS,Packages/*/ directories on disk: 177 stated
@@ -2744,10 +2875,12 @@ check,path,line,result,detail
 7,blueprint/understand/07-business-rules-catalog.md,,PASS,"86 figure(s) examined, every one backed or exempt"
 7,blueprint/understand/07-business-rules-catalog.md,3,PASS,"exemption (f) present in a committed measurement CSV: 14 figure(s), e.g. 1901"
 7,blueprint/understand/07-business-rules-catalog.md,9,PASS,"exemption (a) inside inline code or a fenced code block: 72 figure(s), e.g. 21534"
-SUMMARY,,,PASS,"check 1 (names): examined 35 document names; PASS 8, FAIL 0, SKIP 27"
-SUMMARY,,,PASS,"check 2 (opening block): examined 7 artifacts; PASS 42, FAIL 0, SKIP 0"
-SUMMARY,,,PASS,"check 3 (citation liveness): examined 1754 citations; PASS 1754, FAIL 0, SKIP 0; 7 documents carry citations; each cited file streamed once; run records not graded"
-SUMMARY,,,PASS,"check 4 (tag vocabulary): examined 99 Tag tables; PASS 99, FAIL 0, SKIP 0; a document with no Tag table is not a failure"
+7,blueprint/understand/08-security-and-vulnerability-assessment.md,,PASS,"67 figure(s) examined, every one backed or exempt"
+7,blueprint/understand/08-security-and-vulnerability-assessment.md,20,PASS,"exemption (a) inside inline code or a fenced code block: 67 figure(s), e.g. 39621"
+SUMMARY,,,PASS,"check 1 (names): examined 35 document names; PASS 9, FAIL 0, SKIP 26"
+SUMMARY,,,PASS,"check 2 (opening block): examined 8 artifacts; PASS 48, FAIL 0, SKIP 0"
+SUMMARY,,,PASS,"check 3 (citation liveness): examined 1868 citations; PASS 1868, FAIL 0, SKIP 0; 8 documents carry citations; each cited file streamed once; run records not graded"
+SUMMARY,,,PASS,"check 4 (tag vocabulary): examined 110 Tag tables; PASS 110, FAIL 0, SKIP 0; a document with no Tag table is not a failure"
 SUMMARY,,,PASS,"check 5 (artifact-01 recount): examined 7 figures; PASS 7, FAIL 0, SKIP 0; recounted from Packages.csv and Packages/, never from a committed CSV"
 SUMMARY,,,PASS,"check 6 (option and closure coverage): examined 774 options; PASS 775, FAIL 0, SKIP 0; 774 options of type R or A; entry points: 670 in options.csv, 670 in closures.csv"
-SUMMARY,,,PASS,"check 7 (unbacked numbers): examined 4387 figures; PASS 33, FAIL 0, SKIP 0; exemption classes used: a 2453, b 1, g 0, e 777, c 0, d 30, h 33, f 1093; run records not graded"
+SUMMARY,,,PASS,"check 7 (unbacked numbers): examined 4454 figures; PASS 35, FAIL 0, SKIP 0; exemption classes used: a 2520, b 1, g 0, e 777, c 0, d 30, h 33, f 1093; run records not graded"
