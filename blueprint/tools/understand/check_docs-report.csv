@@ -1,0 +1,126 @@
+check,path,line,result,detail
+1,blueprint/plan/00-index.md,,SKIP,absent at this commit
+1,blueprint/plan/01-target-state-architecture.md,,SKIP,absent at this commit
+1,blueprint/plan/02-high-level-design.md,,SKIP,absent at this commit
+1,blueprint/plan/03-target-integration-architecture.md,,SKIP,absent at this commit
+1,blueprint/plan/04-current-to-future-gap-analysis.md,,SKIP,absent at this commit
+1,blueprint/plan/05-functional-requirements.md,,SKIP,absent at this commit
+1,blueprint/plan/06-functional-parity-matrix.md,,SKIP,absent at this commit
+1,blueprint/plan/07-requirements-traceability-matrix.md,,SKIP,absent at this commit
+1,blueprint/plan/08-acceptance-criteria.md,,SKIP,absent at this commit
+1,blueprint/plan/09-engineering-backlog.md,,SKIP,absent at this commit
+1,blueprint/plan/10-effort-estimation.md,,SKIP,absent at this commit
+1,blueprint/plan/11-work-breakdown-structure.md,,SKIP,absent at this commit
+1,blueprint/plan/12-work-dependency-matrix.md,,SKIP,absent at this commit
+1,blueprint/plan/13-implementation-sequencing.md,,SKIP,absent at this commit
+1,blueprint/plan/14-transformation-roadmap.md,,SKIP,absent at this commit
+1,blueprint/plan/15-migration-strategy.md,,SKIP,absent at this commit
+1,blueprint/plan/16-master-test-strategy.md,,SKIP,absent at this commit
+1,blueprint/plan/17-transformation-feasibility-assessment.md,,SKIP,absent at this commit
+1,blueprint/plan/18-risk-register.md,,SKIP,absent at this commit
+1,blueprint/plan/19-defined-scope-of-delivery.md,,SKIP,absent at this commit
+1,blueprint/plan/20-engineering-outcome-specification.md,,SKIP,absent at this commit
+1,blueprint/plan/21-delivery-timeline.md,,SKIP,absent at this commit
+1,blueprint/plan/22-customer-responsibilities.md,,SKIP,absent at this commit
+1,blueprint/plan/23-validation-and-acceptance-framework.md,,SKIP,absent at this commit
+1,blueprint/plan/24-pricing.md,,SKIP,absent at this commit
+1,blueprint/understand/00-index.md,,SKIP,absent at this commit
+1,blueprint/understand/01-application-inventory.md,,PASS,named document present
+1,blueprint/understand/02-codebase-technical-documentation.md,,SKIP,absent at this commit
+1,blueprint/understand/03-current-state-architecture-diagrams.md,,SKIP,absent at this commit
+1,blueprint/understand/04-current-state-functional-specification.md,,SKIP,absent at this commit
+1,blueprint/understand/05-component-dependency-maps.md,,SKIP,absent at this commit
+1,blueprint/understand/06-api-and-integration-catalog.md,,SKIP,absent at this commit
+1,blueprint/understand/07-business-rules-catalog.md,,SKIP,absent at this commit
+1,blueprint/understand/08-security-and-vulnerability-assessment.md,,SKIP,absent at this commit
+1,blueprint/understand/STATUS.md,,PASS,"run record, not a document: deliberately not flagged"
+2,blueprint/understand/01-application-inventory.md,1,PASS,heading carries the number and all name tokens of the file name: # 01 Application inventory (P1-01)
+2,blueprint/understand/01-application-inventory.md,5,PASS,purpose/scope introduced by 'purpose and scope': ## Purpose and scope
+2,blueprint/understand/01-application-inventory.md,13,PASS,sources read introduced by 'sources read': ## Sources read
+2,blueprint/understand/01-application-inventory.md,34,PASS,how produced introduced by 'how produced': ## How produced
+2,blueprint/understand/01-application-inventory.md,47,PASS,assumptions introduced by 'assumptions': ## Assumptions
+2,blueprint/understand/01-application-inventory.md,58,PASS,open questions introduced by 'open questions': ## Open questions
+3,blueprint/understand/01-application-inventory.md,26,PASS,"rust/ifcap-po-inquiry/src/inquiry.rs:117-122 -> rust/ifcap-po-inquiry/src/inquiry.rs, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,30,PASS,"rust/ifcap-po-inquiry/SPEC.md:9-16 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,30,PASS,"rust/ifcap-po-inquiry/SPEC.md:1281-1306 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,30,PASS,"rust/ifcap-po-inquiry/SPEC.md:4084-4098 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,31,PASS,"rust/ifcap-po-inquiry/REPORT.md:2146 -> rust/ifcap-po-inquiry/REPORT.md, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,32,PASS,"blitzy/documentation/Project Guide - 98f410cb-da9c-4258-aa61-effc9de33dba.md:195 -> blitzy/documentation/Project Guide - 98f410cb-da9c-4258-aa61-effc9de33dba.md, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,32,PASS,"blitzy/documentation/Project Guide - 9dacbb0d-90ca-4191-95da-8021b1d2c3d1.md:338 -> blitzy/documentation/Project Guide - 9dacbb0d-90ca-4191-95da-8021b1d2c3d1.md, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,32,PASS,"blitzy/documentation/Project Guide - d3cd5e06-5ae1-42c7-8b11-7bb911fc681f.md:53 -> blitzy/documentation/Project Guide - d3cd5e06-5ae1-42c7-8b11-7bb911fc681f.md, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,54,PASS,"rust/ifcap-po-inquiry/SPEC.md:1289 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,318,PASS,"Packages.csv:971 -> Packages.csv, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,330,PASS,"rust/ifcap-po-inquiry/src/store.rs:198 -> rust/ifcap-po-inquiry/src/store.rs, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,330,PASS,"rust/ifcap-po-inquiry/src/store.rs:345 -> rust/ifcap-po-inquiry/src/store.rs, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,331,PASS,"rust/ifcap-po-inquiry/src/lib.rs:6 -> rust/ifcap-po-inquiry/src/lib.rs, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,343,PASS,"rust/ifcap-po-inquiry/src/lib.rs:11-12 -> rust/ifcap-po-inquiry/src/lib.rs, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,346,PASS,"rust/ifcap-po-inquiry/SPEC.md:1285 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,347,PASS,"rust/ifcap-po-inquiry/src/lib.rs:6-7 -> rust/ifcap-po-inquiry/src/lib.rs, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,348,PASS,"rust/ifcap-po-inquiry/Cargo.toml:14-16 -> rust/ifcap-po-inquiry/Cargo.toml, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,349,PASS,"rust/ifcap-po-inquiry/SPEC.md:1285 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,351,PASS,"rust/ifcap-po-inquiry/src/lib.rs:13-21 -> rust/ifcap-po-inquiry/src/lib.rs, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,351,PASS,"rust/ifcap-po-inquiry/src/lib.rs:9 -> rust/ifcap-po-inquiry/src/lib.rs, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,359,PASS,"rust/ifcap-po-inquiry/src/inquiry.rs:117-122 -> rust/ifcap-po-inquiry/src/inquiry.rs, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,359,PASS,"rust/ifcap-po-inquiry/src/lib.rs:21 -> rust/ifcap-po-inquiry/src/lib.rs, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,359,PASS,"rust/ifcap-po-inquiry/src/store.rs:176 -> rust/ifcap-po-inquiry/src/store.rs, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,359,PASS,"rust/ifcap-po-inquiry/src/store.rs:198 -> rust/ifcap-po-inquiry/src/store.rs, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,359,PASS,"rust/ifcap-po-inquiry/src/store.rs:345 -> rust/ifcap-po-inquiry/src/store.rs, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,361,PASS,"rust/ifcap-po-inquiry/SPEC.md:9 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,361,PASS,"rust/ifcap-po-inquiry/SPEC.md:1281 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,363,PASS,"rust/ifcap-po-inquiry/src/lib.rs:6 -> rust/ifcap-po-inquiry/src/lib.rs, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,375,PASS,"rust/ifcap-po-inquiry/rust-toolchain.toml:2 -> rust/ifcap-po-inquiry/rust-toolchain.toml, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,376,PASS,"rust/ifcap-po-inquiry/Cargo.toml:5 -> rust/ifcap-po-inquiry/Cargo.toml, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,377,PASS,"rust/ifcap-po-inquiry/Cargo.toml:4 -> rust/ifcap-po-inquiry/Cargo.toml, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,378,PASS,"rust/ifcap-po-inquiry/Cargo.toml:3 -> rust/ifcap-po-inquiry/Cargo.toml, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,379,PASS,"rust/ifcap-po-inquiry/Cargo.toml:20 -> rust/ifcap-po-inquiry/Cargo.toml, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,379,PASS,"rust/ifcap-po-inquiry/Cargo.toml:18-20 -> rust/ifcap-po-inquiry/Cargo.toml, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,382,PASS,"rust/ifcap-po-inquiry/Cargo.toml:5 -> rust/ifcap-po-inquiry/Cargo.toml, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,384,PASS,"rust/ifcap-po-inquiry/REPORT.md:2146 -> rust/ifcap-po-inquiry/REPORT.md, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,392,PASS,"blitzy/documentation/Project Guide - d3cd5e06-5ae1-42c7-8b11-7bb911fc681f.md:53 -> blitzy/documentation/Project Guide - d3cd5e06-5ae1-42c7-8b11-7bb911fc681f.md, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,393,PASS,"rust/ifcap-po-inquiry/SPEC.md:13 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,394,PASS,"rust/ifcap-po-inquiry/SPEC.md:13 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,395,PASS,"rust/ifcap-po-inquiry/tests/golden/ifcap/corpus/meta.txt:2 -> rust/ifcap-po-inquiry/tests/golden/ifcap/corpus/meta.txt, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,396,PASS,"rust/ifcap-po-inquiry/SPEC.md:1289 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,396,PASS,"rust/ifcap-po-inquiry/tests/golden/ifcap/GC-01/meta.txt:7 -> rust/ifcap-po-inquiry/tests/golden/ifcap/GC-01/meta.txt, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,397,PASS,"rust/ifcap-po-inquiry/tests/golden/ifcap/corpus/meta.txt:3 -> rust/ifcap-po-inquiry/tests/golden/ifcap/corpus/meta.txt, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,398,PASS,"rust/ifcap-po-inquiry/src/inquiry.rs:117-122 -> rust/ifcap-po-inquiry/src/inquiry.rs, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,398,PASS,"rust/ifcap-po-inquiry/tests/golden/ifcap/GC-01/meta.txt:6 -> rust/ifcap-po-inquiry/tests/golden/ifcap/GC-01/meta.txt, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,412,PASS,"blitzy/documentation/Project Guide - 98f410cb-da9c-4258-aa61-effc9de33dba.md:195 -> blitzy/documentation/Project Guide - 98f410cb-da9c-4258-aa61-effc9de33dba.md, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,412,PASS,"blitzy/documentation/Project Guide - 9dacbb0d-90ca-4191-95da-8021b1d2c3d1.md:338 -> blitzy/documentation/Project Guide - 9dacbb0d-90ca-4191-95da-8021b1d2c3d1.md, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,418,PASS,"rust/ifcap-po-inquiry/REPORT.md:2146 -> rust/ifcap-po-inquiry/REPORT.md, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,419,PASS,"rust/ifcap-po-inquiry/SPEC.md:1303 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,419,PASS,"rust/ifcap-po-inquiry/SPEC.md:1303 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,420,PASS,"rust/ifcap-po-inquiry/SPEC.md:4086 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/understand/01-application-inventory.md,421,PASS,"rust/ifcap-po-inquiry/SPEC.md:4088 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+4,blueprint/understand/01-application-inventory.md,17,PASS,Tag column 5: all 14 rows carry a valid tag
+4,blueprint/understand/01-application-inventory.md,38,PASS,Tag column 4: all 4 rows carry a valid tag
+4,blueprint/understand/01-application-inventory.md,70,PASS,Tag column 4: all 11 rows carry a valid tag
+4,blueprint/understand/01-application-inventory.md,96,PASS,Tag column 5: all 4 rows carry a valid tag
+4,blueprint/understand/01-application-inventory.md,109,PASS,Tag column 12: all 206 rows carry a valid tag
+4,blueprint/understand/01-application-inventory.md,324,PASS,Tag column 5: all 8 rows carry a valid tag
+4,blueprint/understand/01-application-inventory.md,339,PASS,Tag column 4: all 9 rows carry a valid tag
+4,blueprint/understand/01-application-inventory.md,373,PASS,Tag column 4: all 6 rows carry a valid tag
+4,blueprint/understand/01-application-inventory.md,390,PASS,Tag column 4: all 9 rows carry a valid tag
+4,blueprint/understand/01-application-inventory.md,410,PASS,Tag column 4: all 10 rows carry a valid tag
+5,blueprint/understand/01-application-inventory.md,,PASS,distinct package names in Packages.csv: 205 stated
+5,blueprint/understand/01-application-inventory.md,,PASS,distinct directory names in Packages.csv: 205 stated
+5,blueprint/understand/01-application-inventory.md,,PASS,Packages/*/ directories on disk: 177 stated
+5,blueprint/understand/01-application-inventory.md,,PASS,Packages/*/Routines/ directories on disk: 175 stated
+5,blueprint/understand/01-application-inventory.md,,PASS,"Packages/*/Routines/*.m routine files: 39,621 stated"
+5,blueprint/understand/01-application-inventory.md,,PASS,"lines of M across Packages/*/Routines/*.m: 4,192,997 stated"
+5,blueprint/understand/01-application-inventory.md,,PASS,"Packages/*/Globals/*.zwr global exports: 3,155 stated"
+6,blueprint/understand/04-current-state-functional-specification.md,,SKIP,absent at this commit
+6,blueprint/understand/data/closures.csv,,PASS,entry points match: 670 in options.csv and 670 in closures.csv
+7,blueprint/understand/01-application-inventory.md,,PASS,"1040 figure(s) examined, every one backed or exempt"
+7,blueprint/understand/01-application-inventory.md,3,PASS,"exemption (a) inside inline code or a fenced code block: 51 figure(s), e.g. 71573"
+7,blueprint/understand/01-application-inventory.md,7,PASS,"exemption (f) present in a committed measurement CSV: 189 figure(s), e.g. 39621"
+7,blueprint/understand/01-application-inventory.md,22,PASS,"exemption (h) in a table row that names a measurement CSV: 3 figure(s), e.g. 8084"
+7,blueprint/understand/01-application-inventory.md,81,PASS,"exemption (e) part of a dotted version, image tag, digest or date: 775 figure(s), e.g. 041392"
+7,blueprint/understand/01-application-inventory.md,81,PASS,"exemption (d) on a line carrying INFERRED, NOT VERIFIED or derivation: 22 figure(s), e.g. 1640"
+SUMMARY,,,PASS,"check 1 (names): examined 35 document names; PASS 2, FAIL 0, SKIP 33"
+SUMMARY,,,PASS,"check 2 (opening block): examined 1 artifact; PASS 6, FAIL 0, SKIP 0"
+SUMMARY,,,PASS,"check 3 (citation liveness): examined 52 citations; PASS 52, FAIL 0, SKIP 0; 1 documents carry citations; each cited file streamed once; run records not graded"
+SUMMARY,,,PASS,"check 4 (tag vocabulary): examined 10 Tag tables; PASS 10, FAIL 0, SKIP 0; a document with no Tag table is not a failure"
+SUMMARY,,,PASS,"check 5 (artifact-01 recount): examined 7 figures; PASS 7, FAIL 0, SKIP 0; recounted from Packages.csv and Packages/, never from a committed CSV"
+SUMMARY,,,PASS,"check 6 (option and closure coverage): examined 0 options; PASS 1, FAIL 0, SKIP 1; 774 options of type R or A; entry points: 670 in options.csv, 670 in closures.csv"
+SUMMARY,,,PASS,"check 7 (unbacked numbers): examined 1040 figures; PASS 6, FAIL 0, SKIP 0; exemption classes used: a 51, b 0, g 0, e 775, c 0, d 22, h 3, f 189; run records not graded"
