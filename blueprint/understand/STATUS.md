@@ -8,7 +8,7 @@ This ledger tracks the eight Step 2 artifacts under `blueprint/understand/` — 
 | P1-02 | `02-codebase-technical-documentation.md` | COMPLETE | — | — | `Blueprint Step 2 (carried over): 02 Codebase technical documentation (P1-02)` | — |
 | P1-03 | `03-current-state-architecture-diagrams.md` | COMPLETE | — | — | `Blueprint Step 2 (carried over): 03 Current-state architecture diagrams (P1-03)` | — |
 | P1-05 | `04-current-state-functional-specification.md` | COMPLETE | — | — | `Blueprint Step 2 (carried over): 04 Current-state functional specification (P1-05)` | — |
-| P1-06 | `05-component-dependency-maps.md` | NOT STARTED | No Understand run: written in this run | routine-to-routine call edges; package rollups; global roots read and written; the call closure of every IFCAP option entry point; the `data/call-edges.csv` and `data/closures.csv` summaries and links | — | — |
+| P1-06 | `05-component-dependency-maps.md` | COMPLETE | — | — | `Blueprint Step 2 (carried over): 05 Component dependency maps (P1-06)` | — |
 | P1-08 | `06-api-and-integration-catalog.md` | COMPLETE | — | — | `Blueprint Step 2 (carried over): 06 API and integration catalog (P1-08)` | — |
 | P1-04 | `07-business-rules-catalog.md` | NOT STARTED | No Understand run: written in this run | the `BR-<namespace>-NNN` rule rows; statement, inputs and outputs per rule; a `routine.m:line` citation per rule; cross-references to the `SPEC.md` rules the port already reproduces | — | — |
 | P2-04 | `08-security-and-vulnerability-assessment.md` | NOT STARTED | No Understand run: written in this run | findings with severity, CWE, location and remediation; the statement of what was not assessed; credential records by location and type only; the `data/notices.csv` summary and link | — | — |
