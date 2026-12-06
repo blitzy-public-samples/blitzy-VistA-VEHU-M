@@ -1,28 +1,32 @@
 #!/usr/bin/env python3
-"""Measure the IFCAP call graph and the closure of every IFCAP option entry point.
+"""Measure the export's routine call graph and the closure of every IFCAP option entry point.
 
 Usage: measure_callgraph.py <repository-root>
 
 Two CSVs are written under <repository-root>/blueprint/understand/data/:
 
-  call-edges.csv  one row per D/DO, G/GOTO and $$ routine reference whose caller is a
-                  routine under Packages/IFCAP/Routines/, with the target resolved against a
-                  repository-wide index of routine basenames.
+  call-edges.csv  one row per distinct routine-to-routine reference in the export: the caller
+                  routine, the caller's package, the label before the caret, the callee
+                  routine, the callee's package, whether the export carries a file of that
+                  name, and the first line of the caller where the pair appears.
   closures.csv    one row per distinct IFCAP option entry point, carrying the static closure
-                  computed from those edges and, for the one entry point that has a source
+                  computed from the IFCAP edges and, for the one entry point that has a source
                   contract, the declared exercised closure.
 
-Caller scope. Callers are the routines under Packages/IFCAP/Routines/ (1,640 at the base
-commit); targets are resolved against every Packages/<package>/Routines/<name>.m in the
-repository. Cross-package dependencies (IFCAP -> VA FileMan, IFCAP -> Kernel) are therefore
-fully recorded, which is what the plan's dependency artifacts need, while the edge table stays
-small enough to consume. Widening the caller filter to the other 174 Routines/ folders is a
-change to CALLER_SUBDIR here, not a redesign. A target resolves by its own name against the
-unique basenames of all 39,621 routines in the repository; a target beginning with '%' also
-resolves through the file whose name drops the '%' (Packages/Kernel/Routines/ZIS.m declares
-%ZIS on its first line), and only when that file declares the percent name. A target the export
-does not carry -- %DT, %DTC and %RCR among them -- stays UNRESOLVED, with one row per
-occurrence.
+Caller scope. call-edges.csv covers the whole export: callers are every routine under every
+Packages/<package>/Routines/ (39,621 files in 175 folders at the base commit), because plan
+artifact 12 needs the cross-package edges among all work packages and Step 2 artifact 05 needs
+the package rollups, neither of which an IFCAP-only slice can supply. A callee joins by its own
+file name against the unique basenames of those routines; the 435 callees the export carries no
+file for -- the Kernel intrinsics %DT, %ZIS and %ZISC among them, since
+Packages/*/Routines/%*.m matches no file -- are reported with callee_is_routine_file=no rather
+than dropped, resolved by guess or invented.
+
+closures.csv asks a different question and keeps its own resolution, because its readers are
+the tier calibration and the security artifacts: there a '%' target resolves through the file
+whose name drops the '%' (Packages/Kernel/Routines/ZIS.m declares %ZIS on its first line), and
+only when that file declares the percent name. A closure that listed %ZIS among the routines
+the IFCAP code calls but the export does not carry would misstate what it reaches.
 
 Two closures, two different numbers. The DECLARED-EXERCISED closure of EN3^PRCHRPT is the five
 routines and 455 lines of M that the source contract exercises. It is declared in
@@ -51,22 +55,30 @@ that column. A caretless value naming no existing routine is reported as "entry 
 routine name"; five do, and they are the same five routines options.csv names without a file
 under Packages/ (PRC, PRCMDOC, PRCMRD, PRCMTR and RC).
 
-Grammar. Each source line is masked in one pass: a ';' outside a double-quoted string ends the
-statement, and every character inside a string becomes NUL. Quoted data therefore never yields
-an edge -- neither the DIC("S") screens nor ZTRTN="ZTSK^PRCHRPT". A D/DO/G/GOTO keyword counts
-only at a command position, meaning index 0 or a character before it of space, '.' or ')', and
-only when the character after it is a space, ':', '^', '$', '@', '%' or end of line; that
-rejects the D of DIC= and the D of $D(. The argument list runs to the first space outside
-parentheses and is split on top-level commas. An element is [+][tag]^routine with an optional
-parenthesised argument list -- VistA passes parameters as D EN^DDIOL("text") and
-D EDIT^PRC0B(.X,...) -- so an indirection such as @PRCHQ and an internal tag such as D K never
-become an edge, and a routine named by a quoted global (^PRCS(410, inside "410;^PRCS(410,;")
-never does either, because the quotes are masked first. An element's ':' postconditional is cut
-before the reference is read, because M writes the condition after the target
-(G W2^PRCSP1B:'$D(PRC("SITE"))), and a doubled space after the keyword means an empty argument
-list followed by a new command (I cond D  D EN^X). $$ references are located anywhere in the
-statement, so a call nested inside another command's argument list is still one FUNCTION
-edge.
+Edge grammar. call-edges.csv applies its rule exactly. A line is first cleaned by walking it
+once: every character inside a double-quoted string is dropped (a doubled "" is an escaped
+quote) and a ';' outside one ends the line, so neither the DIC("S") screens nor
+ZTRTN="ZTSK^PRCHRPT" yields an edge. Every $$[tag]^routine in the cleaned line is an edge,
+whatever follows it. Each D/DO, G/GOTO, J/JOB keyword not preceded by a word character, '%' or
+'$' contributes the rest of the line, split on the commas outside parentheses, and each part
+must start with [tag]^routine; a routine name followed by '(' or ',' is the global reference it
+looks like -- D ^LA(T,"O") -- and is rejected. That asymmetry is the whole rule and is
+load-bearing: a $$ reference legitimately carries an argument list, while a DO or GOTO
+reference followed by one names a global's subscript. Filtering both forms costs every
+$$TAG^RTN(args) call (122,616 rows instead of 193,183); filtering neither admits every global
+root as a callee (245,429 rows, with DD, LA, LR, PS, VA and XG among them).
+
+Closure grammar. The closure pass reads the IFCAP lines with the wider grammar a closure needs:
+a keyword counts only at a command position (index 0, or a character before it of space, '.' or
+')', and a character after it of space, ':', '^', '$', '@', '%' or end of line, which rejects
+the D of DIC= and of $D(); the argument list runs to the first space outside parentheses; an
+element may carry a parenthesised argument list, because VistA passes parameters as
+D EN^DDIOL("text") and D EDIT^PRC0B(.X,...); a ':' postconditional is cut before the target is
+read, because M writes the condition after it (G W2^PRCSP1B:'$D(PRC("SITE"))); and a doubled
+space after the keyword marks an empty argument list followed by another command
+(I cond D  D EN^X). Under the edge grammar every parameterised call would drop out of the
+closure and understate what an option reaches, so the two grammars answer two different
+questions and each is pinned by the numbers in its own file.
 
 Output is deterministic: rows sorted, '\n' endings, UTF-8, no timestamps and no absolute paths,
 so two runs are byte-identical. Every precondition failure exits non-zero with exactly one line
@@ -83,6 +95,7 @@ import string
 import sys
 import tempfile
 
+ROUTINES_ROOT = "Packages"
 CALLER_PACKAGE = "IFCAP"
 CALLER_SUBDIR = os.path.join("Packages", CALLER_PACKAGE, "Routines")
 OPTION_ZWR = os.path.join("Packages", "Kernel", "Globals", "19+OPTION.zwr")
@@ -95,14 +108,13 @@ IFCAP_PREFIX = "PRC"
 
 EDGES_CSV = "call-edges.csv"
 EDGES_HEADER = (
-    "caller_package",
     "caller_routine",
-    "caller_line",
-    "statement_kind",
-    "target_tag",
-    "target_routine",
-    "target_package",
-    "resolution",
+    "caller_package",
+    "tag",
+    "callee_routine",
+    "callee_package",
+    "callee_is_routine_file",
+    "first_line",
 )
 
 CLOSURES_CSV = "closures.csv"
@@ -220,6 +232,15 @@ ENTRY_BARE_ROUTINE = re.compile(r"^[%A-Za-z][%A-Za-z0-9]*$")
 ENTRY_TAG_ROUTINE = re.compile(r"^[%A-Za-z][%A-Za-z0-9]*\^[%A-Za-z][%A-Za-z0-9]*$")
 ENTRY_ROUTINE_REFERENCE = re.compile(r"\^([%A-Za-z][%A-Za-z0-9]*)")
 MASK_CHAR = "\x00"
+
+# The call-edges.csv rule. CALL_ELEMENT above belongs to the closure grammar; these three belong
+# to the emitted edge table, whose numbers are published and must not drift. The two grammars are
+# deliberately different -- see the module docstring -- so neither set of patterns may replace the
+# other, and their asymmetry between the $$ form and the DO/GOTO form is what keeps global roots
+# such as ^LA(T,"O") out of the callee column.
+REFERENCE_FUNCTION = re.compile(r"\$\$([%A-Za-z][%A-Za-z0-9]*)?\^([%A-Za-z][%A-Za-z0-9]*)")
+REFERENCE_COMMAND = re.compile(r"(?<![\w%$])(?:D|DO|G|GOTO|J|JOB)\s+")
+REFERENCE_ELEMENT = re.compile(r"^\s*([%A-Za-z][%A-Za-z0-9]*)?\^([%A-Za-z][%A-Za-z0-9]*)")
 
 
 def fail(message):
@@ -404,6 +425,57 @@ def edges_from_line(code):
     return found
 
 
+def strip_strings(line):
+    """Return one source line with quoted data dropped and a trailing comment cut.
+
+    The edge table's rule deletes rather than masks, so a character inside a string survives
+    nowhere and a ';' inside a string is data rather than the start of a comment.
+    """
+    pieces = []
+    quoted = False
+    pos = 0
+    length = len(line)
+    while pos < length:
+        char = line[pos]
+        if quoted:
+            if char == '"':
+                if pos + 1 < length and line[pos + 1] == '"':
+                    pos += 2
+                    continue
+                quoted = False
+            pos += 1
+            continue
+        if char == '"':
+            quoted = True
+            pos += 1
+            continue
+        if char == ";":
+            break
+        pieces.append(char)
+        pos += 1
+    return "".join(pieces)
+
+
+def reference_edges(code):
+    """Return [(tag, routine)] for the routine references one cleaned line states.
+
+    A routine name followed by '(' or ',' is a global reference and yields nothing; the $$
+    form keeps its argument list, which is why only the DO/GOTO form carries that filter.
+    """
+    found = []
+    for match in REFERENCE_FUNCTION.finditer(code):
+        found.append((match.group(1) or "", match.group(2)))
+    for match in REFERENCE_COMMAND.finditer(code):
+        for argument in split_top_level(code[match.end():]):
+            element = REFERENCE_ELEMENT.match(argument)
+            if element is None:
+                continue
+            if argument[element.end():][:1] in ("(", ","):
+                continue
+            found.append((element.group(1) or "", element.group(2)))
+    return found
+
+
 def unquote(zwr_value):
     """Decode a ZWR string literal, including its doubled-quote escape."""
     return zwr_value[1:-1].replace('""', '"')
@@ -482,7 +554,7 @@ def build_routine_index(root):
     """Return ({routine: (package, path)}, [duplicate names]) over Packages/*/Routines/*.m."""
     index = {}
     duplicates = set()
-    for dirpath, dirnames, filenames in os.walk(os.path.join(root, "Packages")):
+    for dirpath, dirnames, filenames in os.walk(os.path.join(root, ROUTINES_ROOT)):
         dirnames.sort()
         if os.path.basename(dirpath) != "Routines":
             continue
@@ -509,13 +581,14 @@ def declared_routine_name(path):
 
 
 def resolve_target(target, index, declared):
-    """Return the package declaring a routine target, or "" when the tree declares none.
+    """Return the package of a routine target for the closure, or "" when none declares it.
 
     A target is resolved by its own name. VistA exports a percent routine under a file name with
     the '%' dropped -- Packages/Kernel/Routines/ZIS.m holds %ZIS -- so a target beginning with
     '%' also resolves through that file, and only when the file's own first line declares the
     percent name. Nothing is resolved on the strength of a similar-looking file name, and a
-    target the export does not carry stays UNRESOLVED rather than being invented.
+    target the export does not carry stays unresolved rather than being invented. This is the
+    closure's resolution rather than the call-edges.csv join, which matches file names alone.
     """
     entry = index.get(target)
     if entry is not None:
@@ -561,48 +634,71 @@ def read_caller_routines(root):
     return routines
 
 
-def collect_edges(index, routines):
-    """Return (edge rows, {routine: {(line, tag, target)}}) for every caller routine."""
+def collect_reference_edges(root, index):
+    """Return the call-edges.csv rows for every routine the export carries.
+
+    One row per distinct (caller, label, callee) pair, carrying the first line of the caller
+    where the pair appears, so the table states the graph rather than every occurrence of it.
+    The callee's package is joined by file name alone: a name the export carries no file for
+    keeps an empty package and callee_is_routine_file=no.
+    """
     rows = []
+    for routine in sorted(index):
+        package, path = index[routine]
+        first_line = {}
+        try:
+            with open(path, encoding="utf-8", errors="replace") as handle:
+                for number, line in enumerate(handle, 1):
+                    for tag, callee in reference_edges(strip_strings(line.rstrip("\r\n"))):
+                        if (tag, callee) not in first_line:
+                            first_line[(tag, callee)] = number
+        except OSError as error:
+            fail("cannot read %s: %s" % (os.path.relpath(path, root), error.strerror or error))
+        for (tag, callee), number in first_line.items():
+            callee_package = index[callee][0] if callee in index else ""
+            rows.append(
+                (
+                    routine,
+                    package,
+                    tag,
+                    callee,
+                    callee_package,
+                    "yes" if callee_package else "no",
+                    number,
+                )
+            )
+    rows.sort(key=lambda row: (row[0], row[6], row[3], row[2]))
+    return rows
+
+
+def collect_closure_edges(root, routines, index):
+    """Return ({routine: [(target, resolved)]}, {routine: {(line, tag, target)}}) for IFCAP.
+
+    Every occurrence is kept, because check_guards pins the line of each known reference and the
+    static closure needs reachability rather than one row per pair. Targets resolve through
+    resolve_target, which is the closure's own resolution and not the edge table's file-name
+    join.
+    """
+    callers = {}
     per_routine = {}
     declared = {}
     for routine in sorted(routines):
-        shown = "%s/%s.m" % (CALLER_SUBDIR, routine)
+        path = routines[routine]
         try:
-            with open(routines[routine], encoding="utf-8", errors="replace") as handle:
+            with open(path, encoding="utf-8", errors="replace") as handle:
                 source = handle.read().split("\n")
         except OSError as error:
-            fail("cannot read %s: %s" % (shown, error.strerror or error))
+            fail("cannot read %s: %s" % (os.path.relpath(path, root), error.strerror or error))
         if source and source[-1] == "":
             source.pop()
         seen = set()
+        targets = callers.setdefault(routine, [])
         for number, line in enumerate(source, 1):
-            for kind, tag, target in edges_from_line(mask_line(line)):
-                package = resolve_target(target, index, declared)
-                rows.append(
-                    (
-                        CALLER_PACKAGE,
-                        routine,
-                        number,
-                        kind,
-                        tag,
-                        target,
-                        package,
-                        "RESOLVED" if package else "UNRESOLVED",
-                    )
-                )
+            for _kind, tag, target in edges_from_line(mask_line(line)):
+                targets.append((target, bool(resolve_target(target, index, declared))))
                 seen.add((number, tag, target))
         per_routine[routine] = seen
-    rows.sort(key=lambda row: (row[1], row[2], row[3], row[5]))
-    return rows, per_routine
-
-
-def build_callers(edge_rows):
-    """Return {caller: [(target, resolved)]} from the edge rows."""
-    callers = {}
-    for row in edge_rows:
-        callers.setdefault(row[1], []).append((row[5], bool(row[6])))
-    return callers
+    return callers, per_routine
 
 
 def static_closure(entry, callers, ifcap_routines):
@@ -757,11 +853,15 @@ def main(argv):
     root = argv[1]
     if not os.path.isdir(root):
         fail("repository root is not a directory: %s" % root)
+    if not os.path.isdir(os.path.join(root, ROUTINES_ROOT)):
+        fail("missing routine tree: %s" % ROUTINES_ROOT)
     if not os.path.isdir(os.path.join(root, CALLER_SUBDIR)):
         fail("missing IFCAP routine directory: %s" % CALLER_SUBDIR)
     if not os.path.isfile(os.path.join(root, OPTION_ZWR)):
         fail("missing option export: %s" % OPTION_ZWR)
     index, duplicates = build_routine_index(root)
+    if not index:
+        fail("no routine files under %s" % ROUTINES_ROOT)
     if duplicates:
         fail("routine basenames are not unique, so target resolution would be ambiguous: %s"
              % ", ".join(duplicates[:5]))
@@ -770,23 +870,26 @@ def main(argv):
         name: count_source_lines(path, "%s/%s.m" % (CALLER_SUBDIR, name))
         for name, path in routines.items()
     }
-    edge_rows, per_routine = collect_edges(index, routines)
     grouped = read_entry_points(root)
     if DECLARED_ENTRY_POINT not in grouped:
         fail("declared entry point %s is not an IFCAP option entry point" % DECLARED_ENTRY_POINT)
     check_declared(line_counts, routines)
+    callers, per_routine = collect_closure_edges(root, routines, index)
     check_guards(per_routine)
-    closure_rows = build_closure_rows(grouped, build_callers(edge_rows), index, line_counts)
+    closure_rows = build_closure_rows(grouped, callers, index, line_counts)
+    edge_rows = collect_reference_edges(root, index)
     write_csvs(root, edge_rows, closure_rows)
-    resolved = sum(1 for row in edge_rows if row[7] == "RESOLVED")
+    joined = sum(1 for row in edge_rows if row[5] == "yes")
     declared = sum(1 for row in closure_rows if row[5] == "DECLARED-EXERCISED")
     sys.stdout.write(
-        "%s: %d edges (%d resolved, %d unresolved); %s: %d entry points, %d declared -> %s\n"
+        "%s: %d edges (%d with a routine file, %d without), %d callers; "
+        "%s: %d entry points, %d declared -> %s\n"
         % (
             EDGES_CSV,
             len(edge_rows),
-            resolved,
-            len(edge_rows) - resolved,
+            joined,
+            len(edge_rows) - joined,
+            len({row[0] for row in edge_rows}),
             CLOSURES_CSV,
             len(closure_rows),
             declared,
