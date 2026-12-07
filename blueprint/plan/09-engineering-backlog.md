@@ -22,7 +22,7 @@ Every source below was read in this checkout while the artifact was written; a r
 | Source | Path | What it supplied | Tag |
 |---|---|---|---|
 | The work-package partition | `blueprint/tools/plan/work.csv` | the `18` `PACKAGE` rows at `blueprint/tools/plan/work.csv:621-638` and the `TOTAL` row at `:639`; the `619` `OPTION` rows and their CSV lines; the tier, closure and line-of-M cells every epic section quotes | VERIFIED |
-| The tier classification | `blueprint/tools/plan/tiers.csv` | each option's tier, its exercised-closure routine list in the `evidence` cell, the marker citation in the `basis` cell that becomes each story's branch to implement, the `TIER` rows at `blueprint/tools/plan/tiers.csv:621-624` and the `TOTAL` row at `:637` | VERIFIED |
+| The tier classification | `blueprint/tools/plan/tiers.csv` | each option's tier, its exercised-closure routine list in the `evidence` cell, the marker citation in the `basis` cell that becomes each story's branch to implement, the `TIER` rows at `blueprint/tools/plan/tiers.csv:621-623` and the `TOTAL` row at `:636` | VERIFIED |
 | The option register measurement | `blueprint/understand/data/options.csv` | each option's entry point, entry routine and entry tag; option `1901` at `blueprint/understand/data/options.csv:95` and option `10270` at `:838` | VERIFIED |
 | The eligibility measurement | `blueprint/tools/plan/scope.csv` | the repository totals `S-01` and `S-02` at `blueprint/tools/plan/scope.csv:2-3` and the IFCAP slice `S-06` and `S-07` at `:7-8` | VERIFIED |
 | The acceptance criteria | [08 Acceptance criteria](08-acceptance-criteria.md) | the Increment 1 criteria at `blueprint/plan/08-acceptance-criteria.md:100-105`, the three criterion classes at `:149-153`, the `18` work-package criteria at `:159-176`, and the statement at `:249` that this artifact carries the criterion each epic and story is accepted against, Increment 1's story carrying `AC-INC-1-05` | VERIFIED |
@@ -48,19 +48,19 @@ Every figure below is quoted from a committed measurement or counted while this 
 | The epic population fixed | the `row_kind` column of `blueprint/tools/plan/work.csv` counted | `18` `PACKAGE` rows, `619` `OPTION` rows and one `TOTAL` row, and the `18` package `option_count` cells sum to `619` | VERIFIED |
 | The epic-count rule applied | one epic written per `PACKAGE` row, keyed by the row's own `work_package_id` | `18` epics, no epic for a package that is not a row, and no `PACKAGE` row without an epic (section 6.1) | VERIFIED |
 | The story population fixed | one story written per `OPTION` row, keyed by the row's own `option_ien` | `619` register rows over `619` distinct IENs, so no option is doubled and none is dropped (section 6.2) | VERIFIED |
-| Each package's figures reconciled | the `OPTION` rows of each package counted by tier and compared with the package row's `option_count` and three tier cells | zero mismatches over the `18` packages: every package's option count is its own tier columns summed plus its `T0` remainder | VERIFIED |
-| Each story's citations resolved | every `Option record` and `Branch marker` cell and every `Closure row` cell in section 5 opened at its line | `619` option-record lines resolved in `Packages/Kernel/Globals/19+OPTION.zwr`, `530` branch-marker citations resolved in `Packages/IFCAP/Routines`, and `619` `tiers.csv` rows resolved, with the `89` `T0` rows carrying no marker because no marker could be measured for them | VERIFIED |
+| Each package's figures reconciled | the `OPTION` rows of each package counted by tier and compared with the package row's `option_count` and three tier cells | zero mismatches over the `18` packages: every package's option count is its own three tier cells summed, with no fourth class beside them | VERIFIED |
+| Each story's citations resolved | every `Option record` and `Branch marker` cell and every `Closure row` cell in section 5 opened at its line | `619` option-record lines resolved in `Packages/Kernel/Globals/19+OPTION.zwr`, `615` branch-marker citations resolved to the routine file that carries each marker, and `619` `tiers.csv` rows resolved, with the four resolution stories carrying no marker because their entry routine is a file in no package directory | VERIFIED |
 | The findings joined | the `in migrated code?` column of the artifact 08 register read | `4` findings in migrated code, each written as a story whose identifier is the finding's own (section 4), and `9` outside it, each attached to the story of the option it gates or recorded as unresolved (section 4.6) | VERIFIED |
 | The criteria joined | every story's criterion name resolved against artifact 08 | `18` distinct `AC-WP-IFCAP-<family>` identifiers plus `AC-INC-1-05`, each present in artifact 08, and no story naming a criterion the artifact does not hold | VERIFIED |
 | The order taken | the epic sequence read from artifact 13's `14` steps and the deferral table | `18` epics in `14` step positions, each epic appearing once, and the increment first (section 2.2) | VERIFIED |
 | Prohibitions checked | searches of this file for the three placeholder strings, for a calendar-date pattern, for a currency amount and for a credential value | no placeholder string, no calendar date, no currency amount or term, and no credential value anywhere | VERIFIED |
-| The document gate run | `python3 -B blueprint/tools/understand/check_docs.py` with an absolute repository root | exit `0`: checks 1 to 7 each `PASS`, `0` `FAIL` rows in `blueprint/tools/understand/check_docs-report.csv`, `6507` citations checked over the `33` documents that carry them, and every one of this file's own rows passing — its opening block, its `2163` citations, its Tag tables and every four-digit figure it carries (derivation: the run's summary lines and the `check_docs-report.csv` it writes) | VERIFIED |
+| The document gate run | `python3 -B blueprint/tools/understand/check_docs.py` with an absolute repository root | exit `0`: checks 1 to 7 each `PASS`, `0` `FAIL` rows in `blueprint/tools/understand/check_docs-report.csv`, `6673` citations checked over the `33` documents that carry them, and every one of this file's own rows passing — its opening block, its `2307` citations, its Tag tables and every four-digit figure it carries (derivation: the run's summary lines and the `check_docs-report.csv` it writes) | VERIFIED |
 
 ## Assumptions
 
 - The population is the `619` type `R` IFCAP options the tier classification covers, and not the wider `774` type `R` or `A` census, because artifact 13's steps and artifact 08's criteria are stated over that population and a story for an option outside it would have no criterion. — VERIFIED
 - An epic is a work package and nothing else: it is not a release, a team or a sprint, so no epic carries a duration or an owner here, and the later artifacts that need those derive them from `work.csv`. — VERIFIED
-- A story is an option, including the `89` options that name no IFCAP routine: an option with no exercised closure is still work — the work of resolving its entry point — and dropping it would silently shrink the population from `619` to `530`. — VERIFIED
+- A story is an option, none excluded: `615` of the `619` are ported against a measured exercised closure, and the four `WP-IFCAP-PRCM` options, whose entry routine is a file in no package directory, are still work — the work of resolving the entry point — so dropping them would shrink the population below the partition's own count. — VERIFIED
 - A task's proof is the criterion that closes its story, so a task never has a proof of its own beyond the criterion's pass bar; that is what keeps the backlog from inventing a second acceptance vocabulary (CC-2, CC-4). — VERIFIED
 - A port story's case is `NOT COMPARED` until the team records the original on its own host: no recording exists for any option of the population except `1901`, and a case without a usable recording is never a pass (`blueprint/plan/CASE.md:202`). — VERIFIED
 - Increment 1 is the first story and delivers no code on this tree: the request's gate closes it, `DG-01` is its entry, and its one live task is the gate record, delivered at `rust/ifcap-po-inquiry/SPEC.md:4100`. Nothing in this file describes it as built, sized or comparable. — VERIFIED
@@ -71,11 +71,11 @@ Every figure below is quoted from a committed measurement or counted while this 
 ## Open questions
 
 - Whether the file-442 `APCD` cross-reference exists at the patch level `Packages/IFCAP/Routines/PRCHRPT.m:11` and `PRCHPAT.m:80` were written for; the node-23 piece-11 field those routines screen on is present on this tree, as `442,48` `TYPE OF ORDER` at `Packages/VA FileMan/Globals/DD.zwr:514968`. Until that cross-reference is supplied under `Packages/`, `INC-1`'s entry-condition task cannot hand over and every later task of that story stays `NOT STARTED`; `DG-01`'s restore step at `blueprint/plan/DEGRADATION-LOG.md:158` is the only route that changes it. — NOT VERIFIED
-- Whether a `Tier 2` option's FileMan facility can be reached from Rust at all, or is served in M for the whole coexistence period: the boundary task of section 1.4 records the choice per option, and the rule that retires a boundary is the switch-over rule [15 Migration strategy](15-migration-strategy.md) (P4-07) states in §4.1 at `blueprint/plan/15-migration-strategy.md:153-155`, where authority for an option moves from M to Rust only when one recorded, deliberate acceptance meets all five of the section's conditions and moves for nothing less. — VERIFIED
+- Whether a `Tier 2` option's FileMan facility can be reached from Rust at all, or is served in M for the whole coexistence period: the boundary task of section 1.4 records the choice per option, and the rule that retires a boundary is the switch-over rule [15 Migration strategy](15-migration-strategy.md) (P4-07) states in §4.1 at `blueprint/plan/15-migration-strategy.md:152-160`, where authority for an option moves from M to Rust only when one recorded, deliberate acceptance meets all five of the section's conditions and moves for nothing less. — VERIFIED
 - Whether IFCAP's disposition under VA's iFAMS programme retires options before their stories land. It changes no story's shape — a retired option's story closes on the retirement decision — and it blocks no epic. — NOT VERIFIED
 - Which option reaches the CLRS transmission path, which `SEC-04`, `SEC-08` and `SEC-09` sit on: artifact 08 records the gating option as `NOT VERIFIED`, so section 4.6 records the risk against the epic whose namespace carries the routines rather than against a story. — NOT VERIFIED
 
-The four migrated-code findings are not an open question: [04 Current-to-future gap analysis](04-current-to-future-gap-analysis.md) (P3-04) records the retain, modify, add or retire verdict for each of `SEC-06`, `SEC-11`, `SEC-12` and `SEC-13` at `blueprint/plan/04-current-to-future-gap-analysis.md:382-385` — `modify` for `SEC-06` at `:382`, `SEC-11` at `:383` and `SEC-12` at `:384`, `retain` for `SEC-13` at `:385`, with the split stated at `:387` — so each security story's disposition is quoted from artifact 04 rather than declared here. — VERIFIED
+The four migrated-code findings are not an open question: [04 Current-to-future gap analysis](04-current-to-future-gap-analysis.md) (P3-04) records the retain, modify, add or retire verdict for each of `SEC-06`, `SEC-11`, `SEC-12` and `SEC-13` at `blueprint/plan/04-current-to-future-gap-analysis.md:381-384` — `modify` for `SEC-06` at `:382`, `SEC-11` at `:383` and `SEC-12` at `:384`, `retain` for `SEC-13` at `:385`, with the split stated at `:387` — so each security story's disposition is quoted from artifact 04 rather than declared here. — VERIFIED
 
 ## 1 The backlog's units, its rules and its task templates
 
@@ -105,22 +105,22 @@ One story per `OPTION` row of `blueprint/tools/plan/work.csv`, keyed by the row'
 
 | Story class | Stories | Which `OPTION` row it is | Why a story and not a task |
 |---|---|---|---|
-| A ported option — tier `T1`, `T2` or `T3` | `530` | a row with a tier and a non-empty exercised closure in its `evidence` cell | the option is one increment of work: one display or report, ported against its own recording, closed by its package's criterion |
-| An unresolved option — tier `T0` | `89` | a row whose entry point names no routine under `Packages/IFCAP/Routines` | the option is work, but not a port: its first task resolves the entry point, and no case can be written until one exists |
-| Increment 1 | counted once, inside the `530` (IEN `10270`, tier `T1`) | the `OPTION` row at `blueprint/tools/plan/work.csv:489` | it is a ported option like any other and is separated only by its identifier and by the gate that holds it |
+| A ported option — tier `T1`, `T2` or `T3`, measured over its exercised closure | `615` | a row whose `basis` cell names the marker the tier was decided on and whose `evidence` cell lists the exercised closure | the option is one increment of work: one display or report, ported against its own recording, closed by its package's criterion |
+| An option whose entry routine the export does not hold — the rule's `Tier 1` fallback | `4` | a row whose `basis` cell records that its entry routine is a file in no package directory, with a `0` closure and the verdict `NOT VERIFIED` | the option is work, but not a port: its first task resolves the entry point and records what it resolves to, and no case can be written until one exists |
+| Increment 1 | counted once, inside the `615` (IEN `10270`, tier `T1`) | the `OPTION` row at `blueprint/tools/plan/work.csv:489` | it is a ported option like any other and is separated only by its identifier and by the gate that holds it |
 | A migrated-code security finding | `4` | not an option at all: a row of the artifact 08 register whose `in migrated code?` cell reads `yes` | the finding is a code change with its own proving test, sequenced before the port it gates |
 
-So the file holds `623` stories in all: `619` for the options and `4` for the findings. Neither total is a target: the `619` is the partition's own count and the `4` is artifact 08's own count, and a change to either would be a change to a committed CSV or to a reviewed finding rather than an edit here. — VERIFIED
+So the file holds `623` stories in all: `619` for the options, four of them on the resolution template, and `4` for the findings. Neither total is a target: the `619` is the partition's own count and the `4` is artifact 08's own count, and a change to either would be a change to a committed CSV or to a reviewed finding rather than an edit here. — VERIFIED
 
 ### 1.4 The five task templates
 
-A story's tasks are its template's tasks with the story row's cells substituted for the template's placeholders. The template is what the task requires; the row is where a developer starts, because it carries the option's record, the branch marker and the row of the committed measurement that holds the closure. Each template below is stated once, and the five are the whole vocabulary: a story takes exactly one of them, by its tier or by its kind. — VERIFIED
+A story's tasks are its template's tasks with the story row's cells substituted for the template's placeholders. The template is what the task requires; the row is where a developer starts, because it carries the option's record, the branch marker and the row of the committed measurement that holds the closure. Each template below is stated once, and the five are the whole vocabulary: a story takes exactly one of them, by its tier or by its kind — the four stories on the resolution template taking it by their kind rather than by their tier, for the reason that template states. — VERIFIED
 
 The templates carry no `Tag` column, because they prescribe work rather than assert a fact; the citations in them are among those verified in `How produced`. — VERIFIED
 
 #### The `T1` template — a read-only roll-and-scroll option
 
-Five tasks. Every `Tier 1` story takes them, and so does `INC-1` once its gate opens. — VERIFIED
+Five tasks. Every `Tier 1` story whose closure was measured takes them, and so does `INC-1` once its gate opens; the four `Tier 1` stories on the resolution template are the exception, because a fallback tier carries no measured closure to port.
 
 | Task | The work, and the technical note that makes it pickable-up | Read first | Proof |
 |---|---|---|---|
@@ -146,14 +146,14 @@ Six tasks: `Ta`, `Tb`, `Tc` and `Td` of the `T1` template, then a write-isolatio
 |---|---|---|---|
 | `Tb3` — write isolation | Prove the port does not become a second writer: the entry point takes the store by reference and returns the transcript and return value, no added line calls `std::fs`, `std::net` or `std::process`, and the write path stays in M for the whole coexistence period | `blueprint/plan/08-acceptance-criteria.md:151`; `rust/ifcap-po-inquiry/src/inquiry.rs:156` | artifact 08's class B pass bar holds, and the capture set's diff is empty |
 
-#### The `T0` template — an option whose entry point names no IFCAP routine
+#### The resolution template — an option whose entry routine is a file in no package directory
 
-Two tasks, and no port task, because there is nothing to port on this tree. — VERIFIED
+Two tasks, and no port task, because there is nothing on this tree to port. Four stories take it: OPTIONS `3094`, `3095`, `3096` and `3098`, whose entry routines `^PRCMDOC`, `^PRCMTR` and `^PRCMRD` no package in the export holds. The tier rule has three classes and no fourth, so each of the four takes the rule's `Tier 1` fallback, stated as a fallback rather than as a measurement: `blueprint/tools/plan/tiers.csv` publishes the cells it could measure, `0` closure routines and `0` lines of M, with the verdict `NOT VERIFIED`. — VERIFIED
 
 | Task | The work, and the technical note that makes it pickable-up | Read first | Proof |
 |---|---|---|---|
-| `Ta` — resolve the entry point | Resolve the option's entry point from the register, record which package and routine it names, and record the option's access marker as read-only or writing; an option with no IFCAP routine cannot be ported and must not be claimed as ported | the story's `Closure row` cell, whose `basis` names the package the entry point resolved to; `blueprint/plan/08-acceptance-criteria.md:153` | the document checker's check 6 holds no `FAIL` row for the option, and artifact 04 states it with its access marker |
-| `Tb` — record the absence | Record that no exercised closure exists, that no parity case can be written for the option, and that it enters the build only when an entry point resolves from the source | the story's `Closure row` cell | the record exists in the epic's section, and the story stays unresolved rather than dropped |
+| `Ta` — resolve the entry point | Resolve the option's entry point from the register, record which package and routine it names and what that routine resolves to, and record the option's access marker as read-only or writing; an option whose entry routine is in no package directory cannot be ported and must not be claimed as ported | the story's `Branch marker` cell, whose text names the entry routine the export does not hold; `blueprint/plan/08-acceptance-criteria.md:153` | check 6 of the document checker holds no `FAIL` row for the option, and artifact 04 states it with its access marker |
+| `Tb` — record the fallback | Record that no exercised closure was measured, that the `Tier 1` cell is the rule's fallback rather than a classification, that no parity case can be written for the option, and that it enters the build only when an entry point resolves from the source | the story's `Closure row` cell and its `Tag` cell | the record exists in the epic's section, and the story keeps its `NOT VERIFIED` verdict rather than claiming a closure |
 
 #### The security template — a finding in migrated code
 
@@ -186,38 +186,38 @@ The order is not decided here. It is artifact 13's, applied to the stories artif
 |---|---|---|---|
 | `R1` — the increment heads the list | `INC-1` is the first story of the file and of its epic | the request orders the gate before any code and artifact 13 makes it step 1, and a backlog whose first row is not the only build item the request names would bury it | VERIFIED |
 | `R2` — a migrated-code finding sits before the port it gates | each of the four security stories sits immediately before the first story whose port it gates, and its position is stated in section 2.3 | a finding is a hole in the code the port would otherwise be built on; putting it after the port would mean fixing the port twice, and artifact 08 states the same obligation at `blueprint/understand/08-security-and-vulnerability-assessment.md:202` | VERIFIED |
-| `R3` — otherwise artifact 13's order, then the tier cut | epics follow artifact 13's step order, and within an epic the stories run tier by tier — `T1`, `T2`, `T3`, then `T0` — each tier in IEN order | artifact 13 orders packages and cuts `WP-IFCAP-PRCH` by option at step 5, where the `Tier 1` remainder follows the increment; the tier cut is that same cut applied to every package, and the IEN order is the population's own order in `work.csv` | VERIFIED |
+| `R3` — otherwise artifact 13's order, then the tier cut | epics follow artifact 13's step order, and within an epic the stories run tier by tier — `T1`, `T2`, `T3` — each tier in IEN order; the four resolution stories sit in the `T1` cut, because their tier is the rule's `Tier 1` fallback, and the three epics of step 14 keep `work.csv`'s IEN order because artifact 13 fixes no sequence inside that step (sections 2.4, 5.16 to 5.18) | artifact 13 orders packages and cuts `WP-IFCAP-PRCH` by option at step 5, where the `Tier 1` remainder follows the increment; the tier cut is that same cut applied to every package, and the IEN order is the population's own order in `work.csv` | VERIFIED |
 
 `R3`'s second half needs one word of justification, because a package could be cut many other ways. The tier order is the order of increasing dependence on a facility the crate lacks: a `Tier 1` option needs only roll-and-scroll, which the ported display already provides; a `Tier 2` option needs a boundary decision; a `Tier 3` option needs a write path left in M. Porting in that order means each later story reuses what the earlier ones built, and it is the same reason artifact 13 places the `Tier 1` remainder of `WP-IFCAP-PRCH` at step 5 rather than interleaving the family's tiers. — INFERRED
 
 ### 2.2 The spine: eighteen epics in artifact 13's step order
 
 
-| Step | Epic | Work package name | Options | `T1` | `T2` | `T3` | `T0` | Closure routines | Lines of M | First story | Tag |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| `1 to 5` | `WP-IFCAP-PRCH` | IFCAP PRCH option family | `193` | `14` | `58` | `121` | `0` | `243` | `22944` | `INC-1` | VERIFIED |
-| `6` | `WP-IFCAP-PRCF` | IFCAP PRCF option family | `71` | `18` | `14` | `39` | `0` | `138` | `9882` | `ST-PRCF-1840` | VERIFIED |
-| `7` | `WP-IFCAP-PRCS` | IFCAP PRCS option family | `58` | `7` | `23` | `28` | `0` | `85` | `6916` | `ST-PRCS-1789` | VERIFIED |
-| `8` | `WP-IFCAP-PRCP` | IFCAP PRCP option family | `100` | `5` | `46` | `49` | `0` | `208` | `14792` | `ST-PRCP-9446` | VERIFIED |
-| `9` | `WP-IFCAP-PRCO` | IFCAP PRCO option family | `5` | `0` | `4` | `1` | `0` | `15` | `1654` | `ST-PRCO-9689` | VERIFIED |
-| `9` | `WP-IFCAP-PRCB` | IFCAP PRCB option family | `52` | `5` | `28` | `19` | `0` | `56` | `3985` | `ST-PRCB-4390` | VERIFIED |
-| `9` | `WP-IFCAP-PRCV` | IFCAP PRCV option family | `2` | `0` | `0` | `2` | `0` | `4` | `837` | `ST-PRCV-13346` | VERIFIED |
-| `10` | `WP-IFCAP-PRCE` | IFCAP PRCE option family | `14` | `1` | `2` | `11` | `0` | `65` | `5109` | `ST-PRCE-7579` | VERIFIED |
-| `11` | `WP-IFCAP-PRCG` | IFCAP PRCG option family | `8` | `1` | `1` | `6` | `0` | `17` | `1042` | `ST-PRCG-10098` | VERIFIED |
-| `11` | `WP-IFCAP-PRC5` | IFCAP PRC5 option family | `1` | `1` | `0` | `0` | `0` | `1` | `211` | `ST-PRC5-14806` | VERIFIED |
-| `11` | `WP-IFCAP-PRCD` | IFCAP PRCD option family | `12` | `1` | `5` | `6` | `0` | `11` | `895` | `ST-PRCD-9561` | VERIFIED |
-| `12` | `WP-IFCAP-PRCT` | IFCAP PRCT option family | `10` | `2` | `1` | `7` | `0` | `11` | `340` | `ST-PRCT-5609` | VERIFIED |
-| `13` | `WP-IFCAP-PRC1` | IFCAP PRC1 option family | `2` | `0` | `2` | `0` | `0` | `1` | `26` | `ST-PRC1-13767` | VERIFIED |
-| `13` | `WP-IFCAP-PRC2` | IFCAP PRC2 option family | `1` | `0` | `0` | `1` | `0` | `1` | `118` | `ST-PRC2-15146` | VERIFIED |
-| `13` | `WP-IFCAP-PRCR` | IFCAP PRCR option family | `1` | `0` | `1` | `0` | `0` | `3` | `193` | `ST-PRCR-9931` | VERIFIED |
-| `14` | `WP-IFCAP-PRCA` | IFCAP PRCA option family | `50` | `0` | `0` | `0` | `50` | `0` | `0` | `ST-PRCA-3618` | VERIFIED |
-| `14` | `WP-IFCAP-PRCM` | IFCAP PRCM option family | `4` | `0` | `0` | `0` | `4` | `0` | `0` | `ST-PRCM-3094` | VERIFIED |
-| `14` | `WP-IFCAP-PRCN` | IFCAP PRCN option family | `35` | `0` | `0` | `0` | `35` | `0` | `0` | `ST-PRCN-9940` | VERIFIED |
-| — | `TOTAL` | total of every work package | `619` | `55` | `185` | `290` | `89` | `678` | `52594` | `INC-1` | VERIFIED |
+| Step | Epic | Work package name | Options | `T1` | `T2` | `T3` | Closure routines | Lines of M | First story | Tag |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `1 to 5` | `WP-IFCAP-PRCH` | IFCAP PRCH option family | `193` | `14` | `58` | `121` | `243` | `22944` | `INC-1` | VERIFIED |
+| `6` | `WP-IFCAP-PRCF` | IFCAP PRCF option family | `71` | `18` | `14` | `39` | `138` | `9882` | `ST-PRCF-1840` | VERIFIED |
+| `7` | `WP-IFCAP-PRCS` | IFCAP PRCS option family | `58` | `7` | `23` | `28` | `85` | `6916` | `ST-PRCS-1789` | VERIFIED |
+| `8` | `WP-IFCAP-PRCP` | IFCAP PRCP option family | `100` | `5` | `46` | `49` | `208` | `14792` | `ST-PRCP-9446` | VERIFIED |
+| `9` | `WP-IFCAP-PRCO` | IFCAP PRCO option family | `5` | `0` | `4` | `1` | `15` | `1654` | `ST-PRCO-9689` | VERIFIED |
+| `9` | `WP-IFCAP-PRCB` | IFCAP PRCB option family | `52` | `5` | `28` | `19` | `56` | `3985` | `ST-PRCB-4390` | VERIFIED |
+| `9` | `WP-IFCAP-PRCV` | IFCAP PRCV option family | `2` | `0` | `0` | `2` | `4` | `837` | `ST-PRCV-13346` | VERIFIED |
+| `10` | `WP-IFCAP-PRCE` | IFCAP PRCE option family | `14` | `1` | `2` | `11` | `65` | `5109` | `ST-PRCE-7579` | VERIFIED |
+| `11` | `WP-IFCAP-PRCG` | IFCAP PRCG option family | `8` | `1` | `1` | `6` | `17` | `1042` | `ST-PRCG-10098` | VERIFIED |
+| `11` | `WP-IFCAP-PRC5` | IFCAP PRC5 option family | `1` | `1` | `0` | `0` | `1` | `211` | `ST-PRC5-14806` | VERIFIED |
+| `11` | `WP-IFCAP-PRCD` | IFCAP PRCD option family | `12` | `1` | `5` | `6` | `11` | `895` | `ST-PRCD-9561` | VERIFIED |
+| `12` | `WP-IFCAP-PRCT` | IFCAP PRCT option family | `10` | `2` | `1` | `7` | `11` | `340` | `ST-PRCT-5609` | VERIFIED |
+| `13` | `WP-IFCAP-PRC1` | IFCAP PRC1 option family | `2` | `0` | `2` | `0` | `1` | `26` | `ST-PRC1-13767` | VERIFIED |
+| `13` | `WP-IFCAP-PRC2` | IFCAP PRC2 option family | `1` | `0` | `0` | `1` | `1` | `118` | `ST-PRC2-15146` | VERIFIED |
+| `13` | `WP-IFCAP-PRCR` | IFCAP PRCR option family | `1` | `0` | `1` | `0` | `3` | `193` | `ST-PRCR-9931` | VERIFIED |
+| `14` | `WP-IFCAP-PRCA` | IFCAP PRCA option family | `50` | `11` | `22` | `17` | `74` | `12578` | `ST-PRCA-3618` | VERIFIED |
+| `14` | `WP-IFCAP-PRCM` | IFCAP PRCM option family | `4` | `4` | `0` | `0` | `0` | `0` | `ST-PRCM-3094` | VERIFIED |
+| `14` | `WP-IFCAP-PRCN` | IFCAP PRCN option family | `35` | `1` | `11` | `23` | `35` | `1722` | `ST-PRCN-9940` | VERIFIED |
+| — | `TOTAL` | total of every work package | `619` | `71` | `218` | `330` | `787` | `66894` | `INC-1` | VERIFIED |
 
-The table is `blueprint/tools/plan/work.csv:621-638` with the `TOTAL` row at `:639`, ordered by artifact 13's step instead of by package identifier, and every figure in it is the CSV's cell for that package. The `T0` column is the row's own `option_count` less its three tier cells, which is the identity `blueprint/plan/11-work-breakdown-structure.md:136` states and the `note` cell publishes wherever the count is non-zero. — VERIFIED
+The table is `blueprint/tools/plan/work.csv:621-638` with the `TOTAL` row at `:639`, ordered by artifact 13's step instead of by package identifier, and every figure in it is the CSV's cell for that package. The three tier cells of a row sum to its `option_count` — the identity `blueprint/plan/11-work-breakdown-structure.md:136` states — so no option of a package sits outside the tiers. — VERIFIED
 
-Three things about the spine a reader should carry into section 5. The `14` step positions hold `18` epics because four steps group three packages each — steps 9, 11, 13 and 14 — and a grouped step's packages are worked in parallel by one stream rather than in the order they are listed. `WP-IFCAP-PRCH` occupies steps 1 to 5 alone, because the 5% build is that package's work cut by option. And the last step's three epics have no closure at all, so their stories are resolution stories and their effort is a customer decision rather than a port (`blueprint/plan/13-implementation-sequencing.md:115`). — INFERRED
+Three things about the spine a reader should carry into section 5. The `14` step positions hold `18` epics because four steps group three packages each — steps 9, 11, 13 and 14 — and a grouped step's packages are worked in parallel by one stream rather than in the order they are listed. `WP-IFCAP-PRCH` occupies steps 1 to 5 alone, because the 5% build is that package's work cut by option. And the last step's three epics measure their options' closures over the routine files of the package that owns each entry point rather than over `Packages/IFCAP/Routines`: `74` routines and `12,578` lines of M for `WP-IFCAP-PRCA`, `35` routines and `1,722` lines for `WP-IFCAP-PRCN`, and no closure at all for `WP-IFCAP-PRCM`, whose four options are the resolution stories (`blueprint/tools/plan/work.csv:624`, `:631` and `:632`). — INFERRED
 
 ### 2.3 Where the security stories sit
 
@@ -238,6 +238,7 @@ The section 4 block therefore stands between `INC-1`'s gate task and `INC-1`'s b
 - It does not claim that a deferred edge is cheap. Artifact 13's `293` deferred edges are `41.6` percent of the cross-package weight, and the largest two are this file's first epic's (`blueprint/plan/13-implementation-sequencing.md:300`), so a `Tier 1` story of a family whose callees come later carries the largest shims in the slice. — INFERRED
 - It does not claim that a shim is a port. A shim covers the branch a recorded case exercises and nothing else, so a story that uses one is closed on its own criterion while the callee's story is still ahead. — VERIFIED
 - It does not claim that IEN order inside a tier is priority. It is the population's own order in `work.csv`, chosen because it is auditable; a customer who wants a different order inside a tier renumbers the stories rather than the evidence. — VERIFIED
+- It does not claim that a register's row order is a work order inside the epic. Sections 5.16 to 5.18 keep `work.csv`'s IEN order, because artifact 13 places `WP-IFCAP-PRCA`, `WP-IFCAP-PRCM` and `WP-IFCAP-PRCN` in one step with no sequence inside it; every other epic is cut by tier as rule `R3` states.
 
 ## 3 Increment 1 — story `INC-1`, OPTION `10270` `PRCH DISPLAY DELIVERY ORDER`
 
@@ -319,12 +320,12 @@ Two rules bind all four. `R2` puts each before the first port it gates. And none
 
 | Story | Severity | CWE | The change, in one line | The proving test, in one line | Its artifact 04 verdict | Tag |
 |---|---|---|---|---|---|---|
-| `SEC-06` | medium | CWE-862 | an authorisation guard over the display path, so a session that lacks the display key is refused rather than rendered | call the boundary with a principal lacking the key and expect a typed refusal rather than a transcript | `modify` (`blueprint/plan/04-current-to-future-gap-analysis.md:382`) | VERIFIED |
-| `SEC-11` | medium | CWE-345 | the capture set's digests pinned outside the folder that holds them, so a capture and its digest file cannot be edited together and still pass | rewrite a capture and its digest file together and expect the refusal | `modify` (`blueprint/plan/04-current-to-future-gap-analysis.md:383`) | VERIFIED |
-| `SEC-12` | low | CWE-754 | a pre-session check that the store holds the global roots the display reads, refusing the session before any prompt when one is absent | load a fixture with the order global removed and expect a typed store error before the first prompt | `modify` (`blueprint/plan/04-current-to-future-gap-analysis.md:384`) | VERIFIED |
-| `SEC-13` | low | CWE-306 | the bridge's literal loopback bind and its `Host` and `Origin` refusals kept under test, so a proxy in front of it fails loudly | send a forged `Host` and a foreign `Origin` and expect both refusals | `retain` (`blueprint/plan/04-current-to-future-gap-analysis.md:385`) | VERIFIED |
+| `SEC-06` | medium | CWE-862 | an authorisation guard over the display path, so a session that lacks the display key is refused rather than rendered | call the boundary with a principal lacking the key and expect a typed refusal rather than a transcript | `modify` (`blueprint/plan/04-current-to-future-gap-analysis.md:381`) | VERIFIED |
+| `SEC-11` | medium | CWE-345 | the capture set's digests pinned outside the folder that holds them, so a capture and its digest file cannot be edited together and still pass | rewrite a capture and its digest file together and expect the refusal | `modify` (`blueprint/plan/04-current-to-future-gap-analysis.md:382`) | VERIFIED |
+| `SEC-12` | low | CWE-754 | a pre-session check that the store holds the global roots the display reads, refusing the session before any prompt when one is absent | load a fixture with the order global removed and expect a typed store error before the first prompt | `modify` (`blueprint/plan/04-current-to-future-gap-analysis.md:383`) | VERIFIED |
+| `SEC-13` | low | CWE-306 | the bridge's literal loopback bind and its `Host` and `Origin` refusals kept under test, so a proxy in front of it fails loudly | send a forged `Host` and a foreign `Origin` and expect both refusals | `retain` (`blueprint/plan/04-current-to-future-gap-analysis.md:384`) | VERIFIED |
 
-The verdict column quotes [04 Current-to-future gap analysis](04-current-to-future-gap-analysis.md) (P3-04), which owns the retain, modify, add or retire verdict for each finding and records the four at `blueprint/plan/04-current-to-future-gap-analysis.md:382-385` — three `modify` and one `retain`, with the split stated at `:387`. Each cell above carries the verdict and the line that holds it. Each story below states the change the finding requires and the test that proves it, and the verdict alters neither. — VERIFIED
+The verdict column quotes [04 Current-to-future gap analysis](04-current-to-future-gap-analysis.md) (P3-04), which owns the retain, modify, add or retire verdict for each finding and records the four at `blueprint/plan/04-current-to-future-gap-analysis.md:381-384` — three `modify` and one `retain`, with the split stated at `:386`. The column read `NOT VERIFIED` when this file was written, because that artifact had not landed at its commit and the verdict was its to record; it has landed, so each cell above carries the verdict and the line that holds it. Each story below states the change the finding requires and the test that proves it, and the verdict alters neither. — VERIFIED
 
 ### 4.2 `SEC-06` — the ported display path requires no key and runs under one fixed identity
 
@@ -336,7 +337,7 @@ The finding: field 3 of the OPTION file is the lock, "The name of the key requir
 | `SEC-06-Tb` — the change | Add the guard where a session is asked for rather than where it runs: a checked principal decides whether a session is created, and the session itself still runs under the fixed context, so the transcript of an authorised session is the transcript the captures hold | the finding's remediation cell at `blueprint/understand/08-security-and-vulnerability-assessment.md:122`; the session request path at `rust/ifcap-po-inquiry/src/bridge.rs:842` | the guard is additive, the fixed context is unchanged, and the byte-identical capture set is untouched |
 | `SEC-06-Tc` — the proving test | Call the boundary with a principal that lacks the display key and expect a typed refusal rather than a transcript; call it with a principal that holds the key and expect the transcript the captures hold | the same row's proving-test clause | the refusal test fails before the change and passes after it, and the authorised case still reports `MATCH` |
 
-This story sits before `INC-1`'s build tasks and before the acceptance of `ST-PRCH-1901`, because it is the one finding that touches the display both options share and because the ported display is the front of every later display story. Its criterion is `AC-WP-IFCAP-PRCH`, and its disposition is `modify` at `blueprint/plan/04-current-to-future-gap-analysis.md:382`. — VERIFIED
+This story sits before `INC-1`'s build tasks and before the acceptance of `ST-PRCH-1901`, because it is the one finding that touches the display both options share and because the ported display is the front of every later display story. Its criterion is `AC-WP-IFCAP-PRCH`. — VERIFIED on the disposition: `modify` (`blueprint/plan/04-current-to-future-gap-analysis.md:381`). — VERIFIED
 
 ### 4.3 `SEC-11` — the capture set is its own trust root and supplies a child process's arguments
 
@@ -348,7 +349,7 @@ The finding: each capture file is verified against the digest file held in the s
 | `SEC-11-Tb` — the change | Pin the digests of the committed captures in a constant the suite holds, or verify a manifest kept outside the capture folder, and refuse a set whose digests disagree with it; the child's arguments then come from a source the capture cannot rewrite | the finding's remediation cell | no committed capture and no committed digest file is edited by the change |
 | `SEC-11-Tc` — the proving test | Rewrite a capture and its digest file together, in a copy outside the repository, and expect the refusal; then leave the committed set as it stands and expect the ordinary run to pass | the same row's proving-test clause | the refusal test fails before the change and passes after it, and the `231` corpus cases and five captures keep their verdicts |
 
-This story sits before `INC-1`'s recording task and before any story whose case is read through the capture reader, because it decides whether the evidence those stories rest on can be tampered with. Its criterion is `AC-WP-IFCAP-PRCH`, and its disposition is `modify` at `blueprint/plan/04-current-to-future-gap-analysis.md:383`. — VERIFIED
+This story sits before `INC-1`'s recording task and before any story whose case is read through the capture reader, because it decides whether the evidence those stories rest on can be tampered with. Its criterion is `AC-WP-IFCAP-PRCH`. — VERIFIED on the disposition: `modify` (`blueprint/plan/04-current-to-future-gap-analysis.md:382`). — VERIFIED
 
 ### 4.4 `SEC-12` — an absent node reads as an empty string, so an incomplete store renders a blank display
 
@@ -360,7 +361,7 @@ The finding: the store returns the empty string for a node it does not hold, whi
 | `SEC-12-Tb` — the change | Add a pre-session check that the store holds the global roots the display reads and refuse the session with a typed store error when one is absent | the finding's remediation cell | the check runs before the first prompt, and a complete fixture passes it unchanged |
 | `SEC-12-Tc` — the proving test | Load a fixture with the order global removed and expect a typed store error before any prompt; then load world A and world B and expect their verdicts unchanged | the same row's proving-test clause | the refusal test fails before the change and passes after it, and world A's node count is unchanged at `29,874` (derivation: world A's node count as `rust/ifcap-po-inquiry/SPEC.md:1303` states it) |
 
-This story sits before `INC-1`'s fixture task and before the first port story of every epic, because every ported option's fixture loads through the store it hardens. Its criterion is `AC-WP-IFCAP-PRCH`, and its disposition is `modify` at `blueprint/plan/04-current-to-future-gap-analysis.md:384`. — VERIFIED
+This story sits before `INC-1`'s fixture task and before the first port story of every epic, because every ported option's fixture loads through the store it hardens. Its criterion is `AC-WP-IFCAP-PRCH`. — VERIFIED on the disposition: `modify` (`blueprint/plan/04-current-to-future-gap-analysis.md:383`). — VERIFIED
 
 ### 4.5 `SEC-13` — the bridge has no authentication, by design
 
@@ -372,7 +373,7 @@ The finding: the server answers a session for any client that reaches its socket
 | `SEC-13-Tb` — the change | Keep the bind on a literal loopback address and keep the `Host` and `Origin` refusals under test, so that a deployment which fronts the bridge breaks a test rather than passing quietly | the finding's remediation cell | the bind constant and both refusals are covered by tests that name them |
 | `SEC-13-Tc` — the proving test | Send a forged `Host` and a foreign `Origin` and expect both refusals, and assert the bind address is the literal loopback constant | the same row's proving-test clause | both tests fail if either refusal is removed, and the existing bridge tests still pass |
 
-This story sits before `INC-1`'s demonstration and before every demonstration that goes through the bridge. Its criterion is `AC-WP-IFCAP-PRCH`, and its disposition is `retain` at `blueprint/plan/04-current-to-future-gap-analysis.md:385`. — VERIFIED
+This story sits before `INC-1`'s demonstration and before every demonstration that goes through the bridge. Its criterion is `AC-WP-IFCAP-PRCH`. — VERIFIED on the disposition: `retain` (`blueprint/plan/04-current-to-future-gap-analysis.md:384`). — VERIFIED
 
 ### 4.6 The nine findings outside migrated code
 
@@ -397,15 +398,15 @@ An inherited-risk task has one shape, and it is a task rather than a story becau
 
 One section per `PACKAGE` row, in the order section 2.2 states, and within each section one register row per `OPTION` row of that package. A register row carries the story's identifier, the option's IEN and name, its tier, the line of `Packages/Kernel/Globals/19+OPTION.zwr` that holds its record, the routine line the tier was decided on and therefore the branch the port starts from, and the line of `blueprint/tools/plan/tiers.csv` whose `evidence` cell lists the option's exercised closure — which is the routines-to-read of the `T1`, `T2` and `T3` templates. Every cell is that row's own value; nothing in a register is recomputed. — VERIFIED
 
-The `Tag` column is `blueprint/tools/plan/tiers.csv`'s own `verdict` cell for the option: `VERIFIED` for `613` of the `619`, and `NOT VERIFIED` for six whose basis records an entry the classifier could not resolve (`EN106^PRCHNPO7`, a dynamic call), so their closure is a bound rather than a measurement. Those six are the stories for OPTIONS `1770`, `4315`, `9568`, `9569`, `10234` and `10241`, all on the `T3` template; their first task resolves the dynamic entry before the contract is written, because a closure that is a bound cannot serve as the routines-to-read of a port. A `T0` row's `Branch marker` cell reads `none` and names the entry point the option resolved to instead, because no marker was measurable for an option whose entry point names no IFCAP routine: that absence is the fact the row records, and the `T0` template's first task is to resolve it. — VERIFIED
+The `Tag` column is `blueprint/tools/plan/tiers.csv`'s own `verdict` cell for the option: `VERIFIED` for `608` of the `619`, and `NOT VERIFIED` for eleven whose basis records something the classifier could not measure. Six of the eleven are the stories for OPTIONS `1770`, `4315`, `9568`, `9569`, `10234` and `10241`, all on the `T3` template, whose basis records an entry the classifier could not resolve (`EN106^PRCHNPO7`, a dynamic call), so their closure is a bound rather than a measurement; their first task resolves the dynamic entry before the contract is written, because a closure that is a bound cannot serve as the routines-to-read of a port. OPTION `12659` is the seventh, a `T1` option whose exercised closure holds an unresolvable entry (`STARTCR^RCXFMSCR`), so its `W !` marker decides a tier the whole closure cannot confirm. The remaining four are the resolution stories of section 5.17, whose entry routines are files in no package directory: their `Tier 1` cell is the rule's fallback and their `Branch marker` cell records that no marker could be measured. Every `Branch marker` cell is drawn from the row's own `basis` cell in `blueprint/tools/plan/tiers.csv`; the four resolution stories are the only rows with no marker to quote. — VERIFIED
 
 ### 5.1 `WP-IFCAP-PRCH` — IFCAP PRCH option family
 
-| The epic | Options | `T1` | `T2` | `T3` | `T0` | Closure routines | Lines of M | Tag |
-|---|---|---|---|---|---|---|---|---|
-| `WP-IFCAP-PRCH` | `193` | `14` | `58` | `121` | `0` | `243` | `22944` | VERIFIED |
+| The epic | Options | `T1` | `T2` | `T3` | Closure routines | Lines of M | Tag |
+|---|---|---|---|---|---|---|---|
+| `WP-IFCAP-PRCH` | `193` | `14` | `58` | `121` | `243` | `22944` | VERIFIED |
 
-Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:630`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at steps 1 to 5. — VERIFIED
+Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:630`: its three tier cells, its closure-routine count and its line count are that row's own, and the three tier cells sum to the row's `option_count`. Artifact 13 places this package at steps 1 to 5. — VERIFIED
 
 - This is the epic the 5% build rests on: `193` of the `619` options, `243` closure routines and `22,944` lines of M, and the only package holding a ported option. Its first five story positions are artifact 13's steps 1 to 5 — `10270`, then `1901`, then the `Tier 1` remainder — so the epic opens with the two options whose evidence the whole plan's parity claim stands on. — VERIFIED
 - The `14` `Tier 1` options are the family's roll-and-scroll display paths and carry no facility the crate lacks; the `58` `Tier 2` options reach a FileMan template, a `^%DT` prompt, a queue or a screen control and carry the boundary task; the `121` `Tier 3` options carry a write path that stays in M for the whole coexistence period. — VERIFIED
@@ -414,7 +415,7 @@ Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:630`: its three 
 
 OPTION `14826` carries the inherited-risk task `ST-PRCH-14826-Tg`: `SEC-05` gates it — a host directory typed at a prompt is opened for reading — so the task records, before the port, whether the port keeps the original's behaviour or refuses the branch (§4.6). — VERIFIED
 
-The epic holds `193` stories: `14` on the `T1` template, `58` on `T2` with its boundary task, `121` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order, except that the first two positions are artifact 13's steps 1 and 2. — VERIFIED
+The epic holds `193` stories: `14` on the `T1` template, `58` on `T2` with its boundary task, `121` on `T3` with its write-isolation proof, and `0` on the resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order, except that the first two positions are artifact 13's steps 1 and 2. — VERIFIED
 
 | Story | IEN | Option | Tier | Option record | Branch marker | Closure row | Criterion | Tag |
 |---|---|---|---|---|---|---|---|---|
@@ -614,7 +615,7 @@ The epic holds `193` stories: `14` on the `T1` template, `58` on `T2` with its b
 
 #### The story after `INC-1`, `ST-PRCH-1901`, spelled out
 
-The epic's first story is `INC-1` and section 3 spells its tasks out; on this tree it delivers no code. The next story is `ST-PRCH-1901`, the one option the build has already delivered, so its table is the `T1` template completed — the record of what delivery took rather than work still ahead of it, and the model for the `529` ported stories that follow. — VERIFIED
+The epic's first story is `INC-1` and section 3 spells its tasks out; on this tree it delivers no code. The next story is `ST-PRCH-1901`, the one option the build has already delivered, so its table is the `T1` template completed — the record of what delivery took rather than work still ahead of it, and the model for the `614` ported stories that follow. — VERIFIED
 
 | Task | The work, for this story | Read first | Proof |
 |---|---|---|---|
@@ -626,16 +627,16 @@ The epic's first story is `INC-1` and section 3 spells its tasks out; on this tr
 
 ### 5.2 `WP-IFCAP-PRCF` — IFCAP PRCF option family
 
-| The epic | Options | `T1` | `T2` | `T3` | `T0` | Closure routines | Lines of M | Tag |
-|---|---|---|---|---|---|---|---|---|
-| `WP-IFCAP-PRCF` | `71` | `18` | `14` | `39` | `0` | `138` | `9882` | VERIFIED |
+| The epic | Options | `T1` | `T2` | `T3` | Closure routines | Lines of M | Tag |
+|---|---|---|---|---|---|---|---|
+| `WP-IFCAP-PRCF` | `71` | `18` | `14` | `39` | `138` | `9882` | VERIFIED |
 
-Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:628`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 6. — VERIFIED
+Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:628`: its three tier cells, its closure-routine count and its line count are that row's own, and the three tier cells sum to the row's `option_count`. Artifact 13 places this package at step 6. — VERIFIED
 
 - The first foundation: `369` incoming edges, the largest in-degree in the matrix (`blueprint/plan/13-implementation-sequencing.md:91`), which is why the package follows the increment family rather than preceding it. `PRCFSITE` — the site-context wrapper almost every closure calls — is ported by the increment's own closure first and reused here under artifact 13's clause 2. — INFERRED
 - `71` options over `18` `Tier 1`, `14` `Tier 2` and `39` `Tier 3`, with `SEC-07`'s vendor-edit path (`PRCFQ1`) inside it: the finding's gating option was not resolved by artifact 08, so the epic carries the risk as a note on the epic rather than as a story. — VERIFIED
 
-The epic holds `71` stories: `18` on the `T1` template, `14` on `T2` with its boundary task, `39` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
+The epic holds `71` stories: `18` on the `T1` template, `14` on `T2` with its boundary task, `39` on `T3` with its write-isolation proof, and `0` on the resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
 
 | Story | IEN | Option | Tier | Option record | Branch marker | Closure row | Criterion | Tag |
 |---|---|---|---|---|---|---|---|---|
@@ -725,15 +726,15 @@ The epic holds `71` stories: `18` on the `T1` template, `14` on `T2` with its bo
 
 ### 5.3 `WP-IFCAP-PRCS` — IFCAP PRCS option family
 
-| The epic | Options | `T1` | `T2` | `T3` | `T0` | Closure routines | Lines of M | Tag |
-|---|---|---|---|---|---|---|---|---|
-| `WP-IFCAP-PRCS` | `58` | `7` | `23` | `28` | `0` | `85` | `6916` | VERIFIED |
+| The epic | Options | `T1` | `T2` | `T3` | Closure routines | Lines of M | Tag |
+|---|---|---|---|---|---|---|---|
+| `WP-IFCAP-PRCS` | `58` | `7` | `23` | `28` | `85` | `6916` | VERIFIED |
 
-Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:636`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 7. — VERIFIED
+Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:636`: its three tier cells, its closure-routine count and its line count are that row's own, and the three tier cells sum to the row's `option_count`. Artifact 13 places this package at step 7. — VERIFIED
 
 - The second foundation: `170` incoming edges, `58` options over `7` `Tier 1`, `23` `Tier 2` and `28` `Tier 3`, and `85` closure routines. Its utility routines (`PRCSUT`, `PRCSUT1`, `PRCSDIC`) are the ones the `Tier 1` options of this epic port first, because the later options of the family call them. — INFERRED
 
-The epic holds `58` stories: `7` on the `T1` template, `23` on `T2` with its boundary task, `28` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
+The epic holds `58` stories: `7` on the `T1` template, `23` on `T2` with its boundary task, `28` on `T3` with its write-isolation proof, and `0` on the resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
 
 | Story | IEN | Option | Tier | Option record | Branch marker | Closure row | Criterion | Tag |
 |---|---|---|---|---|---|---|---|---|
@@ -810,18 +811,18 @@ The epic holds `58` stories: `7` on the `T1` template, `23` on `T2` with its bou
 
 ### 5.4 `WP-IFCAP-PRCP` — IFCAP PRCP option family
 
-| The epic | Options | `T1` | `T2` | `T3` | `T0` | Closure routines | Lines of M | Tag |
-|---|---|---|---|---|---|---|---|---|
-| `WP-IFCAP-PRCP` | `100` | `5` | `46` | `49` | `0` | `208` | `14792` | VERIFIED |
+| The epic | Options | `T1` | `T2` | `T3` | Closure routines | Lines of M | Tag |
+|---|---|---|---|---|---|---|---|
+| `WP-IFCAP-PRCP` | `100` | `5` | `46` | `49` | `208` | `14792` | VERIFIED |
 
-Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:634`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 8. — VERIFIED
+Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:634`: its three tier cells, its closure-routine count and its line count are that row's own, and the three tier cells sum to the row's `option_count`. Artifact 13 places this package at step 8. — VERIFIED
 
-- The third foundation and the family that holds the three GIP reports the tier rule was calibrated on — OPTION `9424` `PRCP DUE-IN ITEM REPORT`, OPTION `9388` `PRCP EMERGENCY STOCK REPORT` and OPTION `9469` `PRCP STOCK STATUS REPORT`, each `Tier 2` and each a `PASS` in `blueprint/tools/plan/tiers.csv:631-633`. They are the epic's reference stories for the template and queue boundaries. — VERIFIED
+- The third foundation and the family that holds the three GIP reports the tier rule was calibrated on — OPTION `9424` `PRCP DUE-IN ITEM REPORT`, OPTION `9388` `PRCP EMERGENCY STOCK REPORT` and OPTION `9469` `PRCP STOCK STATUS REPORT`, each `Tier 2` and each a `PASS` in `blueprint/tools/plan/tiers.csv:630-632`. They are the epic's reference stories for the template and queue boundaries. — VERIFIED
 - `100` options over `5` `Tier 1`, `46` `Tier 2` and `49` `Tier 3`; `SEC-10` gates OPTION `13173`, whose story carries it. — VERIFIED
 
 OPTION `13173` carries the inherited-risk task `ST-PRCP-13173-Tg`: `SEC-10` gates it — the parameter editor echoes a stored credential back to the terminal — so the task records, before the port, whether the port keeps the original's behaviour or refuses the branch (§4.6). — VERIFIED
 
-The epic holds `100` stories: `5` on the `T1` template, `46` on `T2` with its boundary task, `49` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
+The epic holds `100` stories: `5` on the `T1` template, `46` on `T2` with its boundary task, `49` on `T3` with its write-isolation proof, and `0` on the resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
 
 | Story | IEN | Option | Tier | Option record | Branch marker | Closure row | Criterion | Tag |
 |---|---|---|---|---|---|---|---|---|
@@ -940,15 +941,15 @@ The epic holds `100` stories: `5` on the `T1` template, `46` on `T2` with its bo
 
 ### 5.5 `WP-IFCAP-PRCO` — IFCAP PRCO option family
 
-| The epic | Options | `T1` | `T2` | `T3` | `T0` | Closure routines | Lines of M | Tag |
-|---|---|---|---|---|---|---|---|---|
-| `WP-IFCAP-PRCO` | `5` | `0` | `4` | `1` | `0` | `15` | `1654` | VERIFIED |
+| The epic | Options | `T1` | `T2` | `T3` | Closure routines | Lines of M | Tag |
+|---|---|---|---|---|---|---|---|
+| `WP-IFCAP-PRCO` | `5` | `0` | `4` | `1` | `15` | `1654` | VERIFIED |
 
-Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:633`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 9. — VERIFIED
+Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:633`: its three tier cells, its closure-routine count and its line count are that row's own, and the three tier cells sum to the row's `option_count`. Artifact 13 places this package at step 9. — VERIFIED
 
 - A consumer of the foundations: `5` options, `4` of them `Tier 2` and one `Tier 3`, over `15` closure routines. It follows `PRCF`, `PRCS` and `PRCP` at step 9, and `WP-IFCAP-PRCH` sends `10` edges into it (`blueprint/plan/13-implementation-sequencing.md:280`), so it is placed after the packages it consumes rather than before them. — INFERRED
 
-The epic holds `5` stories: `0` on the `T1` template, `4` on `T2` with its boundary task, `1` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
+The epic holds `5` stories: `0` on the `T1` template, `4` on `T2` with its boundary task, `1` on `T3` with its write-isolation proof, and `0` on the resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
 
 | Story | IEN | Option | Tier | Option record | Branch marker | Closure row | Criterion | Tag |
 |---|---|---|---|---|---|---|---|---|
@@ -973,15 +974,15 @@ The epic holds `5` stories: `0` on the `T1` template, `4` on `T2` with its bound
 
 ### 5.6 `WP-IFCAP-PRCB` — IFCAP PRCB option family
 
-| The epic | Options | `T1` | `T2` | `T3` | `T0` | Closure routines | Lines of M | Tag |
-|---|---|---|---|---|---|---|---|---|
-| `WP-IFCAP-PRCB` | `52` | `5` | `28` | `19` | `0` | `56` | `3985` | VERIFIED |
+| The epic | Options | `T1` | `T2` | `T3` | Closure routines | Lines of M | Tag |
+|---|---|---|---|---|---|---|---|
+| `WP-IFCAP-PRCB` | `52` | `5` | `28` | `19` | `56` | `3985` | VERIFIED |
 
-Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:625`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 9. — VERIFIED
+Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:625`: its three tier cells, its closure-routine count and its line count are that row's own, and the three tier cells sum to the row's `option_count`. Artifact 13 places this package at step 9. — VERIFIED
 
 - The largest consumer: `52` options over `5` `Tier 1`, `28` `Tier 2` and `19` `Tier 3`, sending `107` edges into five packages (`blueprint/plan/13-implementation-sequencing.md:92`), so it follows every package it calls. — INFERRED
 
-The epic holds `52` stories: `5` on the `T1` template, `28` on `T2` with its boundary task, `19` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
+The epic holds `52` stories: `5` on the `T1` template, `28` on `T2` with its boundary task, `19` on `T3` with its write-isolation proof, and `0` on the resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
 
 | Story | IEN | Option | Tier | Option record | Branch marker | Closure row | Criterion | Tag |
 |---|---|---|---|---|---|---|---|---|
@@ -1052,15 +1053,15 @@ The epic holds `52` stories: `5` on the `T1` template, `28` on `T2` with its bou
 
 ### 5.7 `WP-IFCAP-PRCV` — IFCAP PRCV option family
 
-| The epic | Options | `T1` | `T2` | `T3` | `T0` | Closure routines | Lines of M | Tag |
-|---|---|---|---|---|---|---|---|---|
-| `WP-IFCAP-PRCV` | `2` | `0` | `0` | `2` | `0` | `4` | `837` | VERIFIED |
+| The epic | Options | `T1` | `T2` | `T3` | Closure routines | Lines of M | Tag |
+|---|---|---|---|---|---|---|---|
+| `WP-IFCAP-PRCV` | `2` | `0` | `0` | `2` | `4` | `837` | VERIFIED |
 
-Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:638`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 9. — VERIFIED
+Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:638`: its three tier cells, its closure-routine count and its line count are that row's own, and the three tier cells sum to the row's `option_count`. Artifact 13 places this package at step 9. — VERIFIED
 
 - `2` options, both `Tier 3`, over `4` closure routines: the smallest epic that still has a closure, and the one where a write path is the whole of the work. — VERIFIED
 
-The epic holds `2` stories: `0` on the `T1` template, `0` on `T2` with its boundary task, `2` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
+The epic holds `2` stories: `0` on the `T1` template, `0` on `T2` with its boundary task, `2` on `T3` with its write-isolation proof, and `0` on the resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
 
 | Story | IEN | Option | Tier | Option record | Branch marker | Closure row | Criterion | Tag |
 |---|---|---|---|---|---|---|---|---|
@@ -1082,15 +1083,15 @@ The epic holds `2` stories: `0` on the `T1` template, `0` on `T2` with its bound
 
 ### 5.8 `WP-IFCAP-PRCE` — IFCAP PRCE option family
 
-| The epic | Options | `T1` | `T2` | `T3` | `T0` | Closure routines | Lines of M | Tag |
-|---|---|---|---|---|---|---|---|---|
-| `WP-IFCAP-PRCE` | `14` | `1` | `2` | `11` | `0` | `65` | `5109` | VERIFIED |
+| The epic | Options | `T1` | `T2` | `T3` | Closure routines | Lines of M | Tag |
+|---|---|---|---|---|---|---|---|
+| `WP-IFCAP-PRCE` | `14` | `1` | `2` | `11` | `65` | `5109` | VERIFIED |
 
-Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:627`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 10. — VERIFIED
+Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:627`: its three tier cells, its closure-routine count and its line count are that row's own, and the three tier cells sum to the row's `option_count`. Artifact 13 places this package at step 10. — VERIFIED
 
 - The heaviest consumer of the foundations — `156` edges into four packages — with `14` options over `1` `Tier 1`, `2` `Tier 2` and `11` `Tier 3`. It follows its callees at step 10. — INFERRED
 
-The epic holds `14` stories: `1` on the `T1` template, `2` on `T2` with its boundary task, `11` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
+The epic holds `14` stories: `1` on the `T1` template, `2` on `T2` with its boundary task, `11` on `T3` with its write-isolation proof, and `0` on the resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
 
 | Story | IEN | Option | Tier | Option record | Branch marker | Closure row | Criterion | Tag |
 |---|---|---|---|---|---|---|---|---|
@@ -1123,15 +1124,15 @@ The epic holds `14` stories: `1` on the `T1` template, `2` on `T2` with its boun
 
 ### 5.9 `WP-IFCAP-PRCG` — IFCAP PRCG option family
 
-| The epic | Options | `T1` | `T2` | `T3` | `T0` | Closure routines | Lines of M | Tag |
-|---|---|---|---|---|---|---|---|---|
-| `WP-IFCAP-PRCG` | `8` | `1` | `1` | `6` | `0` | `17` | `1042` | VERIFIED |
+| The epic | Options | `T1` | `T2` | `T3` | Closure routines | Lines of M | Tag |
+|---|---|---|---|---|---|---|---|
+| `WP-IFCAP-PRCG` | `8` | `1` | `1` | `6` | `17` | `1042` | VERIFIED |
 
-Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:629`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 11. — VERIFIED
+Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:629`: its three tier cells, its closure-routine count and its line count are that row's own, and the three tier cells sum to the row's `option_count`. Artifact 13 places this package at step 11. — VERIFIED
 
 - `8` options over `1` `Tier 1`, `1` `Tier 2` and `6` `Tier 3`, following `PRCE` on its single edge. Small enough that its first `Tier 1` story is the one that ports the routine the rest of the family calls. — INFERRED
 
-The epic holds `8` stories: `1` on the `T1` template, `1` on `T2` with its boundary task, `6` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
+The epic holds `8` stories: `1` on the `T1` template, `1` on `T2` with its boundary task, `6` on `T3` with its write-isolation proof, and `0` on the resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
 
 | Story | IEN | Option | Tier | Option record | Branch marker | Closure row | Criterion | Tag |
 |---|---|---|---|---|---|---|---|---|
@@ -1158,15 +1159,15 @@ The epic holds `8` stories: `1` on the `T1` template, `1` on `T2` with its bound
 
 ### 5.10 `WP-IFCAP-PRC5` — IFCAP PRC5 option family
 
-| The epic | Options | `T1` | `T2` | `T3` | `T0` | Closure routines | Lines of M | Tag |
-|---|---|---|---|---|---|---|---|---|
-| `WP-IFCAP-PRC5` | `1` | `1` | `0` | `0` | `0` | `1` | `211` | VERIFIED |
+| The epic | Options | `T1` | `T2` | `T3` | Closure routines | Lines of M | Tag |
+|---|---|---|---|---|---|---|---|
+| `WP-IFCAP-PRC5` | `1` | `1` | `0` | `0` | `1` | `211` | VERIFIED |
 
-Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:623`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 11. — VERIFIED
+Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:623`: its three tier cells, its closure-routine count and its line count are that row's own, and the three tier cells sum to the row's `option_count`. Artifact 13 places this package at step 11. — VERIFIED
 
 - A single `Tier 1` option over one closure routine and `211` lines of M: the epic whose whole work is one display path, and the cheapest test of whether the task templates in section 1.4 are enough without a boundary task. — VERIFIED
 
-The epic holds `1` stories: `1` on the `T1` template, `0` on `T2` with its boundary task, `0` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
+The epic holds `1` stories: `1` on the `T1` template, `0` on `T2` with its boundary task, `0` on `T3` with its write-isolation proof, and `0` on the resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
 
 | Story | IEN | Option | Tier | Option record | Branch marker | Closure row | Criterion | Tag |
 |---|---|---|---|---|---|---|---|---|
@@ -1186,15 +1187,15 @@ The epic holds `1` stories: `1` on the `T1` template, `0` on `T2` with its bound
 
 ### 5.11 `WP-IFCAP-PRCD` — IFCAP PRCD option family
 
-| The epic | Options | `T1` | `T2` | `T3` | `T0` | Closure routines | Lines of M | Tag |
-|---|---|---|---|---|---|---|---|---|
-| `WP-IFCAP-PRCD` | `12` | `1` | `5` | `6` | `0` | `11` | `895` | VERIFIED |
+| The epic | Options | `T1` | `T2` | `T3` | Closure routines | Lines of M | Tag |
+|---|---|---|---|---|---|---|---|
+| `WP-IFCAP-PRCD` | `12` | `1` | `5` | `6` | `11` | `895` | VERIFIED |
 
-Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:626`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 11. — VERIFIED
+Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:626`: its three tier cells, its closure-routine count and its line count are that row's own, and the three tier cells sum to the row's `option_count`. Artifact 13 places this package at step 11. — VERIFIED
 
 - `12` options over `1` `Tier 1`, `5` `Tier 2` and `6` `Tier 3`, following `PRCS` at step 11. — VERIFIED
 
-The epic holds `12` stories: `1` on the `T1` template, `5` on `T2` with its boundary task, `6` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
+The epic holds `12` stories: `1` on the `T1` template, `5` on `T2` with its boundary task, `6` on `T3` with its write-isolation proof, and `0` on the resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
 
 | Story | IEN | Option | Tier | Option record | Branch marker | Closure row | Criterion | Tag |
 |---|---|---|---|---|---|---|---|---|
@@ -1225,17 +1226,17 @@ The epic holds `12` stories: `1` on the `T1` template, `5` on `T2` with its boun
 
 ### 5.12 `WP-IFCAP-PRCT` — IFCAP PRCT option family
 
-| The epic | Options | `T1` | `T2` | `T3` | `T0` | Closure routines | Lines of M | Tag |
-|---|---|---|---|---|---|---|---|---|
-| `WP-IFCAP-PRCT` | `10` | `2` | `1` | `7` | `0` | `11` | `340` | VERIFIED |
+| The epic | Options | `T1` | `T2` | `T3` | Closure routines | Lines of M | Tag |
+|---|---|---|---|---|---|---|---|
+| `WP-IFCAP-PRCT` | `10` | `2` | `1` | `7` | `11` | `340` | VERIFIED |
 
-Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:637`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 12. — VERIFIED
+Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:637`: its three tier cells, its closure-routine count and its line count are that row's own, and the three tier cells sum to the row's `option_count`. Artifact 13 places this package at step 12. — VERIFIED
 
 - The sink: called only from `WP-IFCAP-PRCP`, on three edges, and calling no package. `10` options over `2` `Tier 1`, `1` `Tier 2` and `7` `Tier 3`. `SEC-01`, `SEC-02` and `SEC-03` all gate its OPTION `5620` `PRCT PRINT LABELS`, which is `Tier 2` and whose story carries all three. — INFERRED
 
 OPTION `5620` carries the inherited-risk task `ST-PRCT-5620-Tg`: all three gate it — a stored command line that is executed, a stored field that selects the label, and an indirection target taken from a node — so the task is the heaviest inherited-risk task in the file: the option's dispatch is ported as a match on a closed set before any of its display is, or the port inherits a code-injection path into Rust (§4.6). — VERIFIED
 
-The epic holds `10` stories: `2` on the `T1` template, `1` on `T2` with its boundary task, `7` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
+The epic holds `10` stories: `2` on the `T1` template, `1` on `T2` with its boundary task, `7` on `T3` with its write-isolation proof, and `0` on the resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
 
 | Story | IEN | Option | Tier | Option record | Branch marker | Closure row | Criterion | Tag |
 |---|---|---|---|---|---|---|---|---|
@@ -1264,15 +1265,15 @@ The epic holds `10` stories: `2` on the `T1` template, `1` on `T2` with its boun
 
 ### 5.13 `WP-IFCAP-PRC1` — IFCAP PRC1 option family
 
-| The epic | Options | `T1` | `T2` | `T3` | `T0` | Closure routines | Lines of M | Tag |
-|---|---|---|---|---|---|---|---|---|
-| `WP-IFCAP-PRC1` | `2` | `0` | `2` | `0` | `0` | `1` | `26` | VERIFIED |
+| The epic | Options | `T1` | `T2` | `T3` | Closure routines | Lines of M | Tag |
+|---|---|---|---|---|---|---|---|
+| `WP-IFCAP-PRC1` | `2` | `0` | `2` | `0` | `1` | `26` | VERIFIED |
 
-Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:621`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 13. — VERIFIED
+Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:621`: its three tier cells, its closure-routine count and its line count are that row's own, and the three tier cells sum to the row's `option_count`. Artifact 13 places this package at step 13. — VERIFIED
 
 - `2` options, both `Tier 2`, over one closure routine and `26` lines of M — the smallest quantity in the partition, and a member of the self-contained group that calls nothing and is called by nothing. — VERIFIED
 
-The epic holds `2` stories: `0` on the `T1` template, `2` on `T2` with its boundary task, `0` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
+The epic holds `2` stories: `0` on the `T1` template, `2` on `T2` with its boundary task, `0` on `T3` with its write-isolation proof, and `0` on the resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
 
 | Story | IEN | Option | Tier | Option record | Branch marker | Closure row | Criterion | Tag |
 |---|---|---|---|---|---|---|---|---|
@@ -1294,15 +1295,15 @@ The epic holds `2` stories: `0` on the `T1` template, `2` on `T2` with its bound
 
 ### 5.14 `WP-IFCAP-PRC2` — IFCAP PRC2 option family
 
-| The epic | Options | `T1` | `T2` | `T3` | `T0` | Closure routines | Lines of M | Tag |
-|---|---|---|---|---|---|---|---|---|
-| `WP-IFCAP-PRC2` | `1` | `0` | `0` | `1` | `0` | `1` | `118` | VERIFIED |
+| The epic | Options | `T1` | `T2` | `T3` | Closure routines | Lines of M | Tag |
+|---|---|---|---|---|---|---|---|
+| `WP-IFCAP-PRC2` | `1` | `0` | `0` | `1` | `1` | `118` | VERIFIED |
 
-Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:622`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 13. — VERIFIED
+Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:622`: its three tier cells, its closure-routine count and its line count are that row's own, and the three tier cells sum to the row's `option_count`. Artifact 13 places this package at step 13. — VERIFIED
 
 - One `Tier 3` option over one closure routine and `118` lines: a single write path, and therefore the epic that shows what a `Tier 3` template costs when the whole package is one story. — VERIFIED
 
-The epic holds `1` stories: `0` on the `T1` template, `0` on `T2` with its boundary task, `1` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
+The epic holds `1` stories: `0` on the `T1` template, `0` on `T2` with its boundary task, `1` on `T3` with its write-isolation proof, and `0` on the resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
 
 | Story | IEN | Option | Tier | Option record | Branch marker | Closure row | Criterion | Tag |
 |---|---|---|---|---|---|---|---|---|
@@ -1323,15 +1324,15 @@ The epic holds `1` stories: `0` on the `T1` template, `0` on `T2` with its bound
 
 ### 5.15 `WP-IFCAP-PRCR` — IFCAP PRCR option family
 
-| The epic | Options | `T1` | `T2` | `T3` | `T0` | Closure routines | Lines of M | Tag |
-|---|---|---|---|---|---|---|---|---|
-| `WP-IFCAP-PRCR` | `1` | `0` | `1` | `0` | `0` | `3` | `193` | VERIFIED |
+| The epic | Options | `T1` | `T2` | `T3` | Closure routines | Lines of M | Tag |
+|---|---|---|---|---|---|---|---|
+| `WP-IFCAP-PRCR` | `1` | `0` | `1` | `0` | `3` | `193` | VERIFIED |
 
-Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:635`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 13. — VERIFIED
+Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:635`: its three tier cells, its closure-routine count and its line count are that row's own, and the three tier cells sum to the row's `option_count`. Artifact 13 places this package at step 13. — VERIFIED
 
 - One `Tier 2` option over `3` closure routines and `193` lines, self-contained like `PRC1` and `PRC2`. — VERIFIED
 
-The epic holds `1` stories: `0` on the `T1` template, `1` on `T2` with its boundary task, `0` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
+The epic holds `1` stories: `0` on the `T1` template, `1` on `T2` with its boundary task, `0` on `T3` with its write-isolation proof, and `0` on the resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
 
 | Story | IEN | Option | Tier | Option record | Branch marker | Closure row | Criterion | Tag |
 |---|---|---|---|---|---|---|---|---|
@@ -1352,165 +1353,173 @@ The epic holds `1` stories: `0` on the `T1` template, `1` on `T2` with its bound
 
 ### 5.16 `WP-IFCAP-PRCA` — IFCAP PRCA option family
 
-| The epic | Options | `T1` | `T2` | `T3` | `T0` | Closure routines | Lines of M | Tag |
-|---|---|---|---|---|---|---|---|---|
-| `WP-IFCAP-PRCA` | `50` | `0` | `0` | `0` | `50` | `0` | `0` | VERIFIED |
+| The epic | Options | `T1` | `T2` | `T3` | Closure routines | Lines of M | Tag |
+|---|---|---|---|---|---|---|---|
+| `WP-IFCAP-PRCA` | `50` | `11` | `22` | `17` | `74` | `12578` | VERIFIED |
 
-Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:624`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 14. — VERIFIED
+Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:624`: its three tier cells, its closure-routine count and its line count are that row's own, and the three tier cells sum to the row's `option_count`. Artifact 13 places this package at step 14. — VERIFIED
 
-- The first of the three packages with no closure: `50` options, none of them classified into a tier, and no routine under `Packages/IFCAP/Routines` that any of them names. Every story of this epic is a resolution story rather than a port story, and artifact 13 makes the package a customer decision at step 14 rather than a body of work. — VERIFIED
+- The Accounts Receivable family: not one of its `50` options names a routine under `Packages/IFCAP/Routines`, so each exercised closure is measured over the routine files of the package that owns the entry point, and the `50` options come to `74` routines and `12,578` lines of M (`blueprint/tools/plan/work.csv:624`). Every story here is a port story on the template its tier selects — `11` on `T1`, `22` on `T2` with the boundary task and `17` on `T3` with the write-isolation proof.
 - Its placement basis is also the partition's one compromise: `45` of its `50` options were placed by the first word of their name and `5` by an entry routine, so the package follows the option names rather than the code they run (`blueprint/tools/plan/work.csv:624`). — VERIFIED
 
-The epic holds `50` stories: `0` on the `T1` template, `0` on `T2` with its boundary task, `0` on `T3` with its write-isolation proof, and `50` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
+The epic holds `50` stories: `11` on the `T1` template, `22` on `T2` with its boundary task, `17` on `T3` with its write-isolation proof, and `0` on the resolution template. The register below keeps `work.csv`'s IEN order rather than rule `R3`'s tier cut, because artifact 13 places this package in one step with no sequence inside it, and each row's `Tier` cell names the template its story takes (section 2.4).
 
 | Story | IEN | Option | Tier | Option record | Branch marker | Closure row | Criterion | Tag |
 |---|---|---|---|---|---|---|---|---|
-| `ST-PRCA-3618` | `3618` | PRCAC WAIVED PART | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:26449` | none: entry point `PARTIAL^RCWROFF1` | `blueprint/tools/plan/tiers.csv:101` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-3619` | `3619` | PRCAC WAIVED FULL | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:26457` | none: entry point `RCWROFF` | `blueprint/tools/plan/tiers.csv:102` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-3624` | `3624` | PRCAC TR TERM-FISCAL | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:26481` | none: entry point `RCWROFF` | `blueprint/tools/plan/tiers.csv:103` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-3625` | `3625` | PRCAC TR TERM-COMPROMISE | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:26488` | none: entry point `RCWROFF` | `blueprint/tools/plan/tiers.csv:104` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-3653` | `3653` | PRCAC TR DECREASE | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:26698` | none: entry point `DECREASE^RCBEADJ` | `blueprint/tools/plan/tiers.csv:105` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-7065` | `7065` | PRCAX CO-PAY EXEMPTION REPORT | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:51980` | none: entry point `PRCAXP` | `blueprint/tools/plan/tiers.csv:236` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-7725` | `7725` | PRCAC TR SUSPENDED | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:57423` | none: entry point `RCWROFF` | `blueprint/tools/plan/tiers.csv:262` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-8107` | `8107` | PRCA CO-PAY WAIVER REPORT | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:61343` | none: entry point `RCCPW` | `blueprint/tools/plan/tiers.csv:263` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-9614` | `9614` | PRCA FMS WRITE-OFF | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:73935` | none: entry point `REGENWR^RCXFMSW1` | `blueprint/tools/plan/tiers.csv:394` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-9620` | `9620` | PRCA NRNR BAD DEBT ACCR. EDIT | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:73960` | none: entry point `EDIT^RCRJRBDE` | `blueprint/tools/plan/tiers.csv:395` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-9627` | `9627` | PRCA NR BAD DEBT ACCR. REPORT | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:73980` | none: entry point `PRINT^RCRJRBDR` | `blueprint/tools/plan/tiers.csv:396` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-9628` | `9628` | PRCA FMS BDE REGEN | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:73992` | none: entry point `RCRJRBDT` | `blueprint/tools/plan/tiers.csv:397` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-10203` | `10203` | PRCAC RC RRR | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:80469` | none: entry point `RRR^RCRCRR` | `blueprint/tools/plan/tiers.csv:448` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-10212` | `10212` | PRCA REPT AR TRANSACTION LIST | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:80553` | none: entry point `RCRJRTRA` | `blueprint/tools/plan/tiers.csv:449` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-10628` | `10628` | PRCA FMS RSC REPORT | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:84797` | none: entry point `RCXFMSPR` | `blueprint/tools/plan/tiers.csv:536` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-10638` | `10638` | PRCA RCDMC 90 DAY REPORT | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:84915` | none: entry point `REPORT^RCDMC90U` | `blueprint/tools/plan/tiers.csv:537` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-10639` | `10639` | PRCA RCDMC CANCEL | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:84920` | none: entry point `CANC^RCDMC90U` | `blueprint/tools/plan/tiers.csv:538` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-10640` | `10640` | PRCA RCDMC LESSER WITHHOLDING | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:84925` | none: entry point `LESSW^RCDMC90U` | `blueprint/tools/plan/tiers.csv:539` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-10643` | `10643` | PRCA FMS NDB,SV,WR REGEN | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:85004` | none: entry point `RCRJRCO` | `blueprint/tools/plan/tiers.csv:540` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-10748` | `10748` | PRCAC RC RRR TASK | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:86183` | none: entry point `RCRCRR` | `blueprint/tools/plan/tiers.csv:542` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-10750` | `10750` | PRCA RC PARAMETERS | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:86204` | none: entry point `SITE^RCRCXMS` | `blueprint/tools/plan/tiers.csv:543` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-10751` | `10751` | PRCAC RC TRANSMISSION | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:86210` | none: entry point `EN^RCRCEL` | `blueprint/tools/plan/tiers.csv:544` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-10753` | `10753` | PRCA DEPOSIT RECON REPORT | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:86221` | none: entry point `RCRJRDEP` | `blueprint/tools/plan/tiers.csv:545` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-10754` | `10754` | PRCA FMS RSC ENTER/EDIT | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:86230` | none: entry point `ADDEDIT^RCXFMSUR` | `blueprint/tools/plan/tiers.csv:546` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-10755` | `10755` | PRCA FMS RSC CALCULATE | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:86240` | none: entry point `SHOW^RCXFMSUR` | `blueprint/tools/plan/tiers.csv:547` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-11111` | `11111` | PRCA RCDMC REFERRED RPT | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:91955` | none: entry point `EN11^PRCAREPT` | `blueprint/tools/plan/tiers.csv:548` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-11176` | `11176` | PRCA VENDOR LINK | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:92655` | none: entry point `LINKASK^RCXFMSUV` | `blueprint/tools/plan/tiers.csv:551` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-12658` | `12658` | PRCAY PRINT 215 | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:108039` | none: entry point `RCY215A` | `blueprint/tools/plan/tiers.csv:569` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-12659` | `12659` | PRCA DEPOSIT MONEY | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:108047` | none: entry point `RCDPDEPT` | `blueprint/tools/plan/tiers.csv:570` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-12660` | `12660` | PRCA FMS CASH RECEIPT | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:108053` | none: entry point `RCXFMSCR` | `blueprint/tools/plan/tiers.csv:571` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-12769` | `12769` | PRCA CBO PARAMETERS | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:109027` | none: entry point `EN^RCXVPARM` | `blueprint/tools/plan/tiers.csv:575` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-14083` | `14083` | PRCA MDA WORKLIST | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:125649` | none: entry point `EN^PRCAMDA1` | `blueprint/tools/plan/tiers.csv:593` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-14607` | `14607` | PRCA ARDC REPORT | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:132745` | none: entry point `START^RCRJRCOU` | `blueprint/tools/plan/tiers.csv:598` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-14663` | `14663` | PRCA ARDC MONTHLY REPORT | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:133378` | none: entry point `EN^RCRJRCOU` | `blueprint/tools/plan/tiers.csv:599` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-14822` | `14822` | PRCA STOP SITE | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:135058` | none: entry point `TCSP^RCMSITE` | `blueprint/tools/plan/tiers.csv:601` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-14824` | `14824` | PRCA CD EXEMPT COPAY CHRG RPT | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:135069` | none: entry point `PRCACDRP` | `blueprint/tools/plan/tiers.csv:602` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-14918` | `14918` | PRCA FP VETERAN CHRG RPT | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:135948` | none: entry point `START^RCVCR1` | `blueprint/tools/plan/tiers.csv:605` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-14941` | `14941` | PRCAC PLAN INQUIRY | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:136194` | none: entry point `EN^RCRPINQ` | `blueprint/tools/plan/tiers.csv:606` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-14958` | `14958` | PRCAC PLAN STATUS REPORT | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:136394` | none: entry point `EN^RCRPSTR` | `blueprint/tools/plan/tiers.csv:607` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-14959` | `14959` | PRCAC REPAY ADD | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:136401` | none: entry point `MAIN^RCRPADD` | `blueprint/tools/plan/tiers.csv:608` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-14972` | `14972` | PRCA HRFS RECONCILIATION RPT | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:136659` | none: entry point `MAIN^RCHRFS` | `blueprint/tools/plan/tiers.csv:609` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-15035` | `15035` | PRCAC TERM LENGTH REPORT | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:137868` | none: entry point `EN^RCRPTLR` | `blueprint/tools/plan/tiers.csv:611` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-15036` | `15036` | PRCAC DEL LETTER REPORT | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:137875` | none: entry point `RCRPDR` | `blueprint/tools/plan/tiers.csv:612` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-15037` | `15037` | PRCAC DEF LETTER REPORT | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:137880` | none: entry point `RCRPDR` | `blueprint/tools/plan/tiers.csv:613` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-15038` | `15038` | PRCAC GRANT FORBEARANCE | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:137885` | none: entry point `MAIN^RCRPFB` | `blueprint/tools/plan/tiers.csv:614` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-15046` | `15046` | PRCA ADDR DISCREPANCY REPORT | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:137950` | none: entry point `EN^PRCABARP` | `blueprint/tools/plan/tiers.csv:615` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-15111` | `15111` | PRCAE LOCAL STATEMENT PRINT | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:138641` | none: entry point `STATMNT^RCCPCPS` | `blueprint/tools/plan/tiers.csv:616` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-15112` | `15112` | PRCAE CLEAR LOCAL STMNT QUEUE | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:138650` | none: entry point `CLRSTMTQ^RCCPCPS` | `blueprint/tools/plan/tiers.csv:617` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-15128` | `15128` | PRCAC RPP WORKLIST | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:138787` | none: entry point `EN^RCRPWL` | `blueprint/tools/plan/tiers.csv:618` | `AC-WP-IFCAP-PRCA` | VERIFIED |
-| `ST-PRCA-15169` | `15169` | PRCAC MULT REF RPT | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:139105` | none: entry point `EN^RCRFRPT` | `blueprint/tools/plan/tiers.csv:620` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-3618` | `3618` | PRCAC WAIVED PART | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:26449` | `S ^PRCA @ RCWROFF1.m:67 (label PARTIAL)` | `blueprint/tools/plan/tiers.csv:101` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-3619` | `3619` | PRCAC WAIVED FULL | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:26457` | `^DIE @ RCBEUBIL.m:53 (label CHGSTAT)` | `blueprint/tools/plan/tiers.csv:102` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-3624` | `3624` | PRCAC TR TERM-FISCAL | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:26481` | `^DIE @ RCBEUBIL.m:53 (label CHGSTAT)` | `blueprint/tools/plan/tiers.csv:103` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-3625` | `3625` | PRCAC TR TERM-COMPROMISE | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:26488` | `^DIE @ RCBEUBIL.m:53 (label CHGSTAT)` | `blueprint/tools/plan/tiers.csv:104` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-3653` | `3653` | PRCAC TR DECREASE | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:26698` | `^DIE @ RCBEADJ.m:82 (label ADJBILL)` | `blueprint/tools/plan/tiers.csv:105` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-7065` | `7065` | PRCAX CO-PAY EXEMPTION REPORT | `T2` | `Packages/Kernel/Globals/19+OPTION.zwr:51980` | `queueing ^%ZTLOAD @ PRCAXP.m:9 (label BEG)` | `blueprint/tools/plan/tiers.csv:236` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-7725` | `7725` | PRCAC TR SUSPENDED | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:57423` | `^DIE @ RCBEUBIL.m:53 (label CHGSTAT)` | `blueprint/tools/plan/tiers.csv:262` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-8107` | `8107` | PRCA CO-PAY WAIVER REPORT | `T1` | `Packages/Kernel/Globals/19+OPTION.zwr:61343` | `roll-and-scroll READ @ RCCPW.m:17 (label READ); W ! @ RCCPW.m:5 (label ENTERDT); no template, date prompt, queue or screen control in the exercised closure` | `blueprint/tools/plan/tiers.csv:263` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-9614` | `9614` | PRCA FMS WRITE-OFF | `T1` | `Packages/Kernel/Globals/19+OPTION.zwr:73935` | `roll-and-scroll W ! @ RCXFMSW1.m:10 (label REGENWR); W ?n @ RCXFMSW1.m:118 (label SHOWTRAN); no template, date prompt, queue or screen control in the exercised closure` | `blueprint/tools/plan/tiers.csv:394` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-9620` | `9620` | PRCA NRNR BAD DEBT ACCR. EDIT | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:73960` | `^DIE @ RCRJRBDE.m:53 (label EDIT)` | `blueprint/tools/plan/tiers.csv:395` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-9627` | `9627` | PRCA NR BAD DEBT ACCR. REPORT | `T2` | `Packages/Kernel/Globals/19+OPTION.zwr:73980` | `queueing ^%ZTLOAD @ RCRJRBDR.m:16 (label PRINT); queue block opens at RCRJRBDR.m:15` | `blueprint/tools/plan/tiers.csv:396` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-9628` | `9628` | PRCA FMS BDE REGEN | `T1` | `Packages/Kernel/Globals/19+OPTION.zwr:73992` | `roll-and-scroll W ! @ RCRJRBDT.m:7 (label RCRJRBDT); no template, date prompt, queue or screen control in the exercised closure` | `blueprint/tools/plan/tiers.csv:397` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-10203` | `10203` | PRCAC RC RRR | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:80469` | `^DIE @ RCRCXMS.m:25 (label ENTE)` | `blueprint/tools/plan/tiers.csv:448` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-10212` | `10212` | PRCA REPT AR TRANSACTION LIST | `T2` | `Packages/Kernel/Globals/19+OPTION.zwr:80553` | `queueing ^%ZTLOAD @ RCRJRTRA.m:18 (label RCRJRTRA)` | `blueprint/tools/plan/tiers.csv:449` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-10628` | `10628` | PRCA FMS RSC REPORT | `T2` | `Packages/Kernel/Globals/19+OPTION.zwr:84797` | `queueing ^%ZTLOAD @ RCXFMSPR.m:9 (label RCXFMSPR)` | `blueprint/tools/plan/tiers.csv:536` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-10638` | `10638` | PRCA RCDMC 90 DAY REPORT | `T2` | `Packages/Kernel/Globals/19+OPTION.zwr:84915` | `template ^DIP @ RCDMC90U.m:70 (label PRINT)` | `blueprint/tools/plan/tiers.csv:537` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-10639` | `10639` | PRCA RCDMC CANCEL | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:84920` | `K ^PRCA @ RCDMC90U.m:102 (label CANC2)` | `blueprint/tools/plan/tiers.csv:538` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-10640` | `10640` | PRCA RCDMC LESSER WITHHOLDING | `T1` | `Packages/Kernel/Globals/19+OPTION.zwr:84925` | `roll-and-scroll W ! @ RCDMC90U.m:87 (label LESSW); no template, date prompt, queue or screen control in the exercised closure` | `blueprint/tools/plan/tiers.csv:539` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-10643` | `10643` | PRCA FMS NDB,SV,WR REGEN | `T2` | `Packages/Kernel/Globals/19+OPTION.zwr:85004` | `queueing ^%ZTLOAD @ RCRJRCO.m:123 (label RCRJRCO); queue block opens at RCRJRCO.m:121` | `blueprint/tools/plan/tiers.csv:540` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-10748` | `10748` | PRCAC RC RRR TASK | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:86183` | `^DIK @ RCRCRR.m:102 (label PRG)` | `blueprint/tools/plan/tiers.csv:542` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-10750` | `10750` | PRCA RC PARAMETERS | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:86204` | `^DIE @ RCRCXMS.m:44 (label SITE)` | `blueprint/tools/plan/tiers.csv:543` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-10751` | `10751` | PRCAC RC TRANSMISSION | `T2` | `Packages/Kernel/Globals/19+OPTION.zwr:86210` | `List Manager ^VALM @ RCRCEL.m:6 (label EN)` | `blueprint/tools/plan/tiers.csv:544` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-10753` | `10753` | PRCA DEPOSIT RECON REPORT | `T2` | `Packages/Kernel/Globals/19+OPTION.zwr:86221` | `queueing ^%ZTLOAD @ RCRJRDEP.m:35 (label RCRJRDEP)` | `blueprint/tools/plan/tiers.csv:545` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-10754` | `10754` | PRCA FMS RSC ENTER/EDIT | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:86230` | `^DIE @ RCXFMSUR.m:203 (label UPD)` | `blueprint/tools/plan/tiers.csv:546` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-10755` | `10755` | PRCA FMS RSC CALCULATE | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:86240` | `^DIE @ RCXFMSUR.m:62 (label STORE)` | `blueprint/tools/plan/tiers.csv:547` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-11111` | `11111` | PRCA RCDMC REFERRED RPT | `T2` | `Packages/Kernel/Globals/19+OPTION.zwr:91955` | `template ^DIP @ PRCAREPT.m:12 (label DIP); print template FLDS= @ PRCAREPT.m:11 (label DIP)` | `blueprint/tools/plan/tiers.csv:548` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-11176` | `11176` | PRCA VENDOR LINK | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:92655` | `^DIE @ RCXFMSUV.m:154 (label STOREL)` | `blueprint/tools/plan/tiers.csv:551` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-12658` | `12658` | PRCAY PRINT 215 | `T2` | `Packages/Kernel/Globals/19+OPTION.zwr:108039` | `queueing ^%ZTLOAD @ RCY215A.m:18 (label RCY215A)` | `blueprint/tools/plan/tiers.csv:569` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-12659` | `12659` | PRCA DEPOSIT MONEY | `T1` | `Packages/Kernel/Globals/19+OPTION.zwr:108047` | `roll-and-scroll W ! @ RCDPDEPT.m:6 (label RCDPDEPT); no template, date prompt, queue or screen control in the exercised closure; unresolvable STARTCR^RCXFMSCR` | `blueprint/tools/plan/tiers.csv:570` | `AC-WP-IFCAP-PRCA` | NOT VERIFIED |
+| `ST-PRCA-12660` | `12660` | PRCA FMS CASH RECEIPT | `T1` | `Packages/Kernel/Globals/19+OPTION.zwr:108053` | `no Tier 2 or Tier 3 marker in the exercised closure; first reachable line RCXFMSCR.m:1 (label RCXFMSCR)` | `blueprint/tools/plan/tiers.csv:571` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-12769` | `12769` | PRCA CBO PARAMETERS | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:109027` | `^HLCS2 @ RCXVPARM.m:13 (label EN)` | `blueprint/tools/plan/tiers.csv:575` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-14083` | `14083` | PRCA MDA WORKLIST | `T2` | `Packages/Kernel/Globals/19+OPTION.zwr:125649` | `List Manager ^VALM @ PRCAMDA1.m:9 (label EN)` | `blueprint/tools/plan/tiers.csv:593` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-14607` | `14607` | PRCA ARDC REPORT | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:132745` | `^DIE @ RCXFMSUR.m:62 (label STORE)` | `blueprint/tools/plan/tiers.csv:598` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-14663` | `14663` | PRCA ARDC MONTHLY REPORT | `T2` | `Packages/Kernel/Globals/19+OPTION.zwr:133378` | `queueing ^%ZTLOAD @ RCRJRCOU.m:282 (label EN); queue block opens at RCRJRCOU.m:280` | `blueprint/tools/plan/tiers.csv:599` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-14822` | `14822` | PRCA STOP SITE | `T1` | `Packages/Kernel/Globals/19+OPTION.zwr:135058` | `roll-and-scroll W ! @ RCMSITE.m:31 (label TCSP); no template, date prompt, queue or screen control in the exercised closure` | `blueprint/tools/plan/tiers.csv:601` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-14824` | `14824` | PRCA CD EXEMPT COPAY CHRG RPT | `T2` | `Packages/Kernel/Globals/19+OPTION.zwr:135069` | `queueing ^%ZTLOAD @ PRCACDRP.m:31 (label EN); queue block opens at PRCACDRP.m:29` | `blueprint/tools/plan/tiers.csv:602` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-14918` | `14918` | PRCA FP VETERAN CHRG RPT | `T1` | `Packages/Kernel/Globals/19+OPTION.zwr:135948` | `roll-and-scroll W ! @ RCVCR1.m:31 (label START); form feed @ RCVCR1.m:50 (label INIT); no template, date prompt, queue or screen control in the exercised closure` | `blueprint/tools/plan/tiers.csv:605` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-14941` | `14941` | PRCAC PLAN INQUIRY | `T2` | `Packages/Kernel/Globals/19+OPTION.zwr:136194` | `queueing ^%ZTLOAD @ RCRPINQ.m:28 (label EN1); queue block opens at RCRPINQ.m:26` | `blueprint/tools/plan/tiers.csv:606` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-14958` | `14958` | PRCAC PLAN STATUS REPORT | `T2` | `Packages/Kernel/Globals/19+OPTION.zwr:136394` | `queueing ^%ZTLOAD @ RCRPSTR.m:26 (label EN); queue block opens at RCRPSTR.m:24` | `blueprint/tools/plan/tiers.csv:607` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-14959` | `14959` | PRCAC REPAY ADD | `T1` | `Packages/Kernel/Globals/19+OPTION.zwr:136401` | `roll-and-scroll W ! @ RCRPADD.m:72 (label PROCPLN1); W ?n @ RCRPINQ.m:112 (label PRTHDR); no template, date prompt, queue or screen control in the exercised closure` | `blueprint/tools/plan/tiers.csv:608` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-14972` | `14972` | PRCA HRFS RECONCILIATION RPT | `T1` | `Packages/Kernel/Globals/19+OPTION.zwr:136659` | `roll-and-scroll W ! @ RCHRFS.m:42 (label MAIN); form feed @ RCHRFS.m:38 (label MAIN); no template, date prompt, queue or screen control in the exercised closure` | `blueprint/tools/plan/tiers.csv:609` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-15035` | `15035` | PRCAC TERM LENGTH REPORT | `T2` | `Packages/Kernel/Globals/19+OPTION.zwr:137868` | `queueing ^%ZTLOAD @ RCRPTLR.m:22 (label EN); queue block opens at RCRPTLR.m:20` | `blueprint/tools/plan/tiers.csv:611` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-15036` | `15036` | PRCAC DEL LETTER REPORT | `T2` | `Packages/Kernel/Globals/19+OPTION.zwr:137875` | `queueing ^%ZTLOAD @ RCRPDR.m:28 (label EN); queue block opens at RCRPDR.m:25` | `blueprint/tools/plan/tiers.csv:612` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-15037` | `15037` | PRCAC DEF LETTER REPORT | `T2` | `Packages/Kernel/Globals/19+OPTION.zwr:137880` | `queueing ^%ZTLOAD @ RCRPDR.m:28 (label EN); queue block opens at RCRPDR.m:25` | `blueprint/tools/plan/tiers.csv:613` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-15038` | `15038` | PRCAC GRANT FORBEARANCE | `T1` | `Packages/Kernel/Globals/19+OPTION.zwr:137885` | `roll-and-scroll W ! @ RCRPFB.m:17 (label MAIN); W ?n @ RCRPINQ.m:112 (label PRTHDR); no template, date prompt, queue or screen control in the exercised closure` | `blueprint/tools/plan/tiers.csv:614` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-15046` | `15046` | PRCA ADDR DISCREPANCY REPORT | `T2` | `Packages/Kernel/Globals/19+OPTION.zwr:137950` | `queueing ^%ZTLOAD @ PRCABARP.m:23 (label EN); queue block opens at PRCABARP.m:21` | `blueprint/tools/plan/tiers.csv:615` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-15111` | `15111` | PRCAE LOCAL STATEMENT PRINT | `T2` | `Packages/Kernel/Globals/19+OPTION.zwr:138641` | `queueing ^%ZTLOAD @ RCCPCPS.m:177 (label STATMNT); queue block opens at RCCPCPS.m:175` | `blueprint/tools/plan/tiers.csv:616` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-15112` | `15112` | PRCAE CLEAR LOCAL STMNT QUEUE | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:138650` | `^DIE @ RCCPCPS.m:249 (label FILEOSFG)` | `blueprint/tools/plan/tiers.csv:617` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-15128` | `15128` | PRCAC RPP WORKLIST | `T2` | `Packages/Kernel/Globals/19+OPTION.zwr:138787` | `List Manager ^VALM @ RCRPWL.m:14 (label EN)` | `blueprint/tools/plan/tiers.csv:618` | `AC-WP-IFCAP-PRCA` | VERIFIED |
+| `ST-PRCA-15169` | `15169` | PRCAC MULT REF RPT | `T2` | `Packages/Kernel/Globals/19+OPTION.zwr:139105` | `queueing ^%ZTLOAD @ RCRFRPT.m:25 (label EN); queue block opens at RCRFRPT.m:23` | `blueprint/tools/plan/tiers.csv:620` | `AC-WP-IFCAP-PRCA` | VERIFIED |
 
 #### The epic's first story, `ST-PRCA-3618`, spelled out
 
-`3618` `PRCAC WAIVED PART` is the epic's first story and takes the `T0` template: its entry point `PARTIAL^RCWROFF1` names no routine under `Packages/IFCAP/Routines`, so there is no IFCAP branch to port and the story's work is to resolve the entry point and record what it resolves to. — VERIFIED
+`3618` `PRCAC WAIVED PART` is the epic's first story and takes the `T3` template: its entry point `PARTIAL^RCWROFF1` is a file of the Accounts Receivable package and its exercised closure writes `^PRCA` at `RCWROFF1.m:67` in the `PARTIAL` label, so the story carries a write-isolation proof ahead of its closing proof. — VERIFIED
 
 | Task | The work, for this story | Read first | Proof |
 |---|---|---|---|
-| `ST-PRCA-3618-Ta` | Resolve the entry point `PARTIAL^RCWROFF1` from the register, record the package and routine it names, and record the option's access marker as read-only or writing. No port may be claimed for it: the exercised closure is empty, so no parity case can be written | `blueprint/tools/plan/tiers.csv:101`; `blueprint/plan/08-acceptance-criteria.md:153` | check 6 of the document checker holds no `FAIL` row for OPTION `3618`, and artifact 04 states it with its access marker |
-| `ST-PRCA-3618-Tb` | Record in this epic that OPTION `3618` has no exercised closure, that no case can be written for it, and that it enters the build only when an entry point resolves from the source | `blueprint/tools/plan/tiers.csv:101` | the record exists here and the story stays open rather than dropped |
+| `ST-PRCA-3618-Ta` | Contract the option's exercised path — `PRCAC WAIVED PART` at tier `T3` — writing each prompt, screen line and return value as a numbered contract in the port rules' form | `Packages/Kernel/Globals/19+OPTION.zwr:26449`, `RCWROFF1.m:67` and `blueprint/tools/plan/tiers.csv:101` | the contract row names the branch at `RCWROFF1.m:67` and cites the routine line that carries it |
+| `ST-PRCA-3618-Tb` | Build the fixture: the data this option reads, added to a fixture world in world A's form, loaded only through the store's loader | `rust/ifcap-po-inquiry/src/store.rs:345` | the fixture loads and world A's node count is unchanged at `29,874` (derivation: world A's node count as `rust/ifcap-po-inquiry/SPEC.md:1303` states it) |
+| `ST-PRCA-3618-Tc` | Record the original on the team's recording host under the capture conventions and commit the capture; this run runs no Docker command and no recording script | `rust/ifcap-po-inquiry/tests/golden/ifcap/README.md:235` | the capture's context equals `STUB_CONTEXT` key by key and its digests verify |
+| `ST-PRCA-3618-Td` | Port the branch at `RCWROFF1.m:67` as cited ordinary Rust, with the session under the fixed context and the store taken by reference; the exercised closure to read is `PRCAACC, RCAMFN01, RCBEUBIL, RCBEUTRA, RCDPBTLM, RCRCUTL, RCRJR, RCRPENTR, RCRPU, RCRPU1, RCRPU3, RCWROFF, RCWROFF1, RCXFMSW1` | `RCWROFF1.m:67`; `rust/ifcap-po-inquiry/src/inquiry.rs:117` | the case reports `MATCH`, or `NOT COMPARED` while no recording exists |
+| `ST-PRCA-3618-Tb3` | Prove the port does not become a second writer: the entry point takes the store by reference, no added line calls `std::fs`, `std::net` or `std::process`, and the write path stays in M | `blueprint/plan/08-acceptance-criteria.md:151`; `rust/ifcap-po-inquiry/src/inquiry.rs:156` | class B's pass bar holds and the capture set's diff is empty |
+| `ST-PRCA-3618-Te` | Run the equivalence target and read `AC-WP-IFCAP-PRCA` | `rust/ifcap-po-inquiry/REPORT.md:2146`; `blueprint/plan/08-acceptance-criteria.md:162` | `AC-WP-IFCAP-PRCA`'s pass bar holds for the story's package |
 
 ### 5.17 `WP-IFCAP-PRCM` — IFCAP PRCM option family
 
-| The epic | Options | `T1` | `T2` | `T3` | `T0` | Closure routines | Lines of M | Tag |
-|---|---|---|---|---|---|---|---|---|
-| `WP-IFCAP-PRCM` | `4` | `0` | `0` | `0` | `4` | `0` | `0` | VERIFIED |
+| The epic | Options | `T1` | `T2` | `T3` | Closure routines | Lines of M | Tag |
+|---|---|---|---|---|---|---|---|
+| `WP-IFCAP-PRCM` | `4` | `4` | `0` | `0` | `0` | `0` | VERIFIED |
 
-Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:631`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 14. — VERIFIED
+Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:631`: its three tier cells, its closure-routine count and its line count are that row's own, and the three tier cells sum to the row's `option_count`. Artifact 13 places this package at step 14. — VERIFIED
 
-- `4` options with no closure, all four unclassified into a tier: resolution stories, and a package whose 5% share is zero by construction. — VERIFIED
+- The only package with no closure at all: `4` options whose entry routines `^PRCMDOC`, `^PRCMTR` and `^PRCMRD` are files in no package directory, so no exercised closure could be measured. Each takes the rule's `Tier 1` fallback with the verdict `NOT VERIFIED` (`blueprint/tools/plan/tiers.csv:97-100`), so all four are resolution stories, and the package's 5% share is zero by construction.
 
-The epic holds `4` stories: `0` on the `T1` template, `0` on `T2` with its boundary task, `0` on `T3` with its write-isolation proof, and `4` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
+The epic holds `4` stories: `0` on the `T1` template, `0` on `T2` with its boundary task, `0` on `T3` with its write-isolation proof, and `4` on the resolution template, each a `Tier 1` fallback whose entry routine is absent from the export. The register below keeps `work.csv`'s IEN order rather than rule `R3`'s tier cut, because artifact 13 places this package in one step with no sequence inside it, and each row's `Tier` cell names the template its story takes (section 2.4). — VERIFIED
 
 | Story | IEN | Option | Tier | Option record | Branch marker | Closure row | Criterion | Tag |
 |---|---|---|---|---|---|---|---|---|
-| `ST-PRCM-3094` | `3094` | PRCM DISPLAY | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:21560` | none: entry point `PRCMDOC` | `blueprint/tools/plan/tiers.csv:97` | `AC-WP-IFCAP-PRCM` | VERIFIED |
-| `ST-PRCM-3095` | `3095` | PRCM DT SAVE | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:21563` | none: entry point `PRCMTR` | `blueprint/tools/plan/tiers.csv:98` | `AC-WP-IFCAP-PRCM` | VERIFIED |
-| `ST-PRCM-3096` | `3096` | PRCM DT BREAK | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:21566` | none: entry point `PRCMRD` | `blueprint/tools/plan/tiers.csv:99` | `AC-WP-IFCAP-PRCM` | VERIFIED |
-| `ST-PRCM-3098` | `3098` | PRCM MS CHECK | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:21589` | none: entry point `TESTN^PRCMTR` | `blueprint/tools/plan/tiers.csv:100` | `AC-WP-IFCAP-PRCM` | VERIFIED |
+| `ST-PRCM-3094` | `3094` | PRCM DISPLAY | `T1` | `Packages/Kernel/Globals/19+OPTION.zwr:21560` | none: entry routine `^PRCMDOC` is a file in no package directory, so no marker could be measured and `Tier 1` is the rule's fallback | `blueprint/tools/plan/tiers.csv:97` | `AC-WP-IFCAP-PRCM` | NOT VERIFIED |
+| `ST-PRCM-3095` | `3095` | PRCM DT SAVE | `T1` | `Packages/Kernel/Globals/19+OPTION.zwr:21563` | none: entry routine `^PRCMTR` is a file in no package directory, so no marker could be measured and `Tier 1` is the rule's fallback | `blueprint/tools/plan/tiers.csv:98` | `AC-WP-IFCAP-PRCM` | NOT VERIFIED |
+| `ST-PRCM-3096` | `3096` | PRCM DT BREAK | `T1` | `Packages/Kernel/Globals/19+OPTION.zwr:21566` | none: entry routine `^PRCMRD` is a file in no package directory, so no marker could be measured and `Tier 1` is the rule's fallback | `blueprint/tools/plan/tiers.csv:99` | `AC-WP-IFCAP-PRCM` | NOT VERIFIED |
+| `ST-PRCM-3098` | `3098` | PRCM MS CHECK | `T1` | `Packages/Kernel/Globals/19+OPTION.zwr:21589` | none: entry routine `^PRCMTR` is a file in no package directory, so no marker could be measured and `Tier 1` is the rule's fallback | `blueprint/tools/plan/tiers.csv:100` | `AC-WP-IFCAP-PRCM` | NOT VERIFIED |
 
 #### The epic's first story, `ST-PRCM-3094`, spelled out
 
-`3094` `PRCM DISPLAY` is the epic's first story and takes the `T0` template: its entry point `PRCMDOC` names no routine under `Packages/IFCAP/Routines`, so there is no IFCAP branch to port and the story's work is to resolve the entry point and record what it resolves to. — VERIFIED
+`3094` `PRCM DISPLAY` is the epic's first story and takes the resolution template: its entry routine `PRCMDOC` is a file in no package directory, so no exercised closure could be measured, the tier is the rule's `Tier 1` fallback and `blueprint/tools/plan/tiers.csv:97` carries the verdict `NOT VERIFIED`; the story's work is to resolve the entry point and record what it resolves to. — VERIFIED
 
 | Task | The work, for this story | Read first | Proof |
 |---|---|---|---|
-| `ST-PRCM-3094-Ta` | Resolve the entry point `PRCMDOC` from the register, record the package and routine it names, and record the option's access marker as read-only or writing. No port may be claimed for it: the exercised closure is empty, so no parity case can be written | `blueprint/tools/plan/tiers.csv:97`; `blueprint/plan/08-acceptance-criteria.md:153` | check 6 of the document checker holds no `FAIL` row for OPTION `3094`, and artifact 04 states it with its access marker |
-| `ST-PRCM-3094-Tb` | Record in this epic that OPTION `3094` has no exercised closure, that no case can be written for it, and that it enters the build only when an entry point resolves from the source | `blueprint/tools/plan/tiers.csv:97` | the record exists here and the story stays open rather than dropped |
+| `ST-PRCM-3094-Ta` | Resolve the entry point `PRCMDOC` from the register, record the package and routine it names and what that routine resolves to, and record the option's access marker as read-only or writing. No port may be claimed for it: no exercised closure exists, so no parity case can be written | `blueprint/tools/plan/tiers.csv:97`; `blueprint/plan/08-acceptance-criteria.md:153` | check 6 of the document checker holds no `FAIL` row for OPTION `3094`, and artifact 04 states it with its access marker |
+| `ST-PRCM-3094-Tb` | Record in this epic that OPTION `3094` has no exercised closure, that its `Tier 1` cell is the rule's fallback rather than a classification, that no case can be written for it, and that it enters the build only when an entry point resolves from the source | `blueprint/tools/plan/tiers.csv:97` | the record exists here and the story keeps its `NOT VERIFIED` verdict rather than claiming a closure |
 
 ### 5.18 `WP-IFCAP-PRCN` — IFCAP PRCN option family
 
-| The epic | Options | `T1` | `T2` | `T3` | `T0` | Closure routines | Lines of M | Tag |
-|---|---|---|---|---|---|---|---|---|
-| `WP-IFCAP-PRCN` | `35` | `0` | `0` | `0` | `35` | `0` | `0` | VERIFIED |
+| The epic | Options | `T1` | `T2` | `T3` | Closure routines | Lines of M | Tag |
+|---|---|---|---|---|---|---|---|
+| `WP-IFCAP-PRCN` | `35` | `1` | `11` | `23` | `35` | `1722` | VERIFIED |
 
-Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:632`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 14. — VERIFIED
+Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:632`: its three tier cells, its closure-routine count and its line count are that row's own, and the three tier cells sum to the row's `option_count`. Artifact 13 places this package at step 14. — VERIFIED
 
-- `35` options with no closure, all unclassified: the largest of the three resolution epics, and the one where a resolved entry point would create the most work that the source at this commit cannot size. — VERIFIED
+- The Equipment Turn-In Request family: not one of its `35` options names a routine under `Packages/IFCAP/Routines`, so each exercised closure is measured over that package's routine files, and the `35` options come to `35` routines and `1,722` lines of M (`blueprint/tools/plan/work.csv:632`). Every story here is a port story on the template its tier selects — `1` on `T1`, `11` on `T2` with the boundary task and `23` on `T3` with the write-isolation proof.
 
-The epic holds `35` stories: `0` on the `T1` template, `0` on `T2` with its boundary task, `0` on `T3` with its write-isolation proof, and `35` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
+The epic holds `35` stories: `1` on the `T1` template, `11` on `T2` with its boundary task, `23` on `T3` with its write-isolation proof, and `0` on the resolution template. The register below keeps `work.csv`'s IEN order rather than rule `R3`'s tier cut, because artifact 13 places this package in one step with no sequence inside it, and each row's `Tier` cell names the template its story takes (section 2.4).
 
 | Story | IEN | Option | Tier | Option record | Branch marker | Closure row | Criterion | Tag |
 |---|---|---|---|---|---|---|---|---|
-| `ST-PRCN-9940` | `9940` | PRCN NX NEW | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:77737` | none: entry point `EN^PRCNREQN` | `blueprint/tools/plan/tiers.csv:406` | `AC-WP-IFCAP-PRCN` | VERIFIED |
-| `ST-PRCN-9941` | `9941` | PRCN NX EDIT | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:77745` | none: entry point `EN^PRCNREQE` | `blueprint/tools/plan/tiers.csv:407` | `AC-WP-IFCAP-PRCN` | VERIFIED |
-| `ST-PRCN-9942` | `9942` | PRCN NX CANCEL | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:77753` | none: entry point `EN^PRCNCNCL` | `blueprint/tools/plan/tiers.csv:408` | `AC-WP-IFCAP-PRCN` | VERIFIED |
-| `ST-PRCN-9943` | `9943` | PRCN NX STATUS | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:77760` | none: entry point `USR^PRCNSTAT` | `blueprint/tools/plan/tiers.csv:409` | `AC-WP-IFCAP-PRCN` | VERIFIED |
-| `ST-PRCN-9944` | `9944` | PRCN TURN ENTER | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:77768` | none: entry point `PRCNTIRQ` | `blueprint/tools/plan/tiers.csv:410` | `AC-WP-IFCAP-PRCN` | VERIFIED |
-| `ST-PRCN-9946` | `9946` | PRCN NX CMR APP | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:77797` | none: entry point `PRCNCMR` | `blueprint/tools/plan/tiers.csv:411` | `AC-WP-IFCAP-PRCN` | VERIFIED |
-| `ST-PRCN-9947` | `9947` | PRCN TURN CANCEL | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:77805` | none: entry point `PRCNTICN` | `blueprint/tools/plan/tiers.csv:412` | `AC-WP-IFCAP-PRCN` | VERIFIED |
-| `ST-PRCN-9948` | `9948` | PRCN NX PPM | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:77812` | none: entry point `PRCNPPM` | `blueprint/tools/plan/tiers.csv:413` | `AC-WP-IFCAP-PRCN` | VERIFIED |
-| `ST-PRCN-9949` | `9949` | PRCN TURN EDIT | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:77820` | none: entry point `PRCNTIED` | `blueprint/tools/plan/tiers.csv:414` | `AC-WP-IFCAP-PRCN` | VERIFIED |
-| `ST-PRCN-9950` | `9950` | PRCN TURN CMR APP | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:77828` | none: entry point `PRCNTICM` | `blueprint/tools/plan/tiers.csv:415` | `AC-WP-IFCAP-PRCN` | VERIFIED |
-| `ST-PRCN-9951` | `9951` | PRCN TURN DISP | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:77837` | none: entry point `SELECT^PRCNTIPP` | `blueprint/tools/plan/tiers.csv:416` | `AC-WP-IFCAP-PRCN` | VERIFIED |
-| `ST-PRCN-9952` | `9952` | PRCN NX PPM 2237 | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:77845` | none: entry point `EN^PRCN2237` | `blueprint/tools/plan/tiers.csv:417` | `AC-WP-IFCAP-PRCN` | VERIFIED |
-| `ST-PRCN-9956` | `9956` | PRCN NX CMR STATUS | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:77931` | none: entry point `CMR^PRCNSTAT` | `blueprint/tools/plan/tiers.csv:418` | `AC-WP-IFCAP-PRCN` | VERIFIED |
-| `ST-PRCN-9958` | `9958` | PRCN NX SERVICE REPORT | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:77951` | none: entry point `EN^PRCNSERP` | `blueprint/tools/plan/tiers.csv:419` | `AC-WP-IFCAP-PRCN` | VERIFIED |
-| `ST-PRCN-9960` | `9960` | PRCN NX TURN BY CMR | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:77973` | none: entry point `CMR^PRCNRPT` | `blueprint/tools/plan/tiers.csv:420` | `AC-WP-IFCAP-PRCN` | VERIFIED |
-| `ST-PRCN-9961` | `9961` | PRCN NX TURN BY SERVICE | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:77979` | none: entry point `SER^PRCNRPT` | `blueprint/tools/plan/tiers.csv:421` | `AC-WP-IFCAP-PRCN` | VERIFIED |
-| `ST-PRCN-9964` | `9964` | PRCN NX ENG | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:78007` | none: entry point `PRCNENG` | `blueprint/tools/plan/tiers.csv:422` | `AC-WP-IFCAP-PRCN` | VERIFIED |
-| `ST-PRCN-9965` | `9965` | PRCN TURN PPM | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:78015` | none: entry point `SELECT^PRCNTIPP` | `blueprint/tools/plan/tiers.csv:423` | `AC-WP-IFCAP-PRCN` | VERIFIED |
-| `ST-PRCN-9966` | `9966` | PRCN TURN WHSE | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:78021` | none: entry point `EN^PRCNTIWH` | `blueprint/tools/plan/tiers.csv:424` | `AC-WP-IFCAP-PRCN` | VERIFIED |
-| `ST-PRCN-9968` | `9968` | PRCN NX EQ COMM COST | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:78051` | none: entry point `PRCNCOST` | `blueprint/tools/plan/tiers.csv:425` | `AC-WP-IFCAP-PRCN` | VERIFIED |
-| `ST-PRCN-9969` | `9969` | PRCN NX EQ COMM APPROVE | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:78058` | none: entry point `EN^PRCNEQAP` | `blueprint/tools/plan/tiers.csv:426` | `AC-WP-IFCAP-PRCN` | VERIFIED |
-| `ST-PRCN-9970` | `9970` | PRCN NX CONCUR | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:78067` | none: entry point `CON^PRCNOTHR` | `blueprint/tools/plan/tiers.csv:427` | `AC-WP-IFCAP-PRCN` | VERIFIED |
-| `ST-PRCN-9971` | `9971` | PRCN NX EQ RANK | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:78076` | none: entry point `PRCNRNK` | `blueprint/tools/plan/tiers.csv:428` | `AC-WP-IFCAP-PRCN` | VERIFIED |
-| `ST-PRCN-9972` | `9972` | PRCN NX DISPLAY | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:78085` | none: entry point `PRCNPRNT` | `blueprint/tools/plan/tiers.csv:429` | `AC-WP-IFCAP-PRCN` | VERIFIED |
-| `ST-PRCN-9973` | `9973` | PRCN NX RESUBMIT | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:78093` | none: entry point `EN^PRCNRSMT` | `blueprint/tools/plan/tiers.csv:430` | `AC-WP-IFCAP-PRCN` | VERIFIED |
-| `ST-PRCN-9974` | `9974` | PRCNPURGE | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:78101` | none: entry point `PRCNPURG` | `blueprint/tools/plan/tiers.csv:431` | `AC-WP-IFCAP-PRCN` | VERIFIED |
-| `ST-PRCN-9975` | `9975` | PRCN NX SPLIT | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:78110` | none: entry point `PRCNSPL` | `blueprint/tools/plan/tiers.csv:432` | `AC-WP-IFCAP-PRCN` | VERIFIED |
-| `ST-PRCN-9976` | `9976` | PRCN NX PPM STATUS | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:78116` | none: entry point `PPM^PRCNSTAT` | `blueprint/tools/plan/tiers.csv:433` | `AC-WP-IFCAP-PRCN` | VERIFIED |
-| `ST-PRCN-9977` | `9977` | PRCN NX CMR DISPLAY | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:78122` | none: entry point `CMR^PRCNDISP` | `blueprint/tools/plan/tiers.csv:434` | `AC-WP-IFCAP-PRCN` | VERIFIED |
-| `ST-PRCN-9978` | `9978` | PRCN NX PPM DISPLAY | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:78129` | none: entry point `PRT^PRCNDISP` | `blueprint/tools/plan/tiers.csv:435` | `AC-WP-IFCAP-PRCN` | VERIFIED |
-| `ST-PRCN-9979` | `9979` | PRCN NX PPM CANCEL | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:78135` | none: entry point `EN^PRCNCNCL` | `blueprint/tools/plan/tiers.csv:436` | `AC-WP-IFCAP-PRCN` | VERIFIED |
-| `ST-PRCN-9980` | `9980` | PRCN TURN PRINT | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:78143` | none: entry point `EN^PRCNTIPR` | `blueprint/tools/plan/tiers.csv:437` | `AC-WP-IFCAP-PRCN` | VERIFIED |
-| `ST-PRCN-9981` | `9981` | PRCN TURN PPM EDIT | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:78151` | none: entry point `TRV^PRCNPEDT` | `blueprint/tools/plan/tiers.csv:438` | `AC-WP-IFCAP-PRCN` | VERIFIED |
-| `ST-PRCN-9982` | `9982` | PRCN NX PPM EDIT | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:78156` | none: entry point `RRV^PRCNPEDT` | `blueprint/tools/plan/tiers.csv:439` | `AC-WP-IFCAP-PRCN` | VERIFIED |
-| `ST-PRCN-9983` | `9983` | PRCN NX CMR RESUBMIT | `T0` | `Packages/Kernel/Globals/19+OPTION.zwr:78162` | none: entry point `EN^PRCNRSMT` | `blueprint/tools/plan/tiers.csv:440` | `AC-WP-IFCAP-PRCN` | VERIFIED |
+| `ST-PRCN-9940` | `9940` | PRCN NX NEW | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:77737` | `^DIE @ PRCNREQN.m:17 (label EN)` | `blueprint/tools/plan/tiers.csv:406` | `AC-WP-IFCAP-PRCN` | VERIFIED |
+| `ST-PRCN-9941` | `9941` | PRCN NX EDIT | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:77745` | `K ^PRCN @ PRCNREQE.m:9 (label EN)` | `blueprint/tools/plan/tiers.csv:407` | `AC-WP-IFCAP-PRCN` | VERIFIED |
+| `ST-PRCN-9942` | `9942` | PRCN NX CANCEL | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:77753` | `^DIE @ PRCNCNCL.m:31 (label ASK)` | `blueprint/tools/plan/tiers.csv:408` | `AC-WP-IFCAP-PRCN` | VERIFIED |
+| `ST-PRCN-9943` | `9943` | PRCN NX STATUS | `T2` | `Packages/Kernel/Globals/19+OPTION.zwr:77760` | `template ^DIP @ PRCNSTAT.m:15 (label PRT); print template FLDS= @ PRCNSTAT.m:13 (label PRT)` | `blueprint/tools/plan/tiers.csv:409` | `AC-WP-IFCAP-PRCN` | VERIFIED |
+| `ST-PRCN-9944` | `9944` | PRCN TURN ENTER | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:77768` | `S ^PRCN @ PRCNTIRQ.m:20 (label ENR)` | `blueprint/tools/plan/tiers.csv:410` | `AC-WP-IFCAP-PRCN` | VERIFIED |
+| `ST-PRCN-9946` | `9946` | PRCN NX CMR APP | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:77797` | `^DIE @ PRCNCMR.m:12 (label REV)` | `blueprint/tools/plan/tiers.csv:411` | `AC-WP-IFCAP-PRCN` | VERIFIED |
+| `ST-PRCN-9947` | `9947` | PRCN TURN CANCEL | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:77805` | `^DIE @ PRCNTICN.m:25 (label ASK)` | `blueprint/tools/plan/tiers.csv:412` | `AC-WP-IFCAP-PRCN` | VERIFIED |
+| `ST-PRCN-9948` | `9948` | PRCN NX PPM | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:77812` | `^DIE @ PRCNPPM.m:10 (label REV)` | `blueprint/tools/plan/tiers.csv:413` | `AC-WP-IFCAP-PRCN` | VERIFIED |
+| `ST-PRCN-9949` | `9949` | PRCN TURN EDIT | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:77820` | `^DIE @ PRCNTIED.m:10 (label EDIT)` | `blueprint/tools/plan/tiers.csv:414` | `AC-WP-IFCAP-PRCN` | VERIFIED |
+| `ST-PRCN-9950` | `9950` | PRCN TURN CMR APP | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:77828` | `^DIE @ PRCNTICM.m:7 (label EN)` | `blueprint/tools/plan/tiers.csv:415` | `AC-WP-IFCAP-PRCN` | VERIFIED |
+| `ST-PRCN-9951` | `9951` | PRCN TURN DISP | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:77837` | `^DIE @ PRCNFAP.m:15 (label CK)` | `blueprint/tools/plan/tiers.csv:416` | `AC-WP-IFCAP-PRCN` | VERIFIED |
+| `ST-PRCN-9952` | `9952` | PRCN NX PPM 2237 | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:77845` | `S ^PRCS @ PRCN2237.m:15 (label LIST)` | `blueprint/tools/plan/tiers.csv:417` | `AC-WP-IFCAP-PRCN` | VERIFIED |
+| `ST-PRCN-9956` | `9956` | PRCN NX CMR STATUS | `T2` | `Packages/Kernel/Globals/19+OPTION.zwr:77931` | `template ^DIP @ PRCNSTAT.m:15 (label PRT); print template FLDS= @ PRCNSTAT.m:13 (label PRT)` | `blueprint/tools/plan/tiers.csv:418` | `AC-WP-IFCAP-PRCN` | VERIFIED |
+| `ST-PRCN-9958` | `9958` | PRCN NX SERVICE REPORT | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:77951` | `K ^PRCN @ PRCNSERP.m:27 (label TRN)` | `blueprint/tools/plan/tiers.csv:419` | `AC-WP-IFCAP-PRCN` | VERIFIED |
+| `ST-PRCN-9960` | `9960` | PRCN NX TURN BY CMR | `T2` | `Packages/Kernel/Globals/19+OPTION.zwr:77973` | `template ^DIP @ PRCNRPT.m:10 (label CMR); print template FLDS= @ PRCNRPT.m:9 (label CMR)` | `blueprint/tools/plan/tiers.csv:420` | `AC-WP-IFCAP-PRCN` | VERIFIED |
+| `ST-PRCN-9961` | `9961` | PRCN NX TURN BY SERVICE | `T2` | `Packages/Kernel/Globals/19+OPTION.zwr:77979` | `template ^DIP @ PRCNRPT.m:15 (label SER); print template FLDS= @ PRCNRPT.m:14 (label SER)` | `blueprint/tools/plan/tiers.csv:421` | `AC-WP-IFCAP-PRCN` | VERIFIED |
+| `ST-PRCN-9964` | `9964` | PRCN NX ENG | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:78007` | `^DIE @ PRCNENG.m:12 (label REV)` | `blueprint/tools/plan/tiers.csv:422` | `AC-WP-IFCAP-PRCN` | VERIFIED |
+| `ST-PRCN-9965` | `9965` | PRCN TURN PPM | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:78015` | `^DIE @ PRCNFAP.m:15 (label CK)` | `blueprint/tools/plan/tiers.csv:423` | `AC-WP-IFCAP-PRCN` | VERIFIED |
+| `ST-PRCN-9966` | `9966` | PRCN TURN WHSE | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:78021` | `S ^PRCN @ PRCNTIWH.m:16 (label ASSIG)` | `blueprint/tools/plan/tiers.csv:424` | `AC-WP-IFCAP-PRCN` | VERIFIED |
+| `ST-PRCN-9968` | `9968` | PRCN NX EQ COMM COST | `T2` | `Packages/Kernel/Globals/19+OPTION.zwr:78051` | `queueing ^%ZTLOAD @ PRCNCOST.m:8 (label EN); queue block opens at PRCNCOST.m:7` | `blueprint/tools/plan/tiers.csv:425` | `AC-WP-IFCAP-PRCN` | VERIFIED |
+| `ST-PRCN-9969` | `9969` | PRCN NX EQ COMM APPROVE | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:78058` | `K ^PRCN @ PRCNEQAP.m:30 (label BEG)` | `blueprint/tools/plan/tiers.csv:426` | `AC-WP-IFCAP-PRCN` | VERIFIED |
+| `ST-PRCN-9970` | `9970` | PRCN NX CONCUR | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:78067` | `S ^PRCN @ PRCNOTHR.m:17 (label ASK)` | `blueprint/tools/plan/tiers.csv:427` | `AC-WP-IFCAP-PRCN` | VERIFIED |
+| `ST-PRCN-9971` | `9971` | PRCN NX EQ RANK | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:78076` | `^DIE @ PRCNRNK.m:7 (label SELECT)` | `blueprint/tools/plan/tiers.csv:428` | `AC-WP-IFCAP-PRCN` | VERIFIED |
+| `ST-PRCN-9972` | `9972` | PRCN NX DISPLAY | `T2` | `Packages/Kernel/Globals/19+OPTION.zwr:78085` | `queueing ^%ZTLOAD @ PRCNPR2.m:29 (label QUE); queue block opens at PRCNPR2.m:27` | `blueprint/tools/plan/tiers.csv:429` | `AC-WP-IFCAP-PRCN` | VERIFIED |
+| `ST-PRCN-9973` | `9973` | PRCN NX RESUBMIT | `T2` | `Packages/Kernel/Globals/19+OPTION.zwr:78093` | `queueing ^%ZTLOAD @ PRCNPR2.m:29 (label QUE); queue block opens at PRCNPR2.m:27` | `blueprint/tools/plan/tiers.csv:430` | `AC-WP-IFCAP-PRCN` | VERIFIED |
+| `ST-PRCN-9974` | `9974` | PRCNPURGE | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:78101` | `^DIK @ PRCNPURG.m:23 (label DK)` | `blueprint/tools/plan/tiers.csv:431` | `AC-WP-IFCAP-PRCN` | VERIFIED |
+| `ST-PRCN-9975` | `9975` | PRCN NX SPLIT | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:78110` | `S ^PRCN @ PRCNSPL.m:22 (label NEW)` | `blueprint/tools/plan/tiers.csv:432` | `AC-WP-IFCAP-PRCN` | VERIFIED |
+| `ST-PRCN-9976` | `9976` | PRCN NX PPM STATUS | `T2` | `Packages/Kernel/Globals/19+OPTION.zwr:78116` | `template ^DIP @ PRCNSTAT.m:15 (label PRT); print template FLDS= @ PRCNSTAT.m:13 (label PRT)` | `blueprint/tools/plan/tiers.csv:433` | `AC-WP-IFCAP-PRCN` | VERIFIED |
+| `ST-PRCN-9977` | `9977` | PRCN NX CMR DISPLAY | `T1` | `Packages/Kernel/Globals/19+OPTION.zwr:78122` | `roll-and-scroll W ! @ PRCNPRNT.m:13 (label VIEWA); form feed @ PRCNPRNT.m:20 (label VIEWA); no template, date prompt, queue or screen control in the exercised closure` | `blueprint/tools/plan/tiers.csv:434` | `AC-WP-IFCAP-PRCN` | VERIFIED |
+| `ST-PRCN-9978` | `9978` | PRCN NX PPM DISPLAY | `T2` | `Packages/Kernel/Globals/19+OPTION.zwr:78129` | `queueing ^%ZTLOAD @ PRCNPR2.m:29 (label QUE); queue block opens at PRCNPR2.m:27` | `blueprint/tools/plan/tiers.csv:435` | `AC-WP-IFCAP-PRCN` | VERIFIED |
+| `ST-PRCN-9979` | `9979` | PRCN NX PPM CANCEL | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:78135` | `^DIE @ PRCNCNCL.m:31 (label ASK)` | `blueprint/tools/plan/tiers.csv:436` | `AC-WP-IFCAP-PRCN` | VERIFIED |
+| `ST-PRCN-9980` | `9980` | PRCN TURN PRINT | `T2` | `Packages/Kernel/Globals/19+OPTION.zwr:78143` | `queueing ^%ZTLOAD @ PRCNTIPR.m:10 (label SETUP); queue block opens at PRCNTIPR.m:8` | `blueprint/tools/plan/tiers.csv:437` | `AC-WP-IFCAP-PRCN` | VERIFIED |
+| `ST-PRCN-9981` | `9981` | PRCN TURN PPM EDIT | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:78151` | `^DIE @ PRCNPEDT.m:24 (label TRV)` | `blueprint/tools/plan/tiers.csv:438` | `AC-WP-IFCAP-PRCN` | VERIFIED |
+| `ST-PRCN-9982` | `9982` | PRCN NX PPM EDIT | `T3` | `Packages/Kernel/Globals/19+OPTION.zwr:78156` | `^DIE @ PRCNPEDT.m:9 (label RRV)` | `blueprint/tools/plan/tiers.csv:439` | `AC-WP-IFCAP-PRCN` | VERIFIED |
+| `ST-PRCN-9983` | `9983` | PRCN NX CMR RESUBMIT | `T2` | `Packages/Kernel/Globals/19+OPTION.zwr:78162` | `queueing ^%ZTLOAD @ PRCNPR2.m:29 (label QUE); queue block opens at PRCNPR2.m:27` | `blueprint/tools/plan/tiers.csv:440` | `AC-WP-IFCAP-PRCN` | VERIFIED |
 
 #### The epic's first story, `ST-PRCN-9940`, spelled out
 
-`9940` `PRCN NX NEW` is the epic's first story and takes the `T0` template: its entry point `EN^PRCNREQN` names no routine under `Packages/IFCAP/Routines`, so there is no IFCAP branch to port and the story's work is to resolve the entry point and record what it resolves to. — VERIFIED
+`9940` `PRCN NX NEW` is the epic's first story and takes the `T3` template: its entry point `EN^PRCNREQN` is a file of the Equipment Turn-In Request package and its exercised closure files a record through `^DIE` at `PRCNREQN.m:17` in the `EN` label, so the story carries a write-isolation proof ahead of its closing proof. — VERIFIED
 
 | Task | The work, for this story | Read first | Proof |
 |---|---|---|---|
-| `ST-PRCN-9940-Ta` | Resolve the entry point `EN^PRCNREQN` from the register, record the package and routine it names, and record the option's access marker as read-only or writing. No port may be claimed for it: the exercised closure is empty, so no parity case can be written | `blueprint/tools/plan/tiers.csv:406`; `blueprint/plan/08-acceptance-criteria.md:153` | check 6 of the document checker holds no `FAIL` row for OPTION `9940`, and artifact 04 states it with its access marker |
-| `ST-PRCN-9940-Tb` | Record in this epic that OPTION `9940` has no exercised closure, that no case can be written for it, and that it enters the build only when an entry point resolves from the source | `blueprint/tools/plan/tiers.csv:406` | the record exists here and the story stays open rather than dropped |
+| `ST-PRCN-9940-Ta` | Contract the option's exercised path — `PRCN NX NEW` at tier `T3` — writing each prompt, screen line and return value as a numbered contract in the port rules' form | `Packages/Kernel/Globals/19+OPTION.zwr:77737`, `PRCNREQN.m:17` and `blueprint/tools/plan/tiers.csv:406` | the contract row names the branch at `PRCNREQN.m:17` and cites the routine line that carries it |
+| `ST-PRCN-9940-Tb` | Build the fixture: the data this option reads, added to a fixture world in world A's form, loaded only through the store's loader | `rust/ifcap-po-inquiry/src/store.rs:345` | the fixture loads and world A's node count is unchanged at `29,874` (derivation: world A's node count as `rust/ifcap-po-inquiry/SPEC.md:1303` states it) |
+| `ST-PRCN-9940-Tc` | Record the original on the team's recording host under the capture conventions and commit the capture; this run runs no Docker command and no recording script | `rust/ifcap-po-inquiry/tests/golden/ifcap/README.md:235` | the capture's context equals `STUB_CONTEXT` key by key and its digests verify |
+| `ST-PRCN-9940-Td` | Port the branch at `PRCNREQN.m:17` as cited ordinary Rust, with the session under the fixed context and the store taken by reference; the exercised closure to read is `PRCNREQN, PRCNUTL` | `PRCNREQN.m:17`; `rust/ifcap-po-inquiry/src/inquiry.rs:117` | the case reports `MATCH`, or `NOT COMPARED` while no recording exists |
+| `ST-PRCN-9940-Tb3` | Prove the port does not become a second writer: the entry point takes the store by reference, no added line calls `std::fs`, `std::net` or `std::process`, and the write path stays in M | `blueprint/plan/08-acceptance-criteria.md:151`; `rust/ifcap-po-inquiry/src/inquiry.rs:156` | class B's pass bar holds and the capture set's diff is empty |
+| `ST-PRCN-9940-Te` | Run the equivalence target and read `AC-WP-IFCAP-PRCN` | `rust/ifcap-po-inquiry/REPORT.md:2146`; `blueprint/plan/08-acceptance-criteria.md:170` | `AC-WP-IFCAP-PRCN`'s pass bar holds for the story's package |
 
 
 ## 6 The coverage checks
@@ -1608,10 +1617,10 @@ Four searches over this file, each of which a reviewer can repeat: the three pla
 ## Missing
 
 - The one absence this section records is the recording of OPTION `10270`, the last of the absences below; the five bullets between name the siblings this file takes its evidence from, at the line that holds each, and every one of them is present in this tree. — VERIFIED
-- [04 Current-to-future gap analysis](04-current-to-future-gap-analysis.md) (P3-04). It records the retain, modify, add or retire verdict of each of the four migrated-code findings at `blueprint/plan/04-current-to-future-gap-analysis.md:382-385` — three `modify` and one `retain`, the split stated at `:387` — so section 4.1's verdict column quotes each verdict with the line that holds it, and no story's disposition is left unclaimed. — VERIFIED
+- [04 Current-to-future gap analysis](04-current-to-future-gap-analysis.md) (P3-04). It records the retain, modify, add or retire verdict of each of the four migrated-code findings at `blueprint/plan/04-current-to-future-gap-analysis.md:381-384` — three `modify` and one `retain`, the split stated at `:387` — so section 4.1's verdict column quotes each verdict with the line that holds it, and no story's disposition is left unclaimed. — VERIFIED
 - [05 Functional requirements](05-functional-requirements.md) (P3-02) and [07 Requirements traceability matrix](07-requirements-traceability-matrix.md) (P3-12). The requirement behind a story is cited rather than promised: the requirement rows are `blueprint/plan/05-functional-requirements.md:154-163` for OPTION `1901` and `:179-183` for OPTION `10270`, and artifact 07 resolves each of them to its work package, backlog item, test and criterion at `blueprint/plan/07-requirements-traceability-matrix.md:114-123` and `:133-137`, the second of those two tables naming `INC-1` with its gate task `INC-1-T1`. — VERIFIED
 - [06 Functional parity matrix](06-functional-parity-matrix.md) (P3-11). A `Tier 2` story's boundary task cites the matrix rather than naming a decision it cannot point at: the row form and the three dispositions are `blueprint/plan/06-functional-parity-matrix.md:71-81`, the five verdicts it quotes are `:85-95`, and the increment's own six rows are `PM-10270-01` to `PM-10270-06` at `:200-205`. The task's own proof remains the contract row, which is present. — VERIFIED
-- [15 Migration strategy](15-migration-strategy.md) (P4-07) and [23 Validation and acceptance framework](23-validation-and-acceptance-framework.md) (P5-05). The switch-over rule that retires a shim is cited at `blueprint/plan/15-migration-strategy.md:153-155` (§4.1) and the acceptance that closes a criterion is stated as a recorded, deliberate act at `blueprint/plan/23-validation-and-acceptance-framework.md:145-149` (§2.1), with neither restated here. — VERIFIED
+- [15 Migration strategy](15-migration-strategy.md) (P4-07) and [23 Validation and acceptance framework](23-validation-and-acceptance-framework.md) (P5-05). The switch-over rule that retires a shim is cited at `blueprint/plan/15-migration-strategy.md:152-160` (§4.1) and the acceptance that closes a criterion is stated as a recorded, deliberate act at `blueprint/plan/23-validation-and-acceptance-framework.md:145-149` (§2.1), with neither restated here. — VERIFIED
 - `rust/ifcap-po-inquiry/SPEC.md`, the section titled "Delivery order variant". It is the destination of `INC-1-T1` and holds the gate record at `rust/ifcap-po-inquiry/SPEC.md:4100`, carrying the gate results at `rust/ifcap-po-inquiry/SPEC.md:4123-4128`, the increment marked `NOT STARTED` with the absent file-442 `APCD` cross-reference named as its cause and the node-23 piece-11 field cited from the source as 442,48 `TYPE OF ORDER`, the field the screen reads being present at `Packages/VA FileMan/Globals/DD.zwr:514968`, and the increment's size as the measured zero at `:4160-4167`. `INC-1-T1` is therefore delivered and `AC-INC-1-05` is met at the criterion's own pass bar (`blueprint/plan/08-acceptance-criteria.md:104`), while `blueprint/plan/STATUS.md:102` keeps the increment itself `NOT STARTED`. — VERIFIED
 - A recording of OPTION `10270`. No delivery case exists and none can be recorded in this run, so every such case is `NOT COMPARED` (`DG-03`), and no story in this file claims a parity verdict for the increment. — VERIFIED
 - Nothing else. Every figure, tier, closure and criterion this file quotes comes from a CSV or a document present at this commit, and the `19` identifier set of section 6.3 is present in artifact 08 in full. — VERIFIED

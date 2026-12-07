@@ -27,7 +27,9 @@ itself, so it cannot define the population either.  Both pointers are emitted, a
 Entry point.  Field 25 ROUTINE names the routine an option runs; when it is empty, the entry
 action in field 20 carries the call.  ``entry_field`` records which node supplied the value,
 ``entry_routine`` the routine it resolves to and ``entry_tag`` the tag when the value states
-one; ``entry_point`` is the resolved target, the form a consumer matches against
+one -- including a ``TAG^ROUTINE`` value whose argument list follows the routine, as in
+``EN^RCRPDR(0)``, where the tag is stated and the routine is still what the entry point
+resolves to; ``entry_point`` is the resolved target, the form a consumer matches against
 ``closures.csv``.  An option with neither node is a menu or a placeholder: 195 of the 1,035
 rows carry no entry point, and those rows are exactly the ones absent from ``closures.csv``.
 
@@ -96,6 +98,7 @@ _ACTION_SUBSCRIPTS = ("20", "25")
 # longer line of M.  Used in this order to resolve one option's entry point.
 _BARE_ROUTINE = re.compile(r"^[%A-Za-z][%A-Za-z0-9]*$")
 _TAG_ROUTINE = re.compile(r"^[%A-Za-z][%A-Za-z0-9]*\^[%A-Za-z][%A-Za-z0-9]*$")
+_TAG_ROUTINE_CALL = re.compile(r"^([%A-Za-z][%A-Za-z0-9]*)\^([%A-Za-z][%A-Za-z0-9]*)\s*\(")
 _ROUTINE_REFERENCE = re.compile(r"\^([%A-Za-z][%A-Za-z0-9]*)")
 
 
@@ -148,9 +151,12 @@ def _resolve_entry_point(source):
     """Resolve one option's entry point to (entry_point, entry_routine, entry_tag).
 
     A bare routine name is its own entry point.  A whole ``TAG^ROUTINE`` value keeps both
-    halves.  Anything else -- an entry action such as ``S PRCHDELV=1`` or ``D EN^X`` -- names
-    its routine after a caret, and the last such reference is the one the session ends in.  A
-    value naming no routine at all resolves to nothing rather than to a guess.
+    halves.  A ``TAG^ROUTINE`` value that carries a parenthesised argument list states a tag as
+    plainly as one that does not, so the tag is kept, while the entry point stays the routine
+    name that ``closures.csv`` matches.  Anything else -- an entry action such as
+    ``S PRCHDELV=1`` or ``D EN^X`` -- names its routine after a caret, and the last such
+    reference is the one the session ends in, whose tag no longer line of M can be attributed
+    to the option.  A value naming no routine at all resolves to nothing rather than to a guess.
     """
     if not source:
         return "", "", ""
@@ -159,6 +165,9 @@ def _resolve_entry_point(source):
     if _TAG_ROUTINE.match(source):
         tag, _, routine = source.partition("^")
         return source, routine, tag
+    call = _TAG_ROUTINE_CALL.match(source)
+    if call:
+        return call.group(2), call.group(2), call.group(1)
     references = _ROUTINE_REFERENCE.findall(source)
     if references:
         return references[-1], references[-1], ""

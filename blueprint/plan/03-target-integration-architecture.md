@@ -59,14 +59,14 @@ Every source below was opened in this checkout while this document was written. 
 ## Open questions
 
 - Where a generated HL7 message actually travels. Artifact 06 records the chain ending at application parameter `PRCP_SSTATION`, which is recorded inactive, with the out-queue application fields empty, so the generation interface's contract is stated at the routine boundary and not at the link boundary. — NOT VERIFIED
-- Which artifact states the procedure that carries the acceptance act out. The rule the act applies belongs to `15-migration-strategy.md` (P4-07) and is cited at `blueprint/plan/15-migration-strategy.md:155`; the procedure itself belongs to `23-validation-and-acceptance-framework.md` (P5-05), which is present in this tree at `blueprint/plan/23-validation-and-acceptance-framework.md`, and this document states the obligation in its own terms without quoting a row of it. — NOT VERIFIED
+- Which artifact states the procedure that carries the acceptance act out. The rule the act applies belongs to `15-migration-strategy.md` (P4-07) and is cited at `blueprint/plan/15-migration-strategy.md:154`; the procedure itself belongs to `23-validation-and-acceptance-framework.md` (P5-05), which is present in this tree at `blueprint/plan/23-validation-and-acceptance-framework.md`, and this document states the obligation in its own terms without quoting a row of it. — NOT VERIFIED
 - Whether a future increment will need an interface this document does not name. Increment 1 is closed by its gate and delivers no code, no later increment is built, and the plan names no option that crosses an interface outside the rows below. — INFERRED
 - Whether the bridge's MUMPS and COMPARE routes change once an option's parity evidence is accepted. Nothing in this plan removes a route, and whether a later round does is that round's decision rather than this artifact's. — INFERRED
 - Which YottaDB release the recording image carries, since no release string exists anywhere in the checkout. The obligation that a re-record precedes any parity claim resting on the release is stated without a version, and `blueprint/plan/DEGRADATION-LOG.md:186` records the gap. — NOT VERIFIED
 
 ## Missing
 
-- `blueprint/plan/23-validation-and-acceptance-framework.md` (P5-05) states the procedure that carries out the acceptance act section 3 turns on: section 3 cites the rule at `blueprint/plan/15-migration-strategy.md:155` and names `23` for the procedure, which this document states as a precondition of its own rather than quoting, and that is what the open questions carry as `NOT VERIFIED`.
+- `blueprint/plan/23-validation-and-acceptance-framework.md` (P5-05) states the procedure that carries out the acceptance act section 3 turns on: section 3 cites the rule at `blueprint/plan/15-migration-strategy.md:154` and names `23` for the procedure, which this document states as a precondition of its own rather than quoting, and that is what the open questions carry as `NOT VERIFIED`.
 - `blueprint/plan/02-high-level-design.md` (P3-06), `04-current-to-future-gap-analysis.md` (P3-04), `05-functional-requirements.md` (P3-02), `06-functional-parity-matrix.md` (P3-11), `07-requirements-traceability-matrix.md` (P3-12), `16-master-test-strategy.md` (P4-10) and `22-customer-responsibilities.md` (P5-04) are all present in this tree at their `blueprint/plan/` paths. This document names `04`, `16` and `23` as the owners of obligations it states, and it depends on none of the seven for a statement of its own.
 - No interface in this document is evidenced by a recording made in this run. No Docker command and no recording script runs here, so every capture-dependent claim about an interface quotes a committed artifact and none is re-measured.
 
@@ -133,7 +133,7 @@ Three stances are available and each row takes exactly one: `M`, meaning only th
 | Interface | Coexistence stance | What fixes that stance | Tag |
 |---|---|---|---|
 | I-01 | `M` | an RPC entry point needs an RPC server and the crate has none: its one network surface is the loopback bridge, and the plan introduces no other (`rust/ifcap-po-inquiry/SPEC.md:1273`) | VERIFIED |
-| I-02 | `M` | an HL7 path is a Tier 3 interface by the plan's own classification, and every HL7 interface stays in M (`blueprint/plan/01-target-state-architecture.md:188`) | VERIFIED |
+| I-02 | `M` | an HL7 path is a Tier 3 interface by the plan's own classification, and every HL7 interface stays in M (`blueprint/plan/01-target-state-architecture.md:187`) | VERIFIED |
 | I-03 | `M` | as I-02: the assembly calls are on the same HL7 path and the same Tier 3 closure | VERIFIED |
 | I-04 | `M` | as I-02, on the reading side: IFCAP parses a message handed to it rather than driving the processor | VERIFIED |
 | I-05 | `M` | the registry is data the M side reads, and the migration adds nothing to it: no crate path opens a FileMan global except through the store (`rust/ifcap-po-inquiry/src/store.rs:345`) | VERIFIED |
@@ -146,9 +146,9 @@ Three stances are available and each row takes exactly one: `M`, meaning only th
 
 | Interface | When the transition ends | The artifact that owns the future contract | Tag |
 |---|---|---|---|
-| I-01 to I-07 | never in this plan: nothing here changes any of the seven, and artifact 01 keeps them in M for the life of the plan (`blueprint/plan/01-target-state-architecture.md:180-195`) | none: no change is planned, so no artifact needs to own one | VERIFIED |
+| I-01 to I-07 | never in this plan: nothing here changes any of the seven, and artifact 01 keeps them in M for the life of the plan (`blueprint/plan/01-target-state-architecture.md:179-194`) | none: no change is planned, so no artifact needs to own one | VERIFIED |
 | I-08 | never: the route set is fixed, no increment adds a route, and this plan changes no bridge file (`blueprint/understand/06-api-and-integration-catalog.md:773`) | none: no change is planned | VERIFIED |
-| I-09 | on acceptance of the ported option's parity evidence — one recorded, deliberate acceptance for that option, which is the switch-over rule at `blueprint/plan/15-migration-strategy.md:155` | `15-migration-strategy.md` (P4-07) states the rule; the procedure that carries the acceptance out is `23-validation-and-acceptance-framework.md` (P5-05), present in this tree at `blueprint/plan/23-validation-and-acceptance-framework.md` | VERIFIED |
+| I-09 | on acceptance of the ported option's parity evidence — one recorded, deliberate acceptance for that option, which is the switch-over rule at `blueprint/plan/15-migration-strategy.md:154` | `15-migration-strategy.md` (P4-07) states the rule; the procedure that carries the acceptance out is `23-validation-and-acceptance-framework.md` (P5-05), present in this tree at `blueprint/plan/23-validation-and-acceptance-framework.md` | VERIFIED |
 
 Only one interface has a transition at all, and its ending condition is the same one artifact 01 sets for an option becoming authoritative on the Rust side: a deliberate, recorded act of acceptance, never an accumulation of matching cases. The rule that states it now exists and is cited above, so the row is `VERIFIED`; the procedure that performs the act belongs to a different artifact, `23-validation-and-acceptance-framework.md`, present in this tree, which this document names for the procedure rather than quoting, and the Missing list records that. The other eight interfaces are `VERIFIED` precisely because they claim no transition: an interface that never changes needs no owner, and saying so is more useful than naming an artifact that would have nothing to decide.
 
@@ -206,10 +206,10 @@ These are entry points and facilities rather than boundaries, so they have no ro
 
 | What stays in M | Why it does not move | Evidence | Tag |
 |---|---|---|---|
-| Every TaskMan-scheduled entry point | a queued entry point needs the scheduler that queued it, and there is no Rust scheduler and no decision to build one | `222` routine files call `^%ZTLOAD`, and the worked example re-enters at `Packages/IFCAP/Routines/PRCPRSSR.m:36` (`blueprint/plan/01-target-state-architecture.md:173`) | VERIFIED |
-| Every write path | the port holds an immutable store and has no write path; a write would need a mutable store, an audit of what was written and a rollback that does not exist | the `290` Tier 3 options and `rust/ifcap-po-inquiry/SPEC.md:1266` (`blueprint/plan/01-target-state-architecture.md:186`) | VERIFIED |
-| Every List Manager and ScreenMan option | both are screen subsystems whose state the port's session model does not carry, and the ScreenMan family is a write path as well | `54` routine files call `^VALM` and `7` call `^DDS` (`blueprint/plan/01-target-state-architecture.md:190`) | VERIFIED |
-| The original of every ported option | M keeps the routine and keeps running it; the port adds a comparison and never a replacement, so no interface here ever loses its M implementation | `blueprint/plan/01-target-state-architecture.md:193` | VERIFIED |
+| Every TaskMan-scheduled entry point | a queued entry point needs the scheduler that queued it, and there is no Rust scheduler and no decision to build one | `222` routine files call `^%ZTLOAD`, and the worked example re-enters at `Packages/IFCAP/Routines/PRCPRSSR.m:36` (`blueprint/plan/01-target-state-architecture.md:172`) | VERIFIED |
+| Every write path | the port holds an immutable store and has no write path; a write would need a mutable store, an audit of what was written and a rollback that does not exist | the `290` Tier 3 options and `rust/ifcap-po-inquiry/SPEC.md:1266` (`blueprint/plan/01-target-state-architecture.md:185`) | VERIFIED |
+| Every List Manager and ScreenMan option | both are screen subsystems whose state the port's session model does not carry, and the ScreenMan family is a write path as well | `54` routine files call `^VALM` and `7` call `^DDS` (`blueprint/plan/01-target-state-architecture.md:189`) | VERIFIED |
+| The original of every ported option | M keeps the routine and keeps running it; the port adds a comparison and never a replacement, so no interface here ever loses its M implementation | `blueprint/plan/01-target-state-architecture.md:192` | VERIFIED |
 
 ### 5.2 The registry-presence facts the RPC conclusion rests on
 
@@ -223,13 +223,13 @@ One row per interface, and four questions of it: whether the Rust side serves it
 
 | Interface | Served by the Rust side today | After Increment 1 | After later increments | Ever | Evidence | Tag |
 |---|---|---|---|---|---|---|
-| I-01 | no | no | no | never: `M` for the life of the plan | `blueprint/plan/01-target-state-architecture.md:187` | VERIFIED |
-| I-02 | no | no | no | never: `M` | `blueprint/plan/01-target-state-architecture.md:188` | VERIFIED |
-| I-03 | no | no | no | never: `M` | `blueprint/plan/01-target-state-architecture.md:188` | VERIFIED |
-| I-04 | no | no | no | never: `M` | `blueprint/plan/01-target-state-architecture.md:188` | VERIFIED |
-| I-05 | no | no | no | never: `M` | `blueprint/plan/01-target-state-architecture.md:188` | VERIFIED |
-| I-06 | no | no | no | never: `M` | `blueprint/plan/01-target-state-architecture.md:188` | VERIFIED |
-| I-07 | no | no | no | never: `M`, and its own contract is the row section 2 marks `NOT VERIFIED` | `blueprint/plan/01-target-state-architecture.md:188` | VERIFIED |
+| I-01 | no | no | no | never: `M` for the life of the plan | `blueprint/plan/01-target-state-architecture.md:186` | VERIFIED |
+| I-02 | no | no | no | never: `M` | `blueprint/plan/01-target-state-architecture.md:187` | VERIFIED |
+| I-03 | no | no | no | never: `M` | `blueprint/plan/01-target-state-architecture.md:187` | VERIFIED |
+| I-04 | no | no | no | never: `M` | `blueprint/plan/01-target-state-architecture.md:187` | VERIFIED |
+| I-05 | no | no | no | never: `M` | `blueprint/plan/01-target-state-architecture.md:187` | VERIFIED |
+| I-06 | no | no | no | never: `M` | `blueprint/plan/01-target-state-architecture.md:187` | VERIFIED |
+| I-07 | no | no | no | never: `M`, and its own contract is the row section 2 marks `NOT VERIFIED` | `blueprint/plan/01-target-state-architecture.md:187` | VERIFIED |
 | I-08 | yes: the page, stylesheet, script and status routes | unchanged | unchanged | yes: it is the Rust side, and its loopback-only constraint never relaxes | `rust/ifcap-po-inquiry/src/bridge.rs:1222` | VERIFIED |
 | I-09 | yes: the three session routes, carrying both sides' output | unchanged | unchanged | yes, with the three route names and the status set of section 4.2 intact | `rust/ifcap-po-inquiry/src/bridge.rs:1257` | VERIFIED |
 
@@ -241,7 +241,7 @@ Two columns of that table carry the same value in every row, and both are result
 - Any effort, duration or price, and any contingency behind one: `10-effort-estimation.md` (P4-04), `21-delivery-timeline.md` (P5-03) and `24-pricing.md` (P5-06). An interface count here is an input to those artifacts, not an estimate.
 - Component responsibilities and interactions on the Rust side, and the trace from an entry point to a shared owner to a parity check: `02-high-level-design.md` (P3-06), present in this tree.
 - The retain, modify, add or retire verdict on any package, and any follow-on outside the plan's pricing: `04-current-to-future-gap-analysis.md` (P3-04), present in this tree.
-- The switch-over and the rollback a later round would perform, and the waves that carry them: `15-migration-strategy.md` (P4-07), whose rule at `blueprint/plan/15-migration-strategy.md:155` moves authority for an option only on one recorded, deliberate acceptance. Section 3 states which interface has a transition and when it ends; it prescribes no procedure for performing one.
+- The switch-over and the rollback a later round would perform, and the waves that carry them: `15-migration-strategy.md` (P4-07), whose rule at `blueprint/plan/15-migration-strategy.md:154` moves authority for an option only on one recorded, deliberate acceptance. Section 3 states which interface has a transition and when it ends; it prescribes no procedure for performing one.
 - The parity cases, the recording ownership and the verdict handling: `16-master-test-strategy.md` (P4-10), present in this tree. Section 4 states what stays byte-compatible; it specifies no case and no test.
 - The acceptance act itself, and the review windows around it: `23-validation-and-acceptance-framework.md` (P5-05), present in this tree. Every row above that turns on it is tagged `NOT VERIFIED`.
 - Any change to the crate's own shape: no new dependency, no second crate, no workspace, no feature flag. The crate stays standard-library-only with an empty dependency table (`rust/ifcap-po-inquiry/Cargo.toml:20`), and not one line under `rust/ifcap-po-inquiry/src/` or `frontend/` changes to produce this document.

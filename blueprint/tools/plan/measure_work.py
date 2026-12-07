@@ -61,23 +61,23 @@ appears only when an option lands there.
 Tier composition
 ----------------
 ``tier1_options``, ``tier2_options`` and ``tier3_options`` count the tiers ``measure_tiers.py``
-assigned.  Its ``T0`` class -- an option not classifiable from source, 89 of the 619, mostly
-entry points in another package -- has no column of its own in the published row contract, so a
-package holding such options states the count in its ``note``.  For every package the identity
-``tier1_options + tier2_options + tier3_options + tier0 = option_count`` therefore holds from the
-row itself, and across packages the three columns sum to the ``TIER`` rows of ``tiers.csv``.
+assigned, and those three are the only classes it assigns.  For every package the identity
+``tier1_options + tier2_options + tier3_options = option_count`` therefore holds from the row
+itself, and across packages the three columns sum to the ``TIER`` rows of ``tiers.csv``.
 
 Lines of M
 ----------
 An ``OPTION`` row copies ``closure_routine_count`` and ``lines_of_m`` from ``tiers.csv``, which
 counts the exercised closure.  A ``PACKAGE`` row instead counts the distinct closure routines
-over its options and sums their whole-file line counts from ``Packages/IFCAP/Routines``; the
-whole-file count is the newline count, which equals ``wc -l`` because no routine file lacks a
-final newline (1,640 files, 118,645 lines).  Each file is read as bytes, so the count is a
-byte-level newline count and no file's encoding can stop the run.  A closure routine with no
-file under ``Packages/IFCAP/Routines`` is named in the package ``note`` and counted in neither
-the routine count nor the line sum, so the two stay consistent with each other.  No such routine
-exists at this commit.
+over its options and sums their whole-file line counts, each taken from the package that owns the
+routine: ``Packages/IFCAP/Routines`` for an IFCAP routine, and otherwise the ``Routines``
+directory of the package whose file carries that name, found through the same name-to-package
+index ``measure_tiers.py`` builds.  The whole-file count is the newline count, which equals
+``wc -l`` because no routine file lacks a final newline (1,640 IFCAP files, 118,645 lines).  Each
+file is read as bytes, so the count is a byte-level newline count and no file's encoding can stop
+the run.  A closure routine with a file in no package directory at all is named in the package
+``note`` and counted in neither the routine count nor the line sum, so the two stay consistent
+with each other.  No closure routine at this commit is in that state.
 
 Output contract
 ---------------
@@ -102,11 +102,18 @@ because that file is optional enrichment; an absent ``options.csv`` is not repor
 list head being then the only source the tree offers.
 
 Failure behaviour is closed.  A missing or empty ``tiers.csv``, a header that differs from the
-published columns, no ``OPTION`` rows, a duplicated option IEN, an unknown tier value or a
-missing ``Packages/IFCAP/Routines`` directory stops the run with one line naming the input and a
-non-zero exit, and nothing is written: the citing artifacts then read the dimension as
-``NOT STARTED`` rather than as a guessed partition.  Standard library only; nothing is installed,
-imported or pinned.  No credential, secret or token value is read, printed or written.
+published columns, no ``OPTION`` rows, a duplicated option IEN, a tier value outside ``T1``,
+``T2`` and ``T3`` -- on an ``OPTION`` row or on a ``TIER`` row -- a non-integer count on an
+``OPTION`` row, or a missing ``Packages`` or ``Packages/IFCAP/Routines`` directory stops the run
+with one line naming the input and a non-zero exit, and nothing is written: the citing artifacts
+then read the dimension as ``NOT STARTED`` rather than as a guessed partition.  An upstream
+aggregate that contradicts the population it aggregates does not stop the run, because every
+count this script writes is derived from the ``OPTION`` rows themselves: each ``TIER`` row's
+``option_count`` is held against the number of ``OPTION`` rows carrying that tier, and the
+upstream ``TOTAL`` row's ``option_count``, closure-routine count and line count against what this
+run reads and counts, with one warning line on stderr naming both figures for each disagreement.
+Standard library only; nothing is installed, imported or pinned.  No credential, secret or token
+value is read, printed or written.
 """
 
 import csv
@@ -120,6 +127,7 @@ PROGRAM = "measure_work.py"
 # so that the committed CSV and every message stay portable.
 TIERS_PATH = "blueprint/tools/plan/tiers.csv"
 OPTIONS_PATH = "blueprint/understand/data/options.csv"
+PACKAGES_DIR = "Packages"
 IFCAP_ROUTINES_DIR = "Packages/IFCAP/Routines"
 OUTPUT_PATH = "blueprint/tools/plan/work.csv"
 
@@ -160,16 +168,16 @@ COLUMN_CLOSURE_ROUTINES = HEADER.index("closure_routine_count")
 COLUMN_LINES_OF_M = HEADER.index("lines_of_m")
 
 ROW_OPTION = "OPTION"
+ROW_TIER = "TIER"
 ROW_PACKAGE = "PACKAGE"
 ROW_UNASSIGNED = "UNASSIGNED"
 ROW_TOTAL = "TOTAL"
 
-# The tier values measure_tiers.py assigns, and the three the row contract carries a column for.
+# The tier values measure_tiers.py assigns, one column each in the published row contract.
 TIER_ONE = "T1"
 TIER_TWO = "T2"
 TIER_THREE = "T3"
-TIER_ZERO = "T0"
-TIER_VALUES = (TIER_ONE, TIER_TWO, TIER_THREE, TIER_ZERO)
+TIER_VALUES = (TIER_ONE, TIER_TWO, TIER_THREE)
 
 # The four bases an OPTION row can carry.
 BASIS_ENTRY = "entry_routine_family"
@@ -234,7 +242,7 @@ def option_sort_key(option):
 
 
 def read_tiers(root):
-    """The option rows of ``tiers.csv``, validated, with the total row beside them."""
+    """The option rows of ``tiers.csv``, validated, with its aggregate rows beside them."""
     path = require_file(root, TIERS_PATH)
     rows = []
     total = None
@@ -263,12 +271,23 @@ def read_tiers(root):
         raise Fatal(f"cannot read {TIERS_PATH}: {error.strerror or error}")
 
     options = []
+    tiers = {}
     seen = {}
     for row in rows:
-        if (row.get("row_kind") or "").strip() == ROW_TOTAL:
+        kind = (row.get("row_kind") or "").strip()
+        if kind == ROW_TOTAL:
             total = row
             continue
-        if (row.get("row_kind") or "").strip() != ROW_OPTION:
+        if kind == ROW_TIER:
+            tier = (row.get("key") or "").strip()
+            if tier not in TIER_VALUES:
+                raise Fatal(
+                    f"malformed {TIERS_PATH}: TIER row {tier or '(empty)'} is not a published "
+                    "tier"
+                )
+            tiers[tier] = (row.get("option_count") or "").strip()
+            continue
+        if kind != ROW_OPTION:
             continue
         ien = (row.get("key") or "").strip()
         tier = (row.get("tier") or "").strip()
@@ -299,7 +318,7 @@ def read_tiers(root):
         options.append(option)
     if not options:
         raise Fatal(f"malformed {TIERS_PATH}: no OPTION rows")
-    return options, total
+    return options, tiers, total
 
 
 def _count(text, ien, column):
@@ -425,12 +444,40 @@ def work_package_name(family):
     return f"IFCAP {family} option family"
 
 
-def routine_line_counts(root, wanted):
+def package_index(root):
+    """The package directory that holds each routine name, for every package in the export.
+
+    The same name-to-package index ``measure_tiers.py`` builds, so a closure routine the
+    classification reached in another package is counted from the file that produced it.  A name
+    two package directories share resolves to the alphabetically first of them; the IFCAP
+    directory is consulted before this index, so an IFCAP routine is always counted from IFCAP.
+    """
+    index = {}
+    packages = os.path.join(root, *PACKAGES_DIR.split("/"))
+    if not os.path.isdir(packages):
+        raise Fatal(f"missing input directory: {PACKAGES_DIR}")
+    for entry in sorted(os.listdir(packages)):
+        directory = os.path.join(packages, entry, "Routines")
+        if not os.path.isdir(directory):
+            continue
+        try:
+            names = os.listdir(directory)
+        except OSError:
+            continue
+        for filename in names:
+            if filename.endswith(".m"):
+                index.setdefault(filename[:-2], entry)
+    return index
+
+
+def routine_line_counts(root, wanted, packages):
     """Whole-file line counts for the closure routines, and the names with no file to count.
 
-    The count is the newline count, which equals ``wc -l`` because no routine file lacks a final
-    newline.  Each file is read as bytes, so the count is a byte-level newline count and no
-    file's encoding can stop the run.
+    Each routine is counted from the package that owns it: ``Packages/IFCAP/Routines`` for an
+    IFCAP routine, and otherwise the ``Routines`` directory of the package ``packages`` maps the
+    name to.  The count is the newline count, which equals ``wc -l`` because no routine file
+    lacks a final newline.  Each file is read as bytes, so the count is a byte-level newline count
+    and no file's encoding can stop the run.
     """
     directory = os.path.join(root, *IFCAP_ROUTINES_DIR.split("/"))
     if not os.path.isdir(directory):
@@ -438,17 +485,23 @@ def routine_line_counts(root, wanted):
     counts = {}
     missing = []
     for name in sorted(wanted):
+        relative = f"{IFCAP_ROUTINES_DIR}/{name}.m"
         path = os.path.join(directory, name + ".m")
         if not os.path.isfile(path):
-            missing.append(name)
-            continue
+            package = packages.get(name)
+            if package is None:
+                missing.append(name)
+                continue
+            relative = f"{PACKAGES_DIR}/{package}/Routines/{name}.m"
+            path = os.path.join(root, *relative.split("/"))
+            if not os.path.isfile(path):
+                missing.append(name)
+                continue
         try:
             with open(path, "rb") as handle:
                 counts[name] = handle.read().count(b"\n")
         except OSError as error:
-            raise Fatal(
-                f"cannot read {IFCAP_ROUTINES_DIR}/{name}.m: {error.strerror or error}"
-            )
+            raise Fatal(f"cannot read {relative}: {error.strerror or error}")
     return counts, missing
 
 
@@ -474,13 +527,8 @@ def package_rows(options, counts, missing):
         note = []
         if found_missing:
             note.append(
-                "closure routines without a file under "
-                f"{IFCAP_ROUTINES_DIR}: {', '.join(found_missing)}"
-            )
-        if tiers[TIER_ZERO]:
-            note.append(
-                f"tier0={tiers[TIER_ZERO]} (not classifiable from source; counted in no tier "
-                "column)"
+                "closure routines without a file under any package's Routines directory: "
+                f"{', '.join(found_missing)}"
             )
         rows.append([
             ROW_PACKAGE,
@@ -577,7 +625,7 @@ def total_row(placed, unassigned, counts, package_count):
 
 def measure(root):
     """Partition the population and build every row of ``work.csv``."""
-    options, upstream_total = read_tiers(root)
+    options, upstream_tiers, upstream_total = read_tiers(root)
     index, options_problem = read_option_index(root)
 
     # A row whose IEN is empty is placed by no rule: rule 4 carries it to UNASSIGNED instead, so
@@ -590,7 +638,7 @@ def measure(root):
     wanted = set()
     for option in placed:
         wanted.update(option.closure)
-    counts, missing = routine_line_counts(root, wanted)
+    counts, missing = routine_line_counts(root, wanted, package_index(root))
 
     packages, package_count = package_rows(placed, counts, missing)
     rows = option_rows(placed)
@@ -619,10 +667,23 @@ def measure(root):
         )
     if missing:
         warnings.append(
-            "warning: no file under "
-            f"{IFCAP_ROUTINES_DIR} for closure routines {', '.join(sorted(missing))}, which are "
-            "counted in neither the routine count nor the line sum\n"
+            "warning: no file under any package's Routines directory for closure routines "
+            f"{', '.join(sorted(missing))}, which are counted in neither the routine count nor "
+            "the line sum\n"
         )
+    # An upstream aggregate row that contradicts the option rows it aggregates is a declared
+    # disagreement and not a failure: every count this script writes is derived from the OPTION
+    # rows, so the warning names both figures and the partition still lands.
+    for tier in TIER_VALUES:
+        if tier not in upstream_tiers:
+            continue
+        counted = sum(1 for option in options if option.tier == tier)
+        if upstream_tiers[tier] != str(counted):
+            warnings.append(
+                f"warning: {TIERS_PATH} TIER row {tier} counts "
+                f"{upstream_tiers[tier] or '(empty)'} options, this run reads {counted} OPTION "
+                f"rows at {tier}\n"
+            )
     if upstream_total is not None:
         upstream = (
             (upstream_total.get("closure_routine_count") or "").strip(),
@@ -633,6 +694,12 @@ def measure(root):
             warnings.append(
                 f"warning: {TIERS_PATH} TOTAL rows {upstream[0]} closure routines and "
                 f"{upstream[1]} lines of M, this run counts {measured[0]} and {measured[1]}\n"
+            )
+        upstream_count = (upstream_total.get("option_count") or "").strip()
+        if upstream_count != str(len(options)):
+            warnings.append(
+                f"warning: {TIERS_PATH} TOTAL row counts {upstream_count or '(empty)'} options, "
+                f"this run reads {len(options)} OPTION rows\n"
             )
     return rows, summary, warnings
 

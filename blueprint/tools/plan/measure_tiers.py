@@ -18,11 +18,13 @@ from.  Type A, M, P, I, E, S and B rows are inventoried by artifact 04 and are n
 
 Marker source
 -------------
-``Packages/IFCAP/Routines/*.m``, 1,640 routines and 118,645 lines.  Every one of those files is
-plain ASCII, so the ``errors="replace"`` decode is defensive only: the export's two non-UTF-8
-routine files are ``PSSPGX.m`` and ``PSSPGX1.m`` under Pharmacy Data Management, and this script
-never opens them.  Line counts are newline counts, which equal ``wc -l`` because no file lacks a
-final newline.
+``Packages/IFCAP/Routines/*.m``, 1,640 routines and 118,645 lines, for an option whose entry
+routine is an IFCAP file; and for the rest, the ``Routines`` directory of the one package that
+owns the option's entry routine, read on first use.  Every IFCAP file is plain ASCII, so the
+``errors="replace"`` decode guards the package directories this script does not control rather
+than the IFCAP one -- the export's two non-UTF-8 routine files are ``PSSPGX.m`` and ``PSSPGX1.m``
+under Pharmacy Data Management, and no option's entry routine belongs to that package.  Line
+counts are newline counts, which equal ``wc -l`` because no file lacks a final newline.
 
 The exercised closure, and the trap it exists to close
 ------------------------------------------------------
@@ -51,13 +53,16 @@ breaks that equivalence stops the run instead of publishing a distribution.
 
 Shims and external routines
 ---------------------------
-A call whose routine is not a file under ``Packages/IFCAP/Routines`` leaves the ported slice:
-the Kernel and FileMan services the crate stubs or reproduces (``^DIC``, ``^DIQ``, ``^%DT``,
-``^%DTC``, ``^%ZIS``, ``^%ZISC``, ``^DIWP``, ``^DIWF``, ``%XY^%RCR``) and every other package's
-routines.  Such a call is recorded as external and is neither followed nor allowed to raise a
-tier, at any distance from the entry point.  ``^PRCFSITE`` is stubbed by the crate as site
-context but is an IFCAP routine file, so it is followed and counted like any other; what keeps
-it from deciding a tier is the marker rules below, not an exclusion.
+The walk runs over one routine set: ``Packages/IFCAP/Routines`` for an option whose entry routine
+is an IFCAP file, and otherwise the ``Routines`` directory of the single package that owns the
+entry routine.  A call whose routine is not a file in that set leaves the ported slice: the
+Kernel and FileMan services the crate stubs or reproduces (``^DIC``, ``^DIQ``, ``^%DT``,
+``^%DTC``, ``^%ZIS``, ``^%ZISC``, ``^DIWP``, ``^DIWF``, ``%XY^%RCR``), every other package's
+routines, and for a non-IFCAP option the IFCAP routines themselves.  Such a call is recorded as
+external and is neither followed nor allowed to raise a tier, at any distance from the entry
+point.  ``^PRCFSITE`` is stubbed by the crate as site context but is an IFCAP routine file, so it
+is followed and counted like any other; what keeps it from deciding a tier is the marker rules
+below, not an exclusion.
 
 Tier rules
 ----------
@@ -89,9 +94,16 @@ Tier 1 -- read-only roll-and-scroll: ``READ``, ``W !``, ``W ?n``, ``$C(7)``, a f
 no template, date prompt, queue or screen control anywhere on the exercised closure.  It is the
 fallback, so a closure with no marker at all is Tier 1 as well.
 
-T0 -- not classifiable from source, because the option has no entry point or its entry routine
-is not an IFCAP routine file (89 of the 619 at 3c2d715).  T0 is counted in every total so the
-tier counts sum to the population, and it is never dropped silently.
+Every option of the population lands in one of those three tiers.  An option whose entry routine
+is not an IFCAP file is measured over the routine files of the package that owns it, found through
+the same name-to-package index, so one walk with one marker rule decides it: at 3c2d715 that is
+85 of the 619, 50 under Accounts Receivable and 35 under Equipment Turn-In Request.  An option
+whose entry routine is a file in no package directory at all -- four at 3c2d715: options 3094,
+3095 and 3096, whose ``PRCMDOC``, ``PRCMTR`` and ``PRCMRD`` are in no package, and 3098, whose
+``TESTN^PRCMTR`` is a tag in the absent ``PRCMTR`` -- has no closure that could be measured.  It
+takes the Tier 1 fallback above, because a closure with no Tier 2 or Tier 3 feature is Tier 1;
+its row says so in ``basis`` and carries verdict ``NOT VERIFIED``, and its closure and line cells
+stay ``0`` rather than an invented closure.
 
 Calibration
 -----------
@@ -145,8 +157,8 @@ on a ``TIER`` row, ``pre-closure class`` on the four class rows, ``pre-closure c
 on ``CENSUS_TOTAL``, the subject of the comparison on a ``RECONCILIATION`` row, and
 ``every classified option`` on ``TOTAL``.
 
-``tier`` -- the assigned tier, one of ``T1``, ``T2``, ``T3`` or ``T0``, on an ``OPTION`` row; the
-tier code again on a ``TIER`` row; the measured tier on a ``CALIBRATION`` row; empty on the
+``tier`` -- the assigned tier, one of ``T1``, ``T2`` or ``T3``, on an ``OPTION`` row; the tier
+code again on a ``TIER`` row; the measured tier on a ``CALIBRATION`` row; empty on the
 ``CENSUS``, ``RECONCILIATION`` and ``TOTAL`` rows.
 
 ``option_count`` -- literally ``1`` on every ``OPTION`` and ``CALIBRATION`` row, so a consumer can
@@ -157,13 +169,13 @@ the class count on a ``CENSUS`` class row; the measured census total on
 
 ``closure_routine_count`` and ``lines_of_m`` -- the exercised closure of the option as a distinct
 routine count and as the whole-file line count of those routines, on an ``OPTION`` or
-``CALIBRATION`` row, ``0`` on a ``T0`` row because there is no IFCAP closure to count; the
-distinct union over the options of one tier on a ``TIER`` row, so a routine two tiers share is
-counted in each of them; empty on the ``CENSUS`` rows and on the ``AAP_PUBLISHED_CENSUS`` and
-``POPULATION`` rows; the measured exercised closure of option 1901 on ``CLOSURE_1901``; and the
-distinct union over every classified option on ``TOTAL``, which is smaller than the ``TIER`` rows
-add up to for exactly that reason.  A line count is a whole-file newline count and never the
-lines one path executes.
+``CALIBRATION`` row, ``0`` where the option has no entry point or its entry routine is absent from
+the export, so no closure could be measured; the distinct union over the options of one tier on a
+``TIER`` row, so a routine two tiers share is counted in each of them; empty on the ``CENSUS``
+rows and on the ``AAP_PUBLISHED_CENSUS`` and ``POPULATION`` rows; the measured exercised closure
+of option 1901 on ``CLOSURE_1901``; and the distinct union over every classified option on
+``TOTAL``, which is smaller than the ``TIER`` rows add up to for exactly that reason.  A line
+count is a whole-file newline count and never the lines one path executes.
 
 ``basis`` -- why the row says what it says: on an ``OPTION`` row, the deciding marker with its
 file, line and enclosing label, the supporting citation it carries and, when the walk could not
@@ -172,9 +184,9 @@ resolve a node, ``; unresolvable <reference>``; on a ``TIER``, ``CENSUS``, ``CAL
 published figure a calibration row is held against stated beside the measured one.
 
 ``evidence`` -- on an ``OPTION`` row, the exercised closure's routine names separated by ``;``;
-empty on a ``T0`` row, whose exercised closure holds no IFCAP routine to name, as its closure
-and line counts are ``0``; on a ``RECONCILIATION`` row, the published claim as that artifact
-words it; empty on every other row kind.
+empty on a row whose entry routine is absent from the export, which has no closure routine to
+name and whose closure and line counts are ``0``; on a ``RECONCILIATION`` row, the published
+claim as that artifact words it; empty on every other row kind.
 
 ``verdict`` -- ``VERIFIED`` or ``NOT VERIFIED`` on an ``OPTION`` row, the second when a reference
 on the path could not be resolved; ``DERIVED`` on the ``TIER`` rows and the four ``CENSUS`` class
@@ -233,8 +245,7 @@ ROW_TOTAL = "TOTAL"
 TIER_ONE = "T1"
 TIER_TWO = "T2"
 TIER_THREE = "T3"
-TIER_ZERO = "T0"
-TIER_ORDER = (TIER_ONE, TIER_TWO, TIER_THREE, TIER_ZERO)
+TIER_ORDER = (TIER_ONE, TIER_TWO, TIER_THREE)
 
 VERIFIED = "VERIFIED"
 NOT_VERIFIED = "NOT VERIFIED"
@@ -249,7 +260,8 @@ DEPTH_LIMIT = 2
 # Bounds a pathological walk without affecting any measured closure (the largest is 48 nodes).
 NODE_LIMIT = 200
 
-# The four calibration points, each with the tier the request's evidence fixes for it.
+# AAP 0.11.1's four calibration points -- option 1901 as the Tier 1 reference and its three Tier 2
+# GIP reports -- each with the tier AAP 0.11.2's one-point calibration fixes for it.
 CALIBRATION = (
     ("1901", "PRCH DISPLAY PO", TIER_ONE),
     ("9424", "PRCP DUE-IN ITEM REPORT", TIER_TWO),
@@ -778,12 +790,12 @@ class Marker:
         return (self.priority, self.depth, self.routine, self.line)
 
 
-def load_catalogue(root):
-    """Every IFCAP routine, keyed by its routine name, read once for the whole run."""
-    directory = os.path.join(root, *IFCAP_ROUTINES_DIR.split("/"))
+def load_routine_directory(root, relative):
+    """Every routine file in one ``Routines`` directory, keyed by routine name, read once."""
+    directory = os.path.join(root, *relative.split("/"))
     if not os.path.isdir(directory):
-        raise Fatal(f"missing input directory: {IFCAP_ROUTINES_DIR}")
-    catalogue = {}
+        raise Fatal(f"missing input directory: {relative}")
+    routines = {}
     for filename in sorted(os.listdir(directory)):
         if not filename.endswith(".m"):
             continue
@@ -792,24 +804,34 @@ def load_catalogue(root):
             with open(path, "r", encoding="utf-8", errors="replace") as handle:
                 text = handle.read()
         except OSError as error:
-            raise Fatal(
-                f"cannot read {IFCAP_ROUTINES_DIR}/{filename}: {error.strerror or error}"
-            )
+            raise Fatal(f"cannot read {relative}/{filename}: {error.strerror or error}")
         lines = text.split("\n")
         if lines and lines[-1] == "":
             lines.pop()
         name = filename[:-2]
-        catalogue[name] = Routine(name, [line.rstrip("\r") for line in lines])
-    if not catalogue:
-        raise Fatal(f"no routine files under {IFCAP_ROUTINES_DIR}")
-    return catalogue
+        routines[name] = Routine(name, [line.rstrip("\r") for line in lines])
+    if not routines:
+        raise Fatal(f"no routine files under {relative}")
+    return routines
+
+
+def load_catalogue(root):
+    """Every IFCAP routine, keyed by its routine name, read once for the whole run."""
+    return load_routine_directory(root, IFCAP_ROUTINES_DIR)
+
+
+def load_package(root, package):
+    """Every routine file under one package's ``Routines`` directory, keyed by routine name."""
+    return load_routine_directory(root, f"{PACKAGES_DIR}/{package}/Routines")
 
 
 def package_index(root):
     """The package directory that holds each routine name, for every package in the export.
 
-    Used only to name the package an unresolvable entry point resolves to, which is what makes a
-    T0 basis say ``resolves to <package>/<routine>`` rather than merely ``absent``.
+    Used to find the routine files an option whose entry routine is not an IFCAP file is measured
+    over, and to say in that row's basis which package holds it.  A name two package directories
+    share resolves to the alphabetically first of them, which is why ``RoutineSets`` consults the
+    IFCAP catalogue before this index rather than after it.
     """
     index = {}
     packages = os.path.join(root, *PACKAGES_DIR.split("/"))
@@ -829,13 +851,50 @@ def package_index(root):
     return index
 
 
+class RoutineSets:
+    """The routine files one option's walk is measured over, loaded one package at a time.
+
+    An option whose entry routine is an IFCAP file is measured over the IFCAP catalogue, and one
+    whose entry routine belongs to another package over that package's routine files, read on
+    first use and cached, so a walk that leaves IFCAP never costs a read of all 39,621 routines.
+    A routine name held by no package directory has no set at all, which is what makes its option
+    unmeasurable rather than merely external.
+    """
+
+    __slots__ = ("root", "ifcap", "packages", "_loaded")
+
+    def __init__(self, root, ifcap, packages):
+        self.root = root
+        self.ifcap = ifcap
+        self.packages = packages
+        self._loaded = {}
+
+    def base(self, routine_name):
+        """The routine set the walk from ``routine_name`` runs over, or ``None`` if it has none."""
+        if routine_name in self.ifcap:
+            return self.ifcap
+        package = self.packages.get(routine_name)
+        if package is None:
+            return None
+        return self.package(package)
+
+    def package(self, package):
+        """One package's routine files, keyed by routine name, read on first use."""
+        loaded = self._loaded.get(package)
+        if loaded is None:
+            loaded = load_package(self.root, package)
+            self._loaded[package] = loaded
+        return loaded
+
+
 class Closure:
     """What the walk from one entry label reaches.
 
     ``nodes`` maps each reachable ``(routine, label)`` to its distance from the entry label in
     insertion order, ``routines`` is the distinct routine list a caller counts, ``missing`` names
     every reference that could not be resolved -- which is what turns a row's verdict to
-    ``NOT VERIFIED`` -- and ``external`` names the calls that leave the IFCAP slice.
+    ``NOT VERIFIED`` -- and ``external`` names the calls that leave the routine set the walk runs
+    over.
     """
 
     __slots__ = ("nodes", "routines", "missing", "external")
@@ -846,18 +905,16 @@ class Closure:
         self.missing = missing
         self.external = external
 
-    def line_total(self, catalogue):
-        return sum(catalogue[name].line_count() for name in self.routines)
-
 
 def exercised_closure(entry_routine, entry_tag, catalogue):
     """The tag-scoped, fall-through-aware closure of an option's entry point.
 
-    Calls into routines outside ``Packages/IFCAP/Routines`` leave the ported slice: they are
-    recorded as external and neither followed nor allowed to decide a tier.  The walk stops
-    ``DEPTH_LIMIT`` calls beyond the entry label and holds at most ``NODE_LIMIT`` labels, and
-    both bounds are recorded through ``missing`` when they bite so a truncated walk can never
-    read as verified.
+    ``catalogue`` is the one routine set the option is measured over: the IFCAP catalogue for an
+    IFCAP entry routine, otherwise the owning package's routine files.  A call whose routine is
+    not a file in that set leaves the ported slice: it is recorded as external and neither
+    followed nor allowed to decide a tier.  The walk stops ``DEPTH_LIMIT`` calls beyond the entry
+    label and holds at most ``NODE_LIMIT`` labels, and both bounds are recorded through ``missing``
+    when they bite so a truncated walk can never read as verified.
     """
     nodes = {}
     missing = []
@@ -1064,27 +1121,34 @@ TIER_NAMES = {
     TIER_ONE: "Tier 1 read-only roll-and-scroll",
     TIER_TWO: "Tier 2 FileMan template date prompt queue or screen control",
     TIER_THREE: "Tier 3 write RPC HL7 or background job",
-    TIER_ZERO: "Tier 0 not classifiable from source",
 }
 
 
 class Classification:
     """What one option's exercised path decides about it.
 
-    ``call_sites`` maps each callee routine in the closure to the ``(routine, line)`` that first
-    calls it, so a reconciliation row can say where a routine the published closure does not name
-    is reached from instead of leaving the difference unexplained.
+    ``line_counts`` maps each routine of the exercised closure to its whole-file line count as
+    read from the set the walk ran over, so the tier and total roll-ups never look a routine up in
+    the IFCAP catalogue and a routine the closure reaches in another package counts like any
+    other.  ``call_sites`` maps each callee routine in the closure to the ``(routine, line)`` that
+    first calls it, so a reconciliation row can say where a routine the published closure does not
+    name is reached from instead of leaving the difference unexplained.
     """
 
-    __slots__ = ("tier", "basis", "routines", "line_total", "verdict", "call_sites")
+    __slots__ = ("tier", "basis", "routines", "line_counts", "verdict", "call_sites")
 
-    def __init__(self, tier, basis, routines, line_total, verdict, call_sites=None):
+    def __init__(self, tier, basis, routines, line_counts, verdict, call_sites=None):
         self.tier = tier
         self.basis = basis
         self.routines = routines
-        self.line_total = line_total
+        self.line_counts = line_counts
         self.verdict = verdict
         self.call_sites = call_sites or {}
+
+    @property
+    def line_total(self):
+        """The whole-file line count of the exercised closure."""
+        return sum(self.line_counts.values())
 
 
 def classification_basis(marker):
@@ -1132,24 +1196,38 @@ def roll_and_scroll(closure, catalogue):
     return citations
 
 
-def classify(option, catalogue, packages):
-    """Classify one type-R option from the markers on its exercised closure."""
+def classify(option, routine_sets):
+    """Classify one type-R option from the markers on its exercised closure.
+
+    The walk runs over the IFCAP catalogue when the option's entry routine is an IFCAP file and
+    otherwise over the routine files of the package that owns it, so the marker rules, the depth
+    cap and the basis text come from the same code paths either way.  An option with no entry
+    point, or one whose entry routine is a file in no package directory, has no closure that could
+    be measured: it takes the Tier 1 fallback with a basis that says so and a ``NOT VERIFIED``
+    verdict, and its closure stays empty rather than invented.
+    """
     routine_name = option["entry_routine"]
     if not routine_name:
         return Classification(
-            TIER_ZERO,
-            "no entry point: the action and the entry action are both empty",
+            TIER_ONE,
+            "no entry point: the action and the entry action are both empty, so no exercised "
+            "closure could be measured and Tier 1 is the rule's fallback rather than a "
+            "measurement",
             (),
-            0,
-            VERIFIED,
+            {},
+            NOT_VERIFIED,
         )
-    if routine_name not in catalogue:
-        package = packages.get(routine_name)
-        if package:
-            basis = f"entry point resolves to {package}/{routine_name}"
-        else:
-            basis = f"entry routine absent: ^{routine_name}"
-        return Classification(TIER_ZERO, basis, (), 0, VERIFIED)
+    catalogue = routine_sets.base(routine_name)
+    if catalogue is None:
+        return Classification(
+            TIER_ONE,
+            f"entry routine absent from the export: ^{routine_name} is a file in no package "
+            "directory, so no exercised closure could be measured and Tier 1 is the rule's "
+            "fallback rather than a measurement",
+            (),
+            {},
+            NOT_VERIFIED,
+        )
 
     closure = exercised_closure(routine_name, option["entry_tag"] or None, catalogue)
     three, two = scan_closure(closure, catalogue)
@@ -1185,7 +1263,12 @@ def classify(option, catalogue, packages):
                 if callee is not None and callee not in sites:
                     sites[callee] = (routine_name, index + 1)
     return Classification(
-        tier, basis, closure.routines, closure.line_total(catalogue), verdict, sites
+        tier,
+        basis,
+        closure.routines,
+        {name: catalogue[name].line_count() for name in closure.routines},
+        verdict,
+        sites,
     )
 
 
@@ -1318,8 +1401,11 @@ def read_static_closure(root):
     """Option 1901's depth-3 static bound from ``closures.csv``, as a comparison only.
 
     That file's figure is a frontier-capped static closure keyed by option IEN; it is reported
-    beside the exercised closure and is never labelled exercised, because a depth-3 static walk
-    of the display reaches 207 routines and the port exercises 15.
+    beside the exercised closure and is never labelled exercised, because the depth-3 static walk
+    of the display reaches the 207 routines that row states while the exercised closure reaches
+    7 routines and 572 lines, of which the five published routines account for 455.  The
+    exercised figures are this module's ``CALIBRATION`` row for option 1901 in the ``tiers.csv``
+    it writes; the 207 is what this function reads.
     """
     path = os.path.join(root, *CLOSURES_PATH.split("/"))
     if not os.path.isfile(path):
@@ -1356,14 +1442,14 @@ def measure(root):
     require_file(root, OPTION_EXPORT)
     options, total_rows = read_options(root)
     catalogue = load_catalogue(root)
-    packages = package_index(root)
+    routine_sets = RoutineSets(root, catalogue, package_index(root))
 
     ordered = sorted(options, key=option_sort_key)
     results = []
     flags = {}
     for option in ordered:
         results.append(
-            (option, classify(option, catalogue, packages), census_class(option, catalogue, flags))
+            (option, classify(option, routine_sets), census_class(option, catalogue, flags))
         )
 
     calibration_rows = []
@@ -1420,27 +1506,21 @@ def measure(root):
     tier_totals = {}
     for tier in present:
         members = [result for _, result, _ in results if result.tier == tier]
-        distinct = sorted({name for result in members for name in result.routines})
-        lines = sum(catalogue[name].line_count() for name in distinct)
+        counts = {}
+        for result in members:
+            for name, count in result.line_counts.items():
+                counts.setdefault(name, count)
         tier_totals[tier] = len(members)
-        tier_basis = (
-            "distinct routines over the tier so a utility shared by two options is counted once "
-            "and no line of M is counted twice"
-        )
-        if tier == TIER_ZERO:
-            tier_basis = (
-                "T0 options carry no IFCAP closure to count: the entry point names no routine or "
-                "names one that is not a file under Packages/IFCAP/Routines"
-            )
         rows.append([
             ROW_TIER,
             tier,
             TIER_NAMES[tier],
             tier,
             str(len(members)),
-            str(len(distinct)),
-            str(lines),
-            tier_basis,
+            str(len(counts)),
+            str(sum(counts.values())),
+            "distinct routines over the tier so a utility shared by two options is counted once "
+            "and no line of M is counted twice",
             "",
             DERIVED,
         ])
@@ -1480,15 +1560,18 @@ def measure(root):
     rows.extend(reconciliation_rows(results, len(ordered), total_rows, catalogue, root))
 
     total_count = sum(tier_totals.values())
-    all_routines = sorted({name for _, result, _ in results for name in result.routines})
+    all_counts = {}
+    for _, result, _ in results:
+        for name, count in result.line_counts.items():
+            all_counts.setdefault(name, count)
     rows.append([
         ROW_TOTAL,
         "TOTAL",
         "every classified option",
         "",
         str(total_count),
-        str(len(all_routines)),
-        str(sum(catalogue[name].line_count() for name in all_routines)),
+        str(len(all_counts)),
+        str(sum(all_counts.values())),
         "the option_count cell is the sum of the tier rows; the closure-routine and line cells "
         "are the population-wide distinct figures over every classified option's exercised "
         "closure, which the tier rows over-count because each TIER row is distinct only within "
