@@ -301,7 +301,7 @@ FENCE_MARKER = re.compile(r"^\s*(`{3,}|~{3,})")
 ROUTINE_CITATION = re.compile(r"\b([A-Za-z%][A-Za-z0-9%]*\.m):(\d+)(?:-(\d+))?")
 # The suffixes a cited path may end in, named once so the path pattern and the code-span
 # pattern below can never disagree about what a cited path is.
-CITED_SUFFIXES: tuple[str, ...] = ("md", "csv", "tsv", "rs", "toml", "zwr", "sh", "txt")
+CITED_SUFFIXES: tuple[str, ...] = ("md", "csv", "tsv", "rs", "toml", "zwr", "sh", "txt", "py")
 CITED_SUFFIX = "(?:" + "|".join(CITED_SUFFIXES) + ")"
 PATH_CITATION = re.compile(
     r"([A-Za-z0-9._+\-/]+\." + CITED_SUFFIX + r"):(\d+)(?:-(\d+))?"
@@ -2013,8 +2013,11 @@ def resolve_root(argv: Sequence[str]) -> str:
     if len(argv) != 2:
         fail("usage: <repository root>")
     root = argv[1]
+    # The root is caller text, so both diagnostics below render it with its repr: a
+    # newline, carriage return or escape byte then prints escaped, and can neither
+    # forge a second line in the operator's log nor reach the terminal raw.
     if not os.path.isdir(root):
-        fail(f"input root is not a directory: {root}")
+        fail(f"input root is not a directory: {root!r}")
     # One normalisation, here: a bare "." stays "." under normpath, so a root-relative name
     # joined to it never carried the separator Resolver.inside() tests for.  Every consumer
     # below takes this absolute root, and relative() turns what it reports back into a
@@ -2026,7 +2029,7 @@ def resolve_root(argv: Sequence[str]) -> str:
         for folder in DOCUMENT_FOLDERS
     ):
         folders = " or ".join(f"{folder}/" for folder in DOCUMENT_FOLDERS)
-        fail(f"neither {folders} exists under {root}")
+        fail(f"neither {folders} exists under {root!r}")
     return root
 
 

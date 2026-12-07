@@ -38,7 +38,7 @@ The boundary of the document is stated once, in section 6. Its relation to the p
 | Package rollups | the edge table grouped by `caller_package`, joined to the `PACKAGE` rows of `blueprint/understand/data/packages.csv` on the package name | `175` package rows, `193,183` edges and `39,621` routines in total (derivation: the edge table grouped by `caller_package` and summed, the routine counts taken from `packages.csv`) | VERIFIED |
 | Global roots | the census rule of section 3.1, applied once to the `39,621` routine files: string literals and trailing comments removed, then the reference and write patterns matched per line | `624` distinct roots, `78,481` routine-to-root references (derivation: the section 3.1 census rule applied once to every routine file) | VERIFIED |
 | Direct callees | the `call-edges.csv` rows whose `caller_routine` is the closure's root, ordered by `first_line` | the first-call-order column of section 4.3 | VERIFIED |
-| Citations | every `routine.m:line` and `path:line` in this document opened once, and each cited line checked non-empty | `81` citations, every one of them a `PASS` row of `check_docs.py` check 3 | VERIFIED |
+| Citations | every `routine.m:line` and `path:line` in this document opened once, and each cited line checked non-empty | `101` citations, every one of them a `PASS` row of `check_docs.py` check 3 | VERIFIED |
 
 ## Assumptions
 
