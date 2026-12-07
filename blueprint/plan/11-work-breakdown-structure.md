@@ -6,7 +6,7 @@ It defines the work and nothing else: no effort is estimated here, no price is s
 
 ## Purpose and scope
 
-Three questions are answered, each with one owner. Which options are being planned: `blueprint/tools/plan/tiers.csv`, summarized in section 1. Which work package each of them belongs to and on what basis: `blueprint/tools/plan/work.csv`, whose rule is stated in section 2 and whose roll-ups are tabulated in section 3. Whether the packages are a partition — every option placed once, none in two packages, none left out: section 4, checked against the same CSV.
+Three questions are answered, each with one owner. Which options are being planned: `blueprint/tools/plan/tiers.csv`, summarized in section 1. Which work package each of them belongs to and on what basis: `blueprint/tools/plan/work.csv`, whose rule is stated in section 2 and whose roll-ups are linked in section 3. Whether the packages are a partition — every option placed once, none in two packages, none left out: section 4, checked against the same CSV.
 
 The unit of account is the work package: one family of IFCAP options, named `WP-IFCAP-<family>`, holding a set of options that share a routine namespace and, because of that, a set of routines a single increment of work would cover. Every option belongs to exactly one package by construction, and the `TOTAL` row states the arithmetic of that placement, so the structure cannot lose an option or count one twice without the CSV showing it.
 
@@ -133,37 +133,37 @@ The family rule survives what each of them fails: it is decidable from fields th
 
 ## 3 The work packages
 
-One row per `PACKAGE` row of `blueprint/tools/plan/work.csv:621-638`, in the CSV's own order, with the `TOTAL` row the file publishes last. Every figure is copied from that row and none is re-measured; the `T0` column is the row's `option_count` less its three tier cells, which is the identity the file states in its `note` where the count is non-zero.
+One row per `PACKAGE` row of `blueprint/tools/plan/work.csv:621-638`, in the CSV's own order, with the `TOTAL` row the file publishes last. The table carries what the CSV does not — the boundary this document owns, the family basis behind each package, the derived `T0` and the acceptance-criterion key — and links each package's option count, tier split, closure routines and lines of M to the CSV row that publishes them rather than reprinting them; the `T0` column is the row's `option_count` less its three tier cells, which is the identity the file states in its `note` where the count is non-zero.
 
-| Work package | Name | Family basis | Options | `T1` | `T2` | `T3` | `T0` | Closure routines | Lines of M | Acceptance criterion | Tag |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| `WP-IFCAP-PRC1` | IFCAP PRC1 option family | `entry_routine_family` | `2` | `0` | `2` | `0` | `0` | `1` | `26` | `WP-IFCAP-PRC1` | VERIFIED |
-| `WP-IFCAP-PRC2` | IFCAP PRC2 option family | `entry_routine_family` | `1` | `0` | `0` | `1` | `0` | `1` | `118` | `WP-IFCAP-PRC2` | VERIFIED |
-| `WP-IFCAP-PRC5` | IFCAP PRC5 option family | `entry_routine_family` | `1` | `1` | `0` | `0` | `0` | `1` | `211` | `WP-IFCAP-PRC5` | VERIFIED |
-| `WP-IFCAP-PRCA` | IFCAP PRCA option family | `option_name_family` | `50` | `0` | `0` | `0` | `50` | `0` | `0` | `WP-IFCAP-PRCA` | VERIFIED |
-| `WP-IFCAP-PRCB` | IFCAP PRCB option family | `entry_routine_family` | `52` | `5` | `28` | `19` | `0` | `56` | `3985` | `WP-IFCAP-PRCB` | VERIFIED |
-| `WP-IFCAP-PRCD` | IFCAP PRCD option family | `entry_routine_family` | `12` | `1` | `5` | `6` | `0` | `11` | `895` | `WP-IFCAP-PRCD` | VERIFIED |
-| `WP-IFCAP-PRCE` | IFCAP PRCE option family | `entry_routine_family` | `14` | `1` | `2` | `11` | `0` | `65` | `5109` | `WP-IFCAP-PRCE` | VERIFIED |
-| `WP-IFCAP-PRCF` | IFCAP PRCF option family | `entry_routine_family` | `71` | `18` | `14` | `39` | `0` | `138` | `9882` | `WP-IFCAP-PRCF` | VERIFIED |
-| `WP-IFCAP-PRCG` | IFCAP PRCG option family | `entry_routine_family` | `8` | `1` | `1` | `6` | `0` | `17` | `1042` | `WP-IFCAP-PRCG` | VERIFIED |
-| `WP-IFCAP-PRCH` | IFCAP PRCH option family | `entry_routine_family` | `193` | `14` | `58` | `121` | `0` | `243` | `22944` | `WP-IFCAP-PRCH` | VERIFIED |
-| `WP-IFCAP-PRCM` | IFCAP PRCM option family | `entry_routine_family` | `4` | `0` | `0` | `0` | `4` | `0` | `0` | `WP-IFCAP-PRCM` | VERIFIED |
-| `WP-IFCAP-PRCN` | IFCAP PRCN option family | `entry_routine_family` | `35` | `0` | `0` | `0` | `35` | `0` | `0` | `WP-IFCAP-PRCN` | VERIFIED |
-| `WP-IFCAP-PRCO` | IFCAP PRCO option family | `entry_routine_family` | `5` | `0` | `4` | `1` | `0` | `15` | `1654` | `WP-IFCAP-PRCO` | VERIFIED |
-| `WP-IFCAP-PRCP` | IFCAP PRCP option family | `entry_routine_family` | `100` | `5` | `46` | `49` | `0` | `208` | `14792` | `WP-IFCAP-PRCP` | VERIFIED |
-| `WP-IFCAP-PRCR` | IFCAP PRCR option family | `entry_routine_family` | `1` | `0` | `1` | `0` | `0` | `3` | `193` | `WP-IFCAP-PRCR` | VERIFIED |
-| `WP-IFCAP-PRCS` | IFCAP PRCS option family | `entry_routine_family` | `58` | `7` | `23` | `28` | `0` | `85` | `6916` | `WP-IFCAP-PRCS` | VERIFIED |
-| `WP-IFCAP-PRCT` | IFCAP PRCT option family | `entry_routine_family` | `10` | `2` | `1` | `7` | `0` | `11` | `340` | `WP-IFCAP-PRCT` | VERIFIED |
-| `WP-IFCAP-PRCV` | IFCAP PRCV option family | `entry_routine_family` | `2` | `0` | `0` | `2` | `0` | `4` | `837` | `WP-IFCAP-PRCV` | VERIFIED |
-| `TOTAL` | total of every work package | — | `619` | `55` | `185` | `290` | `89` | `678` | `52594` | — | VERIFIED |
+| Work package | Name | Family basis | `T0` | Acceptance criterion | Option count, tiers, closure and lines of M | Tag |
+|---|---|---|---|---|---|---|
+| `WP-IFCAP-PRC1` | IFCAP PRC1 option family | `entry_routine_family` | `0` | `WP-IFCAP-PRC1` | `blueprint/tools/plan/work.csv:621` | VERIFIED |
+| `WP-IFCAP-PRC2` | IFCAP PRC2 option family | `entry_routine_family` | `0` | `WP-IFCAP-PRC2` | `blueprint/tools/plan/work.csv:622` | VERIFIED |
+| `WP-IFCAP-PRC5` | IFCAP PRC5 option family | `entry_routine_family` | `0` | `WP-IFCAP-PRC5` | `blueprint/tools/plan/work.csv:623` | VERIFIED |
+| `WP-IFCAP-PRCA` | IFCAP PRCA option family | `option_name_family` | `50` | `WP-IFCAP-PRCA` | `blueprint/tools/plan/work.csv:624` | VERIFIED |
+| `WP-IFCAP-PRCB` | IFCAP PRCB option family | `entry_routine_family` | `0` | `WP-IFCAP-PRCB` | `blueprint/tools/plan/work.csv:625` | VERIFIED |
+| `WP-IFCAP-PRCD` | IFCAP PRCD option family | `entry_routine_family` | `0` | `WP-IFCAP-PRCD` | `blueprint/tools/plan/work.csv:626` | VERIFIED |
+| `WP-IFCAP-PRCE` | IFCAP PRCE option family | `entry_routine_family` | `0` | `WP-IFCAP-PRCE` | `blueprint/tools/plan/work.csv:627` | VERIFIED |
+| `WP-IFCAP-PRCF` | IFCAP PRCF option family | `entry_routine_family` | `0` | `WP-IFCAP-PRCF` | `blueprint/tools/plan/work.csv:628` | VERIFIED |
+| `WP-IFCAP-PRCG` | IFCAP PRCG option family | `entry_routine_family` | `0` | `WP-IFCAP-PRCG` | `blueprint/tools/plan/work.csv:629` | VERIFIED |
+| `WP-IFCAP-PRCH` | IFCAP PRCH option family | `entry_routine_family` | `0` | `WP-IFCAP-PRCH` | `blueprint/tools/plan/work.csv:630` | VERIFIED |
+| `WP-IFCAP-PRCM` | IFCAP PRCM option family | `entry_routine_family` | `4` | `WP-IFCAP-PRCM` | `blueprint/tools/plan/work.csv:631` | VERIFIED |
+| `WP-IFCAP-PRCN` | IFCAP PRCN option family | `entry_routine_family` | `35` | `WP-IFCAP-PRCN` | `blueprint/tools/plan/work.csv:632` | VERIFIED |
+| `WP-IFCAP-PRCO` | IFCAP PRCO option family | `entry_routine_family` | `0` | `WP-IFCAP-PRCO` | `blueprint/tools/plan/work.csv:633` | VERIFIED |
+| `WP-IFCAP-PRCP` | IFCAP PRCP option family | `entry_routine_family` | `0` | `WP-IFCAP-PRCP` | `blueprint/tools/plan/work.csv:634` | VERIFIED |
+| `WP-IFCAP-PRCR` | IFCAP PRCR option family | `entry_routine_family` | `0` | `WP-IFCAP-PRCR` | `blueprint/tools/plan/work.csv:635` | VERIFIED |
+| `WP-IFCAP-PRCS` | IFCAP PRCS option family | `entry_routine_family` | `0` | `WP-IFCAP-PRCS` | `blueprint/tools/plan/work.csv:636` | VERIFIED |
+| `WP-IFCAP-PRCT` | IFCAP PRCT option family | `entry_routine_family` | `0` | `WP-IFCAP-PRCT` | `blueprint/tools/plan/work.csv:637` | VERIFIED |
+| `WP-IFCAP-PRCV` | IFCAP PRCV option family | `entry_routine_family` | `0` | `WP-IFCAP-PRCV` | `blueprint/tools/plan/work.csv:638` | VERIFIED |
+| `TOTAL` | total of every work package | — | `89` | — | the population totals are the `blueprint/tools/plan/work.csv:639` `TOTAL` row's, quoted in section 4.3 | VERIFIED |
 
-The acceptance-criterion column names the key that [08 Acceptance criteria](08-acceptance-criteria.md) (P4-09) resolves for the package: the AAP requires that artifact to hold at least one criterion per work package in `work.csv`, and the criterion itself is not restated here, because a restated criterion is a second copy that can disagree with the artifact that owns it. That artifact is not yet in the tree at this commit, so the criterion text is `NOT VERIFIED` here and each cell carries the work-package ID the artifact resolves.
+The acceptance-criterion column names the key that [08 Acceptance criteria](08-acceptance-criteria.md) (P4-09) resolves for the package: the AAP requires that artifact to hold at least one criterion per work package in `work.csv`, and the criterion itself is not restated here, because a restated criterion is a second copy that can disagree with the artifact that owns it. That artifact is present at `blueprint/plan/08-acceptance-criteria.md`, where its section 2.3 states the criterion `AC-WP-IFCAP-<family>` for each of the `18` packages at `blueprint/plan/08-acceptance-criteria.md:159-176`, so each cell carries the work-package ID that artifact resolves and each key finds its criterion there. — VERIFIED
 
 ### 3.1 What the rows say
 
-Five facts follow from the table, and each is what the later artifacts read it for.
+Five facts follow from the `PACKAGE` rows of `blueprint/tools/plan/work.csv` that the table links, and each is what the later artifacts read it for.
 
-- `WP-IFCAP-PRCH` is the largest package by every column: `193` of the `619` options, derivation `193 / 619`, over `243` routines and `22,944` lines of M. It holds both options the plan's evidence rests on, option `1901` at `blueprint/tools/plan/work.csv:69` and option `10270` at `:489`, so the first increment and the already-ported option are one package.
+- `WP-IFCAP-PRCH` is the largest package by every quantity `blueprint/tools/plan/work.csv` publishes: `193` of the `619` options, derivation `193 / 619`, over `243` routines and `22,944` lines of M. It holds both options the plan's evidence rests on, option `1901` at `blueprint/tools/plan/work.csv:69` and option `10270` at `:489`, so the first increment and the already-ported option are one package.
 - Three packages hold nothing but `T0` options and carry no IFCAP closure to count: `WP-IFCAP-PRCA` with `50`, `WP-IFCAP-PRCM` with `4` and `WP-IFCAP-PRCN` with `35`, all three with `0` routines and `0` lines of M. Their work cannot be sized from `Packages/IFCAP/Routines` as the structure stands, which is a property of the source and not of the grouping: their entry points name no IFCAP routine.
 - `WP-IFCAP-PRCA` is the one package whose published `family_basis` is `option_name_family`, and the value is the dominant basis rather than the only one: `45` of its `50` options were placed by their name token and `5` by an entry routine. The `PACKAGE` row publishes the dominant value (`blueprint/tools/plan/measure_work.py:48-53`), so the label is a summary and the per-option basis in the `OPTION` rows is the record.
 - The write tier is concentrated rather than spread: `WP-IFCAP-PRCH` holds `121` of the `290` `T3` options, `WP-IFCAP-PRCP` `49`, `WP-IFCAP-PRCF` `39` and `WP-IFCAP-PRCS` `28`, so four of the `18` packages carry `237` of the population's `290` write paths, derivation `121 + 49 + 39 + 28`.
@@ -229,6 +229,6 @@ No package is added, split, renamed or merged by those artifacts: a different gr
 
 ## Missing
 
-- [08 Acceptance criteria](08-acceptance-criteria.md) (P4-09): not yet in the tree at this commit, so the criterion each package is proved by is keyed by work-package ID here and its text is `NOT VERIFIED`. It is the only input this document names and cannot read; every quantity it states comes from a CSV that is present.
+- [08 Acceptance criteria](08-acceptance-criteria.md) (P4-09): present at HEAD, so the criterion each package is proved by resolves by work-package ID instead of being keyed blind — one criterion per work package in its section 2.3 at `blueprint/plan/08-acceptance-criteria.md:159-176`, each ID the work-package ID with `AC-` in front — and its text is still not restated here, because a restated criterion is a second copy that can disagree with the artifact that owns it (CC-4). The bullet was written when 08 had not yet landed; nothing this document states now rests on an artifact it cannot read.
 - Nothing else. `blueprint/tools/plan/work.csv`, `blueprint/tools/plan/tiers.csv` and `blueprint/understand/data/options.csv` are all present, so no figure here is `NOT VERIFIED` for want of its measurement, and no option is unplaced, so no `DG-NN` entry beyond those the assumptions and open questions above already cite attaches to this artifact.
 
