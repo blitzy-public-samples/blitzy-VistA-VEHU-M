@@ -67,7 +67,7 @@ One row per item. The 24 artifact rows come first in file-number order, then the
 
 | ID | File | State | Cause | Missing items | Commit | Log IDs |
 |---|---|---|---|---|---|---|
-| P3-05 | `blueprint/plan/01-target-state-architecture.md` | NOT STARTED | Not yet written: the artifact is committed later in this run, and the ledger travels ahead of the artifacts it lists | The whole artifact | pending | DG-00a |
+| P3-05 | `blueprint/plan/01-target-state-architecture.md` | COMPLETE | — | — | `Blueprint Step 3: 01 Target state architecture (P3-05)` | — |
 | P3-06 | `blueprint/plan/02-high-level-design.md` | NOT STARTED | Not yet written: the artifact is committed later in this run, and the ledger travels ahead of the artifacts it lists | The whole artifact | pending | DG-00a |
 | P3-09 | `blueprint/plan/03-target-integration-architecture.md` | NOT STARTED | Not yet written: the artifact is committed later in this run, and the ledger travels ahead of the artifacts it lists | The whole artifact | pending | DG-00a |
 | P3-04 | `blueprint/plan/04-current-to-future-gap-analysis.md` | NOT STARTED | Not yet written: the artifact is committed later in this run, and the ledger travels ahead of the artifacts it lists | The whole artifact | pending | DG-00a |
@@ -86,7 +86,7 @@ One row per item. The 24 artifact rows come first in file-number order, then the
 | P2-08 | `blueprint/plan/17-transformation-feasibility-assessment.md` | COMPLETE | — | — | `Blueprint Step 3: 17 Transformation feasibility assessment (P2-08)` | DG-02 |
 | P2-10 | `blueprint/plan/18-risk-register.md` | COMPLETE | — | — | `Blueprint Step 3: 18 Risk register (P2-10)` | DG-02, DG-04 |
 | P5-01 | `blueprint/plan/19-defined-scope-of-delivery.md` | COMPLETE | — | — | `Blueprint Step 3: 19 Defined scope of delivery (P5-01)` | DG-00a, DG-01, DG-03, DG-04 |
-| P5-02 | `blueprint/plan/20-engineering-outcome-specification.md` | NOT STARTED | Not yet written: the artifact is committed later in this run, and the ledger travels ahead of the artifacts it lists; the increment's measurable limits are recorded there as not measured, because nothing was built to measure | The whole artifact | pending | DG-00a, DG-01 |
+| P5-02 | `blueprint/plan/20-engineering-outcome-specification.md` | COMPLETE | — | — | `Blueprint Step 3: 20 Engineering outcome specification (P5-02)` | DG-00a, DG-01 |
 | P5-03 | `blueprint/plan/21-delivery-timeline.md` | COMPLETE | — | — | `Blueprint Step 3: 21 Delivery timeline (P5-03)` | DG-00a, DG-01, DG-02, DG-03, DG-04 |
 | P5-04 | `blueprint/plan/22-customer-responsibilities.md` | NOT STARTED | Not yet written: the artifact is committed later in this run, and the ledger travels ahead of the artifacts it lists; the engine release behind the recordings cannot be named from this tree | The whole artifact | pending | DG-00a, DG-04 |
 | P5-05 | `blueprint/plan/23-validation-and-acceptance-framework.md` | NOT STARTED | Not yet written: the artifact is committed later in this run, and the ledger travels ahead of the artifacts it lists; it states the rollback that was declared and the recording that does not exist | The whole artifact | pending | DG-00a, DG-00c, DG-03 |
