@@ -82,7 +82,7 @@ One row per item. The 24 artifact rows come first in file-number order, then the
 | P4-05 | `blueprint/plan/13-implementation-sequencing.md` | COMPLETE | — | — | `Blueprint Step 3: 13 Implementation sequencing (P4-05)` | DG-01 |
 | P4-06 | `blueprint/plan/14-transformation-roadmap.md` | COMPLETE | — | — | `Blueprint Step 3: 14 Transformation roadmap (P4-06)` | DG-01, DG-02, DG-03, DG-04 |
 | P4-07 | `blueprint/plan/15-migration-strategy.md` | COMPLETE | — | — | `Blueprint Step 3: 15 Migration strategy (P4-07)` | DG-00a, DG-00c, DG-01, DG-03 |
-| P4-10 | `blueprint/plan/16-master-test-strategy.md` | NOT STARTED | Not yet written: the artifact is committed later in this run, and the ledger travels ahead of the artifacts it lists; it states how a case with no recording is handled, which is the delivery cases' state | The whole artifact | pending | DG-00a, DG-01, DG-03 |
+| P4-10 | `blueprint/plan/16-master-test-strategy.md` | COMPLETE | — | — | `Blueprint Step 3: 16 Master test strategy (P4-10)` | DG-00a, DG-01, DG-03 |
 | P2-08 | `blueprint/plan/17-transformation-feasibility-assessment.md` | COMPLETE | — | — | `Blueprint Step 3: 17 Transformation feasibility assessment (P2-08)` | DG-02 |
 | P2-10 | `blueprint/plan/18-risk-register.md` | COMPLETE | — | — | `Blueprint Step 3: 18 Risk register (P2-10)` | DG-02, DG-04 |
 | P5-01 | `blueprint/plan/19-defined-scope-of-delivery.md` | COMPLETE | — | — | `Blueprint Step 3: 19 Defined scope of delivery (P5-01)` | DG-00a, DG-01, DG-03, DG-04 |

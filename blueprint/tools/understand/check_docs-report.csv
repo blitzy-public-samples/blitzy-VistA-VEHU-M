@@ -15,7 +15,7 @@ check,path,line,result,detail
 1,blueprint/plan/13-implementation-sequencing.md,,PASS,named document present
 1,blueprint/plan/14-transformation-roadmap.md,,PASS,named document present
 1,blueprint/plan/15-migration-strategy.md,,PASS,named document present
-1,blueprint/plan/16-master-test-strategy.md,,SKIP,absent at this commit
+1,blueprint/plan/16-master-test-strategy.md,,PASS,named document present
 1,blueprint/plan/17-transformation-feasibility-assessment.md,,PASS,named document present
 1,blueprint/plan/18-risk-register.md,,PASS,named document present
 1,blueprint/plan/19-defined-scope-of-delivery.md,,PASS,named document present
@@ -121,6 +121,12 @@ check,path,line,result,detail
 2,blueprint/plan/15-migration-strategy.md,40,PASS,how produced introduced by 'how produced': ## How produced
 2,blueprint/plan/15-migration-strategy.md,53,PASS,assumptions introduced by 'assumptions': ## Assumptions
 2,blueprint/plan/15-migration-strategy.md,63,PASS,open questions introduced by 'open questions': ## Open questions
+2,blueprint/plan/16-master-test-strategy.md,1,PASS,heading carries the number and all name tokens of the file name: # 16 Master test strategy (P4-10)
+2,blueprint/plan/16-master-test-strategy.md,7,PASS,purpose/scope introduced by 'purpose and scope': ## Purpose and scope
+2,blueprint/plan/16-master-test-strategy.md,16,PASS,sources read introduced by 'sources read': ## Sources read
+2,blueprint/plan/16-master-test-strategy.md,37,PASS,how produced introduced by 'how produced': ## How produced
+2,blueprint/plan/16-master-test-strategy.md,53,PASS,assumptions introduced by 'assumptions': ## Assumptions
+2,blueprint/plan/16-master-test-strategy.md,62,PASS,open questions introduced by 'open questions': ## Open questions
 2,blueprint/plan/17-transformation-feasibility-assessment.md,1,PASS,heading carries the number and all name tokens of the file name: # 17 Transformation feasibility assessment (P2-08)
 2,blueprint/plan/17-transformation-feasibility-assessment.md,5,PASS,purpose/scope introduced by 'purpose and scope': ## Purpose and scope
 2,blueprint/plan/17-transformation-feasibility-assessment.md,15,PASS,sources read introduced by 'sources read': ## Sources read
@@ -3691,6 +3697,101 @@ check,path,line,result,detail
 3,blueprint/plan/15-migration-strategy.md,270,PASS,"blueprint/plan/13-implementation-sequencing.md:100-115 -> blueprint/plan/13-implementation-sequencing.md, every cited line non-empty"
 3,blueprint/plan/15-migration-strategy.md,284,PASS,"blueprint/plan/19-defined-scope-of-delivery.md:130 -> blueprint/plan/19-defined-scope-of-delivery.md, every cited line non-empty"
 3,blueprint/plan/15-migration-strategy.md,290,PASS,"blueprint/plan/DEGRADATION-LOG.md:83 -> blueprint/plan/DEGRADATION-LOG.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,5,PASS,"blueprint/plan/20-engineering-outcome-specification.md:125 -> blueprint/plan/20-engineering-outcome-specification.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,5,PASS,"blueprint/understand/08-security-and-vulnerability-assessment.md:182 -> blueprint/understand/08-security-and-vulnerability-assessment.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,5,PASS,"rust/ifcap-po-inquiry/tests/equivalence.rs:621-647 -> rust/ifcap-po-inquiry/tests/equivalence.rs, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,5,PASS,"rust/ifcap-po-inquiry/tests/equivalence.rs:1937 -> rust/ifcap-po-inquiry/tests/equivalence.rs, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,14,PASS,"blueprint/plan/06-functional-parity-matrix.md:84 -> blueprint/plan/06-functional-parity-matrix.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,22,PASS,"rust/ifcap-po-inquiry/tests/equivalence.rs:93 -> rust/ifcap-po-inquiry/tests/equivalence.rs, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,23,PASS,"rust/ifcap-po-inquiry/src/golden.rs:89 -> rust/ifcap-po-inquiry/src/golden.rs, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,24,PASS,"rust/ifcap-po-inquiry/src/mumps.rs:544 -> rust/ifcap-po-inquiry/src/mumps.rs, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,25,PASS,"rust/ifcap-po-inquiry/src/inquiry.rs:46 -> rust/ifcap-po-inquiry/src/inquiry.rs, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,26,PASS,"rust/ifcap-po-inquiry/tests/golden/ifcap/README.md:18 -> rust/ifcap-po-inquiry/tests/golden/ifcap/README.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,27,PASS,"rust/ifcap-po-inquiry/SPEC.md:13 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,28,PASS,"rust/ifcap-po-inquiry/REPORT.md:2083 -> rust/ifcap-po-inquiry/REPORT.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,29,PASS,"rust/ifcap-po-inquiry/tests/bridge.rs:1734 -> rust/ifcap-po-inquiry/tests/bridge.rs, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,29,PASS,"rust/ifcap-po-inquiry/tests/corpus.rs:960 -> rust/ifcap-po-inquiry/tests/corpus.rs, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,30,PASS,"blueprint/understand/08-security-and-vulnerability-assessment.md:91 -> blueprint/understand/08-security-and-vulnerability-assessment.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,31,PASS,"blueprint/plan/09-engineering-backlog.md:91 -> blueprint/plan/09-engineering-backlog.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,32,PASS,"blueprint/plan/20-engineering-outcome-specification.md:76 -> blueprint/plan/20-engineering-outcome-specification.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,33,PASS,"blueprint/plan/22-customer-responsibilities.md:87 -> blueprint/plan/22-customer-responsibilities.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,34,PASS,"blueprint/plan/DEGRADATION-LOG.md:137 -> blueprint/plan/DEGRADATION-LOG.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,35,PASS,"blueprint/plan/CASE.md:171-181 -> blueprint/plan/CASE.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,39,PASS,"blueprint/plan/CASE.md:241 -> blueprint/plan/CASE.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,39,PASS,"rust/ifcap-po-inquiry/rust-toolchain.toml:2 -> rust/ifcap-po-inquiry/rust-toolchain.toml, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,51,PASS,"rust/ifcap-po-inquiry/tests/golden/ifcap/README.md:386 -> rust/ifcap-po-inquiry/tests/golden/ifcap/README.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,64,PASS,"blueprint/plan/DEGRADATION-LOG.md:173 -> blueprint/plan/DEGRADATION-LOG.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,65,PASS,"blueprint/plan/22-customer-responsibilities.md:87 -> blueprint/plan/22-customer-responsibilities.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,67,PASS,"rust/ifcap-po-inquiry/SPEC.md:1553 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,75,PASS,"rust/ifcap-po-inquiry/src/golden.rs:89 -> rust/ifcap-po-inquiry/src/golden.rs, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,75,PASS,"rust/ifcap-po-inquiry/tests/golden/ifcap/README.md:143 -> rust/ifcap-po-inquiry/tests/golden/ifcap/README.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,76,PASS,"rust/ifcap-po-inquiry/src/inquiry.rs:46 -> rust/ifcap-po-inquiry/src/inquiry.rs, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,76,PASS,"rust/ifcap-po-inquiry/tests/golden/ifcap/README.md:200 -> rust/ifcap-po-inquiry/tests/golden/ifcap/README.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,77,PASS,"rust/ifcap-po-inquiry/src/inquiry.rs:156 -> rust/ifcap-po-inquiry/src/inquiry.rs, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,77,PASS,"rust/ifcap-po-inquiry/tests/golden/ifcap/README.md:143 -> rust/ifcap-po-inquiry/tests/golden/ifcap/README.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,79,PASS,"rust/ifcap-po-inquiry/SPEC.md:1281 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,79,PASS,"rust/ifcap-po-inquiry/src/golden.rs:516 -> rust/ifcap-po-inquiry/src/golden.rs, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,79,PASS,"rust/ifcap-po-inquiry/src/inquiry.rs:117 -> rust/ifcap-po-inquiry/src/inquiry.rs, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,81,PASS,"blueprint/plan/DEGRADATION-LOG.md:137 -> blueprint/plan/DEGRADATION-LOG.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,92,PASS,"rust/ifcap-po-inquiry/tests/golden/ifcap/README.md:576 -> rust/ifcap-po-inquiry/tests/golden/ifcap/README.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,93,PASS,"rust/ifcap-po-inquiry/tests/equivalence.rs:1937 -> rust/ifcap-po-inquiry/tests/equivalence.rs, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,94,PASS,"rust/ifcap-po-inquiry/tests/equivalence.rs:1531 -> rust/ifcap-po-inquiry/tests/equivalence.rs, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,96,PASS,"rust/ifcap-po-inquiry/tests/golden/ifcap/README.md:192 -> rust/ifcap-po-inquiry/tests/golden/ifcap/README.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,98,PASS,"rust/ifcap-po-inquiry/src/golden.rs:89 -> rust/ifcap-po-inquiry/src/golden.rs, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,99,PASS,"rust/ifcap-po-inquiry/src/golden.rs:516 -> rust/ifcap-po-inquiry/src/golden.rs, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,100,PASS,"rust/ifcap-po-inquiry/src/golden.rs:1217 -> rust/ifcap-po-inquiry/src/golden.rs, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,101,PASS,"rust/ifcap-po-inquiry/src/golden.rs:1348 -> rust/ifcap-po-inquiry/src/golden.rs, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,102,PASS,"rust/ifcap-po-inquiry/src/golden.rs:2161 -> rust/ifcap-po-inquiry/src/golden.rs, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,102,PASS,"rust/ifcap-po-inquiry/src/golden.rs:2676 -> rust/ifcap-po-inquiry/src/golden.rs, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,103,PASS,"rust/ifcap-po-inquiry/src/golden.rs:3302 -> rust/ifcap-po-inquiry/src/golden.rs, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,109,PASS,"rust/ifcap-po-inquiry/tests/golden/ifcap/README.md:143 -> rust/ifcap-po-inquiry/tests/golden/ifcap/README.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,113,PASS,"rust/ifcap-po-inquiry/tests/golden/ifcap/README.md:78 -> rust/ifcap-po-inquiry/tests/golden/ifcap/README.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,114,PASS,"rust/ifcap-po-inquiry/tests/equivalence.rs:629-634 -> rust/ifcap-po-inquiry/tests/equivalence.rs, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,115,PASS,"rust/ifcap-po-inquiry/tests/equivalence.rs:629-634 -> rust/ifcap-po-inquiry/tests/equivalence.rs, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,116,PASS,"rust/ifcap-po-inquiry/tests/golden/ifcap/README.md:514 -> rust/ifcap-po-inquiry/tests/golden/ifcap/README.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,117,PASS,"rust/ifcap-po-inquiry/src/golden.rs:516 -> rust/ifcap-po-inquiry/src/golden.rs, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,119,PASS,"rust/ifcap-po-inquiry/tests/golden/ifcap/README.md:20 -> rust/ifcap-po-inquiry/tests/golden/ifcap/README.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,130,PASS,"rust/ifcap-po-inquiry/tests/corpus.rs:960 -> rust/ifcap-po-inquiry/tests/corpus.rs, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,130,PASS,"rust/ifcap-po-inquiry/tests/corpus.rs:2231 -> rust/ifcap-po-inquiry/tests/corpus.rs, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,130,PASS,"rust/ifcap-po-inquiry/tests/corpus.rs:2318 -> rust/ifcap-po-inquiry/tests/corpus.rs, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,132,PASS,"rust/ifcap-po-inquiry/tests/bridge.rs:1734 -> rust/ifcap-po-inquiry/tests/bridge.rs, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,132,PASS,"rust/ifcap-po-inquiry/tests/bridge.rs:1779 -> rust/ifcap-po-inquiry/tests/bridge.rs, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,134,PASS,"blueprint/plan/DEGRADATION-LOG.md:137 -> blueprint/plan/DEGRADATION-LOG.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,136,PASS,"rust/ifcap-po-inquiry/tests/golden/ifcap/README.md:386 -> rust/ifcap-po-inquiry/tests/golden/ifcap/README.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,140,PASS,"blueprint/plan/20-engineering-outcome-specification.md:125 -> blueprint/plan/20-engineering-outcome-specification.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,145,PASS,"rust/ifcap-po-inquiry/SPEC.md:1303 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,145,PASS,"rust/ifcap-po-inquiry/src/mumps.rs:544 -> rust/ifcap-po-inquiry/src/mumps.rs, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,147,PASS,"rust/ifcap-po-inquiry/Cargo.toml:20 -> rust/ifcap-po-inquiry/Cargo.toml, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,153,PASS,"blueprint/understand/08-security-and-vulnerability-assessment.md:182 -> blueprint/understand/08-security-and-vulnerability-assessment.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,157,PASS,"blueprint/understand/08-security-and-vulnerability-assessment.md:122 -> blueprint/understand/08-security-and-vulnerability-assessment.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,158,PASS,"blueprint/understand/08-security-and-vulnerability-assessment.md:142 -> blueprint/understand/08-security-and-vulnerability-assessment.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,162,PASS,"blueprint/understand/08-security-and-vulnerability-assessment.md:91 -> blueprint/understand/08-security-and-vulnerability-assessment.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,164,PASS,"rust/ifcap-po-inquiry/SPEC.md:2625 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,164,PASS,"rust/ifcap-po-inquiry/SPEC.md:1716 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,164,PASS,"rust/ifcap-po-inquiry/SPEC.md:1604 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,164,PASS,"src/lib.rs:9 -> rust/ifcap-po-inquiry/src/lib.rs, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,166,PASS,"blueprint/understand/08-security-and-vulnerability-assessment.md:171 -> blueprint/understand/08-security-and-vulnerability-assessment.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,166,PASS,"rust/ifcap-po-inquiry/src/golden.rs:516 -> rust/ifcap-po-inquiry/src/golden.rs, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,170,PASS,"blueprint/plan/CASE.md:171-181 -> blueprint/plan/CASE.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,170,PASS,"rust/ifcap-po-inquiry/SPEC.md:13 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,175,PASS,"rust/ifcap-po-inquiry/tests/golden/ifcap/README.md:514 -> rust/ifcap-po-inquiry/tests/golden/ifcap/README.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,179,PASS,"rust/ifcap-po-inquiry/tests/golden/ifcap/README.md:514 -> rust/ifcap-po-inquiry/tests/golden/ifcap/README.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,181,PASS,"blueprint/plan/CASE.md:195-201 -> blueprint/plan/CASE.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,181,PASS,"rust/ifcap-po-inquiry/REPORT.md:2146 -> rust/ifcap-po-inquiry/REPORT.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,181,PASS,"rust/ifcap-po-inquiry/SPEC.md:1558 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,181,PASS,"rust/ifcap-po-inquiry/tests/golden/ifcap/README.md:386 -> rust/ifcap-po-inquiry/tests/golden/ifcap/README.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,183,PASS,"blueprint/plan/22-customer-responsibilities.md:87 -> blueprint/plan/22-customer-responsibilities.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,183,PASS,"blueprint/plan/DEGRADATION-LOG.md:173 -> blueprint/plan/DEGRADATION-LOG.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,197,PASS,"rust/ifcap-po-inquiry/tests/equivalence.rs:629-634 -> rust/ifcap-po-inquiry/tests/equivalence.rs, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,199,PASS,"rust/ifcap-po-inquiry/tests/golden/ifcap/README.md:576 -> rust/ifcap-po-inquiry/tests/golden/ifcap/README.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,201,PASS,"rust/ifcap-po-inquiry/tests/golden/ifcap/README.md:576 -> rust/ifcap-po-inquiry/tests/golden/ifcap/README.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,203,PASS,"rust/ifcap-po-inquiry/tests/equivalence.rs:1937 -> rust/ifcap-po-inquiry/tests/equivalence.rs, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,203,PASS,"rust/ifcap-po-inquiry/tests/equivalence.rs:1531 -> rust/ifcap-po-inquiry/tests/equivalence.rs, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,223,PASS,"rust/ifcap-po-inquiry/SPEC.md:1553 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,223,PASS,"rust/ifcap-po-inquiry/src/bridge.rs:5847 -> rust/ifcap-po-inquiry/src/bridge.rs, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,230,PASS,"rust/ifcap-po-inquiry/SPEC.md:1266 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,232,PASS,"rust/ifcap-po-inquiry/SPEC.md:4084 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/16-master-test-strategy.md,240,PASS,"blueprint/plan/DEGRADATION-LOG.md:137 -> blueprint/plan/DEGRADATION-LOG.md, every cited line non-empty"
 3,blueprint/plan/17-transformation-feasibility-assessment.md,9,PASS,"blueprint/plan/CASE.md:191 -> blueprint/plan/CASE.md, every cited line non-empty"
 3,blueprint/plan/17-transformation-feasibility-assessment.md,13,PASS,"blueprint/tools/plan/scope.csv:3 -> blueprint/tools/plan/scope.csv, every cited line non-empty"
 3,blueprint/plan/17-transformation-feasibility-assessment.md,13,PASS,"rust/ifcap-po-inquiry/REPORT.md:2146 -> rust/ifcap-po-inquiry/REPORT.md, every cited line non-empty"
@@ -6244,6 +6345,18 @@ check,path,line,result,detail
 4,blueprint/plan/15-migration-strategy.md,238,PASS,Tag column 8: all 6 rows carry a valid tag
 4,blueprint/plan/15-migration-strategy.md,253,PASS,Tag column 4: all 5 rows carry a valid tag
 4,blueprint/plan/15-migration-strategy.md,281,PASS,Tag column 4: all 6 rows carry a valid tag
+4,blueprint/plan/16-master-test-strategy.md,20,PASS,Tag column 4: all 14 rows carry a valid tag
+4,blueprint/plan/16-master-test-strategy.md,41,PASS,Tag column 4: all 9 rows carry a valid tag
+4,blueprint/plan/16-master-test-strategy.md,73,PASS,Tag column 4: all 3 rows carry a valid tag
+4,blueprint/plan/16-master-test-strategy.md,89,PASS,Tag column 3: all 4 rows carry a valid tag
+4,blueprint/plan/16-master-test-strategy.md,107,PASS,Tag column 3: all 11 rows carry a valid tag
+4,blueprint/plan/16-master-test-strategy.md,123,PASS,Tag column 3: all 4 rows carry a valid tag
+4,blueprint/plan/16-master-test-strategy.md,142,PASS,Tag column 6: all 4 rows carry a valid tag
+4,blueprint/plan/16-master-test-strategy.md,155,PASS,Tag column 4: all 4 rows carry a valid tag
+4,blueprint/plan/16-master-test-strategy.md,172,PASS,Tag column 4: all 4 rows carry a valid tag
+4,blueprint/plan/16-master-test-strategy.md,189,PASS,Tag column 5: all 5 rows carry a valid tag
+4,blueprint/plan/16-master-test-strategy.md,207,PASS,Tag column 4: all 5 rows carry a valid tag
+4,blueprint/plan/16-master-test-strategy.md,221,PASS,Tag column 4: all 2 rows carry a valid tag
 4,blueprint/plan/17-transformation-feasibility-assessment.md,19,PASS,Tag column 4: all 15 rows carry a valid tag
 4,blueprint/plan/17-transformation-feasibility-assessment.md,41,PASS,Tag column 4: all 7 rows carry a valid tag
 4,blueprint/plan/17-transformation-feasibility-assessment.md,73,PASS,Tag column 5: all 9 rows carry a valid tag
@@ -7247,6 +7360,10 @@ check,path,line,result,detail
 7,blueprint/plan/14-transformation-roadmap.md,266,PASS,"exemption (f) present in a committed measurement CSV: 1 figure(s), e.g. 10270"
 7,blueprint/plan/15-migration-strategy.md,,PASS,"65 figure(s) examined, every one backed or exempt"
 7,blueprint/plan/15-migration-strategy.md,22,PASS,"exemption (a) inside inline code or a fenced code block: 65 figure(s), e.g. 1901"
+7,blueprint/plan/16-master-test-strategy.md,,PASS,"78 figure(s) examined, every one backed or exempt"
+7,blueprint/plan/16-master-test-strategy.md,5,PASS,"exemption (b) inside a routine.m:line or path:line citation: 25 figure(s), e.g. 1937"
+7,blueprint/plan/16-master-test-strategy.md,22,PASS,"exemption (a) inside inline code or a fenced code block: 49 figure(s), e.g. 1475"
+7,blueprint/plan/16-master-test-strategy.md,81,PASS,"exemption (f) present in a committed measurement CSV: 4 figure(s), e.g. 1901"
 7,blueprint/plan/17-transformation-feasibility-assessment.md,,PASS,"75 figure(s) examined, every one backed or exempt"
 7,blueprint/plan/17-transformation-feasibility-assessment.md,3,PASS,"exemption (a) inside inline code or a fenced code block: 74 figure(s), e.g. 1901"
 7,blueprint/plan/17-transformation-feasibility-assessment.md,179,PASS,"exemption (f) present in a committed measurement CSV: 1 figure(s), e.g. 10270"
@@ -7300,10 +7417,10 @@ check,path,line,result,detail
 7,blueprint/understand/07-business-rules-catalog.md,9,PASS,"exemption (a) inside inline code or a fenced code block: 72 figure(s), e.g. 21534"
 7,blueprint/understand/08-security-and-vulnerability-assessment.md,,PASS,"67 figure(s) examined, every one backed or exempt"
 7,blueprint/understand/08-security-and-vulnerability-assessment.md,20,PASS,"exemption (a) inside inline code or a fenced code block: 67 figure(s), e.g. 39621"
-SUMMARY,,,PASS,"check 1 (names): examined 38 document names; PASS 34, FAIL 0, SKIP 4"
-SUMMARY,,,PASS,"check 2 (opening block): examined 29 artifacts; PASS 174, FAIL 0, SKIP 1"
-SUMMARY,,,PASS,"check 3 (citation liveness): examined 5831 citations; PASS 5831, FAIL 0, SKIP 1; 29 documents carry citations; each cited file streamed once; run records not graded"
-SUMMARY,,,PASS,"check 4 (tag vocabulary): examined 383 Tag tables; PASS 383, FAIL 0, SKIP 1; a document with no Tag table is not a failure"
+SUMMARY,,,PASS,"check 1 (names): examined 38 document names; PASS 35, FAIL 0, SKIP 3"
+SUMMARY,,,PASS,"check 2 (opening block): examined 30 artifacts; PASS 180, FAIL 0, SKIP 1"
+SUMMARY,,,PASS,"check 3 (citation liveness): examined 5926 citations; PASS 5926, FAIL 0, SKIP 1; 30 documents carry citations; each cited file streamed once; run records not graded"
+SUMMARY,,,PASS,"check 4 (tag vocabulary): examined 395 Tag tables; PASS 395, FAIL 0, SKIP 1; a document with no Tag table is not a failure"
 SUMMARY,,,PASS,"check 5 (artifact-01 recount): examined 7 figures; PASS 7, FAIL 0, SKIP 0; recounted from Packages.csv and Packages/, never from a committed CSV"
 SUMMARY,,,PASS,"check 6 (option and closure coverage): examined 774 options; PASS 775, FAIL 0, SKIP 0; 774 options of type R or A; entry points: 670 in options.csv, 670 in closures.csv"
-SUMMARY,,,PASS,"check 7 (unbacked numbers): examined 9176 figures; PASS 90, FAIL 0, SKIP 0; exemption classes used: a 6995, b 13, g 0, e 777, c 34, d 30, h 197, f 1130; run records not graded"
+SUMMARY,,,PASS,"check 7 (unbacked numbers): examined 9254 figures; PASS 94, FAIL 0, SKIP 0; exemption classes used: a 7044, b 38, g 0, e 777, c 34, d 30, h 197, f 1134; run records not graded"
