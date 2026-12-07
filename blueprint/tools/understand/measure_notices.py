@@ -47,25 +47,12 @@ header line::
 The rows
 --------
 
-N-01 to N-04 measure the VA directive notice, N-05 to N-12 the hard-MUMPS
-constructs that decide what can be ported, and N-13 the RPC surface::
-
-    N-01  routines scanned           the corpus itself
-    N-02  line-3 VA directive notice line 3 contains ``should not be modified``
-    N-03  notice text anywhere       any line contains the same phrase
-    N-04  routines without a line-3  complement of N-02 over the corpus
-          notice
-    N-05  name indirection           ``(?<!"")@``
-    N-06  XECUTE, keyword or X       ``(?<![\\w%$])(?:XECUTE|X)\\s``
-          command
-    N-07  XECUTE keyword alone       ``XECUTE``
-    N-08  ZSYSTEM, ZSY or $ZF        ``(ZSYSTEM|ZSY\\b|\\$ZF|\\$ZSYSTEM)``
-    N-09  OPEN command               ``(?<![\\w%$])(?:OPEN|O)\\s*[:\\s]``
-    N-10  SET on a global root       ``(?<![\\w%$])S\\s+\\^``
-    N-11  KILL on a global root      ``(?<![\\w%$])K(?:ILL)?\\s+\\^``
-    N-12  MERGE on a global root     ``(?<![\\w%$])M(?:MERGE)?\\s+\\^``
-    N-13  proxy-enabled RPC          ``\\^(?:XWB|XOB|XUP|XUS|XQAL)[%\\w]*``
-          reference
+One row per metric. N-01 to N-04 measure the VA directive notice, N-05 to N-12
+the hard-MUMPS constructs that decide what can be ported, and N-13 the RPC
+surface. Each row's identifier, name, rule and derivation are held in
+``NOTICE_ROWS`` and ``PATTERN_ROWS``, their only written form because the CSV is
+rendered from them, so this section names the groups and points at those
+constants rather than repeating the rows.
 
 N-10 to N-12 are the unguarded-global-write family: a SET, KILL or MERGE whose
 argument begins with a global root is the write path a port must never
@@ -79,21 +66,18 @@ full stop, and at least one routine misstates its own directive number. Matching
 the phrase ``should not be modified`` counts every variant; matching one wording
 undercounts badly.
 
-Two recorded calibration decisions
-----------------------------------
+How the published values are held
+---------------------------------
 
-N-06 and N-12 are written at their measured values. The census brief listed
-N-06 as 14259 files and 39721 lines and N-12 as 1133 files and 1972 lines; the
-patterns it defines measure 15495 files and 41958 lines, and 1105 files and 1934
-lines, on this tree. An independent pass with ``grep -P`` over the same corpus
-reproduces both pairs exactly, and a code-portion reading of N-06, the line up
-to its ``;`` comment, gives 14741 files and 39169 lines, so the briefed pair is
-reproducible from neither reading. The measured values stand, because a figure
-copied or adjusted to match prose is exactly what this census exists to prevent.
+The pattern published on a row is the authority for that row's count: each pair
+is what the row's own expression measures over the corpus, and a figure is never
+adjusted to match a prose statement of it. N-06 and N-12 are written at their
+measured values on that rule. A reader re-derives a pair by running the row's
+published pattern over ``Packages/*/Routines/*.m`` -- ``grep -lP`` counts the
+files and ``grep -hP`` the lines -- rather than comparing it with a quoted total.
 
-N-13 carries the open or proxy-enabled RPC context family the plan names for
-this measurement. It is the one row beyond the twelve the brief enumerates, it
-is additive, and no N-01 to N-12 citation moves because of it.
+N-13 carries the open or proxy-enabled RPC context family no N-01 to N-12 row
+measures. It is additive, and no citation of an earlier row moves because of it.
 
 What the census deliberately does not record
 --------------------------------------------
@@ -113,17 +97,21 @@ because it is reserved for ``check_docs.py``'s report that holds a ``FAIL`` row.
 Every fatal path exits ``2`` having written exactly one line to stderr, beginning
 with this script's own file name and a colon -- ``measure_notices.py: <message>``
 -- with no ``error:`` prefix and no second line: when ``argv[1]`` is missing or is
-not a directory, when ``Packages/`` is absent under it, when the walk finds no
-``.m`` file at all (a zero-file census means the wrong root, never an empty
-repository), when a routine file cannot be read, when the CSV cannot be created,
-written or moved into place, or when the counts fail their own cross-checks
-N-02 + N-04 = N-01, N-03 >= N-02 and N-07 <= N-06.
+not a directory, when ``Packages/`` is absent under it, when a directory under
+``Packages/`` cannot be read, when a candidate ``.m`` path fails ``os.stat`` or
+is not a regular file (a FIFO or a device node is refused rather than allowed to
+block the run), when the walk finds no ``.m`` file at all (a zero-file census
+means the wrong root, never an empty repository), when a routine file cannot be
+read, when the CSV cannot be created, written or moved into place, or when the
+counts fail their own cross-checks N-02 + N-04 = N-01, N-03 >= N-02 and
+N-07 <= N-06.
 
 Deterministic. Rows appear in metric order, line endings are ``"\\n"``, and no
 timestamp, absolute path or locale-dependent ordering enters the file, so two
-runs produce byte-identical output. Output goes to a temporary file in the
-destination directory and is moved into place with ``os.replace`` only after the
-whole scan and its cross-checks have passed.
+runs produce byte-identical output. Output goes to a temporary file created
+exclusively with ``tempfile.mkstemp`` in the destination directory, given the
+tree's 0644 mode, and moved into place with ``os.replace`` only after the whole
+scan and its cross-checks have passed.
 
 Quiet and bounded. One summary line on stdout on success. The scan holds one
 line of source text at a time and never a whole routine file as text, reads
@@ -136,7 +124,9 @@ from __future__ import annotations
 import csv
 import os
 import re
+import stat
 import sys
+import tempfile
 from typing import Iterator, NoReturn
 
 PROGRAM = "measure_notices.py"
@@ -207,8 +197,8 @@ PATTERN_ROWS: tuple[tuple[str, str, str, re.Pattern[str], str], ...] = (
         r"(?<![\w%$])(?:XECUTE|X)\s",
         re.compile(r"(?<![\w%$])(?:XECUTE|X)\s"),
         "line holds XECUTE or the X command followed by whitespace, comments "
-        "included; the module docstring records the briefed pair this pattern "
-        "does not reproduce",
+        "included; the pattern published on this row is the authority for the "
+        "count, which is never adjusted to match a prose statement of it",
     ),
     (
         "N-07",
@@ -256,8 +246,9 @@ PATTERN_ROWS: tuple[tuple[str, str, str, re.Pattern[str], str], ...] = (
         r"(?<![\w%$])M(?:MERGE)?\s+\^",
         re.compile(r"(?<![\w%$])M(?:MERGE)?\s+\^"),
         "line holds the M or MERGE command, whitespace and a global root: an "
-        "unguarded global write; the module docstring records the briefed pair "
-        "this pattern does not reproduce",
+        "unguarded global write; the pattern published on this row is the "
+        "authority for the count, which is never adjusted to match a prose "
+        "statement of it",
     ),
     (
         "N-13",
@@ -276,6 +267,11 @@ def _fail(message: str) -> NoReturn:
     raise SystemExit(2)
 
 
+def _walk_error(error: OSError) -> None:
+    """Fail closed on a directory the walk cannot read."""
+    _fail(f"unreadable input: {error.filename or 'directory'}: {error.strerror or error}")
+
+
 def _resolve_root(argv: list[str]) -> str:
     """Return the validated repository root named by ``argv[1]``."""
     if len(argv) != 2:
@@ -289,14 +285,30 @@ def _resolve_root(argv: list[str]) -> str:
 
 
 def _routine_paths(root: str) -> Iterator[str]:
-    """Yield every routine file under ``root``, in a stable order."""
-    for dirpath, dirnames, filenames in os.walk(os.path.join(root, "Packages")):
+    """Yield every routine file under ``root`` in a stable order, refusing an unreadable corpus.
+
+    A directory the walk cannot list, or a candidate that is not a regular file, is
+    fatal rather than skipped: either one would publish a count smaller than the tree
+    holds, or block the run on a FIFO or a device node.
+    """
+    for dirpath, dirnames, filenames in os.walk(
+        os.path.join(root, "Packages"), onerror=_walk_error
+    ):
         dirnames.sort()
         if os.path.basename(dirpath) != "Routines":
             continue
         for name in sorted(filenames):
-            if name.endswith(".m"):
-                yield os.path.join(dirpath, name)
+            if not name.endswith(".m"):
+                continue
+            path = os.path.join(dirpath, name)
+            relative = os.path.relpath(path, root)
+            try:
+                mode = os.stat(path).st_mode
+            except OSError as error:
+                _fail(f"cannot stat routine file {relative}: {error.strerror or error}")
+            if not stat.S_ISREG(mode):
+                _fail(f"not a regular file: {relative}")
+            yield path
 
 
 def _scan(root: str) -> dict[str, tuple[int, int]]:
@@ -418,12 +430,20 @@ def _write(rows: list[tuple[str, str, str, str, str, str, str]], out_path: str) 
         os.makedirs(directory, exist_ok=True)
     except OSError as error:
         _fail(f"cannot create {directory}: {error.strerror or error}")
-    temporary = f"{out_path}.tmp.{os.getpid()}"
     try:
-        with open(temporary, "w", encoding="utf-8", newline="") as handle:
+        descriptor, temporary = tempfile.mkstemp(
+            prefix=".notices-", suffix=".csv", dir=directory
+        )
+    except OSError as error:
+        _fail(f"cannot write {OUTPUT_RELATIVE}: {error.strerror or error}")
+    try:
+        with os.fdopen(descriptor, "w", encoding="utf-8", newline="") as handle:
             writer = csv.writer(handle, lineterminator="\n")
             writer.writerow(COLUMNS)
             writer.writerows(rows)
+        # ``mkstemp`` creates the file 0600 and the rename keeps that mode, so the
+        # tree's 0644 is set before publishing.
+        os.chmod(temporary, 0o644)
         os.replace(temporary, out_path)
     except BaseException as error:
         try:

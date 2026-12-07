@@ -15,7 +15,7 @@ Every source below was read in this checkout while this document was written, at
 | Source | Path | What it supplied | Tag |
 |---|---|---|---|
 | The eligibility measurement | `blueprint/tools/plan/scope.csv` | the header, its twelve `S-` rows, the `E-01` verdict at `blueprint/tools/plan/scope.csv:14` and the `REC-01` reconciliation at `:15` | VERIFIED |
-| The document whitelist and totals | `blueprint/tools/understand/check_docs.py` | the `32`-artifact and `2`-index totals at `blueprint/tools/understand/check_docs.py:243-244`, and the seven checks section 1's evidence column names | VERIFIED |
+| The document whitelist and totals | `blueprint/tools/understand/check_docs.py` | the `32`-artifact and `2`-index totals at `blueprint/tools/understand/check_docs.py:262-263`, and the seven checks section 1's evidence column names | VERIFIED |
 | The Step 3 ledger | `blueprint/plan/STATUS.md` | the `33` rows — `24` artifact rows, `8` script rows and `INC-1` — that fix the population of the set, and the `INC-1` row's five gate results | VERIFIED |
 | The degradation log | `blueprint/plan/DEGRADATION-LOG.md` | `DG-01` at `blueprint/plan/DEGRADATION-LOG.md:137-158`, `DG-02` at `:160`, `DG-03` at `:173-184`, `DG-04` at `:186-197` | VERIFIED |
 | The case record | `blueprint/plan/CASE.md` | the boundary of the request's two lists at `blueprint/plan/CASE.md:125-131` and the four exclusions at `:137-140` | VERIFIED |
@@ -36,7 +36,7 @@ The document was written once, in this run, from the sources above. No quantity 
 | Step | Method | Result | Tag |
 |---|---|---|---|
 | Deliverables enumerated | the request's two scope lists, which `blueprint/plan/CASE.md:125-131` reproduces, laid against the set the ledger tracks | the six deliverable rows and the two rows carried inside artifacts, section 1 | VERIFIED |
-| Counts checked against the tree | `find blueprint -name '*.py'` and `find blueprint -name '*.csv'` run at this commit, against the `32` and `2` totals the checker enforces at `blueprint/tools/understand/check_docs.py:243-244` | `8` scripts, `9` CSVs, `32` documents, `2` indexes, and the `24` + `8` + `1` rows of the ledger | VERIFIED |
+| Counts checked against the tree | `find blueprint -name '*.py'` and `find blueprint -name '*.csv'` run at this commit, against the `32` and `2` totals the checker enforces at `blueprint/tools/understand/check_docs.py:262-263` | `8` scripts, `9` CSVs, `32` documents, `2` indexes, and the `24` + `8` + `1` rows of the ledger | VERIFIED |
 | Boundaries copied from the port | the parity line and the six bullets of the port's scope statement, read at `rust/ifcap-po-inquiry/SPEC.md:1268-1275` and restated as boundary rows | section 2, each row naming the line it comes from | VERIFIED |
 | Exclusions taken with their consequences | the four exclusions at `blueprint/plan/CASE.md:137-140` and in AAP 0.3.1, each followed to what it changes about a claim | section 3, four rows, no row left as a name | VERIFIED |
 | Dependencies pointed at their owner | the customer obligations the AAP assigns to P5-04, each checked against the tree evidence that already exists for it | section 4, with artifact 22 named as the owner and the tree's own line cited wherever one exists | VERIFIED |
@@ -64,10 +64,10 @@ The document was written once, in this run, from the sources above. No quantity 
 
 ## Missing
 
-- Nothing this document rests on is missing from the tree that carries it. `blueprint/plan/22-customer-responsibilities.md` (P5-04) is present, with the rows `P-01` to `P-07` at `blueprint/plan/22-customer-responsibilities.md:81-87`, so section 4 names it as the owner of each dependency and cites the tree's own evidence for the dependency itself.
-- `blueprint/plan/23-validation-and-acceptance-framework.md` (P5-05), `24-pricing.md` (P5-06) and `20-engineering-outcome-specification.md` (P5-02) are present as well, so section 6 names each as the owner of its own item — acceptance, pricing and the outcome standard — and points at what it actually holds: the required evidence at `blueprint/plan/23-validation-and-acceptance-framework.md:87`, the acceptance process at `:131`, the review windows at `:191` and the remediation route at `:212` for `N-01`, the two price lines and the low, base and high presentation behind `N-02`, and the outcome standard `LM-1` to `LM-4` behind `N-05`.
-- `blueprint/plan/04-current-to-future-gap-analysis.md` (P3-04), `09-engineering-backlog.md` (P4-02) and `15-migration-strategy.md` (P4-07) are present, and section 1's `D-07` row and section 6's `N-03` and `N-04` rows name them as the owners of what they carry: the retain, modify, add or retire verdict per finding, the story or task that carries each with its proving test, and the switch-over rule with its statement that data stays in FileMan globals.
-- The `rust/ifcap-po-inquiry/SPEC.md` section "Delivery order variant" is present at `rust/ifcap-po-inquiry/SPEC.md:4100`. Section 1's `D-06` row cites the gate record rather than that section — the `INC-1` row of `blueprint/plan/STATUS.md`, whose `NOT STARTED` state and five gate results fix the increment's scope at zero, and `DG-01` — because the record is what a later run executes the restore step from.
+- Nothing this document rests on is missing from the tree that carries it. `blueprint/plan/22-customer-responsibilities.md` (P5-04) is present, with the rows `P-01` to `P-07` at `blueprint/plan/22-customer-responsibilities.md:81-87`, so section 4 names it as the owner of each dependency and cites the tree's own evidence for the dependency itself. — VERIFIED
+- `blueprint/plan/23-validation-and-acceptance-framework.md` (P5-05), `24-pricing.md` (P5-06) and `20-engineering-outcome-specification.md` (P5-02) are present as well, so section 6 names each as the owner of its own item — acceptance, pricing and the outcome standard — and points at what it actually holds: the required evidence at `blueprint/plan/23-validation-and-acceptance-framework.md:87`, the acceptance process at `:131`, the review windows at `:191` and the remediation route at `:212` for `N-01`, the two price lines and the low, base and high presentation behind `N-02`, and the outcome standard `LM-1` to `LM-4` behind `N-05`. — VERIFIED
+- `blueprint/plan/04-current-to-future-gap-analysis.md` (P3-04), `09-engineering-backlog.md` (P4-02) and `15-migration-strategy.md` (P4-07) are present, and section 1's `D-07` row and section 6's `N-03` and `N-04` rows name them as the owners of what they carry: the retain, modify, add or retire verdict per finding, the story or task that carries each with its proving test, and the switch-over rule with its statement that data stays in FileMan globals. — VERIFIED
+- The `rust/ifcap-po-inquiry/SPEC.md` section "Delivery order variant" is present at `rust/ifcap-po-inquiry/SPEC.md:4100`. Section 1's `D-06` row cites the gate record rather than that section — the `INC-1` row of `blueprint/plan/STATUS.md`, whose `NOT STARTED` state and five gate results fix the increment's scope at zero, and `DG-01` — because the record is what a later run executes the restore step from. — VERIFIED
 
 ## 1 What the delivery includes
 
@@ -98,8 +98,8 @@ What those rows add up to. The counts are the set's composition and are the same
 | Step 2 artifacts | `8` | the ledger rows of `blueprint/understand/STATUS.md`, and check 1 of the document checker | VERIFIED |
 | Step 3 artifacts | `24` | the artifact rows of `blueprint/plan/STATUS.md`, and check 1 of the document checker | VERIFIED |
 | Run records | `3` | `STATUS.md`, `DEGRADATION-LOG.md` and `CASE.md`, named as run records and not graded as artifacts by the checker | VERIFIED |
-| Documents graded by the checker | `32` | the artifact total at `blueprint/tools/understand/check_docs.py:243`, which fails if the whitelist is any other size | VERIFIED |
-| Indexes | `2` | the index total at `blueprint/tools/understand/check_docs.py:244` — one per set | VERIFIED |
+| Documents graded by the checker | `32` | the artifact total at `blueprint/tools/understand/check_docs.py:262`, which fails if the whitelist is any other size | VERIFIED |
+| Indexes | `2` | the index total at `blueprint/tools/understand/check_docs.py:263` — one per set | VERIFIED |
 | Scripts | `8` | four understanding measurements, the document checker and three plan measurements | VERIFIED |
 | Measurement CSVs | `9` | five under `blueprint/understand/data/`, the checker's report beside it, and three under `blueprint/tools/plan/` | VERIFIED |
 

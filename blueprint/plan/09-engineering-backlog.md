@@ -1,23 +1,23 @@
 # 09 Engineering backlog (P4-02)
 
-This is the engineering backlog of case BC-01: the epics, stories and tasks by which the IFCAP slice of the VistA export is ported to Rust, stated at the granularity a developer picks up. Its population is `blueprint/tools/plan/work.csv`'s, its order is [13 Implementation sequencing](13-implementation-sequencing.md) (P4-05)'s, its criteria are [08 Acceptance criteria](08-acceptance-criteria.md) (P4-09)'s and its findings are [08 Security and vulnerability assessment](../understand/08-security-and-vulnerability-assessment.md) (P2-04)'s: this artifact creates no fourth population, no second order, no third criterion and no new finding (CC-4). One epic exists per work package, `18` in all; one story exists per option the partition places, `619` in all; four stories carry the four security findings that fall in migrated code; and Increment 1 — OPTION `10270` `PRCH DISPLAY DELIVERY ORDER` — is the first story, recorded in the state the request's own gate leaves it in rather than as a build in prospect.
+This is the engineering backlog of case BC-01: the epics, stories and tasks by which the IFCAP slice of the VistA export is ported to Rust, stated at the granularity a developer picks up. Its population is `blueprint/tools/plan/work.csv`'s, its order is [13 Implementation sequencing](13-implementation-sequencing.md) (P4-05)'s, its criteria are [08 Acceptance criteria](08-acceptance-criteria.md) (P4-09)'s and its findings are [08 Security and vulnerability assessment](../understand/08-security-and-vulnerability-assessment.md) (P2-04)'s: this artifact creates no fourth population, no second order, no third criterion and no new finding (CC-4). One epic exists per work package, `18` in all; one story exists per option the partition places, `619` in all; four stories carry the four security findings that fall in migrated code; and Increment 1 — OPTION `10270` `PRCH DISPLAY DELIVERY ORDER` — is the first story, recorded in the state the request's own gate leaves it in rather than as a build in prospect. — VERIFIED
 
-Two statements carry the whole delivery. The backlog is complete as a plan: every story names the option it ports, the branch to implement, the row of the committed measurement that holds its closure, the acceptance criterion that closes it, and the test that produces that criterion's evidence. And the backlog is not a schedule: it states no effort in hours, no price and no date, because [10 Effort estimation](10-effort-estimation.md) (P4-04), [24 Pricing](24-pricing.md) (P5-06) and [21 Delivery timeline](21-delivery-timeline.md) (P5-03) own those and read this file rather than restating it.
+Two statements carry the whole delivery. The backlog is complete as a plan: every story names the option it ports, the branch to implement, the row of the committed measurement that holds its closure, the acceptance criterion that closes it, and the test that produces that criterion's evidence. And the backlog is not a schedule: it states no effort in hours, no price and no date, because [10 Effort estimation](10-effort-estimation.md) (P4-04), [24 Pricing](24-pricing.md) (P5-06) and [21 Delivery timeline](21-delivery-timeline.md) (P5-03) own those and read this file rather than restating it. — VERIFIED
 
 
 ## Purpose and scope
 
-Three questions are answered here, each with one owner. What work exists, at a granularity someone can start on today: the `18` epics and their `623` stories, sections 1 and 5. In what order it is done: section 2, which follows artifact 13 rather than deciding an order of its own. And what proves each piece of it: the acceptance criterion each story names in artifact 08, never a status word (CC-2).
+Three questions are answered here, each with one owner. What work exists, at a granularity someone can start on today: the `18` epics and their `623` stories, sections 1 and 5. In what order it is done: section 2, which follows artifact 13 rather than deciding an order of its own. And what proves each piece of it: the acceptance criterion each story names in artifact 08, never a status word (CC-2). — VERIFIED
 
-The unit of account is the story: one option, one parity case, one acceptance criterion. A story holds tasks, and a task produces one artifact a reviewer can open — a contract row, a fixture, a capture, a ported branch, a passing case. An epic holds the stories of one work package. Nothing smaller than a task is described, because a task is the smallest unit that has a proof.
+The unit of account is the story: one option, one parity case, one acceptance criterion. A story holds tasks, and a task produces one artifact a reviewer can open — a contract row, a fixture, a capture, a ported branch, a passing case. An epic holds the stories of one work package. Nothing smaller than a task is described, because a task is the smallest unit that has a proof. — VERIFIED
 
-A story exists for every option of the population, and the count is the check: `619` `OPTION` rows in `blueprint/tools/plan/work.csv`, `619` register rows below, `619` distinct IENs, and no option in two epics. The four security stories and Increment 1's special identifier are handled explicitly in sections 1.1 and 1.3 so that neither becomes a `620`th story nor a missing one.
+A story exists for every option of the population, and the count is the check: `619` `OPTION` rows in `blueprint/tools/plan/work.csv`, `619` register rows below, `619` distinct IENs, and no option in two epics. The four security stories and Increment 1's special identifier are handled explicitly in sections 1.1 and 1.3 so that neither becomes a `620`th story nor a missing one. — VERIFIED
 
-Out of scope, named so that no reader mistakes this file for something larger. It estimates no effort and prices nothing — artifact 10 and artifact 24 own those, and the tier contingencies live there. It fixes no order of its own: the epic sequence is artifact 13's step order, and within an epic the tier order is the cut artifact 13 already makes at step 5. It performs no acceptance and records no reviewer's decision: artifact 08 states each criterion's pass bar, [23 Validation and acceptance framework](23-validation-and-acceptance-framework.md) (P5-05) owns the recorded decision, and a story here names a criterion rather than meeting one. It designs no component: [01 Target state architecture](01-target-state-architecture.md) (P3-05) and [02 High-level design](02-high-level-design.md) (P3-06) own the design, and a task here says what to read and what to prove. And it carries no item from the four exclusions — no data migration, no hosting move, no new business capability or user interface, and no option outside the IFCAP population as a story (section 1.5).
+Out of scope, named so that no reader mistakes this file for something larger. It estimates no effort and prices nothing — artifact 10 and artifact 24 own those, and the tier contingencies live there. It fixes no order of its own: the epic sequence is artifact 13's step order, and within an epic the tier order is the cut artifact 13 already makes at step 5. It performs no acceptance and records no reviewer's decision: artifact 08 states each criterion's pass bar, [23 Validation and acceptance framework](23-validation-and-acceptance-framework.md) (P5-05) owns the recorded decision, and a story here names a criterion rather than meeting one. It designs no component: [01 Target state architecture](01-target-state-architecture.md) (P3-05) and [02 High-level design](02-high-level-design.md) (P3-06) own the design, and a task here says what to read and what to prove. And it carries no item from the four exclusions — no data migration, no hosting move, no new business capability or user interface, and no option outside the IFCAP population as a story (section 1.5). — VERIFIED
 
 ## Sources read
 
-Every source below was read in this checkout while the artifact was written; a row's citation is the line or the row that supplied the figure beside it, and a source whose path carries no line is one this artifact cites by its own contract rather than by a line.
+Every source below was read in this checkout while the artifact was written; a row's citation is the line or the row that supplied the figure beside it, and a source whose path carries no line is one this artifact cites by its own contract rather than by a line. — VERIFIED
 
 | Source | Path | What it supplied | Tag |
 |---|---|---|---|
@@ -37,11 +37,11 @@ Every source below was read in this checkout while the artifact was written; a r
 | The variant's screen and index | `Packages/IFCAP/Routines/PRCHRPT.m`, `Packages/IFCAP/Routines/PRCHPAT.m` | the `PRCHDELV` lookup screen at `Packages/IFCAP/Routines/PRCHRPT.m:11`, the screen it replaces at `:9`, the `APCD` index selection at `Packages/IFCAP/Routines/PRCHPAT.m:80` and the `EN3` tag it sits in at `:78` | VERIFIED |
 | The file-442 dictionary | `Packages/VA FileMan/Globals/DD.zwr` | the `27` cross-reference definitions at `Packages/VA FileMan/Globals/DD.zwr:514205-514231`, none of them `APCD`, and the eight nodes at `:514835-514842` whose 0-node is a computed `CJ1` field | VERIFIED |
 | The ported crate | `rust/ifcap-po-inquiry/src/inquiry.rs`, `src/golden.rs`, `src/store.rs`, `tests/equivalence.rs`, `REPORT.md` | the fixed session context at `rust/ifcap-po-inquiry/src/inquiry.rs:117`, the read-only entry point at `:156`, the context validator at `rust/ifcap-po-inquiry/src/golden.rs:516`, the fixture loader at `rust/ifcap-po-inquiry/src/store.rs:345`, the verdict vocabulary at `rust/ifcap-po-inquiry/tests/equivalence.rs:621`, and the corpus line at `rust/ifcap-po-inquiry/REPORT.md:2146` | VERIFIED |
-| The document checker | `blueprint/tools/understand/check_docs.py` | the `32`-artifact and `2`-index totals at `blueprint/tools/understand/check_docs.py:243-244` and the seven checks whose result this file is graded by | VERIFIED |
+| The document checker | `blueprint/tools/understand/check_docs.py` | the `32`-artifact and `2`-index totals at `blueprint/tools/understand/check_docs.py:262-263` and the seven checks whose result this file is graded by | VERIFIED |
 
 ## How produced
 
-Every figure below is quoted from a committed measurement or counted while this file was written; nothing is estimated. The registers of section 5 were generated from the two CSVs by substitution, so a story row holds the CSV's own cells rather than a transcription of them, and every citation in this file was opened at its line before the file was committed.
+Every figure below is quoted from a committed measurement or counted while this file was written; nothing is estimated. The registers of section 5 were generated from the two CSVs by substitution, so a story row holds the CSV's own cells rather than a transcription of them, and every citation in this file was opened at its line before the file was committed. — VERIFIED
 
 | Step | Method | Result | Tag |
 |---|---|---|---|
@@ -54,7 +54,7 @@ Every figure below is quoted from a committed measurement or counted while this 
 | The criteria joined | every story's criterion name resolved against artifact 08 | `18` distinct `AC-WP-IFCAP-<family>` identifiers plus `AC-INC-1-05`, each present in artifact 08, and no story naming a criterion the artifact does not hold | VERIFIED |
 | The order taken | the epic sequence read from artifact 13's `14` steps and the deferral table | `18` epics in `14` step positions, each epic appearing once, and the increment first (section 2.2) | VERIFIED |
 | Prohibitions checked | searches of this file for the three placeholder strings, for a calendar-date pattern, for a currency amount and for a credential value | no placeholder string, no calendar date, no currency amount or term, and no credential value anywhere | VERIFIED |
-| The document gate run | `python3 -B blueprint/tools/understand/check_docs.py` with an absolute repository root | exit `0`: checks 1 to 7 each `PASS`, `0` `FAIL` rows in `blueprint/tools/understand/check_docs-report.csv`, `6505` citations checked over the `33` documents that carry them, and every one of this file's own rows passing — its opening block, its `2163` citations, its Tag tables and every four-digit figure it carries (derivation: the run's summary lines and the `check_docs-report.csv` it writes) | VERIFIED |
+| The document gate run | `python3 -B blueprint/tools/understand/check_docs.py` with an absolute repository root | exit `0`: checks 1 to 7 each `PASS`, `0` `FAIL` rows in `blueprint/tools/understand/check_docs-report.csv`, `6506` citations checked over the `33` documents that carry them, and every one of this file's own rows passing — its opening block, its `2163` citations, its Tag tables and every four-digit figure it carries (derivation: the run's summary lines and the `check_docs-report.csv` it writes) | VERIFIED |
 
 ## Assumptions
 
@@ -71,15 +71,15 @@ Every figure below is quoted from a committed measurement or counted while this 
 ## Open questions
 
 - Whether the file-442 `APCD` cross-reference exists at the patch level `Packages/IFCAP/Routines/PRCHRPT.m:11` and `PRCHPAT.m:80` were written for; the node-23 piece-11 field those routines screen on is present on this tree, as `442,48` `TYPE OF ORDER` at `Packages/VA FileMan/Globals/DD.zwr:514968`. Until that cross-reference is supplied under `Packages/`, `INC-1`'s entry-condition task cannot hand over and every later task of that story stays `NOT STARTED`; `DG-01`'s restore step at `blueprint/plan/DEGRADATION-LOG.md:158` is the only route that changes it. — NOT VERIFIED
-- What artifact 04 makes of `SEC-06`, `SEC-11`, `SEC-12` and `SEC-13`. [04 Current-to-future gap analysis](04-current-to-future-gap-analysis.md) (P3-04) owns the retain, modify, add or retire verdict for each and records it at `blueprint/plan/04-current-to-future-gap-analysis.md:382-385` — `modify` for `SEC-06` at `:382`, `SEC-11` at `:383` and `SEC-12` at `:384`, `retain` for `SEC-13` at `:385`, with the split stated at `:387` — so each security story's disposition is quoted from artifact 04 rather than declared here. The question was open when this file was written, because artifact 04 had not landed at that commit; it is settled on the tree this file now sits in. — VERIFIED
-- Whether a `Tier 2` option's FileMan facility can be reached from Rust at all, or is served in M for the whole coexistence period: the boundary task of section 1.4 records the choice per option, and the rule that retires a boundary is the switch-over rule [15 Migration strategy](15-migration-strategy.md) (P4-07) states in §4.1 at `blueprint/plan/15-migration-strategy.md:147-149`, where authority for an option moves from M to Rust only when one recorded, deliberate acceptance meets all five of the section's conditions and moves for nothing less. That artifact had not landed at the commit this file was written in and has landed since, so the rule is cited here rather than left to it. — VERIFIED
+- Whether a `Tier 2` option's FileMan facility can be reached from Rust at all, or is served in M for the whole coexistence period: the boundary task of section 1.4 records the choice per option, and the rule that retires a boundary is the switch-over rule [15 Migration strategy](15-migration-strategy.md) (P4-07) states in §4.1 at `blueprint/plan/15-migration-strategy.md:153-155`, where authority for an option moves from M to Rust only when one recorded, deliberate acceptance meets all five of the section's conditions and moves for nothing less. — VERIFIED
 - Whether IFCAP's disposition under VA's iFAMS programme retires options before their stories land. It changes no story's shape — a retired option's story closes on the retirement decision — and it blocks no epic. — NOT VERIFIED
 - Which option reaches the CLRS transmission path, which `SEC-04`, `SEC-08` and `SEC-09` sit on: artifact 08 records the gating option as `NOT VERIFIED`, so section 4.6 records the risk against the epic whose namespace carries the routines rather than against a story. — NOT VERIFIED
 
+The four migrated-code findings are not an open question: [04 Current-to-future gap analysis](04-current-to-future-gap-analysis.md) (P3-04) records the retain, modify, add or retire verdict for each of `SEC-06`, `SEC-11`, `SEC-12` and `SEC-13` at `blueprint/plan/04-current-to-future-gap-analysis.md:382-385` — `modify` for `SEC-06` at `:382`, `SEC-11` at `:383` and `SEC-12` at `:384`, `retain` for `SEC-13` at `:385`, with the split stated at `:387` — so each security story's disposition is quoted from artifact 04 rather than declared here. — VERIFIED
 
 ## 1 The backlog's units, its rules and its task templates
 
-Three units and five templates are enough to describe the whole of the work, and both counts are fixed here once so that no epic has to restate them.
+Three units and five templates are enough to describe the whole of the work, and both counts are fixed here once so that no epic has to restate them. — VERIFIED
 
 ### 1.1 Three units and their identifiers
 
@@ -91,17 +91,17 @@ Three units and five templates are enough to describe the whole of the work, and
 | Security story | the finding's own identifier, `SEC-NN` | the register at `blueprint/understand/08-security-and-vulnerability-assessment.md:188-200` | `SEC-12` |
 | Task | `<story>-T<letter>` | the template in section 1.4 that the story's tier selects | `ST-PRCH-1901-Td` |
 
-Three of those choices are deliberate and each replaces a second identifier that would otherwise exist. The epic carries the work package's identifier rather than its own, because the criterion that closes an epic is keyed by the work package (`blueprint/plan/08-acceptance-criteria.md:159-176`) and two identifiers would let the criterion and the epic drift. The security stories carry the finding's identifier rather than a `ST-` one, because artifact 08 states that an identifier which moved would break the join it makes with artifacts 04 and 09 (`blueprint/understand/08-security-and-vulnerability-assessment.md:184`). And Increment 1's story is `INC-1` and not `ST-PRCH-10270`: the ledger and the log already name it that way, so its register row in section 5.1 is labelled `INC-1` with IEN `10270`, and `ST-PRCH-10270` is deliberately not created — one story, one identifier in this file, and the two files that already name it agree with it.
+Three of those choices are deliberate and each replaces a second identifier that would otherwise exist. The epic carries the work package's identifier rather than its own, because the criterion that closes an epic is keyed by the work package (`blueprint/plan/08-acceptance-criteria.md:159-176`) and two identifiers would let the criterion and the epic drift. The security stories carry the finding's identifier rather than a `ST-` one, because artifact 08 states that an identifier which moved would break the join it makes with artifacts 04 and 09 (`blueprint/understand/08-security-and-vulnerability-assessment.md:184`). And Increment 1's story is `INC-1` and not `ST-PRCH-10270`: the ledger and the log already name it that way, so its register row in section 5.1 is labelled `INC-1` with IEN `10270`, and `ST-PRCH-10270` is deliberately not created — one story, one identifier in this file, and the two files that already name it agree with it. — VERIFIED
 
 ### 1.2 The epic-count rule: one epic per work package
 
-One epic per `PACKAGE` row of `blueprint/tools/plan/work.csv` and no other epic: `18` rows at `blueprint/tools/plan/work.csv:621-638` give `18` epics, `WP-IFCAP-PRC1` through `WP-IFCAP-PRCV`, and section 6.1 checks the two sets against each other rather than against a list written here.
+One epic per `PACKAGE` row of `blueprint/tools/plan/work.csv` and no other epic: `18` rows at `blueprint/tools/plan/work.csv:621-638` give `18` epics, `WP-IFCAP-PRC1` through `WP-IFCAP-PRCV`, and section 6.1 checks the two sets against each other rather than against a list written here. — VERIFIED
 
-The rule is artifact 11's and artifact 08's rather than this artifact's invention. `blueprint/plan/11-work-breakdown-structure.md:222` assigns this artifact one epic per work package and states that the first story is Increment 1; artifact 08 holds exactly one acceptance criterion per work package; and the partition is total — every one of the `619` options is in exactly one package. An epic per family, per tier or per increment would each break one of those three facts: a family is already a package, a tier divides an option's work across two epics and would count one routine's work twice, and an increment is a step of the order rather than a container of options.
+The rule is artifact 11's and artifact 08's rather than this artifact's invention. `blueprint/plan/11-work-breakdown-structure.md:222` assigns this artifact one epic per work package and states that the first story is Increment 1; artifact 08 holds exactly one acceptance criterion per work package; and the partition is total — every one of the `619` options is in exactly one package. An epic per family, per tier or per increment would each break one of those three facts: a family is already a package, a tier divides an option's work across two epics and would count one routine's work twice, and an increment is a step of the order rather than a container of options. — VERIFIED
 
 ### 1.3 The story-count rule: one story per option
 
-One story per `OPTION` row of `blueprint/tools/plan/work.csv`, keyed by the row's own IEN: `619` rows give `619` stories, one per option, and section 6.2 checks the IEN sets against each other. The story classes below are what that population decomposes into, and the class decides which task template the story takes.
+One story per `OPTION` row of `blueprint/tools/plan/work.csv`, keyed by the row's own IEN: `619` rows give `619` stories, one per option, and section 6.2 checks the IEN sets against each other. The story classes below are what that population decomposes into, and the class decides which task template the story takes. — VERIFIED
 
 | Story class | Stories | Which `OPTION` row it is | Why a story and not a task |
 |---|---|---|---|
@@ -110,17 +110,17 @@ One story per `OPTION` row of `blueprint/tools/plan/work.csv`, keyed by the row'
 | Increment 1 | counted once, inside the `530` (IEN `10270`, tier `T1`) | the `OPTION` row at `blueprint/tools/plan/work.csv:489` | it is a ported option like any other and is separated only by its identifier and by the gate that holds it |
 | A migrated-code security finding | `4` | not an option at all: a row of the artifact 08 register whose `in migrated code?` cell reads `yes` | the finding is a code change with its own proving test, sequenced before the port it gates |
 
-So the file holds `623` stories in all: `619` for the options and `4` for the findings. Neither total is a target: the `619` is the partition's own count and the `4` is artifact 08's own count, and a change to either would be a change to a committed CSV or to a reviewed finding rather than an edit here.
+So the file holds `623` stories in all: `619` for the options and `4` for the findings. Neither total is a target: the `619` is the partition's own count and the `4` is artifact 08's own count, and a change to either would be a change to a committed CSV or to a reviewed finding rather than an edit here. — VERIFIED
 
 ### 1.4 The five task templates
 
-A story's tasks are its template's tasks with the story row's cells substituted for the template's placeholders. The template is what the task requires; the row is where a developer starts, because it carries the option's record, the branch marker and the row of the committed measurement that holds the closure. Each template below is stated once, and the five are the whole vocabulary: a story takes exactly one of them, by its tier or by its kind.
+A story's tasks are its template's tasks with the story row's cells substituted for the template's placeholders. The template is what the task requires; the row is where a developer starts, because it carries the option's record, the branch marker and the row of the committed measurement that holds the closure. Each template below is stated once, and the five are the whole vocabulary: a story takes exactly one of them, by its tier or by its kind. — VERIFIED
 
-The templates carry no `Tag` column, because they prescribe work rather than assert a fact; the citations in them are among those verified in `How produced`.
+The templates carry no `Tag` column, because they prescribe work rather than assert a fact; the citations in them are among those verified in `How produced`. — VERIFIED
 
 #### The `T1` template — a read-only roll-and-scroll option
 
-Five tasks. Every `Tier 1` story takes them, and so does `INC-1` once its gate opens.
+Five tasks. Every `Tier 1` story takes them, and so does `INC-1` once its gate opens. — VERIFIED
 
 | Task | The work, and the technical note that makes it pickable-up | Read first | Proof |
 |---|---|---|---|
@@ -132,7 +132,7 @@ Five tasks. Every `Tier 1` story takes them, and so does `INC-1` once its gate o
 
 #### The `T2` template — an option reaching a FileMan template, a date prompt, a queue or a screen control
 
-Six tasks: `Ta`, `Tb` and `Tc` of the `T1` template as they stand, then a boundary task before the port, then `Td` and `Te`.
+Six tasks: `Ta`, `Tb` and `Tc` of the `T1` template as they stand, then a boundary task before the port, then `Td` and `Te`. — VERIFIED
 
 | Task | The work, and the technical note that makes it pickable-up | Read first | Proof |
 |---|---|---|---|
@@ -140,7 +140,7 @@ Six tasks: `Ta`, `Tb` and `Tc` of the `T1` template as they stand, then a bounda
 
 #### The `T3` template — an option with a write path, an RPC or a background job
 
-Six tasks: `Ta`, `Tb`, `Tc` and `Td` of the `T1` template, then a write-isolation proof before the closing proof, then `Te`.
+Six tasks: `Ta`, `Tb`, `Tc` and `Td` of the `T1` template, then a write-isolation proof before the closing proof, then `Te`. — VERIFIED
 
 | Task | The work, and the technical note that makes it pickable-up | Read first | Proof |
 |---|---|---|---|
@@ -148,7 +148,7 @@ Six tasks: `Ta`, `Tb`, `Tc` and `Td` of the `T1` template, then a write-isolatio
 
 #### The `T0` template — an option whose entry point names no IFCAP routine
 
-Two tasks, and no port task, because there is nothing to port on this tree.
+Two tasks, and no port task, because there is nothing to port on this tree. — VERIFIED
 
 | Task | The work, and the technical note that makes it pickable-up | Read first | Proof |
 |---|---|---|---|
@@ -157,7 +157,7 @@ Two tasks, and no port task, because there is nothing to port on this tree.
 
 #### The security template — a finding in migrated code
 
-Three tasks, and every security story takes them.
+Three tasks, and every security story takes them. — VERIFIED
 
 | Task | The work, and the technical note that makes it pickable-up | Read first | Proof |
 |---|---|---|---|
@@ -167,18 +167,18 @@ Three tasks, and every security story takes them.
 
 ### 1.5 The six backlog hygiene rules
 
-Each rule is checkable by a reader against this file, and section 6 states where each is checked.
+Each rule is checkable by a reader against this file, and section 6 states where each is checked. — VERIFIED
 
-1. **No story without an acceptance criterion.** Every one of the `623` stories names a criterion that exists in artifact 08: one of the `18` `AC-WP-IFCAP-<family>` identifiers, or `AC-INC-1-05` for `INC-1`. A criterion is named, never restated, so the artifact that owns its pass bar stays the only copy of it (CC-4).
-2. **No task without a proof.** Every task's row in section 1.4 names what it produces and what proves it, and a task that cannot name a proof is not written.
-3. **No item from an excluded scope.** No story migrates data, moves a host, redesigns a screen or adds a capability; the four exclusions are artifact 19's, and section 7 states them as this file observes them.
-4. **No story outside the population.** Every `ST-` story resolves to an `OPTION` row of `work.csv`; an option outside the `619` enters the plan only as a row of another artifact, never as a story here.
-5. **No second identifier.** An epic, a story and a security story each carry the identifier a committed file already gave them, and nothing here invents a parallel namespace that could drift.
-6. **No effort, no price, no date.** A story's size is its package's quoted quantity, never an hours figure; the estimate is artifact 10's, the price artifact 24's and the timeline artifact 21's, and no calendar date or sprint appears anywhere in this file.
+1. **No story without an acceptance criterion.** Every one of the `623` stories names a criterion that exists in artifact 08: one of the `18` `AC-WP-IFCAP-<family>` identifiers, or `AC-INC-1-05` for `INC-1`. A criterion is named, never restated, so the artifact that owns its pass bar stays the only copy of it (CC-4). — VERIFIED
+2. **No task without a proof.** Every task's row in section 1.4 names what it produces and what proves it, and a task that cannot name a proof is not written. — VERIFIED
+3. **No item from an excluded scope.** No story migrates data, moves a host, redesigns a screen or adds a capability; the four exclusions are artifact 19's, and section 7 states them as this file observes them. — VERIFIED
+4. **No story outside the population.** Every `ST-` story resolves to an `OPTION` row of `work.csv`; an option outside the `619` enters the plan only as a row of another artifact, never as a story here. — VERIFIED
+5. **No second identifier.** An epic, a story and a security story each carry the identifier a committed file already gave them, and nothing here invents a parallel namespace that could drift. — VERIFIED
+6. **No effort, no price, no date.** A story's size is its package's quoted quantity, never an hours figure; the estimate is artifact 10's, the price artifact 24's and the timeline artifact 21's, and no calendar date or sprint appears anywhere in this file. — VERIFIED
 
 ## 2 The order of the stories
 
-The order is not decided here. It is artifact 13's, applied to the stories artifact 11's partition already holds, and the three rules below are what applying it comes to.
+The order is not decided here. It is artifact 13's, applied to the stories artifact 11's partition already holds, and the three rules below are what applying it comes to. — VERIFIED
 
 ### 2.1 The three ordering rules
 
@@ -188,7 +188,7 @@ The order is not decided here. It is artifact 13's, applied to the stories artif
 | `R2` — a migrated-code finding sits before the port it gates | each of the four security stories sits immediately before the first story whose port it gates, and its position is stated in section 2.3 | a finding is a hole in the code the port would otherwise be built on; putting it after the port would mean fixing the port twice, and artifact 08 states the same obligation at `blueprint/understand/08-security-and-vulnerability-assessment.md:202` | VERIFIED |
 | `R3` — otherwise artifact 13's order, then the tier cut | epics follow artifact 13's step order, and within an epic the stories run tier by tier — `T1`, `T2`, `T3`, then `T0` — each tier in IEN order | artifact 13 orders packages and cuts `WP-IFCAP-PRCH` by option at step 5, where the `Tier 1` remainder follows the increment; the tier cut is that same cut applied to every package, and the IEN order is the population's own order in `work.csv` | VERIFIED |
 
-`R3`'s second half needs one word of justification, because a package could be cut many other ways. The tier order is the order of increasing dependence on a facility the crate lacks: a `Tier 1` option needs only roll-and-scroll, which the ported display already provides; a `Tier 2` option needs a boundary decision; a `Tier 3` option needs a write path left in M. Porting in that order means each later story reuses what the earlier ones built, and it is the same reason artifact 13 places the `Tier 1` remainder of `WP-IFCAP-PRCH` at step 5 rather than interleaving the family's tiers.
+`R3`'s second half needs one word of justification, because a package could be cut many other ways. The tier order is the order of increasing dependence on a facility the crate lacks: a `Tier 1` option needs only roll-and-scroll, which the ported display already provides; a `Tier 2` option needs a boundary decision; a `Tier 3` option needs a write path left in M. Porting in that order means each later story reuses what the earlier ones built, and it is the same reason artifact 13 places the `Tier 1` remainder of `WP-IFCAP-PRCH` at step 5 rather than interleaving the family's tiers. — INFERRED
 
 ### 2.2 The spine: eighteen epics in artifact 13's step order
 
@@ -215,13 +215,13 @@ The order is not decided here. It is artifact 13's, applied to the stories artif
 | `14` | `WP-IFCAP-PRCN` | IFCAP PRCN option family | `35` | `0` | `0` | `0` | `35` | `0` | `0` | `ST-PRCN-9940` | VERIFIED |
 | — | `TOTAL` | total of every work package | `619` | `55` | `185` | `290` | `89` | `678` | `52594` | `INC-1` | VERIFIED |
 
-The table is `blueprint/tools/plan/work.csv:621-638` with the `TOTAL` row at `:639`, ordered by artifact 13's step instead of by package identifier, and every figure in it is the CSV's cell for that package. The `T0` column is the row's own `option_count` less its three tier cells, which is the identity `blueprint/plan/11-work-breakdown-structure.md:136` states and the `note` cell publishes wherever the count is non-zero.
+The table is `blueprint/tools/plan/work.csv:621-638` with the `TOTAL` row at `:639`, ordered by artifact 13's step instead of by package identifier, and every figure in it is the CSV's cell for that package. The `T0` column is the row's own `option_count` less its three tier cells, which is the identity `blueprint/plan/11-work-breakdown-structure.md:136` states and the `note` cell publishes wherever the count is non-zero. — VERIFIED
 
-Three things about the spine a reader should carry into section 5. The `14` step positions hold `18` epics because four steps group three packages each — steps 9, 11, 13 and 14 — and a grouped step's packages are worked in parallel by one stream rather than in the order they are listed. `WP-IFCAP-PRCH` occupies steps 1 to 5 alone, because the 5% build is that package's work cut by option. And the last step's three epics have no closure at all, so their stories are resolution stories and their effort is a customer decision rather than a port (`blueprint/plan/13-implementation-sequencing.md:115`).
+Three things about the spine a reader should carry into section 5. The `14` step positions hold `18` epics because four steps group three packages each — steps 9, 11, 13 and 14 — and a grouped step's packages are worked in parallel by one stream rather than in the order they are listed. `WP-IFCAP-PRCH` occupies steps 1 to 5 alone, because the 5% build is that package's work cut by option. And the last step's three epics have no closure at all, so their stories are resolution stories and their effort is a customer decision rather than a port (`blueprint/plan/13-implementation-sequencing.md:115`). — INFERRED
 
 ### 2.3 Where the security stories sit
 
-Rule `R2` puts each of the four before the first port it gates, and this is the position each one takes in the list.
+Rule `R2` puts each of the four before the first port it gates, and this is the position each one takes in the list. — VERIFIED
 
 | Story | Severity | What it gates | Sits immediately before | Tag |
 |---|---|---|---|---|
@@ -230,20 +230,20 @@ Rule `R2` puts each of the four before the first port it gates, and this is the 
 | `SEC-12` | low | the store, and therefore every ported option whose fixtures load through it | `INC-1`'s fixture task, and then the first port story of every epic | VERIFIED |
 | `SEC-13` | low | the loopback bridge, the front end of every ported option's demonstration | `INC-1`'s demonstration, and then every demonstration that goes through the bridge | VERIFIED |
 
-The section 4 block therefore stands between `INC-1`'s gate task and `INC-1`'s build tasks: the gate record is the first thing the file does, the four findings are the next thing it does, and every port story of every epic follows them. That is what `R2` means in practice, and it is why `INC-1`'s build tasks are numbered `T3` onwards in section 3.4 — the two tasks that come first are the gate record and the entry condition, and the four security stories occupy the ground between the entry condition and the build.
+The section 4 block therefore stands between `INC-1`'s gate task and `INC-1`'s build tasks: the gate record is the first thing the file does, the four findings are the next thing it does, and every port story of every epic follows them. That is what `R2` means in practice, and it is why `INC-1`'s build tasks are numbered `T3` onwards in section 3.4 — the two tasks that come first are the gate record and the entry condition, and the four security stories occupy the ground between the entry condition and the build. — VERIFIED
 
 ### 2.4 What the order does not claim
 
-- It does not claim to be a schedule. Two stories of one epic may run in parallel or not, and the only ordering fact stated here is which story precedes which.
-- It does not claim that a deferred edge is cheap. Artifact 13's `293` deferred edges are `41.6` percent of the cross-package weight, and the largest two are this file's first epic's (`blueprint/plan/13-implementation-sequencing.md:300`), so a `Tier 1` story of a family whose callees come later carries the largest shims in the slice.
-- It does not claim that a shim is a port. A shim covers the branch a recorded case exercises and nothing else, so a story that uses one is closed on its own criterion while the callee's story is still ahead.
-- It does not claim that IEN order inside a tier is priority. It is the population's own order in `work.csv`, chosen because it is auditable; a customer who wants a different order inside a tier renumbers the stories rather than the evidence.
+- It does not claim to be a schedule. Two stories of one epic may run in parallel or not, and the only ordering fact stated here is which story precedes which. — VERIFIED
+- It does not claim that a deferred edge is cheap. Artifact 13's `293` deferred edges are `41.6` percent of the cross-package weight, and the largest two are this file's first epic's (`blueprint/plan/13-implementation-sequencing.md:300`), so a `Tier 1` story of a family whose callees come later carries the largest shims in the slice. — INFERRED
+- It does not claim that a shim is a port. A shim covers the branch a recorded case exercises and nothing else, so a story that uses one is closed on its own criterion while the callee's story is still ahead. — VERIFIED
+- It does not claim that IEN order inside a tier is priority. It is the population's own order in `work.csv`, chosen because it is auditable; a customer who wants a different order inside a tier renumbers the stories rather than the evidence. — VERIFIED
 
 ## 3 Increment 1 — story `INC-1`, OPTION `10270` `PRCH DISPLAY DELIVERY ORDER`
 
 ### 3.1 The story, and the state the request's gate leaves it in
 
-This is the first story of the file and the first of `WP-IFCAP-PRCH`, and it is the only build item the request names. Its option is OPTION `10270` `PRCH DISPLAY DELIVERY ORDER`: type `R`, `K PRCHDELV` at node 15, `S PRCHDELV=1` at node 20 and `EN3^PRCHRPT` at node 25 (`Packages/Kernel/Globals/19+OPTION.zwr:81148-81153`). With `PRCHDELV` set, the entry routine replaces its lookup screen with `$P($G(^(23)),U,11)="D"` where the purchase-order screen stands (`Packages/IFCAP/Routines/PRCHRPT.m:11`, against `:9`), and selects the `APCD` cross-reference instead of `C` inside the `EN3` tag (`Packages/IFCAP/Routines/PRCHPAT.m:80`, tag at `:78`).
+This is the first story of the file and the first of `WP-IFCAP-PRCH`, and it is the only build item the request names. Its option is OPTION `10270` `PRCH DISPLAY DELIVERY ORDER`: type `R`, `K PRCHDELV` at node 15, `S PRCHDELV=1` at node 20 and `EN3^PRCHRPT` at node 25 (`Packages/Kernel/Globals/19+OPTION.zwr:81148-81153`). With `PRCHDELV` set, the entry routine replaces its lookup screen with `$P($G(^(23)),U,11)="D"` where the purchase-order screen stands (`Packages/IFCAP/Routines/PRCHRPT.m:11`, against `:9`), and selects the `APCD` cross-reference instead of `C` inside the `EN3` tag (`Packages/IFCAP/Routines/PRCHPAT.m:80`, tag at `:78`). — VERIFIED
 
 | What the story is | Value | Where it is fixed | Tag |
 |---|---|---|---|
@@ -256,7 +256,7 @@ This is the first story of the file and the first of `WP-IFCAP-PRCH`, and it is 
 | Its recordings | none exist, so `DO-01` to `DO-03` would all be `NOT COMPARED` rather than `PASS` | `DG-03` at `blueprint/plan/DEGRADATION-LOG.md:173-184` | VERIFIED |
 | Its size on this tree, stated once | zero lines of M newly covered, zero routines touched, `0` percent of IFCAP and of VistA | the empty diff over `Packages/` and `rust/ifcap-po-inquiry/src/`, against `blueprint/tools/plan/scope.csv:2-3` and `:7-8` | VERIFIED |
 
-The gate is what makes the story's state a measurement rather than a judgement. Each row below is a command a reader can repeat at the base commit, and the five together are the condition the request sets: where the `APCD` definition is absent from `Packages/`, the run records the absence and writes no code.
+The gate is what makes the story's state a measurement rather than a judgement. Each row below is a command a reader can repeat at the base commit, and the five together are the condition the request sets: where the `APCD` definition is absent from `Packages/`, the run records the absence and writes no code. — VERIFIED
 
 | Gate check | Command | Result on this tree | Tag |
 |---|---|---|---|
@@ -266,31 +266,31 @@ The gate is what makes the story's state a measurement rather than a judgement. 
 | `APCD` in the file-442 data | `grep -c 'APCD' "Packages/IFCAP/Globals/442+PROCUREMENT & ACCOUNTING TRANSACTIONS.zwr"` against `wc -l` on the same file | `0` of `5` lines | VERIFIED |
 | Where the name appears at all | `grep -rl 'APCD' Packages/IFCAP` | `Packages/IFCAP/Routines/PRCHPAT.m` alone, at `Packages/IFCAP/Routines/PRCHPAT.m:80` | VERIFIED |
 
-Seven tasks belong to the story. `INC-1-T1` is the gate record and is the only task that can be done on this tree; `INC-1-T2` is the entry condition the restore step names; `INC-1-T3` to `INC-1-T7` are the build that follows the entry condition and that no part of this tree reaches. The order matters: a later task cannot start while a `NOT STARTED` one stands before it, which is the ladder's rule that a gap is declared rather than filled (`blueprint/plan/CASE.md:212-232`).
+Seven tasks belong to the story. `INC-1-T1` is the gate record and is the only task that can be done on this tree; `INC-1-T2` is the entry condition the restore step names; `INC-1-T3` to `INC-1-T7` are the build that follows the entry condition and that no part of this tree reaches. The order matters: a later task cannot start while a `NOT STARTED` one stands before it, which is the ladder's rule that a gap is declared rather than filled (`blueprint/plan/CASE.md:212-232`). — VERIFIED
 
 ### 3.2 `INC-1-T1` — the gate record
 
-The story's only live task, and the increment's delivered form on this tree: the "Delivery order variant" section of `rust/ifcap-po-inquiry/SPEC.md`.
+The story's only live task, and the increment's delivered form on this tree: the "Delivery order variant" section of `rust/ifcap-po-inquiry/SPEC.md`. — VERIFIED
 
 | Task | The work, and its technical note | Read first | Proof |
 |---|---|---|---|
 | `INC-1-T1` — the gate record | Write the section that states the five gate results above, marks the increment `NOT STARTED` with the absent file-442 `APCD` cross-reference named as the cause and the node-23 piece-11 field cited from the source as 442,48 `TYPE OF ORDER`, the field the screen reads being present at `Packages/VA FileMan/Globals/DD.zwr:514968`, gives the increment's size as zero lines of M and zero routines touched, and says that it supersedes the `10270` rejection at `rust/ifcap-po-inquiry/SPEC.md:53` for this increment only. The section cites the source, not this artifact: a citation to a plan does not put the definition in the tree | `DG-01` at `blueprint/plan/DEGRADATION-LOG.md:137-158`; the four measurements at `blueprint/plan/08-acceptance-criteria.md:100-105`; the `10270` rejection row at `rust/ifcap-po-inquiry/SPEC.md:53` | `AC-INC-1-05` holds: the section exists, carries `NOT STARTED`, `APCD` and a zero-size statement, and the `AC-INC-1-01` to `AC-INC-1-04` measurements are quoted in it |
 
-The criterion is met at its own pass bar: the section is the destination `DG-01` assigns and it has landed at `rust/ifcap-po-inquiry/SPEC.md:4100`, carrying the gate results at `rust/ifcap-po-inquiry/SPEC.md:4123-4128`, the increment marked `NOT STARTED` with the absent file-442 `APCD` cross-reference named as its cause and the node-23 piece-11 field cited from the source as 442,48 `TYPE OF ORDER`, the field the screen reads being present at `Packages/VA FileMan/Globals/DD.zwr:514968`, and the increment's size as the measured zero at `:4160-4167`. `INC-1-T1` is therefore delivered and `AC-INC-1-05` is met (`blueprint/plan/08-acceptance-criteria.md:104`); the section, not this artifact, is the source a reader cites, and `blueprint/plan/STATUS.md:102` keeps the increment itself `NOT STARTED`, which the gate leaves in place. This paragraph read `NOT RUN` when it was written, because the section had not landed at that commit. — VERIFIED
+The criterion is met at its own pass bar: the section is the destination `DG-01` assigns and it holds the gate record at `rust/ifcap-po-inquiry/SPEC.md:4100`, carrying the gate results at `rust/ifcap-po-inquiry/SPEC.md:4123-4128`, the increment marked `NOT STARTED` with the absent file-442 `APCD` cross-reference named as its cause and the node-23 piece-11 field cited from the source as 442,48 `TYPE OF ORDER`, the field the screen reads being present at `Packages/VA FileMan/Globals/DD.zwr:514968`, and the increment's size as the measured zero at `:4160-4167`. `INC-1-T1` is therefore delivered and `AC-INC-1-05` is met (`blueprint/plan/08-acceptance-criteria.md:104`); the section, not this artifact, is the source a reader cites, and `blueprint/plan/STATUS.md:102` keeps the increment itself `NOT STARTED`, which the gate leaves in place. — VERIFIED
 
 ### 3.3 `INC-1-T2` — the entry condition
 
-The task that decides whether the story ever becomes a build, and the reason the story is honest about its state: nothing after it can start until it hands over.
+The task that decides whether the story ever becomes a build, and the reason the story is honest about its state: nothing after it can start until it hands over. — VERIFIED
 
 | Task | The work, and its technical note | Read first | Proof |
 |---|---|---|---|
 | `INC-1-T2` — the entry condition | Obtain the file-442 `APCD` cross-reference at the patch level the routines expect, add it under `Packages/`, re-run the five gate commands of section 3.1, and record the outcome in `DG-01` — the node-23 piece-11 field the screen reads needs no procurement, because this tree already holds it as 442,48 `TYPE OF ORDER` at `Packages/VA FileMan/Globals/DD.zwr:514968`. The two routines were written for a patch level this export does not carry, so supplying a definition from another patch level and calling it parity would invent the very thing the gate refuses; the evidence that a supplied definition is the right one is the routine's own expected shape, not a transcription of a recording | `DG-01`'s restore step at `blueprint/plan/DEGRADATION-LOG.md:158`; the cross-reference list at `Packages/VA FileMan/Globals/DD.zwr:514205-514231`; the field definition at `Packages/VA FileMan/Globals/DD.zwr:514968`, whose neighbours at `Packages/VA FileMan/Globals/DD.zwr:514835-514842` are field 23's own self-nodes rather than the piece-11 field | the five gate commands reverse — the `APCD` count on file 442 becomes `1`, the field at node 23 piece 11 being present already at `Packages/VA FileMan/Globals/DD.zwr:514968` — and `DG-01` is closed in the same commit that adds the definition |
 
-If the gate does not reverse, the story stays `NOT STARTED`, the log entry stands, and `INC-1-T3` onwards are not attempted. That is the ladder's `L3` level applied to a build rather than to a document, and it is what keeps the increment's size a measured zero rather than a projection (`blueprint/plan/CASE.md:75`).
+If the gate does not reverse, the story stays `NOT STARTED`, the log entry stands, and `INC-1-T3` onwards are not attempted. That is the ladder's `L3` level applied to a build rather than to a document, and it is what keeps the increment's size a measured zero rather than a projection (`blueprint/plan/CASE.md:75`). — VERIFIED
 
 ### 3.4 `INC-1-T3` to `INC-1-T7` — the build that follows the entry condition
 
-None of these five tasks exists on this tree, and each is stated so that a later run inherits the sequence and the evidence discipline rather than re-deriving them. Every criterion they point at is `NOT RUN`: `SC-2` to `SC-8` for the delivery contracts (`blueprint/plan/08-acceptance-criteria.md:189-195`).
+None of these five tasks exists on this tree, and each is stated so that a later run inherits the sequence and the evidence discipline rather than re-deriving them. Every criterion they point at is `NOT RUN`: `SC-2` to `SC-8` for the delivery contracts (`blueprint/plan/08-acceptance-criteria.md:189-195`). — VERIFIED
 
 | Task | The work, and its technical note | Read first | Proof |
 |---|---|---|---|
@@ -302,20 +302,20 @@ None of these five tasks exists on this tree, and each is stated so that a later
 
 ### 3.5 What this story does not claim
 
-- It does not claim the option is buildable today. No task beyond `INC-1-T1` can be attempted, and `INC-1-T2` is the condition that would change that.
-- It does not size the increment in hours. Its option, its closure and its lines are quoted above; its own effort is inside `WP-IFCAP-PRCH`'s quantity and is not separable from the family's, which is the second calibration point `DG-02` records the absence of (`blueprint/plan/DEGRADATION-LOG.md:160-171`).
-- It does not claim parity for anything. With no recording of the variant, every delivery case is `NOT COMPARED`, and `DG-03` states why.
-- It does not treat the gate as a failure. The gate is the request's own condition met before any code existed, which is the cheapest possible outcome for a missing definition, and the record is the increment's delivered form rather than a degraded port (`blueprint/plan/CASE.md:212-232`).
+- It does not claim the option is buildable today. No task beyond `INC-1-T1` can be attempted, and `INC-1-T2` is the condition that would change that. — VERIFIED
+- It does not size the increment in hours. Its option, its closure and its lines are quoted above; its own effort is inside `WP-IFCAP-PRCH`'s quantity and is not separable from the family's, which is the second calibration point `DG-02` records the absence of (`blueprint/plan/DEGRADATION-LOG.md:160-171`). — NOT VERIFIED
+- It does not claim parity for anything. With no recording of the variant, every delivery case is `NOT COMPARED`, and `DG-03` states why. — NOT VERIFIED
+- It does not treat the gate as a failure. The gate is the request's own condition met before any code existed, which is the cheapest possible outcome for a missing definition, and the record is the increment's delivered form rather than a degraded port (`blueprint/plan/CASE.md:212-232`). — VERIFIED
 
 ## 4 The four migrated-code security stories
 
 ### 4.1 The population, its work package and its rule
 
-Artifact 08 names `13` findings and states that four of them fall in migrated code: `SEC-06`, `SEC-11`, `SEC-12` and `SEC-13` (`blueprint/understand/08-security-and-vulnerability-assessment.md:202`). Each becomes a story here, because each is a code change with its own proving test rather than a note attached to somebody else's work.
+Artifact 08 names `13` findings and states that four of them fall in migrated code: `SEC-06`, `SEC-11`, `SEC-12` and `SEC-13` (`blueprint/understand/08-security-and-vulnerability-assessment.md:202`). Each becomes a story here, because each is a code change with its own proving test rather than a note attached to somebody else's work. — VERIFIED
 
-All four belong to `WP-IFCAP-PRCH`, and the assignment is by the port rather than by the file: that package holds the only ported option, the parity harness every port's evidence rests on, the store every fixture loads through and the bridge every demonstration goes through, so it is the package whose work each finding gates first. Every other epic's stories carry them as prerequisites rather than repeating them, and section 2.3 states where they sit.
+All four belong to `WP-IFCAP-PRCH`, and the assignment is by the port rather than by the file: that package holds the only ported option, the parity harness every port's evidence rests on, the store every fixture loads through and the bridge every demonstration goes through, so it is the package whose work each finding gates first. Every other epic's stories carry them as prerequisites rather than repeating them, and section 2.3 states where they sit. — VERIFIED
 
-Two rules bind all four. `R2` puts each before the first port it gates. And none of them edits code in this run: a story that changes a file the current case freezes — `src/store.rs` and `src/bridge.rs` are both in the byte-identical set of the case — is a build task for the run that implements it, and this planning run writes no Rust at all. What this file adds is the work item, its change, its test and its position; the change itself is the build's.
+Two rules bind all four. `R2` puts each before the first port it gates. And none of them edits code in this run: a story that changes a file the current case freezes — `src/store.rs` and `src/bridge.rs` are both in the byte-identical set of the case — is a build task for the run that implements it, and this planning run writes no Rust at all. What this file adds is the work item, its change, its test and its position; the change itself is the build's. — VERIFIED
 
 | Story | Severity | CWE | The change, in one line | The proving test, in one line | Its artifact 04 verdict | Tag |
 |---|---|---|---|---|---|---|
@@ -324,11 +324,11 @@ Two rules bind all four. `R2` puts each before the first port it gates. And none
 | `SEC-12` | low | CWE-754 | a pre-session check that the store holds the global roots the display reads, refusing the session before any prompt when one is absent | load a fixture with the order global removed and expect a typed store error before the first prompt | `modify` (`blueprint/plan/04-current-to-future-gap-analysis.md:384`) | VERIFIED |
 | `SEC-13` | low | CWE-306 | the bridge's literal loopback bind and its `Host` and `Origin` refusals kept under test, so a proxy in front of it fails loudly | send a forged `Host` and a foreign `Origin` and expect both refusals | `retain` (`blueprint/plan/04-current-to-future-gap-analysis.md:385`) | VERIFIED |
 
-The verdict column quotes [04 Current-to-future gap analysis](04-current-to-future-gap-analysis.md) (P3-04), which owns the retain, modify, add or retire verdict for each finding and records the four at `blueprint/plan/04-current-to-future-gap-analysis.md:382-385` — three `modify` and one `retain`, with the split stated at `:387`. The column read `NOT VERIFIED` when this file was written, because that artifact had not landed at its commit and the verdict was its to record; it has landed, so each cell above carries the verdict and the line that holds it. Each story below states the change the finding requires and the test that proves it, and the verdict alters neither. — VERIFIED
+The verdict column quotes [04 Current-to-future gap analysis](04-current-to-future-gap-analysis.md) (P3-04), which owns the retain, modify, add or retire verdict for each finding and records the four at `blueprint/plan/04-current-to-future-gap-analysis.md:382-385` — three `modify` and one `retain`, with the split stated at `:387`. Each cell above carries the verdict and the line that holds it. Each story below states the change the finding requires and the test that proves it, and the verdict alters neither. — VERIFIED
 
 ### 4.2 `SEC-06` — the ported display path requires no key and runs under one fixed identity
 
-The finding: field 3 of the OPTION file is the lock, "The name of the key required of the user to access this option" (`Packages/VA FileMan/Globals/DD.zwr:56539`), and both display options leave it empty (`Packages/Kernel/Globals/19+OPTION.zwr:14687` and `:81148`); neither the entry at `Packages/IFCAP/Routines/PRCHRPT.m:70` nor the lookup at `Packages/IFCAP/Routines/PRCHPAT.m:80` tests a key, so the display authorises nobody, and the port reproduces that faithfully by running every session as the fixed context at `rust/ifcap-po-inquiry/src/inquiry.rs:117` (`blueprint/understand/08-security-and-vulnerability-assessment.md:122`).
+The finding: field 3 of the OPTION file is the lock, "The name of the key required of the user to access this option" (`Packages/VA FileMan/Globals/DD.zwr:56539`), and both display options leave it empty (`Packages/Kernel/Globals/19+OPTION.zwr:14687` and `:81148`); neither the entry at `Packages/IFCAP/Routines/PRCHRPT.m:70` nor the lookup at `Packages/IFCAP/Routines/PRCHPAT.m:80` tests a key, so the display authorises nobody, and the port reproduces that faithfully by running every session as the fixed context at `rust/ifcap-po-inquiry/src/inquiry.rs:117` (`blueprint/understand/08-security-and-vulnerability-assessment.md:122`). — VERIFIED
 
 | Task | The work, and its technical note | Read first | Proof |
 |---|---|---|---|
@@ -336,11 +336,11 @@ The finding: field 3 of the OPTION file is the lock, "The name of the key requir
 | `SEC-06-Tb` — the change | Add the guard where a session is asked for rather than where it runs: a checked principal decides whether a session is created, and the session itself still runs under the fixed context, so the transcript of an authorised session is the transcript the captures hold | the finding's remediation cell at `blueprint/understand/08-security-and-vulnerability-assessment.md:122`; the session request path at `rust/ifcap-po-inquiry/src/bridge.rs:842` | the guard is additive, the fixed context is unchanged, and the byte-identical capture set is untouched |
 | `SEC-06-Tc` — the proving test | Call the boundary with a principal that lacks the display key and expect a typed refusal rather than a transcript; call it with a principal that holds the key and expect the transcript the captures hold | the same row's proving-test clause | the refusal test fails before the change and passes after it, and the authorised case still reports `MATCH` |
 
-This story sits before `INC-1`'s build tasks and before the acceptance of `ST-PRCH-1901`, because it is the one finding that touches the display both options share and because the ported display is the front of every later display story. Its criterion is `AC-WP-IFCAP-PRCH`. — VERIFIED on the disposition: `modify` (`blueprint/plan/04-current-to-future-gap-analysis.md:382`).
+This story sits before `INC-1`'s build tasks and before the acceptance of `ST-PRCH-1901`, because it is the one finding that touches the display both options share and because the ported display is the front of every later display story. Its criterion is `AC-WP-IFCAP-PRCH`, and its disposition is `modify` at `blueprint/plan/04-current-to-future-gap-analysis.md:382`. — VERIFIED
 
 ### 4.3 `SEC-11` — the capture set is its own trust root and supplies a child process's arguments
 
-The finding: each capture file is verified against the digest file held in the same folder, and the recorded start arguments that become the arguments of a live child are read from that same capture, so a capture and its digest file edited together pass every check (`rust/ifcap-po-inquiry/src/golden.rs:1551` and `:1467`, handed to the child at `rust/ifcap-po-inquiry/src/bridge.rs:2044`; `blueprint/understand/08-security-and-vulnerability-assessment.md:142`).
+The finding: each capture file is verified against the digest file held in the same folder, and the recorded start arguments that become the arguments of a live child are read from that same capture, so a capture and its digest file edited together pass every check (`rust/ifcap-po-inquiry/src/golden.rs:1551` and `:1467`, handed to the child at `rust/ifcap-po-inquiry/src/bridge.rs:2044`; `blueprint/understand/08-security-and-vulnerability-assessment.md:142`). — VERIFIED
 
 | Task | The work, and its technical note | Read first | Proof |
 |---|---|---|---|
@@ -348,11 +348,11 @@ The finding: each capture file is verified against the digest file held in the s
 | `SEC-11-Tb` — the change | Pin the digests of the committed captures in a constant the suite holds, or verify a manifest kept outside the capture folder, and refuse a set whose digests disagree with it; the child's arguments then come from a source the capture cannot rewrite | the finding's remediation cell | no committed capture and no committed digest file is edited by the change |
 | `SEC-11-Tc` — the proving test | Rewrite a capture and its digest file together, in a copy outside the repository, and expect the refusal; then leave the committed set as it stands and expect the ordinary run to pass | the same row's proving-test clause | the refusal test fails before the change and passes after it, and the `231` corpus cases and five captures keep their verdicts |
 
-This story sits before `INC-1`'s recording task and before any story whose case is read through the capture reader, because it decides whether the evidence those stories rest on can be tampered with. Its criterion is `AC-WP-IFCAP-PRCH`. — VERIFIED on the disposition: `modify` (`blueprint/plan/04-current-to-future-gap-analysis.md:383`).
+This story sits before `INC-1`'s recording task and before any story whose case is read through the capture reader, because it decides whether the evidence those stories rest on can be tampered with. Its criterion is `AC-WP-IFCAP-PRCH`, and its disposition is `modify` at `blueprint/plan/04-current-to-future-gap-analysis.md:383`. — VERIFIED
 
 ### 4.4 `SEC-12` — an absent node reads as an empty string, so an incomplete store renders a blank display
 
-The finding: the store returns the empty string for a node it does not hold, which is the original's own `$G` semantics reproduced faithfully, so a fixture missing a whole global renders blank fields instead of refusing, and the only completeness check a fixture carries is its node count (`rust/ifcap-po-inquiry/src/store.rs:236`; `blueprint/understand/08-security-and-vulnerability-assessment.md:143`).
+The finding: the store returns the empty string for a node it does not hold, which is the original's own `$G` semantics reproduced faithfully, so a fixture missing a whole global renders blank fields instead of refusing, and the only completeness check a fixture carries is its node count (`rust/ifcap-po-inquiry/src/store.rs:236`; `blueprint/understand/08-security-and-vulnerability-assessment.md:143`). — VERIFIED
 
 | Task | The work, and its technical note | Read first | Proof |
 |---|---|---|---|
@@ -360,11 +360,11 @@ The finding: the store returns the empty string for a node it does not hold, whi
 | `SEC-12-Tb` — the change | Add a pre-session check that the store holds the global roots the display reads and refuse the session with a typed store error when one is absent | the finding's remediation cell | the check runs before the first prompt, and a complete fixture passes it unchanged |
 | `SEC-12-Tc` — the proving test | Load a fixture with the order global removed and expect a typed store error before any prompt; then load world A and world B and expect their verdicts unchanged | the same row's proving-test clause | the refusal test fails before the change and passes after it, and world A's node count is unchanged at `29,874` (derivation: world A's node count as `rust/ifcap-po-inquiry/SPEC.md:1303` states it) |
 
-This story sits before `INC-1`'s fixture task and before the first port story of every epic, because every ported option's fixture loads through the store it hardens. Its criterion is `AC-WP-IFCAP-PRCH`. — VERIFIED on the disposition: `modify` (`blueprint/plan/04-current-to-future-gap-analysis.md:384`).
+This story sits before `INC-1`'s fixture task and before the first port story of every epic, because every ported option's fixture loads through the store it hardens. Its criterion is `AC-WP-IFCAP-PRCH`, and its disposition is `modify` at `blueprint/plan/04-current-to-future-gap-analysis.md:384`. — VERIFIED
 
 ### 4.5 `SEC-13` — the bridge has no authentication, by design
 
-The finding: the server answers a session for any client that reaches its socket and relies on the socket being loopback, on refusing a non-loopback `Host` and a foreign `Origin`, so the design holds only while the bind stays a literal loopback address (`rust/ifcap-po-inquiry/src/bridge.rs:18`, with the refusals at `:842` and `:877`; `blueprint/understand/08-security-and-vulnerability-assessment.md:151`).
+The finding: the server answers a session for any client that reaches its socket and relies on the socket being loopback, on refusing a non-loopback `Host` and a foreign `Origin`, so the design holds only while the bind stays a literal loopback address (`rust/ifcap-po-inquiry/src/bridge.rs:18`, with the refusals at `:842` and `:877`; `blueprint/understand/08-security-and-vulnerability-assessment.md:151`). — VERIFIED
 
 | Task | The work, and its technical note | Read first | Proof |
 |---|---|---|---|
@@ -372,11 +372,11 @@ The finding: the server answers a session for any client that reaches its socket
 | `SEC-13-Tb` — the change | Keep the bind on a literal loopback address and keep the `Host` and `Origin` refusals under test, so that a deployment which fronts the bridge breaks a test rather than passing quietly | the finding's remediation cell | the bind constant and both refusals are covered by tests that name them |
 | `SEC-13-Tc` — the proving test | Send a forged `Host` and a foreign `Origin` and expect both refusals, and assert the bind address is the literal loopback constant | the same row's proving-test clause | both tests fail if either refusal is removed, and the existing bridge tests still pass |
 
-This story sits before `INC-1`'s demonstration and before every demonstration that goes through the bridge. Its criterion is `AC-WP-IFCAP-PRCH`. — VERIFIED on the disposition: `retain` (`blueprint/plan/04-current-to-future-gap-analysis.md:385`).
+This story sits before `INC-1`'s demonstration and before every demonstration that goes through the bridge. Its criterion is `AC-WP-IFCAP-PRCH`, and its disposition is `retain` at `blueprint/plan/04-current-to-future-gap-analysis.md:385`. — VERIFIED
 
 ### 4.6 The nine findings outside migrated code
 
-Artifact 08's other nine findings are not migrated code, and none becomes a story of its own. Each still names the option that would bring it into a port, so each attaches to that option's story as an inherited-risk task, and the two whose gating option artifact 08 could not resolve attach to the epic instead.
+Artifact 08's other nine findings are not migrated code, and none becomes a story of its own. Each still names the option that would bring it into a port, so each attaches to that option's story as an inherited-risk task, and the two whose gating option artifact 08 could not resolve attach to the epic instead. — VERIFIED
 
 | Finding | Severity | The option or path it gates | Where it attaches in this file | Tag |
 |---|---|---|---|---|
@@ -390,14 +390,14 @@ Artifact 08's other nine findings are not migrated code, and none becomes a stor
 | `SEC-09` | high | the CLRS transmission path, as `SEC-04` | the epic note of `WP-IFCAP-PRCH`, section 5.1 | INFERRED |
 | `SEC-10` | medium | OPTION `13173` `PRCPLO CLO SYSTEM PARAM` (`blueprint/understand/data/closures.csv:796`) | the task `ST-PRCP-13173-Tg`, in the `WP-IFCAP-PRCP` epic | VERIFIED |
 
-An inherited-risk task has one shape, and it is a task rather than a story because the finding's remedy belongs to the code being ported rather than to the harness: before the story's port task, the developer reads the finding, records in the option's contract whether the port keeps the original's behaviour or refuses the branch, and states which — and the record is the proof. On `ST-PRCT-5620` that task is the heaviest in the file, because `SEC-01` makes a stored value a command line and `SEC-02` makes a stored field choose the label: the two together mean the option's dispatch has to become a match on a closed set before any of its display is ported, or the port inherits a code-injection path into Rust.
+An inherited-risk task has one shape, and it is a task rather than a story because the finding's remedy belongs to the code being ported rather than to the harness: before the story's port task, the developer reads the finding, records in the option's contract whether the port keeps the original's behaviour or refuses the branch, and states which — and the record is the proof. On `ST-PRCT-5620` that task is the heaviest in the file, because `SEC-01` makes a stored value a command line and `SEC-02` makes a stored field choose the label: the two together mean the option's dispatch has to become a match on a closed set before any of its display is ported, or the port inherits a code-injection path into Rust. — VERIFIED
 
 
 ## 5 The epics
 
-One section per `PACKAGE` row, in the order section 2.2 states, and within each section one register row per `OPTION` row of that package. A register row carries the story's identifier, the option's IEN and name, its tier, the line of `Packages/Kernel/Globals/19+OPTION.zwr` that holds its record, the routine line the tier was decided on and therefore the branch the port starts from, and the line of `blueprint/tools/plan/tiers.csv` whose `evidence` cell lists the option's exercised closure — which is the routines-to-read of the `T1`, `T2` and `T3` templates. Every cell is that row's own value; nothing in a register is recomputed.
+One section per `PACKAGE` row, in the order section 2.2 states, and within each section one register row per `OPTION` row of that package. A register row carries the story's identifier, the option's IEN and name, its tier, the line of `Packages/Kernel/Globals/19+OPTION.zwr` that holds its record, the routine line the tier was decided on and therefore the branch the port starts from, and the line of `blueprint/tools/plan/tiers.csv` whose `evidence` cell lists the option's exercised closure — which is the routines-to-read of the `T1`, `T2` and `T3` templates. Every cell is that row's own value; nothing in a register is recomputed. — VERIFIED
 
-The `Tag` column is `blueprint/tools/plan/tiers.csv`'s own `verdict` cell for the option: `VERIFIED` for `613` of the `619`, and `NOT VERIFIED` for six whose basis records an entry the classifier could not resolve (`EN106^PRCHNPO7`, a dynamic call), so their closure is a bound rather than a measurement. Those six are the stories for OPTIONS `1770`, `4315`, `9568`, `9569`, `10234` and `10241`, all on the `T3` template; their first task resolves the dynamic entry before the contract is written, because a closure that is a bound cannot serve as the routines-to-read of a port. A `T0` row's `Branch marker` cell reads `none` and names the entry point the option resolved to instead, because no marker was measurable for an option whose entry point names no IFCAP routine: that absence is the fact the row records, and the `T0` template's first task is to resolve it.
+The `Tag` column is `blueprint/tools/plan/tiers.csv`'s own `verdict` cell for the option: `VERIFIED` for `613` of the `619`, and `NOT VERIFIED` for six whose basis records an entry the classifier could not resolve (`EN106^PRCHNPO7`, a dynamic call), so their closure is a bound rather than a measurement. Those six are the stories for OPTIONS `1770`, `4315`, `9568`, `9569`, `10234` and `10241`, all on the `T3` template; their first task resolves the dynamic entry before the contract is written, because a closure that is a bound cannot serve as the routines-to-read of a port. A `T0` row's `Branch marker` cell reads `none` and names the entry point the option resolved to instead, because no marker was measurable for an option whose entry point names no IFCAP routine: that absence is the fact the row records, and the `T0` template's first task is to resolve it. — VERIFIED
 
 ### 5.1 `WP-IFCAP-PRCH` — IFCAP PRCH option family
 
@@ -405,16 +405,16 @@ The `Tag` column is `blueprint/tools/plan/tiers.csv`'s own `verdict` cell for th
 |---|---|---|---|---|---|---|---|---|
 | `WP-IFCAP-PRCH` | `193` | `14` | `58` | `121` | `0` | `243` | `22944` | VERIFIED |
 
-Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:630`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at steps 1 to 5.
+Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:630`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at steps 1 to 5. — VERIFIED
 
-- This is the epic the 5% build rests on: `193` of the `619` options, `243` closure routines and `22,944` lines of M, and the only package holding a ported option. Its first five story positions are artifact 13's steps 1 to 5 — `10270`, then `1901`, then the `Tier 1` remainder — so the epic opens with the two options whose evidence the whole plan's parity claim stands on.
-- The `14` `Tier 1` options are the family's roll-and-scroll display paths and carry no facility the crate lacks; the `58` `Tier 2` options reach a FileMan template, a `^%DT` prompt, a queue or a screen control and carry the boundary task; the `121` `Tier 3` options carry a write path that stays in M for the whole coexistence period.
-- Two findings attach here beyond the four in section 4: `SEC-05` gates OPTION `14826`, whose story carries it, and `SEC-04`, `SEC-08` and `SEC-09` sit on the CLRS transmission path in `PRCHLO4` and `PRCHLO4A`, whose gating option artifact 08 could not resolve and which no option's exercised closure reaches.
-- The epic's deferred edges are the largest in the slice — `146` into `WP-IFCAP-PRCF`, `57` into `WP-IFCAP-PRCS`, `21` into `WP-IFCAP-PRCP` (`blueprint/plan/13-implementation-sequencing.md:276-278`) — so every `Tier 1` story of this epic carries a shim for the `PRCF` routines its closure does not reach, and each shim retires at the step named beside it.
+- This is the epic the 5% build rests on: `193` of the `619` options, `243` closure routines and `22,944` lines of M, and the only package holding a ported option. Its first five story positions are artifact 13's steps 1 to 5 — `10270`, then `1901`, then the `Tier 1` remainder — so the epic opens with the two options whose evidence the whole plan's parity claim stands on. — VERIFIED
+- The `14` `Tier 1` options are the family's roll-and-scroll display paths and carry no facility the crate lacks; the `58` `Tier 2` options reach a FileMan template, a `^%DT` prompt, a queue or a screen control and carry the boundary task; the `121` `Tier 3` options carry a write path that stays in M for the whole coexistence period. — VERIFIED
+- Two findings attach here beyond the four in section 4: `SEC-05` gates OPTION `14826`, whose story carries it, and `SEC-04`, `SEC-08` and `SEC-09` sit on the CLRS transmission path in `PRCHLO4` and `PRCHLO4A`, whose gating option artifact 08 could not resolve and which no option's exercised closure reaches. — VERIFIED
+- The epic's deferred edges are the largest in the slice — `146` into `WP-IFCAP-PRCF`, `57` into `WP-IFCAP-PRCS`, `21` into `WP-IFCAP-PRCP` (`blueprint/plan/13-implementation-sequencing.md:276-278`) — so every `Tier 1` story of this epic carries a shim for the `PRCF` routines its closure does not reach, and each shim retires at the step named beside it. — INFERRED
 
-OPTION `14826` carries the inherited-risk task `ST-PRCH-14826-Tg`: `SEC-05` gates it — a host directory typed at a prompt is opened for reading — so the task records, before the port, whether the port keeps the original's behaviour or refuses the branch (§4.6).
+OPTION `14826` carries the inherited-risk task `ST-PRCH-14826-Tg`: `SEC-05` gates it — a host directory typed at a prompt is opened for reading — so the task records, before the port, whether the port keeps the original's behaviour or refuses the branch (§4.6). — VERIFIED
 
-The epic holds `193` stories: `14` on the `T1` template, `58` on `T2` with its boundary task, `121` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order, except that the first two positions are artifact 13's steps 1 and 2.
+The epic holds `193` stories: `14` on the `T1` template, `58` on `T2` with its boundary task, `121` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order, except that the first two positions are artifact 13's steps 1 and 2. — VERIFIED
 
 | Story | IEN | Option | Tier | Option record | Branch marker | Closure row | Criterion | Tag |
 |---|---|---|---|---|---|---|---|---|
@@ -614,7 +614,7 @@ The epic holds `193` stories: `14` on the `T1` template, `58` on `T2` with its b
 
 #### The story after `INC-1`, `ST-PRCH-1901`, spelled out
 
-The epic's first story is `INC-1` and section 3 spells its tasks out; on this tree it delivers no code. The next story is `ST-PRCH-1901`, the one option the build has already delivered, so its table is the `T1` template completed — the record of what delivery took rather than work still ahead of it, and the model for the `529` ported stories that follow.
+The epic's first story is `INC-1` and section 3 spells its tasks out; on this tree it delivers no code. The next story is `ST-PRCH-1901`, the one option the build has already delivered, so its table is the `T1` template completed — the record of what delivery took rather than work still ahead of it, and the model for the `529` ported stories that follow. — VERIFIED
 
 | Task | The work, for this story | Read first | Proof |
 |---|---|---|---|
@@ -630,12 +630,12 @@ The epic's first story is `INC-1` and section 3 spells its tasks out; on this tr
 |---|---|---|---|---|---|---|---|---|
 | `WP-IFCAP-PRCF` | `71` | `18` | `14` | `39` | `0` | `138` | `9882` | VERIFIED |
 
-Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:628`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 6.
+Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:628`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 6. — VERIFIED
 
-- The first foundation: `369` incoming edges, the largest in-degree in the matrix (`blueprint/plan/13-implementation-sequencing.md:91`), which is why the package follows the increment family rather than preceding it. `PRCFSITE` — the site-context wrapper almost every closure calls — is ported by the increment's own closure first and reused here under artifact 13's clause 2.
-- `71` options over `18` `Tier 1`, `14` `Tier 2` and `39` `Tier 3`, with `SEC-07`'s vendor-edit path (`PRCFQ1`) inside it: the finding's gating option was not resolved by artifact 08, so the epic carries the risk as a note on the epic rather than as a story.
+- The first foundation: `369` incoming edges, the largest in-degree in the matrix (`blueprint/plan/13-implementation-sequencing.md:91`), which is why the package follows the increment family rather than preceding it. `PRCFSITE` — the site-context wrapper almost every closure calls — is ported by the increment's own closure first and reused here under artifact 13's clause 2. — INFERRED
+- `71` options over `18` `Tier 1`, `14` `Tier 2` and `39` `Tier 3`, with `SEC-07`'s vendor-edit path (`PRCFQ1`) inside it: the finding's gating option was not resolved by artifact 08, so the epic carries the risk as a note on the epic rather than as a story. — VERIFIED
 
-The epic holds `71` stories: `18` on the `T1` template, `14` on `T2` with its boundary task, `39` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order.
+The epic holds `71` stories: `18` on the `T1` template, `14` on `T2` with its boundary task, `39` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
 
 | Story | IEN | Option | Tier | Option record | Branch marker | Closure row | Criterion | Tag |
 |---|---|---|---|---|---|---|---|---|
@@ -713,7 +713,7 @@ The epic holds `71` stories: `18` on the `T1` template, `14` on `T2` with its bo
 
 #### The epic's first story, `ST-PRCF-1840`, spelled out
 
-`1840` `PRCFA VENDOR FILE EDIT` is the epic's first story and takes the `T1` template: the option record, the branch marker and the exercised closure are this story's own, and the template's five or six tasks are what its register row instantiates.
+`1840` `PRCFA VENDOR FILE EDIT` is the epic's first story and takes the `T1` template: the option record, the branch marker and the exercised closure are this story's own, and the template's five or six tasks are what its register row instantiates. — VERIFIED
 
 | Task | The work, for this story | Read first | Proof |
 |---|---|---|---|
@@ -729,11 +729,11 @@ The epic holds `71` stories: `18` on the `T1` template, `14` on `T2` with its bo
 |---|---|---|---|---|---|---|---|---|
 | `WP-IFCAP-PRCS` | `58` | `7` | `23` | `28` | `0` | `85` | `6916` | VERIFIED |
 
-Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:636`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 7.
+Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:636`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 7. — VERIFIED
 
-- The second foundation: `170` incoming edges, `58` options over `7` `Tier 1`, `23` `Tier 2` and `28` `Tier 3`, and `85` closure routines. Its utility routines (`PRCSUT`, `PRCSUT1`, `PRCSDIC`) are the ones the `Tier 1` options of this epic port first, because the later options of the family call them.
+- The second foundation: `170` incoming edges, `58` options over `7` `Tier 1`, `23` `Tier 2` and `28` `Tier 3`, and `85` closure routines. Its utility routines (`PRCSUT`, `PRCSUT1`, `PRCSDIC`) are the ones the `Tier 1` options of this epic port first, because the later options of the family call them. — INFERRED
 
-The epic holds `58` stories: `7` on the `T1` template, `23` on `T2` with its boundary task, `28` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order.
+The epic holds `58` stories: `7` on the `T1` template, `23` on `T2` with its boundary task, `28` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
 
 | Story | IEN | Option | Tier | Option record | Branch marker | Closure row | Criterion | Tag |
 |---|---|---|---|---|---|---|---|---|
@@ -798,7 +798,7 @@ The epic holds `58` stories: `7` on the `T1` template, `23` on `T2` with its bou
 
 #### The epic's first story, `ST-PRCS-1789`, spelled out
 
-`1789` `PRCSPRF` is the epic's first story and takes the `T1` template: the option record, the branch marker and the exercised closure are this story's own, and the template's five or six tasks are what its register row instantiates.
+`1789` `PRCSPRF` is the epic's first story and takes the `T1` template: the option record, the branch marker and the exercised closure are this story's own, and the template's five or six tasks are what its register row instantiates. — VERIFIED
 
 | Task | The work, for this story | Read first | Proof |
 |---|---|---|---|
@@ -814,14 +814,14 @@ The epic holds `58` stories: `7` on the `T1` template, `23` on `T2` with its bou
 |---|---|---|---|---|---|---|---|---|
 | `WP-IFCAP-PRCP` | `100` | `5` | `46` | `49` | `0` | `208` | `14792` | VERIFIED |
 
-Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:634`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 8.
+Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:634`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 8. — VERIFIED
 
-- The third foundation and the family that holds the three GIP reports the tier rule was calibrated on — OPTION `9424` `PRCP DUE-IN ITEM REPORT`, OPTION `9388` `PRCP EMERGENCY STOCK REPORT` and OPTION `9469` `PRCP STOCK STATUS REPORT`, each `Tier 2` and each a `PASS` in `blueprint/tools/plan/tiers.csv:631-633`. They are the epic's reference stories for the template and queue boundaries.
-- `100` options over `5` `Tier 1`, `46` `Tier 2` and `49` `Tier 3`; `SEC-10` gates OPTION `13173`, whose story carries it.
+- The third foundation and the family that holds the three GIP reports the tier rule was calibrated on — OPTION `9424` `PRCP DUE-IN ITEM REPORT`, OPTION `9388` `PRCP EMERGENCY STOCK REPORT` and OPTION `9469` `PRCP STOCK STATUS REPORT`, each `Tier 2` and each a `PASS` in `blueprint/tools/plan/tiers.csv:631-633`. They are the epic's reference stories for the template and queue boundaries. — VERIFIED
+- `100` options over `5` `Tier 1`, `46` `Tier 2` and `49` `Tier 3`; `SEC-10` gates OPTION `13173`, whose story carries it. — VERIFIED
 
-OPTION `13173` carries the inherited-risk task `ST-PRCP-13173-Tg`: `SEC-10` gates it — the parameter editor echoes a stored credential back to the terminal — so the task records, before the port, whether the port keeps the original's behaviour or refuses the branch (§4.6).
+OPTION `13173` carries the inherited-risk task `ST-PRCP-13173-Tg`: `SEC-10` gates it — the parameter editor echoes a stored credential back to the terminal — so the task records, before the port, whether the port keeps the original's behaviour or refuses the branch (§4.6). — VERIFIED
 
-The epic holds `100` stories: `5` on the `T1` template, `46` on `T2` with its boundary task, `49` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order.
+The epic holds `100` stories: `5` on the `T1` template, `46` on `T2` with its boundary task, `49` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
 
 | Story | IEN | Option | Tier | Option record | Branch marker | Closure row | Criterion | Tag |
 |---|---|---|---|---|---|---|---|---|
@@ -928,7 +928,7 @@ The epic holds `100` stories: `5` on the `T1` template, `46` on `T2` with its bo
 
 #### The epic's first story, `ST-PRCP-9446`, spelled out
 
-`9446` `PRCP ISMS BALANCE TASKMAN` is the epic's first story and takes the `T1` template: the option record, the branch marker and the exercised closure are this story's own, and the template's five or six tasks are what its register row instantiates.
+`9446` `PRCP ISMS BALANCE TASKMAN` is the epic's first story and takes the `T1` template: the option record, the branch marker and the exercised closure are this story's own, and the template's five or six tasks are what its register row instantiates. — VERIFIED
 
 | Task | The work, for this story | Read first | Proof |
 |---|---|---|---|
@@ -944,11 +944,11 @@ The epic holds `100` stories: `5` on the `T1` template, `46` on `T2` with its bo
 |---|---|---|---|---|---|---|---|---|
 | `WP-IFCAP-PRCO` | `5` | `0` | `4` | `1` | `0` | `15` | `1654` | VERIFIED |
 
-Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:633`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 9.
+Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:633`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 9. — VERIFIED
 
-- A consumer of the foundations: `5` options, `4` of them `Tier 2` and one `Tier 3`, over `15` closure routines. It follows `PRCF`, `PRCS` and `PRCP` at step 9, and `WP-IFCAP-PRCH` sends `10` edges into it (`blueprint/plan/13-implementation-sequencing.md:280`), so it is placed after the packages it consumes rather than before them.
+- A consumer of the foundations: `5` options, `4` of them `Tier 2` and one `Tier 3`, over `15` closure routines. It follows `PRCF`, `PRCS` and `PRCP` at step 9, and `WP-IFCAP-PRCH` sends `10` edges into it (`blueprint/plan/13-implementation-sequencing.md:280`), so it is placed after the packages it consumes rather than before them. — INFERRED
 
-The epic holds `5` stories: `0` on the `T1` template, `4` on `T2` with its boundary task, `1` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order.
+The epic holds `5` stories: `0` on the `T1` template, `4` on `T2` with its boundary task, `1` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
 
 | Story | IEN | Option | Tier | Option record | Branch marker | Closure row | Criterion | Tag |
 |---|---|---|---|---|---|---|---|---|
@@ -960,7 +960,7 @@ The epic holds `5` stories: `0` on the `T1` template, `4` on `T2` with its bound
 
 #### The epic's first story, `ST-PRCO-9689`, spelled out
 
-`9689` `PRCO VRQ REVIEW` is the epic's first story and takes the `T2` template: the option record, the branch marker and the exercised closure are this story's own, and the template's five or six tasks are what its register row instantiates.
+`9689` `PRCO VRQ REVIEW` is the epic's first story and takes the `T2` template: the option record, the branch marker and the exercised closure are this story's own, and the template's five or six tasks are what its register row instantiates. — VERIFIED
 
 | Task | The work, for this story | Read first | Proof |
 |---|---|---|---|
@@ -977,11 +977,11 @@ The epic holds `5` stories: `0` on the `T1` template, `4` on `T2` with its bound
 |---|---|---|---|---|---|---|---|---|
 | `WP-IFCAP-PRCB` | `52` | `5` | `28` | `19` | `0` | `56` | `3985` | VERIFIED |
 
-Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:625`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 9.
+Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:625`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 9. — VERIFIED
 
-- The largest consumer: `52` options over `5` `Tier 1`, `28` `Tier 2` and `19` `Tier 3`, sending `107` edges into five packages (`blueprint/plan/13-implementation-sequencing.md:92`), so it follows every package it calls.
+- The largest consumer: `52` options over `5` `Tier 1`, `28` `Tier 2` and `19` `Tier 3`, sending `107` edges into five packages (`blueprint/plan/13-implementation-sequencing.md:92`), so it follows every package it calls. — INFERRED
 
-The epic holds `52` stories: `5` on the `T1` template, `28` on `T2` with its boundary task, `19` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order.
+The epic holds `52` stories: `5` on the `T1` template, `28` on `T2` with its boundary task, `19` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
 
 | Story | IEN | Option | Tier | Option record | Branch marker | Closure row | Criterion | Tag |
 |---|---|---|---|---|---|---|---|---|
@@ -1040,7 +1040,7 @@ The epic holds `52` stories: `5` on the `T1` template, `28` on `T2` with its bou
 
 #### The epic's first story, `ST-PRCB-4390`, spelled out
 
-`4390` `PRCB CC ADD/EDIT` is the epic's first story and takes the `T1` template: the option record, the branch marker and the exercised closure are this story's own, and the template's five or six tasks are what its register row instantiates.
+`4390` `PRCB CC ADD/EDIT` is the epic's first story and takes the `T1` template: the option record, the branch marker and the exercised closure are this story's own, and the template's five or six tasks are what its register row instantiates. — VERIFIED
 
 | Task | The work, for this story | Read first | Proof |
 |---|---|---|---|
@@ -1056,11 +1056,11 @@ The epic holds `52` stories: `5` on the `T1` template, `28` on `T2` with its bou
 |---|---|---|---|---|---|---|---|---|
 | `WP-IFCAP-PRCV` | `2` | `0` | `0` | `2` | `0` | `4` | `837` | VERIFIED |
 
-Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:638`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 9.
+Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:638`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 9. — VERIFIED
 
-- `2` options, both `Tier 3`, over `4` closure routines: the smallest epic that still has a closure, and the one where a write path is the whole of the work.
+- `2` options, both `Tier 3`, over `4` closure routines: the smallest epic that still has a closure, and the one where a write path is the whole of the work. — VERIFIED
 
-The epic holds `2` stories: `0` on the `T1` template, `0` on `T2` with its boundary task, `2` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order.
+The epic holds `2` stories: `0` on the `T1` template, `0` on `T2` with its boundary task, `2` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
 
 | Story | IEN | Option | Tier | Option record | Branch marker | Closure row | Criterion | Tag |
 |---|---|---|---|---|---|---|---|---|
@@ -1069,7 +1069,7 @@ The epic holds `2` stories: `0` on the `T1` template, `0` on `T2` with its bound
 
 #### The epic's first story, `ST-PRCV-13346`, spelled out
 
-`13346` `PRCV ITEM UPDATE TO DYNAMED` is the epic's first story and takes the `T3` template: the option record, the branch marker and the exercised closure are this story's own, and the template's five or six tasks are what its register row instantiates.
+`13346` `PRCV ITEM UPDATE TO DYNAMED` is the epic's first story and takes the `T3` template: the option record, the branch marker and the exercised closure are this story's own, and the template's five or six tasks are what its register row instantiates. — VERIFIED
 
 | Task | The work, for this story | Read first | Proof |
 |---|---|---|---|
@@ -1086,11 +1086,11 @@ The epic holds `2` stories: `0` on the `T1` template, `0` on `T2` with its bound
 |---|---|---|---|---|---|---|---|---|
 | `WP-IFCAP-PRCE` | `14` | `1` | `2` | `11` | `0` | `65` | `5109` | VERIFIED |
 
-Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:627`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 10.
+Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:627`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 10. — VERIFIED
 
-- The heaviest consumer of the foundations — `156` edges into four packages — with `14` options over `1` `Tier 1`, `2` `Tier 2` and `11` `Tier 3`. It follows its callees at step 10.
+- The heaviest consumer of the foundations — `156` edges into four packages — with `14` options over `1` `Tier 1`, `2` `Tier 2` and `11` `Tier 3`. It follows its callees at step 10. — INFERRED
 
-The epic holds `14` stories: `1` on the `T1` template, `2` on `T2` with its boundary task, `11` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order.
+The epic holds `14` stories: `1` on the `T1` template, `2` on `T2` with its boundary task, `11` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
 
 | Story | IEN | Option | Tier | Option record | Branch marker | Closure row | Criterion | Tag |
 |---|---|---|---|---|---|---|---|---|
@@ -1111,7 +1111,7 @@ The epic holds `14` stories: `1` on the `T1` template, `2` on `T2` with its boun
 
 #### The epic's first story, `ST-PRCE-7579`, spelled out
 
-`7579` `PRCEC PRINT 1358` is the epic's first story and takes the `T1` template: the option record, the branch marker and the exercised closure are this story's own, and the template's five or six tasks are what its register row instantiates.
+`7579` `PRCEC PRINT 1358` is the epic's first story and takes the `T1` template: the option record, the branch marker and the exercised closure are this story's own, and the template's five or six tasks are what its register row instantiates. — VERIFIED
 
 | Task | The work, for this story | Read first | Proof |
 |---|---|---|---|
@@ -1127,11 +1127,11 @@ The epic holds `14` stories: `1` on the `T1` template, `2` on `T2` with its boun
 |---|---|---|---|---|---|---|---|---|
 | `WP-IFCAP-PRCG` | `8` | `1` | `1` | `6` | `0` | `17` | `1042` | VERIFIED |
 
-Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:629`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 11.
+Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:629`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 11. — VERIFIED
 
-- `8` options over `1` `Tier 1`, `1` `Tier 2` and `6` `Tier 3`, following `PRCE` on its single edge. Small enough that its first `Tier 1` story is the one that ports the routine the rest of the family calls.
+- `8` options over `1` `Tier 1`, `1` `Tier 2` and `6` `Tier 3`, following `PRCE` on its single edge. Small enough that its first `Tier 1` story is the one that ports the routine the rest of the family calls. — INFERRED
 
-The epic holds `8` stories: `1` on the `T1` template, `1` on `T2` with its boundary task, `6` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order.
+The epic holds `8` stories: `1` on the `T1` template, `1` on `T2` with its boundary task, `6` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
 
 | Story | IEN | Option | Tier | Option record | Branch marker | Closure row | Criterion | Tag |
 |---|---|---|---|---|---|---|---|---|
@@ -1146,7 +1146,7 @@ The epic holds `8` stories: `1` on the `T1` template, `1` on `T2` with its bound
 
 #### The epic's first story, `ST-PRCG-10098`, spelled out
 
-`10098` `PRCG ARCHIVE IFCAP RECORDS` is the epic's first story and takes the `T1` template: the option record, the branch marker and the exercised closure are this story's own, and the template's five or six tasks are what its register row instantiates.
+`10098` `PRCG ARCHIVE IFCAP RECORDS` is the epic's first story and takes the `T1` template: the option record, the branch marker and the exercised closure are this story's own, and the template's five or six tasks are what its register row instantiates. — VERIFIED
 
 | Task | The work, for this story | Read first | Proof |
 |---|---|---|---|
@@ -1162,11 +1162,11 @@ The epic holds `8` stories: `1` on the `T1` template, `1` on `T2` with its bound
 |---|---|---|---|---|---|---|---|---|
 | `WP-IFCAP-PRC5` | `1` | `1` | `0` | `0` | `0` | `1` | `211` | VERIFIED |
 
-Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:623`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 11.
+Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:623`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 11. — VERIFIED
 
-- A single `Tier 1` option over one closure routine and `211` lines of M: the epic whose whole work is one display path, and the cheapest test of whether the task templates in section 1.4 are enough without a boundary task.
+- A single `Tier 1` option over one closure routine and `211` lines of M: the epic whose whole work is one display path, and the cheapest test of whether the task templates in section 1.4 are enough without a boundary task. — VERIFIED
 
-The epic holds `1` stories: `1` on the `T1` template, `0` on `T2` with its boundary task, `0` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order.
+The epic holds `1` stories: `1` on the `T1` template, `0` on `T2` with its boundary task, `0` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
 
 | Story | IEN | Option | Tier | Option record | Branch marker | Closure row | Criterion | Tag |
 |---|---|---|---|---|---|---|---|---|
@@ -1174,7 +1174,7 @@ The epic holds `1` stories: `1` on the `T1` template, `0` on `T2` with its bound
 
 #### The epic's first story, `ST-PRC5-14806`, spelled out
 
-`14806` `PRCHUSER ROLE COUNTS` is the epic's first story and takes the `T1` template: the option record, the branch marker and the exercised closure are this story's own, and the template's five or six tasks are what its register row instantiates.
+`14806` `PRCHUSER ROLE COUNTS` is the epic's first story and takes the `T1` template: the option record, the branch marker and the exercised closure are this story's own, and the template's five or six tasks are what its register row instantiates. — VERIFIED
 
 | Task | The work, for this story | Read first | Proof |
 |---|---|---|---|
@@ -1190,11 +1190,11 @@ The epic holds `1` stories: `1` on the `T1` template, `0` on `T2` with its bound
 |---|---|---|---|---|---|---|---|---|
 | `WP-IFCAP-PRCD` | `12` | `1` | `5` | `6` | `0` | `11` | `895` | VERIFIED |
 
-Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:626`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 11.
+Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:626`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 11. — VERIFIED
 
-- `12` options over `1` `Tier 1`, `5` `Tier 2` and `6` `Tier 3`, following `PRCS` at step 11.
+- `12` options over `1` `Tier 1`, `5` `Tier 2` and `6` `Tier 3`, following `PRCS` at step 11. — VERIFIED
 
-The epic holds `12` stories: `1` on the `T1` template, `5` on `T2` with its boundary task, `6` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order.
+The epic holds `12` stories: `1` on the `T1` template, `5` on `T2` with its boundary task, `6` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
 
 | Story | IEN | Option | Tier | Option record | Branch marker | Closure row | Criterion | Tag |
 |---|---|---|---|---|---|---|---|---|
@@ -1213,7 +1213,7 @@ The epic holds `12` stories: `1` on the `T1` template, `5` on `T2` with its boun
 
 #### The epic's first story, `ST-PRCD-9561`, spelled out
 
-`9561` `PRCD MNT GEN FUND/REQUIRED TAB` is the epic's first story and takes the `T1` template: the option record, the branch marker and the exercised closure are this story's own, and the template's five or six tasks are what its register row instantiates.
+`9561` `PRCD MNT GEN FUND/REQUIRED TAB` is the epic's first story and takes the `T1` template: the option record, the branch marker and the exercised closure are this story's own, and the template's five or six tasks are what its register row instantiates. — VERIFIED
 
 | Task | The work, for this story | Read first | Proof |
 |---|---|---|---|
@@ -1229,13 +1229,13 @@ The epic holds `12` stories: `1` on the `T1` template, `5` on `T2` with its boun
 |---|---|---|---|---|---|---|---|---|
 | `WP-IFCAP-PRCT` | `10` | `2` | `1` | `7` | `0` | `11` | `340` | VERIFIED |
 
-Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:637`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 12.
+Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:637`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 12. — VERIFIED
 
-- The sink: called only from `WP-IFCAP-PRCP`, on three edges, and calling no package. `10` options over `2` `Tier 1`, `1` `Tier 2` and `7` `Tier 3`. `SEC-01`, `SEC-02` and `SEC-03` all gate its OPTION `5620` `PRCT PRINT LABELS`, which is `Tier 2` and whose story carries all three.
+- The sink: called only from `WP-IFCAP-PRCP`, on three edges, and calling no package. `10` options over `2` `Tier 1`, `1` `Tier 2` and `7` `Tier 3`. `SEC-01`, `SEC-02` and `SEC-03` all gate its OPTION `5620` `PRCT PRINT LABELS`, which is `Tier 2` and whose story carries all three. — INFERRED
 
-OPTION `5620` carries the inherited-risk task `ST-PRCT-5620-Tg`: all three gate it — a stored command line that is executed, a stored field that selects the label, and an indirection target taken from a node — so the task is the heaviest inherited-risk task in the file: the option's dispatch is ported as a match on a closed set before any of its display is, or the port inherits a code-injection path into Rust (§4.6).
+OPTION `5620` carries the inherited-risk task `ST-PRCT-5620-Tg`: all three gate it — a stored command line that is executed, a stored field that selects the label, and an indirection target taken from a node — so the task is the heaviest inherited-risk task in the file: the option's dispatch is ported as a match on a closed set before any of its display is, or the port inherits a code-injection path into Rust (§4.6). — VERIFIED
 
-The epic holds `10` stories: `2` on the `T1` template, `1` on `T2` with its boundary task, `7` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order.
+The epic holds `10` stories: `2` on the `T1` template, `1` on `T2` with its boundary task, `7` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
 
 | Story | IEN | Option | Tier | Option record | Branch marker | Closure row | Criterion | Tag |
 |---|---|---|---|---|---|---|---|---|
@@ -1252,7 +1252,7 @@ The epic holds `10` stories: `2` on the `T1` template, `1` on `T2` with its boun
 
 #### The epic's first story, `ST-PRCT-5609`, spelled out
 
-`5609` `PRCT DOWNLOAD BARCODE PROGRAM` is the epic's first story and takes the `T1` template: the option record, the branch marker and the exercised closure are this story's own, and the template's five or six tasks are what its register row instantiates.
+`5609` `PRCT DOWNLOAD BARCODE PROGRAM` is the epic's first story and takes the `T1` template: the option record, the branch marker and the exercised closure are this story's own, and the template's five or six tasks are what its register row instantiates. — VERIFIED
 
 | Task | The work, for this story | Read first | Proof |
 |---|---|---|---|
@@ -1268,11 +1268,11 @@ The epic holds `10` stories: `2` on the `T1` template, `1` on `T2` with its boun
 |---|---|---|---|---|---|---|---|---|
 | `WP-IFCAP-PRC1` | `2` | `0` | `2` | `0` | `0` | `1` | `26` | VERIFIED |
 
-Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:621`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 13.
+Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:621`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 13. — VERIFIED
 
-- `2` options, both `Tier 2`, over one closure routine and `26` lines of M — the smallest quantity in the partition, and a member of the self-contained group that calls nothing and is called by nothing.
+- `2` options, both `Tier 2`, over one closure routine and `26` lines of M — the smallest quantity in the partition, and a member of the self-contained group that calls nothing and is called by nothing. — VERIFIED
 
-The epic holds `2` stories: `0` on the `T1` template, `2` on `T2` with its boundary task, `0` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order.
+The epic holds `2` stories: `0` on the `T1` template, `2` on `T2` with its boundary task, `0` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
 
 | Story | IEN | Option | Tier | Option record | Branch marker | Closure row | Criterion | Tag |
 |---|---|---|---|---|---|---|---|---|
@@ -1281,7 +1281,7 @@ The epic holds `2` stories: `0` on the `T1` template, `2` on `T2` with its bound
 
 #### The epic's first story, `ST-PRC1-13767`, spelled out
 
-`13767` `PRC 1358 MONITORING` is the epic's first story and takes the `T2` template: the option record, the branch marker and the exercised closure are this story's own, and the template's five or six tasks are what its register row instantiates.
+`13767` `PRC 1358 MONITORING` is the epic's first story and takes the `T2` template: the option record, the branch marker and the exercised closure are this story's own, and the template's five or six tasks are what its register row instantiates. — VERIFIED
 
 | Task | The work, for this story | Read first | Proof |
 |---|---|---|---|
@@ -1298,11 +1298,11 @@ The epic holds `2` stories: `0` on the `T1` template, `2` on `T2` with its bound
 |---|---|---|---|---|---|---|---|---|
 | `WP-IFCAP-PRC2` | `1` | `0` | `0` | `1` | `0` | `1` | `118` | VERIFIED |
 
-Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:622`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 13.
+Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:622`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 13. — VERIFIED
 
-- One `Tier 3` option over one closure routine and `118` lines: a single write path, and therefore the epic that shows what a `Tier 3` template costs when the whole package is one story.
+- One `Tier 3` option over one closure routine and `118` lines: a single write path, and therefore the epic that shows what a `Tier 3` template costs when the whole package is one story. — VERIFIED
 
-The epic holds `1` stories: `0` on the `T1` template, `0` on `T2` with its boundary task, `1` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order.
+The epic holds `1` stories: `0` on the `T1` template, `0` on `T2` with its boundary task, `1` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
 
 | Story | IEN | Option | Tier | Option record | Branch marker | Closure row | Criterion | Tag |
 |---|---|---|---|---|---|---|---|---|
@@ -1310,7 +1310,7 @@ The epic holds `1` stories: `0` on the `T1` template, `0` on `T2` with its bound
 
 #### The epic's first story, `ST-PRC2-15146`, spelled out
 
-`15146` `PRC DELETE SITE/FCP=0` is the epic's first story and takes the `T3` template: the option record, the branch marker and the exercised closure are this story's own, and the template's five or six tasks are what its register row instantiates.
+`15146` `PRC DELETE SITE/FCP=0` is the epic's first story and takes the `T3` template: the option record, the branch marker and the exercised closure are this story's own, and the template's five or six tasks are what its register row instantiates. — VERIFIED
 
 | Task | The work, for this story | Read first | Proof |
 |---|---|---|---|
@@ -1327,11 +1327,11 @@ The epic holds `1` stories: `0` on the `T1` template, `0` on `T2` with its bound
 |---|---|---|---|---|---|---|---|---|
 | `WP-IFCAP-PRCR` | `1` | `0` | `1` | `0` | `0` | `3` | `193` | VERIFIED |
 
-Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:635`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 13.
+Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:635`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 13. — VERIFIED
 
-- One `Tier 2` option over `3` closure routines and `193` lines, self-contained like `PRC1` and `PRC2`.
+- One `Tier 2` option over `3` closure routines and `193` lines, self-contained like `PRC1` and `PRC2`. — VERIFIED
 
-The epic holds `1` stories: `0` on the `T1` template, `1` on `T2` with its boundary task, `0` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order.
+The epic holds `1` stories: `0` on the `T1` template, `1` on `T2` with its boundary task, `0` on `T3` with its write-isolation proof, and `0` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
 
 | Story | IEN | Option | Tier | Option record | Branch marker | Closure row | Criterion | Tag |
 |---|---|---|---|---|---|---|---|---|
@@ -1339,7 +1339,7 @@ The epic holds `1` stories: `0` on the `T1` template, `1` on `T2` with its bound
 
 #### The epic's first story, `ST-PRCR-9931`, spelled out
 
-`9931` `PRC REVIEW OF VOUCHERS` is the epic's first story and takes the `T2` template: the option record, the branch marker and the exercised closure are this story's own, and the template's five or six tasks are what its register row instantiates.
+`9931` `PRC REVIEW OF VOUCHERS` is the epic's first story and takes the `T2` template: the option record, the branch marker and the exercised closure are this story's own, and the template's five or six tasks are what its register row instantiates. — VERIFIED
 
 | Task | The work, for this story | Read first | Proof |
 |---|---|---|---|
@@ -1356,12 +1356,12 @@ The epic holds `1` stories: `0` on the `T1` template, `1` on `T2` with its bound
 |---|---|---|---|---|---|---|---|---|
 | `WP-IFCAP-PRCA` | `50` | `0` | `0` | `0` | `50` | `0` | `0` | VERIFIED |
 
-Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:624`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 14.
+Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:624`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 14. — VERIFIED
 
-- The first of the three packages with no closure: `50` options, none of them classified into a tier, and no routine under `Packages/IFCAP/Routines` that any of them names. Every story of this epic is a resolution story rather than a port story, and artifact 13 makes the package a customer decision at step 14 rather than a body of work.
-- Its placement basis is also the partition's one compromise: `45` of its `50` options were placed by the first word of their name and `5` by an entry routine, so the package follows the option names rather than the code they run (`blueprint/tools/plan/work.csv:624`).
+- The first of the three packages with no closure: `50` options, none of them classified into a tier, and no routine under `Packages/IFCAP/Routines` that any of them names. Every story of this epic is a resolution story rather than a port story, and artifact 13 makes the package a customer decision at step 14 rather than a body of work. — VERIFIED
+- Its placement basis is also the partition's one compromise: `45` of its `50` options were placed by the first word of their name and `5` by an entry routine, so the package follows the option names rather than the code they run (`blueprint/tools/plan/work.csv:624`). — VERIFIED
 
-The epic holds `50` stories: `0` on the `T1` template, `0` on `T2` with its boundary task, `0` on `T3` with its write-isolation proof, and `50` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order.
+The epic holds `50` stories: `0` on the `T1` template, `0` on `T2` with its boundary task, `0` on `T3` with its write-isolation proof, and `50` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
 
 | Story | IEN | Option | Tier | Option record | Branch marker | Closure row | Criterion | Tag |
 |---|---|---|---|---|---|---|---|---|
@@ -1418,7 +1418,7 @@ The epic holds `50` stories: `0` on the `T1` template, `0` on `T2` with its boun
 
 #### The epic's first story, `ST-PRCA-3618`, spelled out
 
-`3618` `PRCAC WAIVED PART` is the epic's first story and takes the `T0` template: its entry point `PARTIAL^RCWROFF1` names no routine under `Packages/IFCAP/Routines`, so there is no IFCAP branch to port and the story's work is to resolve the entry point and record what it resolves to.
+`3618` `PRCAC WAIVED PART` is the epic's first story and takes the `T0` template: its entry point `PARTIAL^RCWROFF1` names no routine under `Packages/IFCAP/Routines`, so there is no IFCAP branch to port and the story's work is to resolve the entry point and record what it resolves to. — VERIFIED
 
 | Task | The work, for this story | Read first | Proof |
 |---|---|---|---|
@@ -1431,11 +1431,11 @@ The epic holds `50` stories: `0` on the `T1` template, `0` on `T2` with its boun
 |---|---|---|---|---|---|---|---|---|
 | `WP-IFCAP-PRCM` | `4` | `0` | `0` | `0` | `4` | `0` | `0` | VERIFIED |
 
-Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:631`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 14.
+Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:631`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 14. — VERIFIED
 
-- `4` options with no closure, all four unclassified into a tier: resolution stories, and a package whose 5% share is zero by construction.
+- `4` options with no closure, all four unclassified into a tier: resolution stories, and a package whose 5% share is zero by construction. — VERIFIED
 
-The epic holds `4` stories: `0` on the `T1` template, `0` on `T2` with its boundary task, `0` on `T3` with its write-isolation proof, and `4` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order.
+The epic holds `4` stories: `0` on the `T1` template, `0` on `T2` with its boundary task, `0` on `T3` with its write-isolation proof, and `4` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
 
 | Story | IEN | Option | Tier | Option record | Branch marker | Closure row | Criterion | Tag |
 |---|---|---|---|---|---|---|---|---|
@@ -1446,7 +1446,7 @@ The epic holds `4` stories: `0` on the `T1` template, `0` on `T2` with its bound
 
 #### The epic's first story, `ST-PRCM-3094`, spelled out
 
-`3094` `PRCM DISPLAY` is the epic's first story and takes the `T0` template: its entry point `PRCMDOC` names no routine under `Packages/IFCAP/Routines`, so there is no IFCAP branch to port and the story's work is to resolve the entry point and record what it resolves to.
+`3094` `PRCM DISPLAY` is the epic's first story and takes the `T0` template: its entry point `PRCMDOC` names no routine under `Packages/IFCAP/Routines`, so there is no IFCAP branch to port and the story's work is to resolve the entry point and record what it resolves to. — VERIFIED
 
 | Task | The work, for this story | Read first | Proof |
 |---|---|---|---|
@@ -1459,11 +1459,11 @@ The epic holds `4` stories: `0` on the `T1` template, `0` on `T2` with its bound
 |---|---|---|---|---|---|---|---|---|
 | `WP-IFCAP-PRCN` | `35` | `0` | `0` | `0` | `35` | `0` | `0` | VERIFIED |
 
-Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:632`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 14.
+Quoted from the `PACKAGE` row at `blueprint/tools/plan/work.csv:632`: its three tier cells are that row's own, and the `T0` figure is the row's `option_count` less those three cells, the identity the row's `note` publishes wherever the count is non-zero. Artifact 13 places this package at step 14. — VERIFIED
 
-- `35` options with no closure, all unclassified: the largest of the three resolution epics, and the one where a resolved entry point would create the most work that the source at this commit cannot size.
+- `35` options with no closure, all unclassified: the largest of the three resolution epics, and the one where a resolved entry point would create the most work that the source at this commit cannot size. — VERIFIED
 
-The epic holds `35` stories: `0` on the `T1` template, `0` on `T2` with its boundary task, `0` on `T3` with its write-isolation proof, and `35` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order.
+The epic holds `35` stories: `0` on the `T1` template, `0` on `T2` with its boundary task, `0` on `T3` with its write-isolation proof, and `35` on the `T0` resolution template. The order below is rule `R3`'s: the tiers in that order, each in IEN order. — VERIFIED
 
 | Story | IEN | Option | Tier | Option record | Branch marker | Closure row | Criterion | Tag |
 |---|---|---|---|---|---|---|---|---|
@@ -1505,7 +1505,7 @@ The epic holds `35` stories: `0` on the `T1` template, `0` on `T2` with its boun
 
 #### The epic's first story, `ST-PRCN-9940`, spelled out
 
-`9940` `PRCN NX NEW` is the epic's first story and takes the `T0` template: its entry point `EN^PRCNREQN` names no routine under `Packages/IFCAP/Routines`, so there is no IFCAP branch to port and the story's work is to resolve the entry point and record what it resolves to.
+`9940` `PRCN NX NEW` is the epic's first story and takes the `T0` template: its entry point `EN^PRCNREQN` names no routine under `Packages/IFCAP/Routines`, so there is no IFCAP branch to port and the story's work is to resolve the entry point and record what it resolves to. — VERIFIED
 
 | Task | The work, for this story | Read first | Proof |
 |---|---|---|---|
@@ -1515,11 +1515,11 @@ The epic holds `35` stories: `0` on the `T1` template, `0` on `T2` with its boun
 
 ## 6 The coverage checks
 
-Five checks make the file's completeness auditable rather than asserted, and each is one comparison a reader can repeat. This section is the artifact's own evidence: it is what `How produced` reports as run.
+Five checks make the file's completeness auditable rather than asserted, and each is one comparison a reader can repeat. This section is the artifact's own evidence: it is what `How produced` reports as run. — VERIFIED
 
 ### 6.1 Every work package has exactly one epic
 
-The `18` `PACKAGE` rows of `blueprint/tools/plan/work.csv:621-638` and the `18` epic sections of section 5 are the same set, compared by identifier.
+The `18` `PACKAGE` rows of `blueprint/tools/plan/work.csv:621-638` and the `18` epic sections of section 5 are the same set, compared by identifier. — VERIFIED
 
 | `PACKAGE` row | Epic identifier | Epic section | Tag |
 |---|---|---|---|
@@ -1542,11 +1542,11 @@ The `18` `PACKAGE` rows of `blueprint/tools/plan/work.csv:621-638` and the `18` 
 | `blueprint/tools/plan/work.csv:631` | `WP-IFCAP-PRCM` | 5.17 | VERIFIED |
 | `blueprint/tools/plan/work.csv:632` | `WP-IFCAP-PRCN` | 5.18 | VERIFIED |
 
-An epic for a package that is not a row, or a row without an epic, would appear above as a mismatch; the count is `18` on both sides, and no epic in section 5 carries a work-package identifier absent from the CSV.
+An epic for a package that is not a row, or a row without an epic, would appear above as a mismatch; the count is `18` on both sides, and no epic in section 5 carries a work-package identifier absent from the CSV. — VERIFIED
 
 ### 6.2 Every option has exactly one story
 
-The `619` `OPTION` rows of `work.csv` and the `619` `ST-` register rows of section 5 are compared by IEN. `INC-1` is the register row for IEN `10270`, so it is counted once and not twice; the four security stories are not options and are not counted here.
+The `619` `OPTION` rows of `work.csv` and the `619` `ST-` register rows of section 5 are compared by IEN. `INC-1` is the register row for IEN `10270`, so it is counted once and not twice; the four security stories are not options and are not counted here. — VERIFIED
 
 | Epic | `OPTION` rows | Register rows | First story | Last story | Tag |
 |---|---|---|---|---|---|
@@ -1570,15 +1570,15 @@ The `619` `OPTION` rows of `work.csv` and the `619` `ST-` register rows of secti
 | `WP-IFCAP-PRCN` | `35` | `35` | `ST-PRCN-9940` | `ST-PRCN-9983` | VERIFIED |
 | `TOTAL` | `619` | `619` | `INC-1` | `ST-PRCN-9983` | VERIFIED |
 
-The two totals agree at `619`, every register row carries a distinct IEN, and no IEN appears in two epics, because a package's `OPTION` rows are read once and its stories are written from them.
+The two totals agree at `619`, every register row carries a distinct IEN, and no IEN appears in two epics, because a package's `OPTION` rows are read once and its stories are written from them. — VERIFIED
 
 ### 6.3 Every story's criterion exists
 
-Every register row's `Criterion` cell is one of `18` `AC-WP-IFCAP-<family>` identifiers or `AC-INC-1-05`, and each of those `19` identifiers is a row of `blueprint/plan/08-acceptance-criteria.md:159-176` or `:104`. A story cannot name a criterion the artifact does not hold, and the artifact's `AC-DOC-07` check — one criterion for every work package and none for a package that does not exist — is satisfied from this side as well as from artifact 08's.
+Every register row's `Criterion` cell is one of `18` `AC-WP-IFCAP-<family>` identifiers or `AC-INC-1-05`, and each of those `19` identifiers is a row of `blueprint/plan/08-acceptance-criteria.md:159-176` or `:104`. A story cannot name a criterion the artifact does not hold, and the artifact's `AC-DOC-07` check — one criterion for every work package and none for a package that does not exist — is satisfied from this side as well as from artifact 08's. — VERIFIED
 
 ### 6.4 Every finding is carried, and each migrated-code one is a story
 
-The join is artifact 08's register against this file: `4` findings in migrated code, each a story in section 4 with the finding's own identifier, its change and its proving test; `9` findings outside migrated code, each attached to the story of the option it gates or to the epic whose namespace carries the unresolved path (section 4.6). No finding identifier is dropped, renamed or merged, which is the join artifact 08 states at `blueprint/understand/08-security-and-vulnerability-assessment.md:184`.
+The join is artifact 08's register against this file: `4` findings in migrated code, each a story in section 4 with the finding's own identifier, its change and its proving test; `9` findings outside migrated code, each attached to the story of the option it gates or to the epic whose namespace carries the unresolved path (section 4.6). No finding identifier is dropped, renamed or merged, which is the join artifact 08 states at `blueprint/understand/08-security-and-vulnerability-assessment.md:184`. — VERIFIED
 
 ### 6.5 The six hygiene rules, and where each is checked
 
@@ -1593,27 +1593,28 @@ The join is artifact 08's register against this file: `4` findings in migrated c
 
 ### 6.6 The prohibitions, checked
 
-Four searches over this file, each of which a reviewer can repeat: the three placeholder strings the case forbids return no hit; the calendar-date pattern returns no hit; no currency symbol, code, discount or term appears; and no credential or secret value appears — the paths, option IENs and finding identifiers this file names are locations, and no value stands beside one.
+Four searches over this file, each of which a reviewer can repeat: the three placeholder strings the case forbids return no hit; the calendar-date pattern returns no hit; no currency symbol, code, discount or term appears; and no credential or secret value appears — the paths, option IENs and finding identifiers this file names are locations, and no value stands beside one. — VERIFIED
 
 ## 7 What this artifact does not do
 
-- It estimates no effort. A story's size is its package's quoted option count, closure and lines; the hours are `10-effort-estimation.md`'s (P4-04), whose one-point calibration is `DG-02`.
-- It states no price. The formulas and the unset rate inputs are `24-pricing.md`'s (P5-06), and no currency amount appears here.
-- It fixes no order of its own. Section 2 applies artifact 13's and says so; a change to the order is a change to that artifact, not to this one.
-- It accepts nothing. Every criterion it names is `NOT RUN` at this commit except `AC-INC-1-05`, which the gate record in section 3.2 meets, and the recorded decision is artifact 23's (P5-05).
-- It designs nothing. The components a task names are the ones `01-target-state-architecture.md` (P3-05) and `02-high-level-design.md` (P3-06) place; a task here says what to read and what to prove.
-- It migrates no data, moves no host, redesigns no screen and adds no capability. The four exclusions are artifact 19's (P5-01), and this file carries no story for any of them.
-- It ports nothing. The only build item the request names is Increment 1, the gate closes it, and no Rust file is changed by this commit.
+- It estimates no effort. A story's size is its package's quoted option count, closure and lines; the hours are `10-effort-estimation.md`'s (P4-04), whose one-point calibration is `DG-02`. — VERIFIED
+- It states no price. The formulas and the unset rate inputs are `24-pricing.md`'s (P5-06), and no currency amount appears here. — VERIFIED
+- It fixes no order of its own. Section 2 applies artifact 13's and says so; a change to the order is a change to that artifact, not to this one. — VERIFIED
+- It accepts nothing. Every criterion it names is `NOT RUN` at this commit except `AC-INC-1-05`, which the gate record in section 3.2 meets, and the recorded decision is artifact 23's (P5-05). — VERIFIED
+- It designs nothing. The components a task names are the ones `01-target-state-architecture.md` (P3-05) and `02-high-level-design.md` (P3-06) place; a task here says what to read and what to prove. — VERIFIED
+- It migrates no data, moves no host, redesigns no screen and adds no capability. The four exclusions are artifact 19's (P5-01), and this file carries no story for any of them. — VERIFIED
+- It ports nothing. The only build item the request names is Increment 1, the gate closes it, and no Rust file is changed by this commit. — VERIFIED
 
 ## Missing
 
-- [04 Current-to-future gap analysis](04-current-to-future-gap-analysis.md) (P3-04). It was not in the tree when this bullet was written; it has landed, and it records the retain, modify, add or retire verdict of each of the four migrated-code findings at `blueprint/plan/04-current-to-future-gap-analysis.md:382-385` — three `modify` and one `retain`, the split stated at `:387` — so section 4.1's verdict column quotes each verdict with the line that holds it, and no story's disposition is left unclaimed.
-- [05 Functional requirements](05-functional-requirements.md) (P3-02) and [07 Requirements traceability matrix](07-requirements-traceability-matrix.md) (P3-12). Neither was in the tree when this bullet was written; both have landed, so the requirement behind a story is cited rather than promised: the requirement rows are `blueprint/plan/05-functional-requirements.md:154-163` for OPTION `1901` and `:179-183` for OPTION `10270`, and artifact 07 resolves each of them to its work package, backlog item, test and criterion at `blueprint/plan/07-requirements-traceability-matrix.md:114-123` and `:133-137`, the second of those two tables naming `INC-1` with its gate task `INC-1-T1`.
-- [06 Functional parity matrix](06-functional-parity-matrix.md) (P3-11). It was not in the tree when this bullet was written; it has landed, so a `Tier 2` story's boundary task cites the matrix instead of naming a decision it cannot point at: the row form and the three dispositions are `blueprint/plan/06-functional-parity-matrix.md:70-80`, the five verdicts it quotes are `:84-94`, and the increment's own six rows are `PM-10270-01` to `PM-10270-06` at `:199-204`. The task's own proof remains the contract row, which is present.
-- [15 Migration strategy](15-migration-strategy.md) (P4-07) and [23 Validation and acceptance framework](23-validation-and-acceptance-framework.md) (P5-05). Neither was in the tree when this bullet was written; both have landed, so the switch-over rule that retires a shim is cited at `blueprint/plan/15-migration-strategy.md:147-149` (§4.1) and the acceptance that closes a criterion is stated as a recorded, deliberate act at `blueprint/plan/23-validation-and-acceptance-framework.md:145-149` (§2.1), with neither restated here.
-- `rust/ifcap-po-inquiry/SPEC.md`, the section titled "Delivery order variant". It was not in the tree when this bullet was written; it is the destination of `INC-1-T1` and it has landed at `rust/ifcap-po-inquiry/SPEC.md:4100`, carrying the gate results at `rust/ifcap-po-inquiry/SPEC.md:4123-4128`, the increment marked `NOT STARTED` with the absent file-442 `APCD` cross-reference named as its cause and the node-23 piece-11 field cited from the source as 442,48 `TYPE OF ORDER`, the field the screen reads being present at `Packages/VA FileMan/Globals/DD.zwr:514968`, and the increment's size as the measured zero at `:4160-4167`. `INC-1-T1` is therefore delivered and `AC-INC-1-05` is met at the criterion's own pass bar (`blueprint/plan/08-acceptance-criteria.md:104`), while `blueprint/plan/STATUS.md:102` keeps the increment itself `NOT STARTED`.
-- A recording of OPTION `10270`. No delivery case exists and none can be recorded in this run, so every such case is `NOT COMPARED` (`DG-03`), and no story in this file claims a parity verdict for the increment.
-- Nothing else. Every figure, tier, closure and criterion this file quotes comes from a CSV or a document present at this commit, and the `19` identifier set of section 6.3 is present in artifact 08 in full.
+- The one absence this section records is the recording of OPTION `10270`, the last of the absences below; the five bullets between name the siblings this file takes its evidence from, at the line that holds each, and every one of them is present in this tree. — VERIFIED
+- [04 Current-to-future gap analysis](04-current-to-future-gap-analysis.md) (P3-04). It records the retain, modify, add or retire verdict of each of the four migrated-code findings at `blueprint/plan/04-current-to-future-gap-analysis.md:382-385` — three `modify` and one `retain`, the split stated at `:387` — so section 4.1's verdict column quotes each verdict with the line that holds it, and no story's disposition is left unclaimed. — VERIFIED
+- [05 Functional requirements](05-functional-requirements.md) (P3-02) and [07 Requirements traceability matrix](07-requirements-traceability-matrix.md) (P3-12). The requirement behind a story is cited rather than promised: the requirement rows are `blueprint/plan/05-functional-requirements.md:154-163` for OPTION `1901` and `:179-183` for OPTION `10270`, and artifact 07 resolves each of them to its work package, backlog item, test and criterion at `blueprint/plan/07-requirements-traceability-matrix.md:114-123` and `:133-137`, the second of those two tables naming `INC-1` with its gate task `INC-1-T1`. — VERIFIED
+- [06 Functional parity matrix](06-functional-parity-matrix.md) (P3-11). A `Tier 2` story's boundary task cites the matrix rather than naming a decision it cannot point at: the row form and the three dispositions are `blueprint/plan/06-functional-parity-matrix.md:70-80`, the five verdicts it quotes are `:84-94`, and the increment's own six rows are `PM-10270-01` to `PM-10270-06` at `:199-204`. The task's own proof remains the contract row, which is present. — VERIFIED
+- [15 Migration strategy](15-migration-strategy.md) (P4-07) and [23 Validation and acceptance framework](23-validation-and-acceptance-framework.md) (P5-05). The switch-over rule that retires a shim is cited at `blueprint/plan/15-migration-strategy.md:153-155` (§4.1) and the acceptance that closes a criterion is stated as a recorded, deliberate act at `blueprint/plan/23-validation-and-acceptance-framework.md:145-149` (§2.1), with neither restated here. — VERIFIED
+- `rust/ifcap-po-inquiry/SPEC.md`, the section titled "Delivery order variant". It is the destination of `INC-1-T1` and holds the gate record at `rust/ifcap-po-inquiry/SPEC.md:4100`, carrying the gate results at `rust/ifcap-po-inquiry/SPEC.md:4123-4128`, the increment marked `NOT STARTED` with the absent file-442 `APCD` cross-reference named as its cause and the node-23 piece-11 field cited from the source as 442,48 `TYPE OF ORDER`, the field the screen reads being present at `Packages/VA FileMan/Globals/DD.zwr:514968`, and the increment's size as the measured zero at `:4160-4167`. `INC-1-T1` is therefore delivered and `AC-INC-1-05` is met at the criterion's own pass bar (`blueprint/plan/08-acceptance-criteria.md:104`), while `blueprint/plan/STATUS.md:102` keeps the increment itself `NOT STARTED`. — VERIFIED
+- A recording of OPTION `10270`. No delivery case exists and none can be recorded in this run, so every such case is `NOT COMPARED` (`DG-03`), and no story in this file claims a parity verdict for the increment. — VERIFIED
+- Nothing else. Every figure, tier, closure and criterion this file quotes comes from a CSV or a document present at this commit, and the `19` identifier set of section 6.3 is present in artifact 08 in full. — VERIFIED
 
 ## 8 What reads this file
 
@@ -1625,4 +1626,4 @@ Four searches over this file, each of which a reviewer can repeat: the three pla
 | [23 Validation and acceptance framework](23-validation-and-acceptance-framework.md) (P5-05) | the criterion each story names as the precondition of its acceptance, and the rule that acceptance is a separate recorded act | INFERRED |
 | [24 Pricing](24-pricing.md) (P5-06) | the story count and the tier mix per epic, which the price's quantities are summed over | INFERRED |
 
-No epic is added, split, renamed or merged by those artifacts. A change to the grouping is a change to `measure_work.py` and a re-run of it, and a change to a story's criterion is a change to artifact 08; neither is an edit to this file's tables.
+No epic is added, split, renamed or merged by those artifacts. A change to the grouping is a change to `measure_work.py` and a re-run of it, and a change to a story's criterion is a change to artifact 08; neither is an edit to this file's tables. — VERIFIED

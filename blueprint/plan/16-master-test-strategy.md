@@ -40,7 +40,7 @@ Every command below ran in this checkout from `rust/ifcap-po-inquiry/` unless it
 
 | Step | Method | Result | Tag |
 |---|---|---|---|
-| The whole suite, serially | `cargo test --offline --locked --no-fail-fast -- --test-threads=1`, run twice in this lane | exit status 0 both times: `169` library tests, `20` in `tests/bridge.rs`, `8` in `tests/corpus.rs` and `12` in `tests/equivalence.rs`, `209` passed and `0` failed in all | VERIFIED |
+| The whole suite, serially | `cargo test --offline --locked --no-fail-fast -- --test-threads=1`, run twice on this tree | exit status 0 both times: `169` library tests, `20` in `tests/bridge.rs`, `8` in `tests/corpus.rs` and `12` in `tests/equivalence.rs`, `209` passed and `0` failed in all | VERIFIED |
 | The parity verdicts | `cargo test --offline --locked --test equivalence -- --nocapture --test-threads=1` | `GC-01 PASS` to `GC-05 PASS`, then `MATCHED 213 OF 213 IN-SCOPE CORPUS CASES`, then `12` passed and `0` failed | VERIFIED |
 | The report is not a change | `sha256sum REPORT.md` before and after every run above | `50a067009ff7af80efd98ec7ae8906956ae72267e6f4c21c05c47cc7e4b4d8e4` before and after, so the runs rewrote the report byte for byte | VERIFIED |
 | The static gates | `cargo clippy --offline --locked --all-targets`, `cargo fmt --check` and `RUSTDOCFLAGS='-D warnings' cargo doc --offline --locked --no-deps --document-private-items` | exit status 0 each, `0` warnings in the clippy and documentation logs | VERIFIED |
@@ -212,7 +212,7 @@ The six verdicts are the crate's, and the table below says what each decides, wh
 | `tests/equivalence.rs` | `12` | the capture verdicts, the corpus verdicts and the report's own shape | VERIFIED |
 | all four targets | `209` | the crate as it stands, unchanged by this run | VERIFIED |
 
-**The command, run serially.** `cargo test --offline --locked --no-fail-fast -- --test-threads=1` from `rust/ifcap-po-inquiry/`: exit status 0, `209` passed and `0` failed, measured twice in this lane, with `GC-01 PASS` to `GC-05 PASS` and `MATCHED 213 OF 213 IN-SCOPE CORPUS CASES` printed under `--nocapture`. `REPORT.md` keeps its digest `50a067009ff7af80efd98ec7ae8906956ae72267e6f4c21c05c47cc7e4b4d8e4` across every run, so running the suite rewrites the report and changes nothing in it.
+**The command, run serially.** `cargo test --offline --locked --no-fail-fast -- --test-threads=1` from `rust/ifcap-po-inquiry/`: exit status 0, `209` passed and `0` failed, measured twice here, with `GC-01 PASS` to `GC-05 PASS` and `MATCHED 213 OF 213 IN-SCOPE CORPUS CASES` printed under `--nocapture`. `REPORT.md` keeps its digest `50a067009ff7af80efd98ec7ae8906956ae72267e6f4c21c05c47cc7e4b4d8e4` across every run, so running the suite rewrites the report and changes nothing in it.
 
 `--no-fail-fast` is deliberate: the evidence wanted is every target's own result, and a run that stopped at its first failing target would hide the rest. `-- --test-threads=1` is deliberate too, and the next table says why.
 

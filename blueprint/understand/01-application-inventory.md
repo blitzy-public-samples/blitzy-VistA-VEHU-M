@@ -413,7 +413,7 @@ The rows below carry the measurements of this run beside the values the plan rec
 |---|---|---|---|
 | Existing test suite | 209 tests: 169 library, 20 `tests/bridge.rs`, 8 `tests/corpus.rs`, 12 `tests/equivalence.rs` | `blitzy/documentation/Project Guide - 98f410cb-da9c-4258-aa61-effc9de33dba.md:195` ("Exactly 209 tests (lib 169, bridge 20, corpus 8, equivalence 12)"); `blitzy/documentation/Project Guide - 9dacbb0d-90ca-4191-95da-8021b1d2c3d1.md:338` ("209 passed"); the request's baseline statements | INFERRED |
 | The suite run while writing this document | not run | no run of the crate's suite was made for this artifact; the figure above is attributed to the crate's record | NOT VERIFIED |
-| Build toolchain on this host | cargo `1.99.1` and rustc `1.99.1` present at `/usr/local/bin` | `cargo --version`; `rustc --version` | VERIFIED |
+| Build toolchain on this host | cargo `1.99.1` and rustc `1.99.1` present | `cargo --version`; `rustc --version` | VERIFIED |
 | Five golden captures | folders `GC-01` to `GC-05`, seven files each, five `PASS` verdicts | folders `rust/ifcap-po-inquiry/tests/golden/ifcap/GC-01` to `GC-05`; lines 2083, 2090, 2097, 2104 and 2111 of `rust/ifcap-po-inquiry/REPORT.md`, each reading `- Verdict: PASS` | VERIFIED |
 | Parity corpus | 231 case folders: 200 `CP-`, 26 `CE-`, 5 `CR-` | `ls -d rust/ifcap-po-inquiry/tests/golden/ifcap/corpus/CP-* …/CE-* …/CR-* \| wc -l` = 231; `manifest.tsv` header and 231 data rows | VERIFIED |
 | Corpus class census | 200 `CP`, 13 `IN`, 13 `BOUNDARY`, 5 `CR` | the `class` column of `rust/ifcap-po-inquiry/tests/golden/ifcap/corpus/manifest.tsv` | VERIFIED |

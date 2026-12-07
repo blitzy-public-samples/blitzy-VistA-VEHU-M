@@ -62,10 +62,15 @@ The seven checks
 ----------------
 1.  Names.  The 34 documents are named literally: nine under ``blueprint/understand/`` and
     25 under ``blueprint/plan/``.  The run records (``STATUS.md`` in both folders,
-    ``DEGRADATION-LOG.md`` and ``CASE.md``) sit beside them and are not flagged.  An
-    expected name that is absent is ``SKIP`` -- the documents are committed one at a time,
-    so absence is a state, and only the final run requires none -- while any other file,
-    and any named document that turns up in the wrong folder, is ``FAIL``.
+    ``DEGRADATION-LOG.md`` and ``CASE.md``) sit beside them and are not flagged.  A folder
+    is a closed set once its own ``00-index.md`` is committed -- the index is the set's
+    closing artifact -- or once it holds every other name expected in it, because then only
+    that index can still be missing: from then on every name expected in that folder must be
+    present, the index included, and one that is absent is ``FAIL``.  ``SKIP`` is kept for
+    the one state that is not a gap -- a name absent from a folder that is still being
+    delivered, since the documents are committed one at a time -- while any other file, a
+    named document that turns up in the wrong folder, and an expected name that is there but
+    is not a regular file are ``FAIL``.
 2.  Opening block.  Each artifact opens, within its first 80 lines, with a heading carrying
     its number (or its ``P1-01``-style ID) and every significant token of its name,
     followed by purpose/scope, sources read, how produced, assumptions and open questions.
@@ -89,7 +94,7 @@ The seven checks
 
 Tolerance the report makes auditable
 ------------------------------------
-Six tolerances are deliberate, and each is visible in the row that uses it.  Check 2
+Seven tolerances are deliberate, and each is visible in the row that uses it.  Check 2
 strips a line's leading markup, steps past another element's own name when a connector
 joins the two and re-tests what follows, so the single heading "Assumptions and open
 questions" satisfies both elements; the alias that matched is reported.  Check 4 strips
@@ -97,14 +102,17 @@ one matched pair of surrounding backticks from a tag cell, so ``VERIFIED`` and
 ```VERIFIED``` are the same tag, while ``VERIFIED *``, ``VERIFIED (see note)``,
 ``Partial``, the common abbreviation for an unfinished item, and an empty cell all fail.
 Check 3 resolves a name by basename only where that basename is unique in the repository;
-an ambiguous basename is a failure rather than a guess.  Check 3 reads a citation that
-fills a whole inline code span as that span reads, so a path holding spaces is one
-citation -- ``blitzy/documentation/Project Guide - <id>.md:195``, not the trailing ``.md``
-token the path pattern can only see -- and the narrower match that pattern finds inside
-the same span is dropped, so one citation is never reported twice.  Check 4 splits a table
-row on unescaped pipes only and turns each escaped ``\\|`` back into a pipe in the cell it
-was written in, so a backticked shell pipeline such as ``find Packages \\| wc -l`` stays
-inside its own cell while ``\\\\`` and every other escape is left as written.  Check 7
+an ambiguous basename is a failure rather than a guess.  Check 3 also indexes the tree
+through ``walk_tree``, so a root that presents the tree through symlinks is indexed as the
+tree it presents, and a symlink cycle is entered once and never again.  Check 3 reads a
+citation that fills a whole inline code span as that span reads, so a path holding spaces
+is one citation -- ``blitzy/documentation/Project Guide - <id>.md:195``, not the trailing
+``.md`` token the path pattern can only see -- and the narrower match that pattern finds
+inside the same span is dropped, so one citation is never reported twice.  Check 4 grades
+a table row through ``split_table_row``, which states the escaping rule once for the whole
+script.  What follows from it is that a backticked shell pipeline such as
+``find Packages \\| wc -l`` stays inside its own cell, and a cell that ends in a doubled
+backslash ``\\\\`` is still ended by the pipe that follows it.  Check 7
 tests its eight exemption classes in the fixed order ``b, g, e, c, d, h, f, a``, so a
 citation, a link target, a version or digest, an ``INFERRED``/``NOT VERIFIED`` tag, its
 derivation, the measurement CSV a row names and a committed measurement are all tried
@@ -121,21 +129,26 @@ criterion names.  An artifact's own content is graded; the ledger that reports o
 
 Redaction
 ---------
-Credentials are recorded by location and type only, never by value.  Every ``detail`` has
-any run of 32 or more hexadecimal characters, any ``sha256:``/``sha256=`` value and any
-value introduced by ``password``, ``passwd``, ``secret``, ``token``, ``apikey``, ``api_key``
-or ``bearer`` followed by ``:`` or ``=`` replaced with ``<redacted>``, and is then
-truncated to 200 characters and flattened to one line.  Redaction runs before truncation so
-a cut can never leave half a digest visible, and the report can quote a document without
-carrying a secret out of it.
+Credentials are recorded by location and type only, never by value.  Each ``detail`` is
+flattened to one line, redacted, then truncated to 200 characters.  Redaction replaces any
+run of 32 or more hexadecimal characters, any ``sha256:``/``sha256=`` value and any value
+introduced by ``password``, ``passwd``, ``secret``, ``token``, ``apikey``, ``api_key`` or
+``bearer`` followed by ``:`` or ``=`` with ``<redacted>``.  Redaction runs before
+truncation so a cut can never leave half a digest visible, and the report can quote a
+document without carrying a secret out of it.
 
 Failure behaviour
 -----------------
 A missing or extra argument, a root that is not a directory, the absence of both document
 folders and an unusable check-6 input stop the run before anything is written: one line on
 stderr beginning with ``check_docs.py: ``, exit 2, no report.  A document, or a folder of
-them, that cannot be read or listed is a ``FAIL`` row naming it and never a ``SKIP``:
-``SKIP`` is kept for a genuine absence alone.
+them, that cannot be read or listed is a ``FAIL`` row naming it and never a ``SKIP``.
+``SKIP`` is kept for one state alone: an expected name absent from a folder that is still
+being delivered, which ends when that folder's ``00-index.md`` is committed or when every
+other name in it is present.  Once the set is closed an absent name is a ``FAIL`` row
+naming what closed it.  No document is read past ``DOCUMENT_LIMIT`` bytes: a file over that
+limit, or a name that is not a regular file, is a ``FAIL`` row naming the file and its size
+against the limit or the kind of entry it is, never a crash.
 
 Determinism
 -----------
@@ -150,6 +163,7 @@ conventions and never imported: a convention this checker needs is carried here 
 import csv
 import os
 import re
+import stat
 import sys
 import tempfile
 from collections.abc import Iterator, Sequence
@@ -162,6 +176,11 @@ REPORT_HEADER: tuple[str, ...] = ("check", "path", "line", "result", "detail")
 REPORT_DIRECTORIES: tuple[str, ...] = ("blueprint", "tools", "understand")
 SUMMARY_CHECK = "SUMMARY"
 DETAIL_LIMIT = 200
+# The largest document this checker will read whole.  The largest delivered document is
+# blueprint/plan/09-engineering-backlog.md at 277,800 bytes, so 8 MiB is about thirty times
+# the biggest real document and far below any size that could exhaust memory.  A graded name
+# carrying anything larger is a FAIL row naming it, never a whole read.
+DOCUMENT_LIMIT = 8 << 20
 
 RESULT_PASS = "PASS"
 RESULT_FAIL = "FAIL"
@@ -540,6 +559,33 @@ def write_report(root: str, outcomes: Sequence[CheckOutcome]) -> str:
     return relative_path
 
 
+def entry_kind(path: str) -> str:
+    """Name what a directory entry is, for a failure row that has to say so."""
+    try:
+        status = os.lstat(path)
+    except OSError as error:
+        return f"an entry that cannot be examined: {error.strerror or error}"
+    if stat.S_ISLNK(status.st_mode):
+        try:
+            target = os.stat(path)
+        except OSError:
+            return "a symbolic link whose target is missing"
+        if stat.S_ISDIR(target.st_mode):
+            return "a symbolic link to a directory"
+        if stat.S_ISREG(target.st_mode):
+            return "a symbolic link to a regular file"
+        return "a symbolic link to a special file"
+    if stat.S_ISDIR(status.st_mode):
+        return "a directory"
+    if stat.S_ISFIFO(status.st_mode):
+        return "a FIFO"
+    if stat.S_ISSOCK(status.st_mode):
+        return "a socket"
+    if stat.S_ISCHR(status.st_mode) or stat.S_ISBLK(status.st_mode):
+        return "a device file"
+    return "not a regular file"
+
+
 @dataclass
 class Document:
     """One graded document: its path, its lines and whether each line is inside a fence."""
@@ -577,17 +623,35 @@ class Documents:
             self._cache[path] = None
             return None
         try:
+            status = os.stat(absolute)
+        except OSError as error:
+            return self._refuse(path, error.strerror or str(error))
+        # A graded name is read only as a document, so the inode behind it has to be one: a
+        # FIFO would never end, and a file past the limit could exhaust this run's memory
+        # before any check reports anything.  Both refusals become a check-1 FAIL row.
+        if not stat.S_ISREG(status.st_mode):
+            return self._refuse(path, f"not a regular file: {entry_kind(absolute)}")
+        if status.st_size > DOCUMENT_LIMIT:
+            return self._refuse(
+                path,
+                f"{status.st_size} bytes is over the {DOCUMENT_LIMIT}-byte document limit",
+            )
+        try:
             with open(
                 absolute, "r", encoding="utf-8-sig", errors="replace", newline=""
             ) as handle:
                 text = handle.read()
         except OSError as error:
-            self.errors[path] = error.strerror or str(error)
-            self._cache[path] = None
-            return None
+            return self._refuse(path, error.strerror or str(error))
         document = Document(path=path, lines=text.split("\n"))
         self._cache[path] = document
         return document
+
+    def _refuse(self, path: str, message: str) -> None:
+        """Record why a named document cannot be read and cache its absence."""
+        self.errors[path] = message
+        self._cache[path] = None
+        return None
 
     def graded(self) -> list[Document]:
         """Every document present, in check-1 order, for the checks that grade content."""
@@ -635,11 +699,12 @@ class Table:
 def split_table_row(line: str) -> tuple[str, ...]:
     """Split a Markdown table line into its cell texts.
 
-    A cell holds a literal pipe only as the Markdown escape ``\\|``, which is how a table
-    writes a shell pipeline such as ``find Packages \\| wc -l``, so a pipe ends a cell only
-    when no backslash escapes it, and the escape is removed from the cell text it was
-    written in.  A backslash escapes the single character after it and nothing else, so a
-    doubled backslash stays as written and the pipe after it still ends the cell.
+    A pipe ends a cell unless an odd run of backslashes precedes it.  On an odd run the
+    last backslash is the escape: it is consumed and the pipe stays in the cell it was
+    written in, which is how a table writes a shell pipeline such as ``find Packages \\|
+    wc -l``.  On an even run the whole run stays exactly as written, so the pipe after it
+    ends the cell and a cell that ends in a doubled backslash ``\\\\`` is still ended by
+    the pipe that follows it.  Every other backslash is left as written.
     """
     stripped = line.strip()
     if stripped.startswith("|"):
@@ -656,9 +721,22 @@ def split_table_row(line: str) -> tuple[str, ...]:
     text: list[str] = []
     index = 0
     while index < len(stripped):
-        if stripped.startswith("\\|", index):
-            text.append("|")
-            index += 2
+        if stripped[index] == "\\":
+            end = index
+            while end < len(stripped) and stripped[end] == "\\":
+                end += 1
+            # The parity of the run decides the pipe after it, exactly as the trailing
+            # pipe above is decided: odd means the last backslash is the escape.
+            if (
+                end < len(stripped)
+                and stripped[end] == "|"
+                and (end - index) % 2 == 1
+            ):
+                text.append(stripped[index : end - 1] + "|")
+                index = end + 1
+            else:
+                text.append(stripped[index:end])
+                index = end
             continue
         character = stripped[index]
         index += 1
@@ -799,13 +877,31 @@ def find_element(
     return None
 
 
+def closed_set(folder: str, present: set[str]) -> str:
+    """Why a folder is a closed set, or ``""`` while it is still being delivered.
+
+    A folder is closed once its own ``00-index.md`` is committed, because the index is the
+    set's closing artifact, and also once it holds every other name expected in it, because
+    then the only thing missing is that index.  Until one of those two holds, a name that is
+    absent is the state of a set whose documents are committed one at a time.
+    """
+    if INDEX_NAME in present:
+        return "the folder's 00-index.md is committed"
+    if [name for name in EXPECTED_NAMES[folder] if name not in present] == [INDEX_NAME]:
+        return f"only {INDEX_NAME} is missing from a folder that holds every other name"
+    return ""
+
+
 def check_names(documents: Documents) -> CheckOutcome:
     """Check 1: the exact document names, no extra file and nothing in the wrong folder."""
     outcome = CheckOutcome("1", noun="document name")
     listings: dict[str, set[str]] = {}
+    entries_seen: dict[str, set[str]] = {}
+    directories: dict[str, str] = {}
     unreadable: dict[str, str] = {}
     for folder in DOCUMENT_FOLDERS:
         directory = os.path.join(documents.root, *folder.split("/"))
+        directories[folder] = directory
         try:
             entries = sorted(os.listdir(directory))
         except OSError as error:
@@ -816,6 +912,7 @@ def check_names(documents: Documents) -> CheckOutcome:
             # it could not open.
             if os.path.isdir(directory):
                 unreadable[folder] = error.strerror or str(error)
+        entries_seen[folder] = set(entries)
         listings[folder] = {
             name for name in entries if os.path.isfile(os.path.join(directory, name))
         }
@@ -837,6 +934,7 @@ def check_names(documents: Documents) -> CheckOutcome:
         )
         other_expected = set(EXPECTED_NAMES[other_folder])
         other_present = listings[other_folder]
+        closed = closed_set(folder, listings[folder])
         for name in EXPECTED_NAMES[folder]:
             outcome.examined += 1
             path = f"{folder}/{name}"
@@ -866,6 +964,24 @@ def check_names(documents: Documents) -> CheckOutcome:
                     RESULT_FAIL,
                     "named document in the wrong folder: found at "
                     f"{other_folder}/{name}",
+                )
+            elif name in entries_seen[folder]:
+                outcome.add(
+                    path,
+                    None,
+                    RESULT_FAIL,
+                    "present but not a regular file: "
+                    f"{entry_kind(os.path.join(directories[folder], name))}",
+                )
+            elif closed:
+                # The set is closed: every name it addresses has to be there, so an
+                # absence is a gap and not a state.
+                outcome.add(
+                    path,
+                    None,
+                    RESULT_FAIL,
+                    f"absent from the delivered set: {closed}; every named document "
+                    "must be present",
                 )
             else:
                 outcome.add(path, None, RESULT_SKIP, "absent at this commit")
@@ -1045,6 +1161,56 @@ def collect_citations(document: Document) -> list[Citation]:
     return citations
 
 
+def walk_tree(root: str) -> Iterator[tuple[str, list[str]]]:
+    """Yield every directory under ``root`` with the regular files it holds.
+
+    The tree is indexed as it presents itself: a symbolic link to a directory is walked, so
+    a root that mirrors the checkout through links grades as the tree it mirrors, and a
+    symbolic link to a regular file counts as that file.  A cycle cannot hang the walk: the
+    identity (device and inode) of every directory on the current branch is remembered and
+    never re-entered, so a link back to an ancestor stops there while two different links to
+    the same directory on different branches are both indexed.  The names in
+    ``INDEX_SKIP_DIRECTORIES`` are never entered, and a directory that cannot be listed
+    raises :class:`CheckerError` naming it relative to ``root`` and the OS error, rather
+    than indexing less than the tree holds.
+    """
+    pending: list[tuple[str, tuple[tuple[int, int], ...]]] = [(root, ())]
+    while pending:
+        directory, branch = pending.pop()
+        try:
+            status = os.stat(directory)
+            with os.scandir(directory) as scan:
+                entries = sorted(
+                    (
+                        entry.name,
+                        entry.is_dir(follow_symlinks=True),
+                        entry.is_file(follow_symlinks=True),
+                    )
+                    for entry in scan
+                )
+        except OSError as error:
+            fail(
+                f"{relative(root, directory)}: cannot be listed: "
+                f"{error.strerror or error}"
+            )
+        identity = (status.st_dev, status.st_ino)
+        if identity in branch:
+            continue
+        branch = branch + (identity,)
+        filenames: list[str] = []
+        subdirectories: list[str] = []
+        for name, is_directory, is_file in entries:
+            if is_directory:
+                if name not in INDEX_SKIP_DIRECTORIES:
+                    subdirectories.append(os.path.join(directory, name))
+            elif is_file:
+                filenames.append(name)
+        yield directory, filenames
+        # Last first, so the walk visits each directory's subdirectories in name order.
+        for path in reversed(subdirectories):
+            pending.append((path, branch))
+
+
 @dataclass
 class Resolver:
     """Resolve a cited name to a repository-relative file, never guessing between two."""
@@ -1052,21 +1218,32 @@ class Resolver:
     root: str
     _routines: dict[str, list[str]] | None = None
     _basenames: dict[str, list[str]] | None = None
+    _tree: list[tuple[str, list[str]]] | None = None
+
+    def tree(self) -> list[tuple[str, list[str]]]:
+        """Every directory of the checkout with its files, walked once for both indexes."""
+        if self._tree is None:
+            self._tree = list(walk_tree(self.root))
+        return self._tree
 
     def routine_index(self) -> dict[str, list[str]]:
         """Basename to path for every ``Packages/**/Routines/*.m`` file."""
         if self._routines is None:
             index: dict[str, list[str]] = {}
             packages = os.path.join(self.root, PACKAGES_DIRNAME)
-            for directory, _subdirectories, filenames in os.walk(packages):
-                if os.path.basename(directory) != ROUTINE_FOLDER:
-                    continue
-                for name in filenames:
-                    if not name.endswith(ROUTINE_SUFFIX):
+            if os.path.isdir(packages):
+                prefix = PACKAGES_DIRNAME + "/"
+                for directory, filenames in self.tree():
+                    if os.path.basename(directory) != ROUTINE_FOLDER:
                         continue
-                    index.setdefault(name, []).append(
-                        relative(self.root, os.path.join(directory, name))
-                    )
+                    if not relative(self.root, directory).startswith(prefix):
+                        continue
+                    for name in filenames:
+                        if not name.endswith(ROUTINE_SUFFIX):
+                            continue
+                        index.setdefault(name, []).append(
+                            relative(self.root, os.path.join(directory, name))
+                        )
             for paths in index.values():
                 paths.sort()
             self._routines = index
@@ -1076,17 +1253,11 @@ class Resolver:
         """Basename to path for every file of the checkout, minus build and VCS trees."""
         if self._basenames is None:
             index: dict[str, list[str]] = {}
-            for directory, subdirectories, filenames in os.walk(self.root):
-                subdirectories[:] = sorted(
-                    name
-                    for name in subdirectories
-                    if name not in INDEX_SKIP_DIRECTORIES
-                )
+            for directory, filenames in self.tree():
                 for name in filenames:
-                    path = os.path.join(directory, name)
-                    if os.path.islink(path):
-                        continue
-                    index.setdefault(name, []).append(relative(self.root, path))
+                    index.setdefault(name, []).append(
+                        relative(self.root, os.path.join(directory, name))
+                    )
             for paths in index.values():
                 paths.sort()
             self._basenames = index
