@@ -16,7 +16,7 @@ These eight artifacts describe VistA and the Rust port crate `rust/ifcap-po-inqu
 ## Supporting files
 
 - [STATUS.md](STATUS.md) — the ledger of each artifact's state and the commit that delivered it; a later run reads it to keep every complete artifact unchanged and complete only what is missing.
-- [data/](data/) — the committed measurement outputs `packages.csv`, `options.csv`, `call-edges.csv`, `closures.csv` and `notices.csv`, written once by the scripts under `blueprint/tools/understand/`, which the artifacts summarize and never recompute.
+- [data/](data/) — the committed measurement outputs `packages.csv`, `options.csv`, `call-edges.csv`, `closures.csv` and `notices.csv`, written once by the scripts under `blueprint/tools/understand/`, which the artifacts summarize and never recompute. Every cell of those CSVs that carries repository text is written as the repository holds it, with the derived cells carrying their measured numbers, so they are data artefacts to import rather than files to open with formula evaluation, which `blueprint/understand/data/README.md` states beside them.
 
 ## How to read this set
 
