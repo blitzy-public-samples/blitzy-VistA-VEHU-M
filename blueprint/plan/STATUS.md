@@ -90,7 +90,7 @@ One row per item. The 24 artifact rows come first in file-number order, then the
 | P5-03 | `blueprint/plan/21-delivery-timeline.md` | COMPLETE | — | — | `Blueprint Step 3: 21 Delivery timeline (P5-03)` | DG-00a, DG-01, DG-02, DG-03, DG-04 |
 | P5-04 | `blueprint/plan/22-customer-responsibilities.md` | NOT STARTED | Not yet written: the artifact is committed later in this run, and the ledger travels ahead of the artifacts it lists; the engine release behind the recordings cannot be named from this tree | The whole artifact | pending | DG-00a, DG-04 |
 | P5-05 | `blueprint/plan/23-validation-and-acceptance-framework.md` | NOT STARTED | Not yet written: the artifact is committed later in this run, and the ledger travels ahead of the artifacts it lists; it states the rollback that was declared and the recording that does not exist | The whole artifact | pending | DG-00a, DG-00c, DG-03 |
-| P5-06 | `blueprint/plan/24-pricing.md` | NOT STARTED | Not yet written: the artifact is committed later in this run, and the ledger travels ahead of the artifacts it lists; its quantities come from a one-point calibration and its rates are unset | The whole artifact | pending | DG-00a, DG-02 |
+| P5-06 | `blueprint/plan/24-pricing.md` | COMPLETE | — | — | `Blueprint Step 3: 24 Pricing (P5-06)` | DG-02 |
 | measure_inventory.py | `blueprint/tools/understand/measure_inventory.py` | COMPLETE | — | — | 5253cb881 | — |
 | measure_options.py | `blueprint/tools/understand/measure_options.py` | COMPLETE | — | — | 892b3a345 | — |
 | measure_callgraph.py | `blueprint/tools/understand/measure_callgraph.py` | COMPLETE | — | — | 2a262491a | — |
