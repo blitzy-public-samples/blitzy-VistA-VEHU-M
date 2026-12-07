@@ -24,6 +24,7 @@ check,path,line,result,detail
 1,blueprint/plan/22-customer-responsibilities.md,,SKIP,absent at this commit
 1,blueprint/plan/23-validation-and-acceptance-framework.md,,SKIP,absent at this commit
 1,blueprint/plan/24-pricing.md,,SKIP,absent at this commit
+1,blueprint/plan/DEGRADATION-LOG.md,,PASS,"run record, not a document: deliberately not flagged"
 1,blueprint/understand/00-index.md,,PASS,named document present
 1,blueprint/understand/01-application-inventory.md,,PASS,named document present
 1,blueprint/understand/02-codebase-technical-documentation.md,,PASS,named document present
@@ -2882,7 +2883,7 @@ check,path,line,result,detail
 7,blueprint/understand/07-business-rules-catalog.md,9,PASS,"exemption (a) inside inline code or a fenced code block: 72 figure(s), e.g. 21534"
 7,blueprint/understand/08-security-and-vulnerability-assessment.md,,PASS,"67 figure(s) examined, every one backed or exempt"
 7,blueprint/understand/08-security-and-vulnerability-assessment.md,20,PASS,"exemption (a) inside inline code or a fenced code block: 67 figure(s), e.g. 39621"
-SUMMARY,,,PASS,"check 1 (names): examined 35 document names; PASS 10, FAIL 0, SKIP 25"
+SUMMARY,,,PASS,"check 1 (names): examined 36 document names; PASS 11, FAIL 0, SKIP 25"
 SUMMARY,,,PASS,"check 2 (opening block): examined 8 artifacts; PASS 48, FAIL 0, SKIP 1"
 SUMMARY,,,PASS,"check 3 (citation liveness): examined 1868 citations; PASS 1868, FAIL 0, SKIP 1; 8 documents carry citations; each cited file streamed once; run records not graded"
 SUMMARY,,,PASS,"check 4 (tag vocabulary): examined 110 Tag tables; PASS 110, FAIL 0, SKIP 1; a document with no Tag table is not a failure"
