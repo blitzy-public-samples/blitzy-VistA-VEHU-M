@@ -4,7 +4,7 @@ This ledger tracks the eight Step 2 artifacts under `blueprint/understand/` — 
 
 | ID | File | State | Cause | Missing items | Commit | Log IDs |
 |---|---|---|---|---|---|---|
-| P1-01 | `01-application-inventory.md` | COMPLETE | — | — | `c34d01002` "Add the Step 2 application inventory and the document checker for the blueprint set" | DG-05 |
+| P1-01 | `01-application-inventory.md` | COMPLETE | — | — | `c34d01002` "Add the Step 2 application inventory and the document checker for the blueprint set" | DG-04, DG-05 |
 | P1-02 | `02-codebase-technical-documentation.md` | COMPLETE | — | — | `80e5adc13` "Add the Step 2 codebase technical documentation to the blueprint set" | |
 | P1-03 | `03-current-state-architecture-diagrams.md` | COMPLETE | — | — | `9b8ccd5f6` "Blueprint Step 2 (carried over): 03 Current-state architecture diagrams (P1-03)" | |
 | P1-05 | `04-current-state-functional-specification.md` | COMPLETE | — | — | `c07de3c45` "Blueprint Step 2 (carried over): 04 Current-state functional specification (P1-05)" | |
