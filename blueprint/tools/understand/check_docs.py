@@ -39,6 +39,13 @@ the citation count -- and gives the ``PASS``/``FAIL``/``SKIP`` counts and any no
 
 Exit codes
 ----------
+The five Understand scripts share one failure contract: ``0`` means the run did its work
+and published its output, ``2`` means the run could not do its work and published nothing,
+and ``1`` is reserved for the one outcome only this script produces -- a written report
+that holds a ``FAIL`` row.  Every fatal path exits ``2`` having written exactly one line to
+stderr that begins with this script's own file name and a colon, with no ``error:`` prefix
+and no second line.
+
 ``0``
     The report was written and holds no ``FAIL`` row.
 ``1``
@@ -47,8 +54,9 @@ Exit codes
 ``2``
     The checker cannot run at all: ``argv[1]`` is missing or is not a directory, neither
     ``blueprint/understand/`` nor ``blueprint/plan/`` exists, or an input CSV that check 6
-    needs is missing or unparsable.  Exactly one line goes to stderr and no report file is
-    written, because a checker that cannot run is ``NOT RUN`` and never ``PASS``.
+    needs is missing or unparsable.  Exactly one line goes to stderr, ``check_docs.py:
+    <message>``, naming the input at fault, and no report file is written, because a checker
+    that cannot run is ``NOT RUN`` and never ``PASS``.
 
 The seven checks
 ----------------
@@ -75,26 +83,35 @@ The seven checks
     ``options.csv`` and ``closures.csv`` are the same set.
 7.  Figures.  Every number of four digits or more in the 34 documents is backed by a
     committed measurement, by an ``INFERRED``/``NOT VERIFIED`` tag or by its own derivation,
-    or it falls under one of the eight documented exemption classes.
+    or it falls under one of the eight exemption classes, which are tested in a fixed order
+    that puts every substantive justification before styling -- ``b, g, e, c, d, h, f, a``
+    -- so a figure written as code fails unless an earlier class explains it.
 
 Tolerance the report makes auditable
 ------------------------------------
-Five tolerances are deliberate, and each is visible in the row that uses it.  Check 2
+Six tolerances are deliberate, and each is visible in the row that uses it.  Check 2
 strips a line's leading markup, steps past another element's own name when a connector
 joins the two and re-tests what follows, so the single heading "Assumptions and open
 questions" satisfies both elements; the alias that matched is reported.  Check 4 strips
 one matched pair of surrounding backticks from a tag cell, so ``VERIFIED`` and
 ```VERIFIED``` are the same tag, while ``VERIFIED *``, ``VERIFIED (see note)``,
-``Partial``, ``TODO`` and an empty cell all fail.  Checks 3 and 7 resolve a name by
-basename only where that basename is unique in the repository; an ambiguous basename is
-a failure rather than a guess.  Check 3 reads a citation that fills a whole inline code
-span as that span reads, so a path holding spaces is one citation --
-``blitzy/documentation/Project Guide - <id>.md:195``, not the trailing ``.md`` token the
-path pattern can only see -- and the narrower match that pattern finds inside the same
-span is dropped, so one citation is never reported twice.  Check 4 splits a table row on
-unescaped pipes only and turns each escaped ``\\|`` back into a pipe in the cell it was
-written in, so a backticked shell pipeline such as ``find Packages \\| wc -l`` stays
-inside its own cell while ``\\\\`` and every other escape is left as written.
+``Partial``, the common abbreviation for an unfinished item, and an empty cell all fail.
+Check 3 resolves a name by basename only where that basename is unique in the repository;
+an ambiguous basename is a failure rather than a guess.  Check 3 reads a citation that
+fills a whole inline code span as that span reads, so a path holding spaces is one
+citation -- ``blitzy/documentation/Project Guide - <id>.md:195``, not the trailing ``.md``
+token the path pattern can only see -- and the narrower match that pattern finds inside
+the same span is dropped, so one citation is never reported twice.  Check 4 splits a table
+row on unescaped pipes only and turns each escaped ``\\|`` back into a pipe in the cell it
+was written in, so a backticked shell pipeline such as ``find Packages \\| wc -l`` stays
+inside its own cell while ``\\\\`` and every other escape is left as written.  Check 7
+tests its eight exemption classes in the fixed order ``b, g, e, c, d, h, f, a``, so a
+citation, a link target, a version or digest, an ``INFERRED``/``NOT VERIFIED`` tag, its
+derivation, the measurement CSV a row names and a committed measurement are all tried
+before the styling, and class (a) takes a fenced block and an inline code span that holds
+more than a bare quantity: a span of nothing but digits, commas and spaces is a quantity
+its code styling does not support, so the figure it holds fails unless an earlier class
+explains it.
 
 Not graded here
 ---------------
@@ -114,10 +131,11 @@ carrying a secret out of it.
 
 Failure behaviour
 -----------------
-A missing argument, a root that is not a directory, the absence of both document folders
-and an unusable check-6 input stop the run before anything is written: one line on stderr,
-exit 2, no report.  A document that cannot be read is a ``FAIL`` row naming it rather than a
-silently skipped file, so no check can pass by ignoring what it could not open.
+A missing or extra argument, a root that is not a directory, the absence of both document
+folders and an unusable check-6 input stop the run before anything is written: one line on
+stderr beginning with ``check_docs.py: ``, exit 2, no report.  A document, or a folder of
+them, that cannot be read or listed is a ``FAIL`` row naming it and never a ``SKIP``:
+``SKIP`` is kept for a genuine absence alone.
 
 Determinism
 -----------
@@ -334,17 +352,28 @@ DIGEST_PREFIX = re.compile(r"sha256[:=]", re.IGNORECASE)
 IMAGE_TAG = re.compile(r"[A-Za-z0-9_][A-Za-z0-9._+\-/]*:\d{4,}")
 ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 MARKDOWN_LINK_TARGET = re.compile(r"\]\(([^)]*)\)")
+# A measurement CSV named on a line, as a bare file name or as a whole path, so a table row
+# can be held to the figures of the CSV it names rather than to the fact that it names one.
+CSV_NAME = re.compile(r"[A-Za-z0-9._+\-/]+\.csv\b")
+# The content of an inline code span that carries only the line numbers of the citation
+# before it, as in ``:14462`` or ``:14687-14693``.
+CITATION_CONTINUATION = re.compile(r":\d+(?:-\d+)?")
+# The content of an inline code span that holds nothing but a quantity: digits, thousands
+# separators and spacing.  Such a span is styled, not supported, so class (a) never takes it.
+BARE_QUANTITY = re.compile(r"[,\d\s]+")
 # Documented exemption classes, in the order they are tested, so a figure is attributed to
-# exactly one class and the report can name the class and count it per file.
+# exactly one class and the report can name the class and count it per file.  Every
+# substantive justification is tested before styling, and class (a) is last, so a figure
+# styled as code is exempt only where an earlier class or a measurement CSV explains it.
 EXEMPTION_CLASSES: tuple[tuple[str, str], ...] = (
-    ("a", "inside inline code or a fenced code block"),
-    ("b", "inside a routine.m:line or path:line citation"),
+    ("b", "inside a routine.m:line or path:line citation, or a code span continuing one"),
     ("g", "inside a Markdown link target"),
     ("e", "part of a dotted version, image tag, digest or date"),
     ("c", "in a table row whose Tag cell is INFERRED or NOT VERIFIED"),
     ("d", "on a line carrying INFERRED, NOT VERIFIED or derivation"),
-    ("h", "in a table row that names a measurement CSV"),
+    ("h", "in a table row naming a measurement CSV that holds the figure"),
     ("f", "present in a committed measurement CSV"),
+    ("a", "in a fenced block, or inline code holding more than a bare quantity"),
 )
 
 REDACTIONS: tuple[tuple[re.Pattern[str], str], ...] = (
@@ -774,15 +803,33 @@ def check_names(documents: Documents) -> CheckOutcome:
     """Check 1: the exact document names, no extra file and nothing in the wrong folder."""
     outcome = CheckOutcome("1", noun="document name")
     listings: dict[str, set[str]] = {}
+    unreadable: dict[str, str] = {}
     for folder in DOCUMENT_FOLDERS:
         directory = os.path.join(documents.root, *folder.split("/"))
         try:
             entries = sorted(os.listdir(directory))
-        except OSError:
+        except OSError as error:
             entries = []
+            # A folder that is absent is a state: the documents are committed one at a time.
+            # A folder that is there but cannot be listed is a failure, because not one of
+            # its names could be verified, and a run that passed it would be passing on what
+            # it could not open.
+            if os.path.isdir(directory):
+                unreadable[folder] = error.strerror or str(error)
         listings[folder] = {
             name for name in entries if os.path.isfile(os.path.join(directory, name))
         }
+
+    for folder in DOCUMENT_FOLDERS:
+        if folder not in unreadable:
+            continue
+        outcome.examined += 1
+        outcome.add(
+            folder,
+            None,
+            RESULT_FAIL,
+            f"document folder cannot be listed: {unreadable[folder]}",
+        )
 
     for folder in DOCUMENT_FOLDERS:
         other_folder = next(
@@ -793,7 +840,15 @@ def check_names(documents: Documents) -> CheckOutcome:
         for name in EXPECTED_NAMES[folder]:
             outcome.examined += 1
             path = f"{folder}/{name}"
-            if name in listings[folder]:
+            if folder in unreadable:
+                outcome.add(
+                    path,
+                    None,
+                    RESULT_FAIL,
+                    f"cannot be checked: {folder}/ cannot be listed: "
+                    f"{unreadable[folder]}",
+                )
+            elif name in listings[folder]:
                 if documents.get(path) is None:
                     outcome.add(
                         path,
@@ -1506,9 +1561,13 @@ def figures_of(line: str) -> list[tuple[str, int, int]]:
     return found
 
 
-def backed_numbers(root: str) -> set[str]:
-    """Every figure a committed measurement CSV holds, the report itself excluded."""
-    backed: set[str] = set()
+def measurement_csv_figures(root: str) -> dict[str, set[str]]:
+    """Every figure each committed measurement CSV holds, keyed by the CSV's file name.
+
+    The checker's own report is excluded, because it quotes every figure it grades and would
+    otherwise back all of them.
+    """
+    csv_figures: dict[str, set[str]] = {}
     for directory_path in ALLOWLIST_CSV_DIRECTORIES:
         directory = os.path.join(root, *directory_path.split("/"))
         if not os.path.isdir(directory):
@@ -1519,16 +1578,29 @@ def backed_numbers(root: str) -> set[str]:
             path = os.path.join(directory, name)
             if not os.path.isfile(path):
                 continue
+            held: set[str] = set()
             try:
                 with open(
                     path, "r", encoding="utf-8-sig", errors="replace", newline=""
                 ) as handle:
                     for row in csv.reader(handle):
                         for cell in row:
-                            backed.update(figures_in(cell))
+                            held.update(figures_in(cell))
             except (OSError, csv.Error):
                 continue
-    return backed
+            csv_figures.setdefault(name, set()).update(held)
+    return csv_figures
+
+
+def span_content(line: str, span: tuple[int, int]) -> str:
+    """The text an inline code span holds, its backtick delimiters and padding removed."""
+    start, end = span
+    return line[start:end].strip("`").strip()
+
+
+def occupies(spans: Sequence[tuple[int, int]], start: int, end: int) -> bool:
+    """True when the span between ``start`` and ``end`` lies inside one of ``spans``."""
+    return any(span_start < end and start < span_end for span_start, span_end in spans)
 
 
 def code_spans(line: str) -> list[tuple[int, int]]:
@@ -1596,7 +1668,10 @@ def table_evidence(document: Document) -> tuple[dict[int, str], set[int]]:
 def check_figures(documents: Documents) -> CheckOutcome:
     """Check 7: every figure of four digits or more is backed or exempt, class by class."""
     outcome = CheckOutcome("7", noun="figure")
-    backed = backed_numbers(documents.root)
+    csv_figures = measurement_csv_figures(documents.root)
+    backed: set[str] = set()
+    for held in csv_figures.values():
+        backed |= held
     class_totals: dict[str, int] = {identifier: 0 for identifier, _ in EXEMPTION_CLASSES}
     class_labels = dict(EXEMPTION_CLASSES)
 
@@ -1613,20 +1688,41 @@ def check_figures(documents: Documents) -> CheckOutcome:
             fenced = document.fenced[line_number - 1]
             codes = code_spans(line)
             cites = citation_spans(line)
+            # A span holding only a colon and line numbers continues the citation the line
+            # already carries, so it is exempt as a citation and only on such a line.
+            continuations = (
+                [
+                    span
+                    for span in codes
+                    if CITATION_CONTINUATION.fullmatch(span_content(line, span))
+                ]
+                if cites
+                else []
+            )
+            # A span holding a path, a command or a digest is quoted text; one holding
+            # nothing but a quantity is styled, and that styling supports nothing.
+            verbatim = [
+                span
+                for span in codes
+                if BARE_QUANTITY.fullmatch(span_content(line, span)) is None
+            ]
             links = [
                 (match.start(1), match.end(1))
                 for match in MARKDOWN_LINK_TARGET.finditer(line)
+            ]
+            named_csvs = [
+                csv_figures[match.group(0).rsplit("/", 1)[-1]]
+                for match in CSV_NAME.finditer(line)
+                if match.group(0).rsplit("/", 1)[-1] in csv_figures
             ]
             is_table_row = line_number in table_lines
             tag_value = tag_by_line.get(line_number, "")
             for digits, start, end in figures:
                 examined += 1
                 identifier = ""
-                if fenced or any(s < end and start < e for s, e in codes):
-                    identifier = "a"
-                elif any(s < end and start < e for s, e in cites):
+                if occupies(cites, start, end) or occupies(continuations, start, end):
                     identifier = "b"
-                elif any(s < end and start < e for s, e in links):
+                elif occupies(links, start, end):
                     identifier = "g"
                 elif version_form(token_around(line, start, end)):
                     identifier = "e"
@@ -1634,10 +1730,12 @@ def check_figures(documents: Documents) -> CheckOutcome:
                     identifier = "c"
                 elif BACKING_TAG.search(line) is not None:
                     identifier = "d"
-                elif is_table_row and ".csv" in line:
+                elif is_table_row and any(digits in held for held in named_csvs):
                     identifier = "h"
                 elif digits in backed:
                     identifier = "f"
+                elif fenced or occupies(verbatim, start, end):
+                    identifier = "a"
                 if not identifier:
                     unbacked += 1
                     outcome.add(
@@ -1672,11 +1770,17 @@ def check_figures(documents: Documents) -> CheckOutcome:
                 f"{examined} figure(s) examined, every one backed or exempt",
             )
 
-    used = ", ".join(
-        f"{identifier} {class_totals[identifier]}"
+    order = ",".join(identifier for identifier, _description in EXEMPTION_CLASSES)
+    counts = " ".join(
+        f"{identifier}{class_totals[identifier]}"
         for identifier, _description in EXEMPTION_CLASSES
     )
-    outcome.note = f"exemption classes used: {used}; run records not graded"
+    # The note shares the 200-character detail limit with the summary's own counts, so the
+    # class order and the rule come before the per-class counts: a report cut short loses
+    # digits from the counts and never the order it grades by.
+    outcome.note = (
+        f"order {order}; a code span no earlier class explains fails; counts {counts}"
+    )
     return outcome
 
 
@@ -1700,17 +1804,22 @@ def validate_whitelist() -> None:
 def resolve_root(argv: Sequence[str]) -> str:
     """Validate the argument and the two document folders; nothing runs without them."""
     if len(argv) != 2:
-        fail(f"usage: {PROGRAM} <repository root>")
+        fail("usage: <repository root>")
     root = argv[1]
     if not os.path.isdir(root):
-        fail(f"repository root {root!r} is not a directory")
+        fail(f"input root is not a directory: {root}")
+    # One normalisation, here: a bare "." stays "." under normpath, so a root-relative name
+    # joined to it never carried the separator Resolver.inside() tests for.  Every consumer
+    # below takes this absolute root, and relative() turns what it reports back into a
+    # repository-relative path, so the report depends on the tree and not on the spelling.
+    root = os.path.abspath(root)
     validate_whitelist()
     if not any(
         os.path.isdir(os.path.join(root, *folder.split("/")))
         for folder in DOCUMENT_FOLDERS
     ):
         folders = " or ".join(f"{folder}/" for folder in DOCUMENT_FOLDERS)
-        fail(f"neither {folders} exists under {root!r}")
+        fail(f"neither {folders} exists under {root}")
     return root
 
 

@@ -81,7 +81,7 @@ Two properties of the rule are easy to miss and both are load-bearing. The class
 | `T0` | not a tier of the rule: not classifiable from source, because the entry point names no routine or names one that is not a file under `Packages/IFCAP/Routines` | `89` | `0` | `0` | VERIFIED |
 | Total | the classified population, as the CSV's own `TOTAL` row states it | `619` | `678` | `52,594` | VERIFIED |
 
-Every cell of the four tier rows is copied from `blueprint/tools/plan/tiers.csv:621-624` and the total from `:637`; nothing is re-measured here. The tier row's own basis column records that its routine and line figures are distinct **over the tier**, so a utility shared by two options of the same tier is counted once, which is why the three tier rows sum to `62,512` lines while the population union is `52,594` and why section 6 does not add them up.
+Every cell of the four tier rows is copied from `blueprint/tools/plan/tiers.csv:621-624` and the total from `:637`; nothing is re-measured here. The tier row's own basis column records that its routine and line figures are distinct **over the tier**, so a utility shared by two options of the same tier is counted once, which is why the three tier rows sum to `62,512` lines while the population union is `52,594` and why section 6 does not add them up. Derivation: `5,839 + 17,910 + 38,763 = 62,512`, against the `52,594` of the `TOTAL` row.
 
 ### 1.2 The marker census before the closure, and its reconciliation
 
@@ -147,7 +147,7 @@ The plan's calibration basis is option `1901` **and** Increment 1. Increment 1 p
 
 | What a second point would have supplied | Why it is absent | Where it is recorded | Tag |
 |---|---|---|---|
-| An effort observation for a second option, in the same units this section uses | the gate closed the increment before any code, test or capture existed | `DG-01` at `blueprint/plan/DEGRADATION-LOG.md:137-160` | VERIFIED |
+| An effort observation for a second option, in the same units this section uses | the gate closed the increment before any code, test or capture existed | `DG-01` at `blueprint/plan/DEGRADATION-LOG.md:137-158` | VERIFIED |
 | The step from Tier 1 evidence to a Tier 2 or Tier 3 estimate | there is no second point to fit that step against | `DG-02` at `blueprint/plan/DEGRADATION-LOG.md:160-171`, the entry that annotates this artifact | VERIFIED |
 | Any parity evidence for the increment, and with it a recorded cost of producing evidence for a new option | no recording of OPTION `10270` exists | `DG-03` at `blueprint/plan/DEGRADATION-LOG.md:173-184` | VERIFIED |
 
@@ -210,8 +210,8 @@ The contingencies are the plan's assumption and not a measurement. Nothing in th
 | Quantity | Value | Derivation | Tag |
 |---|---|---|---|
 | Lines of M to port once, the population union | `52,594` | the `TOTAL` row at `blueprint/tools/plan/tiers.csv:637`, over `678` distinct closure routines | VERIFIED |
-| Lines of M, tier-local | `62,512` | the three tier rows summed: `5,839 + 17,910 + 38,763` | VERIFIED |
-| Lines of M, package-local | `68,944` | the `18` `PACKAGE` rows of `blueprint/tools/plan/work.csv:621-638`, whose relationship to the population union `blueprint/plan/11-work-breakdown-structure.md:188` records | VERIFIED |
+| Lines of M, tier-local | `62,512` | derivation: the three tier rows summed: `5,839 + 17,910 + 38,763` | VERIFIED |
+| Lines of M, package-local | `68,944` | derivation: the `18` `PACKAGE` rows of `blueprint/tools/plan/work.csv:621-638` summed, whose relationship to the population union `blueprint/plan/11-work-breakdown-structure.md:188` records | VERIFIED |
 | Classified options, carrying a tier | `530` | `55 + 185 + 290`, the three tier rows of `blueprint/tools/plan/tiers.csv:621-623` | VERIFIED |
 | Options with no tier | `89` | the `T0` row at `blueprint/tools/plan/tiers.csv:624` | VERIFIED |
 | Lines of Rust projected | `389,674` | `52,594 × 7.4091`, where `7.4091 = 4,238 ÷ 572` is the ported option's Rust lines per line of M | INFERRED |
@@ -231,7 +231,7 @@ Three rows, one per tier, each sized on that tier's distinct closure as `tiers.c
 
 The `89` unclassifiable options have no row here because there is nothing to weight: their entry points name no routine under `Packages/IFCAP/Routines`, so `tiers.csv` publishes `0` closure routines and `0` lines of M for them, and a rate per line multiplied by zero would state a confident figure for work no source describes. They are named under Missing instead.
 
-The sum row is a sum and not a total, for the reason section 1.1 gives: the three tier rows count a utility once per tier, so `62,512` lines is larger than the `52,594` lines that must actually be ported once. Adding the tier rows therefore overstates the population by the `9,918` lines two tiers share, and the tiers' blended contingency is printed so that section 6 can apply the same policy to the smaller, correct denominator.
+The sum row is a sum and not a total, for the reason section 1.1 gives: the three tier rows count a utility once per tier, so `62,512` lines is larger than the `52,594` lines that must actually be ported once. Adding the tier rows therefore overstates the population by the `9,918` lines two tiers share, and the tiers' blended contingency is printed so that section 6 can apply the same policy to the smaller, correct denominator. Derivation: the three tier rows summed, and `62,512 − 52,594 = 9,918`.
 
 ## 5 Effort per work package
 
@@ -263,11 +263,11 @@ The contingency factor in each row is `1 + (T1 × 0.15 + T2 × 0.30 + T3 × 0.50
 
 What the table says, in five statements a reader can check against the CSV.
 
-- `WP-IFCAP-PRCH` dominates every column: `193` of the `619` options, `22,944` package-local lines of M and `3,479` / `10,846` / `18,213` hours. It holds both options the plan's evidence rests on — option `1901` at `blueprint/tools/plan/work.csv:69` and option `10270` at `:489`, each classified `T1` over the same `7` closure routines and `572` lines — so the ported option, the closed increment and the largest share of the remaining work are one package.
+- `WP-IFCAP-PRCH` dominates every column: `193` of the `619` options, `22,944` package-local lines of M and `3,479` / `10,846` / `18,213` hours. It holds both options the plan's evidence rests on — option `1901` at `blueprint/tools/plan/work.csv:69` and option `10270` at `:489`, each classified `T1` over the same `7` closure routines and `572` lines — so the ported option, the closed increment and the largest share of the remaining work are one package. Derivation: the `WP-IFCAP-PRCH` row of the package table above, and that row's `lines_of_m` cell at `blueprint/tools/plan/work.csv:630`.
 - The three packages whose options are all unclassifiable carry no estimate, and the table says so in their derivation cell rather than printing a confident zero as though the work were free: `WP-IFCAP-PRCA`, `WP-IFCAP-PRCM` and `WP-IFCAP-PRCN` hold `50`, `4` and `35` options and no closure at all.
 - Ten of the `18` packages hold options of more than one tier, which is the measured reason a tier cannot be a package: `WP-IFCAP-PRCH` alone spans `14` Tier 1, `58` Tier 2 and `121` Tier 3 options, and its single contingency factor is a weighted average rather than a tier's rate.
 - The contingency factor ranges from `1.1500` for a package of Tier 1 options only (`WP-IFCAP-PRC5`) to `1.5000` for a package of Tier 3 options only (`WP-IFCAP-PRC2` and `WP-IFCAP-PRCV`), so a reader can see the contingency policy's effect inside a single family rather than only in totals.
-- The package figures are package-local: they count a utility such as the site-context wrapper in each family that calls it, which is why `68,944` lines is larger than the `52,594` the population must port once, and why the row's sum is not the figure to price.
+- The package figures are package-local: they count a utility such as the site-context wrapper in each family that calls it, which is why `68,944` lines is larger than the `52,594` the population must port once, and why the row's sum is not the figure to price. Derivation: the `18` `PACKAGE` rows summed, against the `52,594` of the `TOTAL` row.
 
 ## 6 The programme figure, and what the numbers say
 

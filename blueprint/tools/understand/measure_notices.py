@@ -106,11 +106,17 @@ whose last three letters spell the common abbreviation for an unfinished item.
 Behaviour
 ---------
 
-Fail-closed. The script exits non-zero with exactly one line on stderr and
-leaves no output file when ``argv[1]`` is missing or is not a directory, when
-``Packages/`` is absent under it, when the walk finds no ``.m`` file at all (a
-zero-file census means the wrong root, never an empty repository), when a
-routine file cannot be read, or when the counts fail their own cross-checks
+Fail-closed, on the family contract the five Understand scripts share. Exit status
+``0`` means the census was written, exit status ``2`` means the run could not do
+its work and leaves no output file, and exit status ``1`` is never used here
+because it is reserved for ``check_docs.py``'s report that holds a ``FAIL`` row.
+Every fatal path exits ``2`` having written exactly one line to stderr, beginning
+with this script's own file name and a colon -- ``measure_notices.py: <message>``
+-- with no ``error:`` prefix and no second line: when ``argv[1]`` is missing or is
+not a directory, when ``Packages/`` is absent under it, when the walk finds no
+``.m`` file at all (a zero-file census means the wrong root, never an empty
+repository), when a routine file cannot be read, when the CSV cannot be created,
+written or moved into place, or when the counts fail their own cross-checks
 N-02 + N-04 = N-01, N-03 >= N-02 and N-07 <= N-06.
 
 Deterministic. Rows appear in metric order, line endings are ``"\\n"``, and no
@@ -133,7 +139,7 @@ import re
 import sys
 from typing import Iterator, NoReturn
 
-PROGRAM = "measure_notices"
+PROGRAM = "measure_notices.py"
 PHRASE = "should not be modified"
 OUTPUT_RELATIVE = os.path.join("blueprint", "understand", "data", "notices.csv")
 SCOPE = "Packages/*/Routines/*.m"
@@ -265,15 +271,15 @@ PATTERN_ROWS: tuple[tuple[str, str, str, re.Pattern[str], str], ...] = (
 
 
 def _fail(message: str) -> NoReturn:
-    """Report one failure line on stderr and stop with a non-zero status."""
+    """Report one failure line on stderr and stop the run with the family's exit status 2."""
     print(f"{PROGRAM}: {message}", file=sys.stderr)
-    raise SystemExit(1)
+    raise SystemExit(2)
 
 
 def _resolve_root(argv: list[str]) -> str:
     """Return the validated repository root named by ``argv[1]``."""
     if len(argv) != 2:
-        _fail(f"usage: {PROGRAM}.py <repository root>")
+        _fail("usage: <repository root>")
     root = argv[1]
     if not os.path.isdir(root):
         _fail(f"input root is not a directory: {root}")

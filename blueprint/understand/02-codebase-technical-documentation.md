@@ -39,19 +39,19 @@ The measurement batch under `blueprint/tools/understand/` ran once and wrote the
 
 | Fresh measurement | Command, run from the repository root | Result | Tag |
 |---|---|---|---|
-| Size distribution of a routine | `python3 -B -c "import pathlib;c=sorted(p.read_bytes().count(b'\n') for p in pathlib.Path('Packages').glob('*/Routines/*.m'));print(len(c),c[0],c[len(c)//2],c[-1])"` | `39621 1 87 1596` | VERIFIED |
-| Header convention census | the same walk, comparing the label that opens line 1 — the characters before the first space, `(` or `;` — with the file's basename case-sensitively, line 2 against `^\s*V?\s*;;`, and line 3 for the directive notice. The line-1 and line-2 counts come from `python3 -B -c "import pathlib,re;f=sorted(pathlib.Path('Packages').glob('*/Routines/*.m'));print(len(f),sum(1 for p in f if re.split(r'[ (;]',p.read_bytes().decode('latin-1').split('\n')[0])[0]==p.stem))"` and `python3 -B -c "import pathlib,re;r=re.compile(r'^\s*V?\s*;;');f=sorted(pathlib.Path('Packages').glob('*/Routines/*.m'));print(sum(1 for p in f if r.match(p.read_bytes().decode('latin-1').split('\n')[1] if p.read_bytes().decode('latin-1').count('\n')>1 else '')))"` | `39215 37236 8084` | VERIFIED |
+| Size distribution of a routine | `python3 -B -c "import pathlib;c=sorted(p.read_bytes().count(b'\n') for p in pathlib.Path('Packages').glob('*/Routines/*.m'));print(len(c),c[0],c[len(c)//2],c[-1])"` | `39621 1 87 1596` (derivation: the sorted per-file line counts of the command in this row: the count of files, then the smallest, the middle and the largest) | VERIFIED |
+| Header convention census | the same walk, comparing the label that opens line 1 — the characters before the first space, `(` or `;` — with the file's basename case-sensitively, line 2 against `^\s*V?\s*;;`, and line 3 for the directive notice. The line-1 and line-2 counts come from `python3 -B -c "import pathlib,re;f=sorted(pathlib.Path('Packages').glob('*/Routines/*.m'));print(len(f),sum(1 for p in f if re.split(r'[ (;]',p.read_bytes().decode('latin-1').split('\n')[0])[0]==p.stem))"` and `python3 -B -c "import pathlib,re;r=re.compile(r'^\s*V?\s*;;');f=sorted(pathlib.Path('Packages').glob('*/Routines/*.m'));print(sum(1 for p in f if r.match(p.read_bytes().decode('latin-1').split('\n')[1] if p.read_bytes().decode('latin-1').count('\n')>1 else '')))"` | `39215 37236 8084` (derivation: the same walk as the command in this row, line 1's label compared with the basename case-sensitively, line 2 against the build-line pattern, line 3 for the notice) | VERIFIED |
 | Four-character prefix census | `for p in Packages/IFCAP/Routines/*.m; do basename "$p" .m \| cut -c1-4; done \| sort \| uniq -c \| sort -rn` | 33 prefixes, each with its section in section 2: the 18 largest at 2.1-2.18, the other 15 at 2.19-2.33 over the remaining 32 routines | VERIFIED |
 | Label census per prefix | `for t in EN EN1 EN2 EN3 D X ENT; do printf '%s %s\n' "$t" "$(grep -lE "^$t[ ;(]" Packages/IFCAP/Routines/*.m \| wc -l)"; done` | `EN 172`, `EN1 108`, `EN2 76`, `EN3 42`, `D 208`, `X 216`, `ENT 15` | VERIFIED |
 | Call-form and pattern censuses | the pattern of each row is stated in that row's `Pattern (Python re)` cell, in section 3.1 and in section 4, and each of those tables closes with the one command that reproduces every row's pair from it | carried row by row | VERIFIED |
 
 ## Assumptions
 
-- A routine is one file, and its name is the file name without `.m`: for `39,215` of the `39,621` routine files the label that opens line 1 — the characters before the first space, `(` or `;`, compared case-sensitively — equals the file's basename, and the remaining 406 files carry a line 1 that does not repeat the name in that form. — VERIFIED
+- A routine is one file, and its name is the file name without `.m`: for `39,215` of the `39,621` routine files the label that opens line 1 — the characters before the first space, `(` or `;`, compared case-sensitively — equals the file's basename, and the remaining 406 files carry a line 1 that does not repeat the name in that form. Derivation: the header census of 'How produced', counted over every routine file. — VERIFIED
 - A routine's line count is its number of newline bytes, the quantity `wc -l` reports and the quantity `notices.csv` uses for `lines_of_m`. — VERIFIED
 - The median of the size distribution is the middle value of the sorted per-file counts: `39,621` counts are sorted ascending and the element at index `len(c)//2` is taken, which for an odd count is the exact middle one. — VERIFIED
 - The `1,640` IFCAP routines are the files directly under `Packages/IFCAP/Routines/`; a routine whose name is `PRC`-prefixed and lives in another package's folder is counted in that other package, which is why 32 of the export's `PRC`-prefixed routines sit outside `Packages/IFCAP/Routines/`. — VERIFIED
-- The Rust toolchain is present on this host — `rustc --version` and `cargo --version` both answer `1.99.1` — so the crate's test suite can be built here; no run of that suite is reported in this document, because the suite is run at the batch integration step and the test descriptions of section 5 are read from the test sources rather than from a run. — VERIFIED
+- The Rust toolchain is present on this host — `rustc --version` and `cargo --version` both answer `1.99.1` — so the crate's test suite can be built here; no run of that suite is reported in this document, because the test descriptions of section 5 are read from the test sources rather than from a run made while writing this file. — VERIFIED
 - The composition attributed to the crate's test suite in "Verification surface" of artifact 01 is that document's record, not a run made while writing this file. — INFERRED
 - A namespace's purpose is established from the identifying comment on line 1 of a routine in it; where that comment carries no description, the purpose of the namespace is not established and is tagged `NOT VERIFIED` rather than inferred from the letters of the prefix. — VERIFIED
 
@@ -97,8 +97,8 @@ Three counts describe how faithfully the convention is followed across the expor
 
 | Feature | Routines | Command or source | Tag |
 |---|---|---|---|
-| Line 1's label equals the file's basename | `39,215` of `39,621` | the header census of "How produced" | VERIFIED |
-| Line 2 matches the build line `^\s*V?\s*;;` | `37,236` | the header census of "How produced" | VERIFIED |
+| Line 1's label equals the file's basename | `39,215` of `39,621` | derivation: the header census of "How produced" | VERIFIED |
+| Line 2 matches the build line `^\s*V?\s*;;` | `37,236` | derivation: the header census of "How produced" | VERIFIED |
 | Line 3 carries the directive notice | 8,084 | `notices.csv` row `N-02`, `files_matched`; the header census returns the same figure | VERIFIED |
 | The notice phrase appears somewhere in the file | 8,117 files, 8,122 lines | `notices.csv` row `N-03` | VERIFIED |
 | No line-3 notice | 31,537 | `notices.csv` row `N-04` | VERIFIED |
@@ -116,9 +116,9 @@ A routine's size is the number of lines it holds. Sorted ascending over the `39,
 | Median | 87 | element at index `len(c)//2`, the exact middle of an odd count | VERIFIED |
 | Mean | 105.8 | `sum(counts)/len(counts)` | VERIFIED |
 | 75th percentile | 143 | element at index `3*len(c)//4` | VERIFIED |
-| Maximum | `1,596` | last element of the sorted counts | VERIFIED |
+| Maximum | `1,596` | derivation: last element of the sorted counts | VERIFIED |
 
-The smallest routine files hold one line each — `Packages/Registration/Routines/DGX43.m` is one — and the largest is `Packages/Scheduling/Routines/SCANTYPEDEFS.m` at `1,596` lines. The right tail is long: half the export's routines are under 87 lines while the largest is over eighteen times the median, which is why a line count alone does not describe a routine's cost. — VERIFIED
+The smallest routine files hold one line each — `Packages/Registration/Routines/DGX43.m` is one — and the largest is `Packages/Scheduling/Routines/SCANTYPEDEFS.m` at `1,596` lines. The right tail is long: half the export's routines are under 87 lines while the largest is over eighteen times the median, which is why a line count alone does not describe a routine's cost. Derivation: the sorted per-file line counts of the size distribution above, whose last element is that file. — VERIFIED
 
 ### 1.4 A namespace is not confined to its package folder
 
@@ -128,7 +128,7 @@ The consequence for this document is a counting rule. Section 2 counts the `1,64
 
 ## 2 IFCAP routine-name namespaces
 
-The `1,640` routines of `Packages/IFCAP/Routines/` sort into 33 four-character prefixes, and every one of them has a subsection below: the 18 largest account for `1,608` routines in sections 2.1 to 2.18, and the remaining 15 for the other 32 in sections 2.19 to 2.33. Each subsection states the count with its command, the namespace's subject as the source states it, one entry point of the form `TAG^ROUTINE` with a live citation where the export holds one and, where it holds none, a `NOT VERIFIED` statement of what the namespace's routines do not establish, and the tag conventions the namespace's routines actually carry.
+The `1,640` routines of `Packages/IFCAP/Routines/` sort into 33 four-character prefixes, and every one of them has a subsection below: the 18 largest account for `1,608` routines in sections 2.1 to 2.18, and the remaining 15 for the other 32 in sections 2.19 to 2.33. Each subsection states the count with its command, the namespace's subject as the source states it, one entry point of the form `TAG^ROUTINE` with a live citation where the export holds one and, where it holds none, a `NOT VERIFIED` statement of what the namespace's routines do not establish, and the tag conventions the namespace's routines actually carry. Derivation: the per-prefix counts of the 18 largest subsections at 2.1 to 2.18, summed, and those of the 15 at 2.19 to 2.33.
 
 | Namespace | Routines | Share of IFCAP | Subject, in the representative comment's own words | Tag |
 |---|---|---|---|---|
@@ -166,7 +166,7 @@ The `1,640` routines of `Packages/IFCAP/Routines/` sort into 33 four-character p
 | `PRXM` | 1 | 0.1% | "REBUILD 970.06 TEMPLATE & MAP" | VERIFIED |
 | `PRXO` | 1 | 0.1% | "Post init routine for Unposted Dietetic Cost Report" | VERIFIED |
 
-The 15 prefixes below `PRXK` are the remainder: they hold the other 32 routines, each has its section at 2.19 to 2.33, and `1,608` plus 32 is the `1,640` of the IFCAP folder. — VERIFIED
+The 15 prefixes below `PRXK` are the remainder: they hold the other 32 routines, each has its section at 2.19 to 2.33, and `1,608` plus 32 is the `1,640` of the IFCAP folder. Derivation: the `32` is the sum of the 15 per-prefix counts of sections 2.19 to 2.33, and the `1,608` the sum of the 18 of sections 2.1 to 2.18. — VERIFIED
 
 ### 2.1 `PRCH` — 538 routines
 
@@ -414,14 +414,14 @@ M binds routines to each other through a few syntactic forms, and each form's me
 
 | Call form | Pattern (Python re) | Meaning | IFCAP routines | Occurrences | Live citation | Tag |
 |---|---|---|---|---|---|---|
-| `D TAG^RTN` | `(?<![\w%$])D(?:O)?\s+%?[A-Z][A-Z0-9]*\^[%\w]+` | call a labelled entry point in another routine and return to the next command | `1,397` | `9,028` | `Packages/IFCAP/Routines/PRCHRPT.m:13` calls `EN3^PRCHPAT` | VERIFIED |
-| `DO TAG^RTN` | `(?<![\w%$])DO\s+%?[A-Z][A-Z0-9]*\^[%\w]+` | the spelled-out form of the same command | `2` | `4` | `Packages/IFCAP/Routines/PRCFARR.m:78` calls `EN^DDIOL` | VERIFIED |
-| `D ^RTN` | `(?<![\w%$])D(?:O)?\s+\^[%\w]+` | call the routine's first label, the entry point a routine exposes by its name | `1,078` | `4,035` | `Packages/IFCAP/Routines/PRCHRPT.m:6` calls `^PRCFSITE` | VERIFIED |
-| `$$TAG^RTN` | `\$\$%?[A-Z][A-Z0-9]*\^[%\w]+` | extrinsic function: call the tag and use the value it returns | `748` | `3,543` | `Packages/IFCAP/Routines/PRCVSUB.m:56` calls `$$GETFY^PRCVMON` | VERIFIED |
-| `G TAG^RTN` | `(?<![\w%$])G(?:OTO)?\s+%?[A-Z][A-Z0-9]*\^[%\w]+` | jump to a labelled entry point in another routine, with no return | `275` | `1,622` | `Packages/IFCAP/Routines/PRC5B1.m:76` jumps to `PAC^PRC5B3` | VERIFIED |
-| `G ^RTN` | `(?<![\w%$])G(?:OTO)?\s+\^[%\w]+` | jump to another routine's first label, with no return | `229` | `371` | `Packages/IFCAP/Routines/PRCFAC0.m:20` jumps to `^PRCFAC01` | VERIFIED |
+| `D TAG^RTN` | `(?<![\w%$])D(?:O)?\s+%?[A-Z][A-Z0-9]*\^[%\w]+` | call a labelled entry point in another routine and return to the next command | `1,397` | `9,028` (derivation: the command printed below, with this row's `Pattern (Python re)` cell in place of `<pattern>`) | `Packages/IFCAP/Routines/PRCHRPT.m:13` calls `EN3^PRCHPAT` | VERIFIED |
+| `DO TAG^RTN` | `(?<![\w%$])DO\s+%?[A-Z][A-Z0-9]*\^[%\w]+` | the spelled-out form of the same command | `2` | `4` (derivation: the command printed below, with this row's `Pattern (Python re)` cell in place of `<pattern>`) | `Packages/IFCAP/Routines/PRCFARR.m:78` calls `EN^DDIOL` | VERIFIED |
+| `D ^RTN` | `(?<![\w%$])D(?:O)?\s+\^[%\w]+` | call the routine's first label, the entry point a routine exposes by its name | `1,078` | `4,035` (derivation: the command printed below, with this row's `Pattern (Python re)` cell in place of `<pattern>`) | `Packages/IFCAP/Routines/PRCHRPT.m:6` calls `^PRCFSITE` | VERIFIED |
+| `$$TAG^RTN` | `\$\$%?[A-Z][A-Z0-9]*\^[%\w]+` | extrinsic function: call the tag and use the value it returns | `748` | `3,543` (derivation: the command printed below, with this row's `Pattern (Python re)` cell in place of `<pattern>`) | `Packages/IFCAP/Routines/PRCVSUB.m:56` calls `$$GETFY^PRCVMON` | VERIFIED |
+| `G TAG^RTN` | `(?<![\w%$])G(?:OTO)?\s+%?[A-Z][A-Z0-9]*\^[%\w]+` | jump to a labelled entry point in another routine, with no return | `275` | `1,622` (derivation: the command printed below, with this row's `Pattern (Python re)` cell in place of `<pattern>`) | `Packages/IFCAP/Routines/PRC5B1.m:76` jumps to `PAC^PRC5B3` | VERIFIED |
+| `G ^RTN` | `(?<![\w%$])G(?:OTO)?\s+\^[%\w]+` | jump to another routine's first label, with no return | `229` | `371` (derivation: the command printed below, with this row's `Pattern (Python re)` cell in place of `<pattern>`) | `Packages/IFCAP/Routines/PRCFAC0.m:20` jumps to `^PRCFAC01` | VERIFIED |
 | `JOB` | none: no pattern tells the command from a variable named `J` | start a background job, detached from the current process | not measurable | not measurable | — | NOT VERIFIED |
-| `XECUTE` and the `X` command | `(?<![\w%$])(?:XECUTE\|X)\s` | execute a string of M held in a variable or a literal | `896` | `4,593` | `Packages/IFCAP/Routines/PRC4ICST.m:15` executes `^%ZOSF("UCI")`; the spelled keyword appears at `Packages/IFCAP/Routines/PRCTLAB.m:15` | VERIFIED |
+| `XECUTE` and the `X` command | `(?<![\w%$])(?:XECUTE\|X)\s` | execute a string of M held in a variable or a literal | `896` | `4,593` (derivation: the command printed below, with this row's `Pattern (Python re)` cell in place of `<pattern>`) | `Packages/IFCAP/Routines/PRC4ICST.m:15` executes `^%ZOSF("UCI")`; the spelled keyword appears at `Packages/IFCAP/Routines/PRCTLAB.m:15` | VERIFIED |
 | indirection `@` | `(?<!"")@` | evaluate a name at run time, so the target is not in the text | `892` | `4,443` | `Packages/IFCAP/Routines/PRXAINI1.m:11` calls a routine named by `@(DN_$$B36(R))` | VERIFIED |
 
 The two count columns come from one command per row, printed below with the row's `Pattern (Python re)` cell put in place of `<pattern>`. The first number it prints is the `IFCAP routines` count — the files directly under `Packages/IFCAP/Routines/` the pattern matches at least once — and the second is the `Occurrences` count, every match over those files' whole text decoded as `latin-1` bytes. Inside a table cell an alternation bar is written with a backslash before it, `\|`, so the cell does not end there: `<pattern>` is the cell with that backslash read as the plain bar, and every other character as written. Every row of the table reproduces under this command but the `JOB` row, which states no count. — VERIFIED
@@ -434,7 +434,7 @@ Three of those rows carry a limit worth stating. The `JOB` row is `NOT VERIFIED`
 
 ### 3.2 Tags inside a routine
 
-A routine exposes every entry point it needs by placing a label in column 1. The label is a name, optionally followed by a formal parameter list, optionally followed by a comment; the first label of the file repeats the routine name, as it does in `39,215` of the `39,621` files, and every other label is reached by a `DO`, a `GOTO` or an extrinsic call from inside or outside the routine. `PRCHRPT.m` shows the pattern: `ST` at `Packages/IFCAP/Routines/PRCHRPT.m:5`, `PO` at `:9`, `EN` at `:17`, `EN3` at `:70`, `EN4` at `:77` and `EN5` at `:84`, each a separate entry point into the same file. — VERIFIED
+A routine exposes every entry point it needs by placing a label in column 1. The label is a name, optionally followed by a formal parameter list, optionally followed by a comment; the first label of the file repeats the routine name, as it does in `39,215` of the `39,621` files, and every other label is reached by a `DO`, a `GOTO` or an extrinsic call from inside or outside the routine. `PRCHRPT.m` shows the pattern: `ST` at `Packages/IFCAP/Routines/PRCHRPT.m:5`, `PO` at `:9`, `EN` at `:17`, `EN3` at `:70`, `EN4` at `:77` and `EN5` at `:84`, each a separate entry point into the same file. Derivation: the header census of 'How produced'. — VERIFIED
 
 The `EN` family is the load-bearing convention, and the source states what it means rather than leaving it to be guessed:
 
@@ -489,7 +489,7 @@ Three routines carry the weight the plan's tier classification places on them, a
 
 The `^XWB` row's zero is a measurement, not an omission: `grep -l '\^XWB' Packages/IFCAP/Routines/*.m | wc -l` answers `0`, while the wider broker-and-VistALink pattern matches 45 routines because it also counts a routine merely naming `^XUPROD` or `^XUS` in a comment. The committed census agrees at whole-export scale: `notices.csv` row `N-13` counts 3,226 routines naming a broker or VistALink routine anywhere in `Packages/`. — VERIFIED
 
-The zero is the direction of the dependency rather than the absence of an interface. The Remote Procedure registry is `Packages/RPC Broker/Globals/8994+REMOTE PROCEDURE.zwr`, whose zero node `^XWB(8994,0)="REMOTE PROCEDURE^8994^4746^4558"` declares `4,558` entries, and four of those entries name an IFCAP routine in their routine piece: `RMPR CHECK FUND CONTROL POINT` names `PRCH7PA4` at `Packages/RPC Broker/Globals/8994+REMOTE PROCEDURE.zwr:31980`, `PRCHL LIST` names `PRCHL4` at `Packages/RPC Broker/Globals/8994+REMOTE PROCEDURE.zwr:41829`, `PRCHL LIST X` names `PRCHL5` at `Packages/RPC Broker/Globals/8994+REMOTE PROCEDURE.zwr:41842` and `PRCHL ITEM DET` names `PRCHL6` at `Packages/RPC Broker/Globals/8994+REMOTE PROCEDURE.zwr:41851`. Three of the four routines say so at the tag the registry names — `END(RESULTS,DUZ,PRCSITE,PRCFCP) ;broker entry point` at `Packages/IFCAP/Routines/PRCH7PA4.m:74`, `EN(RESULT,DATE1,DATE2,FLEXF,FLEX2,FLEX3) ;broker entry point` at `Packages/IFCAP/Routines/PRCHL4.m:31` and `EN(RESULTS,IEN) ;broker entry point` at `Packages/IFCAP/Routines/PRCHL6.m:24` — so the broker enters the IFCAP routine and no IFCAP routine calls the broker. Artifact 06 records the same registry as present in its §1.1, censuses it entry by entry in its §2.1 and lists the four IFCAP entries in its §4 (`blueprint/understand/06-api-and-integration-catalog.md`). — VERIFIED
+The zero is the direction of the dependency rather than the absence of an interface. The Remote Procedure registry is `Packages/RPC Broker/Globals/8994+REMOTE PROCEDURE.zwr`, whose zero node `^XWB(8994,0)="REMOTE PROCEDURE^8994^4746^4558"` declares `4,558` entries (derivation: the fourth piece of that zero node, read at the cited line), and four of those entries name an IFCAP routine in their routine piece: `RMPR CHECK FUND CONTROL POINT` names `PRCH7PA4` at `Packages/RPC Broker/Globals/8994+REMOTE PROCEDURE.zwr:31980`, `PRCHL LIST` names `PRCHL4` at `Packages/RPC Broker/Globals/8994+REMOTE PROCEDURE.zwr:41829`, `PRCHL LIST X` names `PRCHL5` at `Packages/RPC Broker/Globals/8994+REMOTE PROCEDURE.zwr:41842` and `PRCHL ITEM DET` names `PRCHL6` at `Packages/RPC Broker/Globals/8994+REMOTE PROCEDURE.zwr:41851`. Three of the four routines say so at the tag the registry names — `END(RESULTS,DUZ,PRCSITE,PRCFCP) ;broker entry point` at `Packages/IFCAP/Routines/PRCH7PA4.m:74`, `EN(RESULT,DATE1,DATE2,FLEXF,FLEX2,FLEX3) ;broker entry point` at `Packages/IFCAP/Routines/PRCHL4.m:31` and `EN(RESULTS,IEN) ;broker entry point` at `Packages/IFCAP/Routines/PRCHL6.m:24` — so the broker enters the IFCAP routine and no IFCAP routine calls the broker. Artifact 06 records the same registry as present in its §1.1, censuses it entry by entry in its §2.1 and lists the four IFCAP entries in its §4 (`blueprint/understand/06-api-and-integration-catalog.md`). — VERIFIED
 
 ## 5 The Rust crate's modules
 
@@ -501,11 +501,11 @@ The crate `rust/ifcap-po-inquiry` is the migrated side of the one ported option.
 |---|---|---|---|---|
 | `rust/ifcap-po-inquiry/src/lib.rs` | `21` | crate root: the lint attribute, the module list and the public re-exports | `rust/ifcap-po-inquiry/src/lib.rs:9` carries `#![forbid(unsafe_code)]` | VERIFIED |
 | `rust/ifcap-po-inquiry/src/store.rs` | `1,305` | the immutable ZWR store, and the one way a global is read | `rust/ifcap-po-inquiry/src/store.rs:176` declares `pub struct Store` | VERIFIED |
-| `rust/ifcap-po-inquiry/src/mumps.rs` | `1,299` | the session model: `$X` and `$Y`, READ and WRITE, and the transcript's byte limit | `rust/ifcap-po-inquiry/src/mumps.rs:544` declares `SESSION_OUTPUT_LIMIT` | VERIFIED |
-| `rust/ifcap-po-inquiry/src/inquiry.rs` | `4,238` | the `inquire` operation, the fixed session context and the returned output type | `rust/ifcap-po-inquiry/src/inquiry.rs:156` declares `pub fn inquire` | VERIFIED |
-| `rust/ifcap-po-inquiry/src/golden.rs` | `4,803` | the only reader of a capture or a corpus case, failing closed on every integrity defect | `rust/ifcap-po-inquiry/src/golden.rs:1348` declares `pub fn load_case` | VERIFIED |
-| `rust/ifcap-po-inquiry/src/corpus.rs` | `4,062` | the world-B model, the deterministic generator and the case classification, with no file I/O | `rust/ifcap-po-inquiry/src/corpus.rs:220` declares `pub struct Xorshift64` | VERIFIED |
-| `rust/ifcap-po-inquiry/src/bridge.rs` | `6,459` | the loopback HTTP bridge that serves the front end and its session endpoints | `rust/ifcap-po-inquiry/src/bridge.rs:169` declares `pub fn serve` | VERIFIED |
+| `rust/ifcap-po-inquiry/src/mumps.rs` | `1,299` (derivation: `wc -l` of the module) | the session model: `$X` and `$Y`, READ and WRITE, and the transcript's byte limit | `rust/ifcap-po-inquiry/src/mumps.rs:544` declares `SESSION_OUTPUT_LIMIT` | VERIFIED |
+| `rust/ifcap-po-inquiry/src/inquiry.rs` | `4,238` (derivation: `wc -l` of the module) | the `inquire` operation, the fixed session context and the returned output type | `rust/ifcap-po-inquiry/src/inquiry.rs:156` declares `pub fn inquire` | VERIFIED |
+| `rust/ifcap-po-inquiry/src/golden.rs` | `4,803` (derivation: `wc -l` of the module) | the only reader of a capture or a corpus case, failing closed on every integrity defect | `rust/ifcap-po-inquiry/src/golden.rs:1348` declares `pub fn load_case` | VERIFIED |
+| `rust/ifcap-po-inquiry/src/corpus.rs` | `4,062` (derivation: `wc -l` of the module) | the world-B model, the deterministic generator and the case classification, with no file I/O | `rust/ifcap-po-inquiry/src/corpus.rs:220` declares `pub struct Xorshift64` | VERIFIED |
+| `rust/ifcap-po-inquiry/src/bridge.rs` | `6,459` (derivation: `wc -l` of the module) | the loopback HTTP bridge that serves the front end and its session endpoints | `rust/ifcap-po-inquiry/src/bridge.rs:169` declares `pub fn serve` | VERIFIED |
 | `rust/ifcap-po-inquiry/src/bin/bridge.rs` | `141` | the bridge binary's command line | `rust/ifcap-po-inquiry/src/bin/bridge.rs:44` declares `fn main` | VERIFIED |
 | `rust/ifcap-po-inquiry/src/bin/corpus_gen.rs` | `358` | the corpus generator's command line: generate, write and check | `rust/ifcap-po-inquiry/src/bin/corpus_gen.rs:86` declares `fn main` | VERIFIED |
 
@@ -518,8 +518,8 @@ The session's identity is fixed rather than supplied: `rust/ifcap-po-inquiry/src
 | Test target | Lines | Tests declared | What it covers | Tag |
 |---|---|---|---|---|
 | `rust/ifcap-po-inquiry/tests/bridge.rs` | `1,842` | `20` | the loopback bridge: a Rust session answered with status 200 and stopped at the output limit, MUMPS replay answered 200 when recorded and 502 when not, the compare endpoint's match and mismatch answers, the 400 and 404 texts, the refusal of a foreign host and a cross-origin post, and the status report | VERIFIED |
-| `rust/ifcap-po-inquiry/tests/corpus.rs` | `2,638` | `8` | the offline corpus gate: every case meeting its class, the profile and reference rules, the `C` values and miss strings, the variation minimums, the absence of paging by computation, the generator's determinism, the generator's `--check` exit status, and world B keeping world A | VERIFIED |
-| `rust/ifcap-po-inquiry/tests/equivalence.rs` | `7,356` | `12` | the corpus reader's five verdicts, the report's own sections, the report writer `equivalence_report`, the CR cases' world independence, and the SHA-256 known answers | VERIFIED |
+| `rust/ifcap-po-inquiry/tests/corpus.rs` | `2,638` (derivation: `wc -l` of the test target) | `8` | the offline corpus gate: every case meeting its class, the profile and reference rules, the `C` values and miss strings, the variation minimums, the absence of paging by computation, the generator's determinism, the generator's `--check` exit status, and world B keeping world A | VERIFIED |
+| `rust/ifcap-po-inquiry/tests/equivalence.rs` | `7,356` (derivation: `wc -l` of the test target) | `12` | the corpus reader's five verdicts, the report's own sections, the report writer `equivalence_report`, the CR cases' world independence, and the SHA-256 known answers | VERIFIED |
 
 The counts above are the `#[test]` functions each file declares, read from the source; the library target's own count and the suite's total are the crate's record and not a run reported here. — INFERRED
 

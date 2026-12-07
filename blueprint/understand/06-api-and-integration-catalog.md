@@ -110,7 +110,7 @@ The 34 data exports below were listed; the `Entry nodes` column counts the entri
 
 | Interface family | Registry file | Present? | Evidence | Tag |
 |---|---|---|---|---|
-| Remote Procedure (RPC) registry | `Packages/RPC Broker/Globals/8994+REMOTE PROCEDURE.zwr` | present | `find` output above; `4558` entry nodes | VERIFIED |
+| Remote Procedure (RPC) registry | `Packages/RPC Broker/Globals/8994+REMOTE PROCEDURE.zwr` | present | `find` output above; `4558` entry nodes (derivation: the entry nodes the `find` of section 1.1 lists in this export) | VERIFIED |
 | RPC Broker site parameters | `Packages/RPC Broker/Globals/8994.1+RPC BROKER SITE PARAMETERS.zwr` | present | `find` output above; one site entry | VERIFIED |
 | RPC Broker transport global | `Packages/RPC Broker/Globals/XWB.zwr` | present | `ls` of the package's `Globals/` folder | VERIFIED |
 | RPC remote applications | `Packages/Kernel/Globals/8994.5+REMOTE APPLICATION.zwr` | present | `ls` and `find` output above; 42 entry nodes | VERIFIED |
@@ -118,14 +118,14 @@ The 34 data exports below were listed; the `Entry nodes` column counts the entri
 | HL7 application parameters | `Packages/Health Level Seven/Globals/771+HL7 APPLICATION PARAMETER.zwr` | present | `ls`; 276 entry nodes | VERIFIED |
 | HL7 non-DHCP application parameters | `Packages/Health Level Seven/Globals/770+HL7 NON-DHCP APPLICATION PARAMETER.zwr` | present | `ls`; 3 entry nodes | VERIFIED |
 | HL7 field, message-type, segment-type, data-type, version, status, error, standard and degree tables | `771.1`-`771.9` exports | present | `ls` of the package's `Globals/` folder | VERIFIED |
-| HL7 message text and message administration | `772+HL7 MESSAGE TEXT.zwr`, `773+HL7 MESSAGE ADMINISTRATION.zwr` | present | `ls`; 772's zero node reads a count of `4589`, 773 holds one message | VERIFIED |
+| HL7 message text and message administration | `772+HL7 MESSAGE TEXT.zwr`, `773+HL7 MESSAGE ADMINISTRATION.zwr` | present | `ls`; 772's zero node reads a count of `4589`, 773 holds one message (derivation: the first piece of the file-772 zero node, which is its entry count) | VERIFIED |
 | HL7 subscription, monitor and HLO tables | `774`, `776*`, `777`, `778`, `779*` exports | present | `ls` of the package's `Globals/` folder | VERIFIED |
 | HL7 transport types and parameters | `869.1+HL LOWER LEVEL PROTOCOL TYPE.zwr`, `869.2`, `869.3` exports | present | `ls`; 869.1 holds four types | VERIFIED |
 | HL7 scratch globals | `HL.zwr`, `HLC.zwr`, `HL7TMP.zwr`, `HLSTATS.zwr` | present | `ls` of the package's `Globals/` folder | VERIFIED |
 | Web services | `Packages/Web Services Client/Globals/18.02+WEB SERVICE.zwr` | present | `ls` above; 22 entry nodes | VERIFIED |
 | Web servers | `Packages/Web Services Client/Globals/18.12+WEB SERVER.zwr` | present | `ls` above; 19 entry nodes | VERIFIED |
 | Web server lookup keys | `Packages/Web Services Client/Globals/18.13+WEB SERVER LOOKUP KEY.zwr` | present | `ls` above; 2 entry nodes | VERIFIED |
-| VistALink listener configuration | `Packages/VistALink/Globals/18.03+VISTALINK LISTENER CONFIGURATION.zwr` | present | `ls` above; one listener, port `8000` | VERIFIED |
+| VistALink listener configuration | `Packages/VistALink/Globals/18.03+VISTALINK LISTENER CONFIGURATION.zwr` | present | `ls` above; one listener, port `8000` (derivation: the one entry the 18.03 export holds, and its port field) | VERIFIED |
 | VistALink listener startup log | `Packages/VistALink/Globals/18.04+VISTALINK LISTENER STARTUP LOG.zwr` | present, no rows | `ls` above; the export holds its zero node and nothing else | VERIFIED |
 | VistALink message types | `Packages/VistALink/Globals/18.05+VISTALINK MESSAGE TYPE.zwr` | present | `ls` above; 3 entry nodes | VERIFIED |
 | Loopback HTTP bridge (the modernisation component) | `rust/ifcap-po-inquiry/src/bridge.rs` | present | the crate's source tree; the module is declared at `rust/ifcap-po-inquiry/src/lib.rs:13` | VERIFIED |
@@ -135,7 +135,7 @@ The 34 data exports below were listed; the `Entry nodes` column counts the entri
 
 ### 1.3 The consequence
 
-Because both registries this checkout was reported to lack are present, the catalog enumerates them as data rather than describing them from routine text alone: the Remote Procedure registry's `4558` entries are counted and censused by field in section 2.1, the `42` remote applications and `156` logical links are counted in section 2.2 and section 2.3, and VistALink's three message types are read from their own export in section 2.6. The limits that remain are not the absence of a registry but the reach of the export: no profile of the client that connects to a logical link, no startup record of the VistALink listener, and no per-service caller for the registered web services whose names the code never looks up. The registered procedure list, which the planning input expected to be missing, is the one enumeration this document can make without a routine citation, and section 2.1 makes it. Artifact 02 records the registry as present, and section 4 names the four entries in it that implement IFCAP routines.
+Because both registries this checkout was reported to lack are present, the catalog enumerates them as data rather than describing them from routine text alone: the Remote Procedure registry's `4558` entries are counted and censused by field in section 2.1, the `42` remote applications and `156` logical links are counted in section 2.2 and section 2.3, and VistALink's three message types are read from their own export in section 2.6. The limits that remain are not the absence of a registry but the reach of the export: no profile of the client that connects to a logical link, no startup record of the VistALink listener, and no per-service caller for the registered web services whose names the code never looks up. The registered procedure list, which the planning input expected to be missing, is the one enumeration this document can make without a routine citation, and section 2.1 makes it. Derivation: the entry nodes of the `8994+REMOTE PROCEDURE.zwr` export, counted once and censused by field in section 2.1. Artifact 02 records the registry as present, and section 4 names the four entries in it that implement IFCAP routines.
 
 ## 2 The interface catalogue
 
@@ -143,15 +143,15 @@ Every row in this section carries the same five facts. That pattern is the secti
 
 ### 2.1 The Remote Procedure registry as data
 
-The registry is `^XWB(8994,…)` and its export holds `4558` entries. Its fields are the dictionary's, and the census below is measured over every entry, so the distribution is the registry's own answer to what kind of interface this is: most entries are restricted, and most return an array.
+The registry is `^XWB(8994,…)` and its export holds `4558` entries. Its fields are the dictionary's, and the census below is measured over every entry, so the distribution is the registry's own answer to what kind of interface this is: most entries are restricted, and most return an array. Derivation: the entry nodes of that export, counted once over the whole file.
 
-| Field | Dictionary definition and value set | Census over `4558` entries | Tag |
+| Field | Dictionary definition and value set | Census over `4558` entries (derivation: the entry nodes of the `8994+REMOTE PROCEDURE.zwr` export) | Tag |
 |---|---|---|---|
 | `.01 NAME` | `^DD(8994,.01,0)`, 3-30 characters, unique | one entry per name | VERIFIED |
 | `.02 TAG` | `^DD(8994,.02,0)`, the entry point's tag, 1-16 characters, may be empty | the tag each call enters | VERIFIED |
 | `.03 ROUTINE` | `^DD(8994,.03,0)`, the routine the tag lives in | one routine per entry | VERIFIED |
-| `.04 RETURN VALUE TYPE` | `^DD(8994,.04,0)`, 1 SINGLE VALUE, 2 ARRAY, 3 WORD PROCESSING, 4 GLOBAL ARRAY, 5 GLOBAL INSTANCE | `2038` array, `1546` single value, `944` global array, `22` word processing, `7` empty, `1` global instance | VERIFIED |
-| `.05 AVAILABILITY` | `^DD(8994,.05,0)`, P PUBLIC, S SUBSCRIPTION, A AGREEMENT, R RESTRICTED | `1643` restricted, `1446` empty, `606` subscription, `467` agreement, `396` public | VERIFIED |
+| `.04 RETURN VALUE TYPE` | `^DD(8994,.04,0)`, 1 SINGLE VALUE, 2 ARRAY, 3 WORD PROCESSING, 4 GLOBAL ARRAY, 5 GLOBAL INSTANCE | `2038` array, `1546` single value, `944` global array, `22` word processing, `7` empty, `1` global instance (derivation: the `.04` piece of every one of those entry nodes, counted per value) | VERIFIED |
+| `.05 AVAILABILITY` | `^DD(8994,.05,0)`, P PUBLIC, S SUBSCRIPTION, A AGREEMENT, R RESTRICTED | `1643` restricted, `1446` empty, `606` subscription, `467` agreement, `396` public (derivation: the `.05` piece of every one of those entry nodes, counted per value) | VERIFIED |
 | `.06 INACTIVE` | `^DD(8994,.06,0)`, active, inactive, local inactive, remote inactive | the entry's availability to a caller | VERIFIED |
 | `.07 CLIENT MANAGER`, `.08 WORD WRAP ON`, `.09 VERSION`, `.11 APP PROXY ALLOWED` | `^DD(8994,.07,0)` onward | per-entry call options | VERIFIED |
 
@@ -659,7 +659,7 @@ TIU-AVATAR (ACTIVE)
 ```
 
 
-One parameter in that registry is the one the IFCAP slice's HL7 messages name, and the chain from the message the code builds to the application identity it carries is verifiable in four steps. The event protocol `PRCP EV ITEM UPDATE` is `Packages/Kernel/Globals/101+PROTOCOL.zwr:37253`, type `E`; its subscriber is entry `4533`, recorded at `:37259`; that subscriber, `PRCP SU ITEM UPDATE` at `:37261`, carries application `66` in its node `770` at `:37262`; field `770.1 SENDING APPLICATION` of the protocol file is a pointer to file 771 (`Packages/VA FileMan/Globals/DD.zwr:231627`); and entry `66` of the application-parameter registry is `PRCP_SSTATION`, recorded as `i`, INACTIVE, at `Packages/Health Level Seven/Globals/771+HL7 APPLICATION PARAMETER.zwr:452`, with its encoding characters and field separator at `:453` and `:454`. Which logical link carries a message for that application is not determinable from this export: the out-queue application fields of `870` are stored empty in it, which is the reason the link is recorded as `NOT VERIFIED` in section 4.
+One parameter in that registry is the one the IFCAP slice's HL7 messages name, and the chain from the message the code builds to the application identity it carries is verifiable in four steps. The event protocol `PRCP EV ITEM UPDATE` is `Packages/Kernel/Globals/101+PROTOCOL.zwr:37253`, type `E`; its subscriber is entry `4533`, recorded at `:37259`; that subscriber, `PRCP SU ITEM UPDATE` at `:37261`, carries application `66` in its node `770` at `:37262`; field `770.1 SENDING APPLICATION` of the protocol file is a pointer to file 771 (`Packages/VA FileMan/Globals/DD.zwr:231627`); and entry `66` of the application-parameter registry is `PRCP_SSTATION`, recorded as `i`, INACTIVE, at `Packages/Health Level Seven/Globals/771+HL7 APPLICATION PARAMETER.zwr:452`, with its encoding characters and field separator at `:453` and `:454`. Which logical link carries a message for that application is not determinable from this export: the out-queue application fields of `870` are stored empty in it, which is the reason the link is recorded as `NOT VERIFIED` in section 4. Derivation: `4533` is the subscriber entry number the protocol export records at the cited line, not a count computed here.
 
 ### 2.4 HL7: the message layer
 
@@ -671,7 +671,7 @@ Behind the links sit the routines that build, queue and process a message. They 
 | Message and segment assembly | a message state array and one segment component value per call; `SET` writes a component, `ADDSEG` appends the segment, `NEWMSG` starts a message | outbound, building the body before generation | `Packages/IFCAP/Routines/PRCHJS06.m:42`, `Packages/IFCAP/Routines/PRCHJS06.m:35` | `Packages/Health Level Seven/Routines/HLOAPI.m:5` (`NEWMSG`), `:91` (`SET`), `:117` (`ADDSEG`) | VERIFIED |
 | Message transmission | a message text entry, an event protocol and a result variable; the routine's own comment records that the transaction processor invokes it | outbound | the transaction processor, as `Packages/Health Level Seven/Routines/HLCS.m:5` states | `Packages/Health Level Seven/Routines/HLCS.m:27`, tag `SEND` | VERIFIED |
 | Inbound message processing | a message text entry, a logical link and two link parameters; answered in a result variable | inbound | `Packages/Health Level Seven/Routines/HLCS.m:84` | `Packages/Health Level Seven/Routines/HLTP0.m:3`, tag `PROCESS` | VERIFIED |
-| Message text store (file 772) | the message text tree the generator and the transmitter read and write; the export's zero node counts `4589` entries | both | the generator and the transmitter above | the same two routines; the store is data, not an entry point | VERIFIED |
+| Message text store (file 772) | the message text tree the generator and the transmitter read and write; the export's zero node counts `4589` entries (derivation: the entry count the export's zero node records) | both | the generator and the transmitter above | the same two routines; the store is data, not an entry point | VERIFIED |
 | Message administration (file 773) | one administered message, with its `BHS` header segment at node `"MSH"` and its status indexes | inbound, as the record of a received or sent message | no routine in this export is cited for writing it | not established | NOT VERIFIED |
 
 ### 2.5 Web services
@@ -716,7 +716,7 @@ VistALink is a second inbound message interface, with its own message-type regis
 | `XOBV RPC REQUEST` | namespace `gov.va.med.foundations.rpc.request`, category REQUEST, authentication required, handler `XOBVRPCI`; the message carries an RPC name that the handler resolves in the file-8994 registry | inbound | the listener's message handler at `Packages/VistALink/Routines/XOBVRPC.m:10` | `Packages/VistALink/Routines/XOBVRPC.m:18`, which looks the RPC name up in `^XWB(8994,"B",…)` | VERIFIED |
 | `XOBS REQUEST` | namespace `gov.va.med.foundations.security.request`, category REQUEST, no authentication recorded, handler `XOBSCI` | inbound | the same handler | `Packages/VistALink Security/Routines/XOBSCI.m:1` | VERIFIED |
 | `XOBV SYSTEM REQUEST` | namespace `gov.va.med.foundations.vistalink.system.request`, category REQUEST, no authentication recorded, handler `XOBVSYSI` | inbound | the same handler | `Packages/VistALink/Routines/XOBVSYSI.m:1` | VERIFIED |
-| VistALink listener | a TCP listener on the port the configuration records, `8000`, with a login handshake before any message | inbound | started by the site, not by a routine in this export | `Packages/VistALink/Routines/XOBVTCPL.m:7`, tag `LISTENER` | VERIFIED |
+| VistALink listener | a TCP listener on the port the configuration records, `8000`, with a login handshake before any message (derivation: the port entry of the 18.03 configuration export cited in the row below) | inbound | started by the site, not by a routine in this export | `Packages/VistALink/Routines/XOBVTCPL.m:7`, tag `LISTENER` | VERIFIED |
 | VistALink listener configuration | one configuration named `DEFAULT` with one port entry | local | the listener above | `Packages/VistALink/Globals/18.03+VISTALINK LISTENER CONFIGURATION.zwr:4`, `:5` | VERIFIED |
 
 The three message types share the RPC dispatch: the `XOBV RPC REQUEST` handler reads the registry entry for the name the client sent and checks its availability before running it (`Packages/VistALink/Routines/XOBVRPC.m:21`, `:24`), which is why the file-8994 registry governs both the Broker and VistALink. The startup log beside the configuration holds no rows, so nothing in this export records a listener run.

@@ -16,7 +16,7 @@ Every source below was read in this checkout while this document was written, an
 
 | Source | Path | What it supplied | Tag |
 |---|---|---|---|
-| The edge set | `blueprint/understand/data/call-edges.csv` | every quantity in sections 1, 2, 3 and 6: its seven columns, its `193,183` data rows, and every count of edges, pairs and routines derived from them | VERIFIED |
+| The edge set | `blueprint/understand/data/call-edges.csv` | every quantity in sections 1, 2, 3 and 6: its seven columns, its `193,183` data rows, and every count of edges, pairs and routines derived from them (derivation: the row count of the committed file less its header, and the counts of its columns under the rules of 'How produced') | VERIFIED |
 | The edge producer | `blueprint/tools/understand/measure_callgraph.py` | the edge grammar (`:65`), the caller scope (`:17`), the callee join by basename (`:651`) and the reading of the 435 callees the export carries no file for (`:22`) | VERIFIED |
 | The partition | `blueprint/tools/plan/work.csv` | the 18 work-package identifiers at `blueprint/tools/plan/work.csv:621-638`, their option, closure and line counts, and the two options this document uses as a worked example at `blueprint/tools/plan/work.csv:69` and `:489` | VERIFIED |
 | The partition rule | `blueprint/tools/plan/measure_work.py` | the family rule at `blueprint/tools/plan/measure_work.py:19` with its cases at `:23`, and the four-character namespace and `PRC`/`PRX` prefix test at `:187` that section 1.3 mirrors for a routine | VERIFIED |
@@ -37,16 +37,16 @@ The edge set was not extracted here and no edge was re-derived: `measure_callgra
 
 | Check | Command | Result | Tag |
 |---|---|---|---|
-| The edge set's shape | `head -n 1 blueprint/understand/data/call-edges.csv` and `wc -l < blueprint/understand/data/call-edges.csv` | the seven columns `caller_routine,caller_package,tag,callee_routine,callee_package,callee_is_routine_file,first_line`, and `193,184` lines, one of them the header, so `193,183` data rows | VERIFIED |
-| Resolved against unresolved callees | `awk -F, 'NR>1 && $6=="yes"' … \| wc -l` and the same with `$6=="no"`, plus `awk -F, 'NR>1 && $6=="no"{print $4}' … \| sort -u \| wc -l` | `169,854` edges whose callee is a routine file, `23,329` whose callee the export carries no file for, over `435` distinct callee names | VERIFIED |
-| The caller and callee populations | `awk -F, 'NR>1{print $1}' … \| sort -u \| wc -l`, and `awk -F, 'NR>1 && $5!=""{print $5}' … \| sort -u \| wc -l` | `31,185` distinct caller routines, `175` caller packages and `142` distinct resolved callee packages | VERIFIED |
-| The IFCAP outbound rows | `awk -F, 'NR>1 && $2=="IFCAP"' … \| wc -l` and `awk -F, 'NR>1 && $2=="IFCAP"{print $1}' … \| sort -u \| wc -l` | `10,529` edges call from an IFCAP routine, over `1,434` distinct IFCAP caller routines | VERIFIED |
-| The IFCAP edge accounting | one `awk` over the file that splits each internal row by whether the four-character namespace of the caller and of the callee is one of artifact 11's 18 package keys | `4,885` IFCAP-to-IFCAP edges, of which `3,722` stay inside one package, `705` cross two packages, `345` leave a package for a namespace that is no package, `54` arrive from one, and `59` stay inside those namespaces — the five-way split of section 1.4, summing to `4,885` | VERIFIED |
+| The edge set's shape | `head -n 1 blueprint/understand/data/call-edges.csv` and `wc -l < blueprint/understand/data/call-edges.csv` | the seven columns `caller_routine,caller_package,tag,callee_routine,callee_package,callee_is_routine_file,first_line`, and `193,184` lines, one of them the header, so `193,183` data rows (derivation: the `head -n 1` column line and the `wc -l` line count of the Command column, one of those lines the header) | VERIFIED |
+| Resolved against unresolved callees | `awk -F, 'NR>1 && $6=="yes"' … \| wc -l` and the same with `$6=="no"`, plus `awk -F, 'NR>1 && $6=="no"{print $4}' … \| sort -u \| wc -l` | `169,854` edges whose callee is a routine file, `23,329` whose callee the export carries no file for, over `435` distinct callee names (derivation: the three `awk` counts of the Command column) | VERIFIED |
+| The caller and callee populations | `awk -F, 'NR>1{print $1}' … \| sort -u \| wc -l`, and `awk -F, 'NR>1 && $5!=""{print $5}' … \| sort -u \| wc -l` | `31,185` distinct caller routines, `175` caller packages and `142` distinct resolved callee packages (derivation: the two `awk` distinct-value counts of the Command column) | VERIFIED |
+| The IFCAP outbound rows | `awk -F, 'NR>1 && $2=="IFCAP"' … \| wc -l` and `awk -F, 'NR>1 && $2=="IFCAP"{print $1}' … \| sort -u \| wc -l` | `10,529` edges call from an IFCAP routine, over `1,434` distinct IFCAP caller routines (derivation: the two `awk` counts of the Command column) | VERIFIED |
+| The IFCAP edge accounting | one `awk` over the file that splits each internal row by whether the four-character namespace of the caller and of the callee is one of artifact 11's 18 package keys | `4,885` IFCAP-to-IFCAP edges, of which `3,722` stay inside one package, `705` cross two packages, `345` leave a package for a namespace that is no package, `54` arrive from one, and `59` stay inside those namespaces — the five-way split of section 1.4, summing to `4,885` (derivation: the namespace split of the IFCAP rows by caller and by callee, counted once per row) | VERIFIED |
 | The directed pairs | the same `awk`, grouping the cross-package rows by caller and callee namespace, then counting the groups | `49` directed pairs carrying the `705` edges, and `134` distinct callee routines across them | VERIFIED |
-| The outbound packages and facilities | `awk -F, 'NR>1 && $2=="IFCAP" && $5!="" && $5!="IFCAP"{print $5}' … \| sort \| uniq -c \| sort -rn`, and the same printing `$4" ("$5")"` | `4,216` edges into `14` other packages over `82` distinct routines, with `VA FileMan` `3,721` and `Kernel` `221` at the head | VERIFIED |
-| The unresolved callees IFCAP reaches | `awk -F, 'NR>1 && $2=="IFCAP" && $5==""{print $4}' … \| sort \| uniq -c \| sort -rn` | `1,428` edges over `14` distinct names, `%DTC` `428`, `%DT` `323`, `%ZTLOAD` `237` and `%ZIS` `207` at the head | VERIFIED |
+| The outbound packages and facilities | `awk -F, 'NR>1 && $2=="IFCAP" && $5!="" && $5!="IFCAP"{print $5}' … \| sort \| uniq -c \| sort -rn`, and the same printing `$4" ("$5")"` | `4,216` edges into `14` other packages over `82` distinct routines, with `VA FileMan` `3,721` and `Kernel` `221` at the head (derivation: the `awk` grouping by `callee_package` and by `callee_routine` of the Command column) | VERIFIED |
+| The unresolved callees IFCAP reaches | `awk -F, 'NR>1 && $2=="IFCAP" && $5==""{print $4}' … \| sort \| uniq -c \| sort -rn` | `1,428` edges over `14` distinct names, `%DTC` `428`, `%DT` `323`, `%ZTLOAD` `237` and `%ZIS` `207` at the head (derivation: the `awk` grouping of the IFCAP rows with an empty `callee_package` by `callee_routine`) | VERIFIED |
 | The calls into IFCAP | `awk -F, 'NR>1 && $2!="IFCAP" && $5=="IFCAP"' … \| wc -l` | `143` edges from `10` other packages into IFCAP routines | VERIFIED |
-| The IFCAP routine population by namespace | `ls Packages/IFCAP/Routines/*.m \| sed 's/.*\///' \| cut -c1-4 \| sort \| uniq -c` and a `grep -cE` over the 18 keys | `1,640` routine files, of which `1,527` sit in one of the 18 package namespaces and `113` do not | VERIFIED |
+| The IFCAP routine population by namespace | `ls Packages/IFCAP/Routines/*.m \| sed 's/.*\///' \| cut -c1-4 \| sort \| uniq -c` and a `grep -cE` over the 18 keys | `1,640` routine files, of which `1,527` sit in one of the 18 package namespaces and `113` do not (derivation: the four-character namespace of every IFCAP routine file name, counted against artifact 11's 18 keys) | VERIFIED |
 | Every citation opens | each `path:line` and `routine.m:line` of this file opened at its line | every one lands on a non-empty line, which is `check_docs.py` check 3's pass bar for this file | VERIFIED |
 | Placeholder, date, currency, secret and scope scan | text searches of this file for the three placeholder strings SC-12 forbids, for a calendar-date pattern, for a currency amount, and for a credential value | no placeholder string, no calendar date, no currency amount, discount or term, and no credential value anywhere | VERIFIED |
 
@@ -91,10 +91,10 @@ The size of that set, measured as the file stands at this commit:
 
 | Quantity | Value | Derivation | Tag |
 |---|---|---|---|
-| Data rows | `193,183` | `wc -l` reports `193,184` lines and one of them is the header | VERIFIED |
-| Edges whose callee is a routine file | `169,854` | rows whose `callee_is_routine_file` is `yes` | VERIFIED |
+| Data rows | `193,183` | derivation: `wc -l` reports `193,184` lines and one of them is the header | VERIFIED |
+| Edges whose callee is a routine file | `169,854` | derivation: rows whose `callee_is_routine_file` is `yes` | VERIFIED |
 | Edges whose callee the export carries no file for | `23,329` over `435` distinct names | rows whose `callee_is_routine_file` is `no`, derivation: the count of rows, then the count of distinct `callee_routine` values among them | VERIFIED |
-| Distinct caller routines | `31,185` | the distinct values of `caller_routine` | VERIFIED |
+| Distinct caller routines | `31,185` | derivation: the distinct values of `caller_routine` | VERIFIED |
 | Caller packages, and distinct resolved callee packages | `175` and `142` | the distinct values of `caller_package`, and of the non-empty `callee_package` | VERIFIED |
 | Edges that call from an IFCAP routine | `10,529` over `1,434` distinct caller routines | rows whose `caller_package` is `IFCAP`, derivation: the row count and the count of distinct `caller_routine` among them | VERIFIED |
 
@@ -104,28 +104,28 @@ Two properties of the producer bound what the matrix can claim, and both are the
 
 A work package is a routine-namespace family, so a routine belongs to the package whose four-character namespace it carries: `PRCHPAT` is `WP-IFCAP-PRCH`, `PRCFSITE` is `WP-IFCAP-PRCF`, and `PRCUTL` carries the namespace `PRCU`, which is no package at all. The rule is not a second partition invented here. `measure_work.py` builds every package identifier as `WP-IFCAP-` plus the four-character prefix of the option's registered entry routine, and accepts only the `PRC` and `PRX` namespaces at that fixed width (`blueprint/tools/plan/measure_work.py:19`, `:187`); attributing a routine by the same four characters is that rule applied to a routine instead of to an option.
 
-The rule's limits are visible in the data and are stated rather than smoothed over. The 18 package namespaces hold `1,527` of the `1,640` IFCAP routine files, so `113` files sit in namespaces no package owns — `PRCU` `37`, `PRXA` `27`, `PRCX` `10`, `PRC0` `9`, `PRC7` `4`, `PRCI` `4`, `PRXK` `6`, `PRC4` `6`, and ten namespaces holding one file each. On the caller side of the edge table the split is the same shape: of the `1,434` distinct IFCAP caller routines, `1,369` carry a package namespace and `65` do not. Section 1.4 counts the edges those routines carry, and section 3.4 says why they are neither a gap in the matrix nor a package in it.
+The rule's limits are visible in the data and are stated rather than smoothed over. The 18 package namespaces hold `1,527` of the `1,640` IFCAP routine files, so `113` files sit in namespaces no package owns — `PRCU` `37`, `PRXA` `27`, `PRCX` `10`, `PRC0` `9`, `PRC7` `4`, `PRCI` `4`, `PRXK` `6`, `PRC4` `6`, and ten namespaces holding one file each. On the caller side of the edge table the split is the same shape: of the `1,434` distinct IFCAP caller routines, `1,369` carry a package namespace and `65` do not. Section 1.4 counts the edges those routines carry, and section 3.4 says why they are neither a gap in the matrix nor a package in it. Derivation: the four-character namespace census of the `Packages/IFCAP/Routines/*.m` file names, and the distinct `caller_routine` values of the IFCAP rows in `call-edges.csv`.
 
 ### 1.4 The four classes every IFCAP edge falls into
 
-Every one of the `10,529` edges that leaves an IFCAP routine falls into exactly one of five classes, and the first two are what this document is about.
+Every one of the `10,529` edges that leaves an IFCAP routine falls into exactly one of five classes, and the first two are what this document is about. Derivation: the rows of `call-edges.csv` whose `caller_package` is `IFCAP`, each counted once under section 1.3's attribution rule.
 
 | Class | Edges | What it is | Where it is handled | Tag |
 |---|---|---|---|---|
-| Within one work package | `3,722` | caller and callee both in the same one of the 18 packages | section 6, as the slice's internal density | VERIFIED |
+| Within one work package | `3,722` | caller and callee both in the same one of the 18 packages (derivation: section 1.3's namespace test applied to both ends of each IFCAP row) | section 6, as the slice's internal density | VERIFIED |
 | Between two work packages | `705` | caller and callee in two different packages of the 18 | section 2, one row per directed pair | VERIFIED |
 | From a package into a namespace no package owns | `345` | caller in one of the 18, callee in `PRC0`, `PRCU`, `PRC4`, `PRC7`, `PRCX`, `PRCI`, `PRXA` or `PRXK` | section 3.4 | VERIFIED |
 | From a namespace no package owns into a package | `54` | the reverse direction of the row above | section 3.4 | VERIFIED |
 | Entirely inside those unowned namespaces | `59` | neither end carries a package namespace | section 3.4 | VERIFIED |
-| Into another package, or into a callee the export carries no file for | `4,216` and `1,428` | the call leaves IFCAP altogether | section 3.1 and section 3.2 | VERIFIED |
+| Into another package, or into a callee the export carries no file for | `4,216` and `1,428` | the call leaves IFCAP altogether (derivation: rows whose `callee_package` is neither `IFCAP` nor empty, and rows whose `callee_package` is empty) | section 3.1 and section 3.2 | VERIFIED |
 
-The `4,885` edges of the first five classes sum to the internal count and the whole set sums to `10,529`, which is the identity that makes the split a partition rather than a selection:
+The `4,885` edges of the first five classes sum to the internal count and the whole set sums to `10,529`, which is the identity that makes the split a partition rather than a selection: Derivation: `3,722 + 705 + 345 + 54 + 59` for the internal set, and `4,885 + 4,216 + 1,428` for the whole.
 
 | Identity | Value | Derivation | Tag |
 |---|---|---|---|
 | IFCAP-to-IFCAP edges | `4,885` | rows whose `caller_package` and `callee_package` are both `IFCAP`, derivation: `3,722 + 705 + 345 + 54 + 59` | VERIFIED |
-| IFCAP edges into other packages | `4,216` | rows whose `callee_package` is neither `IFCAP` nor empty | VERIFIED |
-| IFCAP edges into a callee with no file | `1,428` | rows whose `callee_package` is empty | VERIFIED |
+| IFCAP edges into other packages | `4,216` | derivation: rows whose `callee_package` is neither `IFCAP` nor empty | VERIFIED |
+| IFCAP edges into a callee with no file | `1,428` | derivation: rows whose `callee_package` is empty | VERIFIED |
 | All IFCAP edges | `10,529` | derivation: `4,885 + 4,216 + 1,428` | VERIFIED |
 
 ## 2 The cross-work-package edges
@@ -253,7 +253,7 @@ Three kinds of edge are outside the matrix, and each is out for a reason that is
 
 | Callee package | Edges | Distinct routines | The routines, and the facility each one's first line states | Why it is out of scope | Tag |
 |---|---|---|---|---|---|
-| `VA FileMan` | `3,721` | `37` | `DIC` lookup (`Packages/VA FileMan/Routines/DIC.m:1`), `DIR` reader and help (`DIR.m:1`), `DIE` data entry (`DIE.m:1`), `DIP` sort specifications (`DIP.m:1`), `DIK` cross-reference execution (`DIK.m:1`), `DIQ` captioned template (`DIQ.m:1`), `DIWE` word-processing start (`DIWE.m:1`), `DDS` ScreenMan's main routine (`DDS.m:1`), and `29` further FileMan routines | the crate implements no FileMan facility; `DIE17` alone accounts for `920` edges and `DIC` for `514` | VERIFIED |
+| `VA FileMan` | `3,721` | `37` | `DIC` lookup (`Packages/VA FileMan/Routines/DIC.m:1`), `DIR` reader and help (`DIR.m:1`), `DIE` data entry (`DIE.m:1`), `DIP` sort specifications (`DIP.m:1`), `DIK` cross-reference execution (`DIK.m:1`), `DIQ` captioned template (`DIQ.m:1`), `DIWE` word-processing start (`DIWE.m:1`), `DDS` ScreenMan's main routine (`DDS.m:1`), and `29` further FileMan routines | the crate implements no FileMan facility; `DIE17` alone accounts for `920` edges and `DIC` for `514` (derivation: the IFCAP rows whose `callee_package` is `VA FileMan`, grouped by `callee_routine`) | VERIFIED |
 | `Kernel` | `221` | `13` | `XLFDT` date and time functions (`Packages/Kernel/Routines/XLFDT.m:1`), with `XUPARAM`, `XLFSTR`, `XUPROD`, `XLFNAME`, `XPDUTL`, `XQCHK`, `XQH`, `XQORM1`, `XUAF4`, `XUSHSHP`, `XUSRB1` and `XUWORKDY` | Kernel parameter, string and security utilities have no Rust counterpart, as `%DT` does not (section 3.2) | VERIFIED |
 | `MailMan` | `122` | `9` | `XMD` message APIs (`Packages/MailMan/Routines/XMD.m:1`), with `XMB`, `XMA21`, `XMA2`, `XMA1C`, `XMRENT`, `XMBGRP`, `XMCU1` and `XMGAPI0` | no messaging facility is in scope: the port is read-only and sends nothing | VERIFIED |
 | `Toolkit` | `51` | `2` | `XPAR` parameters file calls (`Packages/Toolkit/Routines/XPAR.m:1`) and `XTKERMIT` | a parameter store the crate does not have; the ported code reads its parameters from the fixture store instead | VERIFIED |
@@ -272,7 +272,7 @@ Two of those rows carry a consequence a reader should not miss. ScreenMan is rea
 
 ### 3.2 Callees the export carries no file for
 
-`1,428` edges call a name the CSV records as `callee_is_routine_file=no`, over `14` distinct names. Two kinds sit in those fourteen, and the distinction is the producer's rather than this document's: the CSV joins a callee by its exact basename, so a Kernel percent routine — which the export carries in a file whose name drops the percent sign, and whose first line declares the percent name — cannot match that join, while the closure pass in the same script resolves such a target through the declaration check (`blueprint/tools/understand/measure_callgraph.py:604`). Five of the fourteen are of that kind and do exist in the export; of the remaining nine, eight have no file of that name anywhere and one has a file that declares a different routine.
+`1,428` edges call a name the CSV records as `callee_is_routine_file=no`, over `14` distinct names. Two kinds sit in those fourteen, and the distinction is the producer's rather than this document's: the CSV joins a callee by its exact basename, so a Kernel percent routine — which the export carries in a file whose name drops the percent sign, and whose first line declares the percent name — cannot match that join, while the closure pass in the same script resolves such a target through the declaration check (`blueprint/tools/understand/measure_callgraph.py:604`). Five of the fourteen are of that kind and do exist in the export; of the remaining nine, eight have no file of that name anywhere and one has a file that declares a different routine. Derivation: the IFCAP rows whose `callee_package` is empty, grouped by `callee_routine`.
 
 | Callee | Edges | Whether the export carries it, and what its first line states | Tag |
 |---|---|---|---|
@@ -330,7 +330,7 @@ One row per package, in artifact 11's order. The option and closure columns are 
 
 | Work package | Options | Closure routines | Work-package prerequisites, by edge count | Shared-namespace prerequisites | Edges to non-IFCAP packages | Edges to callees with no file | Derivation of the prerequisite cells | Tag |
 |---|---|---|---|---|---|---|---|---|
-| `WP-IFCAP-PRCH` | `193` | `243` | `PRCF` `146`, `PRCS` `57`, `PRCP` `21`, `PRCO` `10`, `PRC5` `1`, `PRCE` `1`, `PRCV` `1` | `PRC0`, `PRCU` | `2,431` | `326` | the outgoing pairs of section 2.1 whose caller is `PRCH`, and the shared-namespace and outbound counts of the same rows | VERIFIED |
+| `WP-IFCAP-PRCH` | `193` | `243` | `PRCF` `146`, `PRCS` `57`, `PRCP` `21`, `PRCO` `10`, `PRC5` `1`, `PRCE` `1`, `PRCV` `1` | `PRC0`, `PRCU` | `2,431` | `326` | derivation: the outgoing pairs of section 2.1 whose caller is `PRCH`, and the shared-namespace and outbound counts of the same rows | VERIFIED |
 | `WP-IFCAP-PRCP` | `100` | `208` | `PRCS` `14`, `PRCF` `9`, `PRCT` `3` | `PRC0` | `337` | `588` | the outgoing pairs whose caller is `PRCP` | VERIFIED |
 | `WP-IFCAP-PRCF` | `71` | `138` | `PRCH` `39`, `PRCS` `17`, `PRCE` `8`, `PRCB` `2`, `PRCP` `2`, `PRCG` `1`, `PRCO` `1` | `PRC0`, `PRCU` | `285` | `127` | the outgoing pairs whose caller is `PRCF` | VERIFIED |
 | `WP-IFCAP-PRCS` | `58` | `85` | `PRCH` `15`, `PRCF` `10`, `PRCB` `8`, `PRCE` `7`, `PRCO` `3`, `PRCP` `3` | `PRC0`, `PRCU` | `665` | `138` | the outgoing pairs whose caller is `PRCS` | VERIFIED |
@@ -349,7 +349,7 @@ One row per package, in artifact 11's order. The option and closure columns are 
 | `WP-IFCAP-PRC5` | `1` | `1` | `PRCF` `3`, `PRCB` `2`, `PRCO` `2`, `PRCP` `2`, `PRCS` `2`, `PRCH` `1` | `PRC0`, `PRCI` | `23` | `7` | the outgoing pairs whose caller is `PRC5` | VERIFIED |
 | `WP-IFCAP-PRCR` | `1` | `3` | none | none | `9` | `5` | no cross-package pair leaves `PRCR` | VERIFIED |
 
-Three readings of that table are worth stating. The prerequisite column never names a package that appears later in the same column as its own prerequisite without the reverse also appearing, which is section 5.3's cycle. Six packages — `PRCA`, `PRCM`, `PRCN`, `PRC1`, `PRC2`, `PRCR` — need no work package at all, and the three that hold options and no closure cannot be sized from the source at this commit (`blueprint/tools/plan/work.csv:621-638` publishes `0` closure routines for each). And the last two columns are the reason a package's port is never only its own routines: `PRCH` sends `2,431` edges to non-IFCAP packages and `PRCP` `588` to callees with no file, so a `PRCH` or `PRCP` increment meets FileMan and the Kernel intrinsics before it meets another IFCAP package.
+Three readings of that table are worth stating. The prerequisite column never names a package that appears later in the same column as its own prerequisite without the reverse also appearing, which is section 5.3's cycle. Six packages — `PRCA`, `PRCM`, `PRCN`, `PRC1`, `PRC2`, `PRCR` — need no work package at all, and the three that hold options and no closure cannot be sized from the source at this commit (`blueprint/tools/plan/work.csv:621-638` publishes `0` closure routines for each). And the last two columns are the reason a package's port is never only its own routines: `PRCH` sends `2,431` edges to non-IFCAP packages and `PRCP` `588` to callees with no file, so a `PRCH` or `PRCP` increment meets FileMan and the Kernel intrinsics before it meets another IFCAP package. Derivation: the outgoing-pair and unresolved-callee columns of the table above, whose `PRCH` and `PRCP` cells carry those two counts.
 
 ### 4.2 Blockers that are not code
 
@@ -357,7 +357,7 @@ The matrix names what has to be ported before what. Three things stand in the wa
 
 | Blocker | What it blocks | Evidence | Where it is recorded | Tag |
 |---|---|---|---|---|
-| The file-442 `APCD` cross-reference is absent from `Packages/`, the node-23 piece-11 field the variant screens on being present | Increment 1 in `WP-IFCAP-PRCH` — OPTION `10270` — and with it the delivery-order class of the package; no other package depends on it, so the rest of the matrix is unaffected | five gate commands: `0` `APCD` under file 442 and in the `0.11+INDEX.zwr` export, `0` of `5` data lines, `Packages/IFCAP/Routines/PRCHPAT.m:80` alone naming it, and the field at node 23 piece 11 defined as `442,48` `TYPE OF ORDER` at `Packages/VA FileMan/Globals/DD.zwr:514968` | `DG-01` at `blueprint/plan/DEGRADATION-LOG.md:137`, whose restore step adds the missing `APCD` cross-reference and re-runs the gate | VERIFIED |
+| The file-442 `APCD` cross-reference is absent from `Packages/`, the node-23 piece-11 field the variant screens on being present | Increment 1 in `WP-IFCAP-PRCH` — OPTION `10270` — and with it the delivery-order class of the package; no other package depends on it, so the rest of the matrix is unaffected | five gate commands: `0` `APCD` under file 442 and in the `0.11+INDEX.zwr` export, eight nodes that are the self-nodes of the computed field 23 while node 23's piece 11 holds 442,48 `TYPE OF ORDER` at `Packages/VA FileMan/Globals/DD.zwr:514968`, `0` of `5` data lines, and `Packages/IFCAP/Routines/PRCHPAT.m:80` alone naming the index | `DG-01` at `blueprint/plan/DEGRADATION-LOG.md:137`, whose restore step adds the missing `APCD` cross-reference and re-runs the gate | VERIFIED |
 | No recording of OPTION `10270` exists, and the recording host is the customer's | the parity evidence for the increment and, by the same rule, every case a later package's port would need a recording for | the delivery case folders and fixture are absent; the recording scripts are the team's to run | `DG-03` at `blueprint/plan/DEGRADATION-LOG.md:173`; the customer side is [22 Customer responsibilities](22-customer-responsibilities.md) (P5-04), which owns the recording host as `P-03` at `blueprint/plan/22-customer-responsibilities.md:83` and the recording capacity as `P-07` at `blueprint/plan/22-customer-responsibilities.md:87` | VERIFIED |
 | The Rust toolchain, the C linker and `python3` | nothing on this host: `rustc` and `cargo` 1.99.1 and `python3` 3.13.18 are installed, so every figure in this document can be re-measured here | `rustc --version`, `cargo --version`, `python3 --version` | the append-only log records no missing-toolchain entry, because none is missing; a host without them would make each measured claim `NOT RUN` rather than `NOT STARTED` (AAP 0.12) | VERIFIED |
 | IFCAP's disposition under VA's iFAMS programme is unstated | nothing in the matrix: it changes no edge and no direction, and a package that the programme retires would not be ported at all | the request excludes replacement of VistA functions by iFAMS from the plan | `18-risk-register.md` (P2-10), where the risk is `R-04` at `blueprint/plan/18-risk-register.md:147` | VERIFIED |
@@ -431,7 +431,7 @@ The 5% build is not a set of independent options, and the measurement that settl
 
 | Measure | Value | Derivation | Tag |
 |---|---|---|---|
-| Edges that call from an IFCAP routine | `10,529` | rows whose `caller_package` is `IFCAP` | VERIFIED |
+| Edges that call from an IFCAP routine | `10,529` | derivation: rows whose `caller_package` is `IFCAP` | VERIFIED |
 | Edges internal to IFCAP | `4,885` | derivation: `4,885 / 10,529`, so `46.4` percent of the slice's own calls stay inside it | VERIFIED |
 | Edges leaving IFCAP for another package | `4,216` | derivation: `4,216 / 10,529`, so `40.0` percent | VERIFIED |
 | Edges into a callee with no file | `1,428` | derivation: `1,428 / 10,529`, so `13.6` percent | VERIFIED |

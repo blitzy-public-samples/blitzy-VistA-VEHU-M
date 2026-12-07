@@ -17,7 +17,7 @@ The boundary of the document is stated once, in section 6. Its relation to the p
 | Source | Path | How read | What it supplied | Tag |
 |---|---|---|---|---|
 | The routine corpus | `Packages/**/Routines/*.m` | read directly: every one of the `39,621` routine files once, for the global census of section 3, and every line cited below opened | the global references, the write sites, and every citation in this document | VERIFIED |
-| The call edges | `blueprint/understand/data/call-edges.csv` | read directly: the header and all `193,183` data rows | sections 1 and 2, and the direct-callee column of section 4 | VERIFIED |
+| The call edges | `blueprint/understand/data/call-edges.csv` | read directly: the header and all `193,183` data rows (derivation: `wc -l` over the committed file, less its header row) | sections 1 and 2, and the direct-callee column of section 4 | VERIFIED |
 | The option closures | `blueprint/understand/data/closures.csv` | read directly: all `840` rows, option 1901 at `blueprint/understand/data/closures.csv:86` | the routine count, line count, depth and `root_exists` flag of every entry point | VERIFIED |
 | The option census | `blueprint/understand/data/options.csv` | read directly: the header and all `1,035` rows, option 1901 at `blueprint/understand/data/options.csv:95` and option 10270 at `blueprint/understand/data/options.csv:838` | the IENs each entry point serves, and the coverage comparison of section 4.2 | VERIFIED |
 | The package inventory | `blueprint/understand/data/packages.csv` | read directly: the header, the `205` `PACKAGE` rows and the `10` `TOTAL` rows, the Routines-directory total at `blueprint/understand/data/packages.csv:247` | each package's routine count and lines of M, joined to the edge table in section 2 | VERIFIED |
@@ -33,17 +33,17 @@ The boundary of the document is stated once, in section 6. Its relation to the p
 
 | Step | Method | Result | Tag |
 |---|---|---|---|
-| Edges | one run of `measure_callgraph.py` over the `39,621` routine files; each `(caller, tag, callee)` triple recorded once, at the first line it appears on | `193,183` rows over `31,185` distinct callers and `175` caller packages | VERIFIED |
+| Edges | one run of `measure_callgraph.py` over the `39,621` routine files; each `(caller, tag, callee)` triple recorded once, at the first line it appears on | `193,183` rows over `31,185` distinct callers and `175` caller packages (derivation: the committed `call-edges.csv`, its row count and its distinct `caller_routine` and `caller_package` values) | VERIFIED |
 | Closures | the same run: one breadth-first walk per IFCAP-namespace option entry point, bounded at depth `3` over the whole-export adjacency | `840` rows over `670` distinct entry points | VERIFIED |
-| Package rollups | the edge table grouped by `caller_package`, joined to the `PACKAGE` rows of `blueprint/understand/data/packages.csv` on the package name | `175` package rows, `193,183` edges and `39,621` routines in total | VERIFIED |
-| Global roots | the census rule of section 3.1, applied once to the `39,621` routine files: string literals and trailing comments removed, then the reference and write patterns matched per line | `624` distinct roots, `78,481` routine-to-root references | VERIFIED |
+| Package rollups | the edge table grouped by `caller_package`, joined to the `PACKAGE` rows of `blueprint/understand/data/packages.csv` on the package name | `175` package rows, `193,183` edges and `39,621` routines in total (derivation: the edge table grouped by `caller_package` and summed, the routine counts taken from `packages.csv`) | VERIFIED |
+| Global roots | the census rule of section 3.1, applied once to the `39,621` routine files: string literals and trailing comments removed, then the reference and write patterns matched per line | `624` distinct roots, `78,481` routine-to-root references (derivation: the section 3.1 census rule applied once to every routine file) | VERIFIED |
 | Direct callees | the `call-edges.csv` rows whose `caller_routine` is the closure's root, ordered by `first_line` | the first-call-order column of section 4.3 | VERIFIED |
 | Citations | every `routine.m:line` and `path:line` in this document opened once, and each cited line checked non-empty | `81` citations, every one of them a `PASS` row of `check_docs.py` check 3 | VERIFIED |
 
 ## Assumptions
 
 - An edge is a textual reference, not a resolved call: the CSV records the pair once, at the first line of the caller where it appears, so a routine that references another twice is one row and the row's `first_line` is where the pair begins. — VERIFIED
-- The callee side of `call-edges.csv` joins by file name alone against the unique routine basenames of the export, so a callee the export carries no file for keeps an empty package and `callee_is_routine_file=no`: `23,329` rows over `435` distinct names, the Kernel intrinsics `%DT`, `%ZIS` and `%ZISC` among them, because `Packages/*/Routines/%*.m` matches no file (`blueprint/tools/understand/measure_callgraph.py:17`). — VERIFIED
+- The callee side of `call-edges.csv` joins by file name alone against the unique routine basenames of the export, so a callee the export carries no file for keeps an empty package and `callee_is_routine_file=no`: `23,329` rows over `435` distinct names (derivation: the rows of `call-edges.csv` whose `callee_is_routine_file` is `no`, grouped by `callee_routine`), the Kernel intrinsics `%DT`, `%ZIS` and `%ZISC` among them, because `Packages/*/Routines/%*.m` matches no file (`blueprint/tools/understand/measure_callgraph.py:17`). — VERIFIED
 - The closure in `closures.csv` resolves a `%` target through the file that declares the percent name, so `%ZIS` counts as reachable rather than missing, and a node with no file is visited, adds no lines and is reported in `missing_routine_count` (`blueprint/tools/understand/measure_callgraph.py:41`). — VERIFIED
 - The closure is the static depth-`3` walk, not the exercised call tree: it is a mechanical traversal of routine references, so reachability in it is not evidence that a session reaches the same routine. — INFERRED
 - A package is its directory name under `Packages/`, which is the value `measure_callgraph.py` writes into `caller_package` and the `directory_name` column of `packages.csv`; the two agree on all `175` rows. — VERIFIED
@@ -76,7 +76,7 @@ A line is cleaned before it is matched: every character inside a double-quoted s
 | `D TAG` or `G TAG` with no caret | no, and no row is written | a label inside the caller itself is not another routine | VERIFIED |
 | Anything inside `"..."`, and anything after a `;` outside one | no | dropped by the cleaning step before matching, so neither a `DIC("S")` screen nor `ZTRTN="ZTSK^PRCHRPT"` yields an edge (`blueprint/tools/understand/measure_callgraph.py:65`) | VERIFIED |
 
-Filtering both the `$$` and the `DO` forms, or neither, would change the table rather than refine it: dropping the argument list from `$$TAG^ROUTINE(args)` leaves `122,616` rows, and admitting a parenthesised successor in the `DO` form leaves `245,429` rows with `DD`, `LA`, `LR`, `PS`, `VA` and `XG` among the callees — global roots recorded as routines. The published table is the third case, `193,183` rows (`blueprint/tools/understand/measure_callgraph.py:65`). An edge to a routine that does not exist as a file is recorded, never dropped: `23,329` rows carry `callee_is_routine_file=no`, and section 2 counts them in the caller's outbound edges.
+Filtering both the `$$` and the `DO` forms, or neither, would change the table rather than refine it: dropping the argument list from `$$TAG^ROUTINE(args)` leaves `122,616` rows, and admitting a parenthesised successor in the `DO` form leaves `245,429` rows with `DD`, `LA`, `LR`, `PS`, `VA` and `XG` among the callees — global roots recorded as routines. The published table is the third case, `193,183` rows (`blueprint/tools/understand/measure_callgraph.py:65`). An edge to a routine that does not exist as a file is recorded, never dropped: `23,329` rows carry `callee_is_routine_file=no`, and section 2 counts them in the caller's outbound edges. Derivation: the two variant counts come from the edge rule of section 1.1 applied once to the same routine corpus with each variant, and the published `193,183` and `23,329` are the row count of `call-edges.csv` and its `callee_is_routine_file=no` group.
 
 ### 1.2 What the two CSVs hold
 
@@ -96,10 +96,10 @@ Filtering both the `$$` and the `DO` forms, or neither, would change the table r
 
 | Measure | Value | Command or source | Tag |
 |---|---|---|---|
-| Edge rows | `193,183` | `wc -l blueprint/understand/data/call-edges.csv` reports `193,184`, one of them the header | VERIFIED |
-| Edges whose callee is a routine file | `169,854` | the rows of `call-edges.csv` whose `callee_is_routine_file` is `yes` | VERIFIED |
-| Edges with no file for the callee | `23,329` over `435` distinct names | the rows whose `callee_is_routine_file` is `no` | VERIFIED |
-| Distinct caller routines | `31,185` | the distinct values of the `caller_routine` column | VERIFIED |
+| Edge rows | `193,183` | `wc -l blueprint/understand/data/call-edges.csv` reports `193,184`, one of them the header — derivation: the line count less the header row | VERIFIED |
+| Edges whose callee is a routine file | `169,854` | derivation: the rows of `call-edges.csv` whose `callee_is_routine_file` is `yes` | VERIFIED |
+| Edges with no file for the callee | `23,329` over `435` distinct names | derivation: the rows whose `callee_is_routine_file` is `no`, grouped by `callee_routine` | VERIFIED |
+| Distinct caller routines | `31,185` | derivation: the distinct values of the `caller_routine` column | VERIFIED |
 | Caller packages, and distinct callee packages among the resolved edges | `175` and `142` | the distinct values of `caller_package`, and of the non-empty `callee_package` | VERIFIED |
 | Closure rows, and the distinct entry points they cover | `840` and `670` | `wc -l blueprint/understand/data/closures.csv` reports `841`, one of them the header | VERIFIED |
 | Routine files the run read, and the `Routines/` folders that hold them | `39,621` and `175` | `measure_callgraph.py`'s caller scope: every routine under every `Packages/*/Routines/` (`blueprint/tools/understand/measure_callgraph.py:17`) | VERIFIED |
@@ -120,16 +120,16 @@ The four counted columns are defined as follows, and they are separate because t
 |---|---:|---:|---:|---:|---|
 | A1BF Response Time | `26` | `79` | `4` | `2` | VERIFIED |
 | A4AR Registration | `18` | `71` | `5` | `1` | VERIFIED |
-| Accounts Receivable | `789` | `5,279` | `15` | `10` | VERIFIED |
+| Accounts Receivable | `789` | `5,279` — derivation: the `caller_package` rows of `call-edges.csv` | `15` | `10` | VERIFIED |
 | Advanced Medication Platform | `2` | `16` | `4` | `0` | VERIFIED |
 | Adverse Reaction Tracking | `171` | `1,008` | `16` | `25` | VERIFIED |
 | Albany OIFO | `85` | `279` | `4` | `1` | VERIFIED |
 | Asists | `89` | `438` | `5` | `1` | VERIFIED |
 | Authorization Subscription | `36` | `117` | `7` | `13` | VERIFIED |
 | Auto Replenishment Ward Stock | `105` | `439` | `5` | `1` | VERIFIED |
-| Automated Information Collection System | `3,147` | `2,440` | `18` | `3` | VERIFIED |
+| Automated Information Collection System | `3,147` | `2,440` — derivation: the `caller_package` rows of `call-edges.csv` | `18` | `3` | VERIFIED |
 | Automated Lab Instruments | `396` | `2,027` | `12` | `6` | VERIFIED |
-| Automated Medical Information Exchange | `1,011` | `2,219` | `19` | `3` | VERIFIED |
+| Automated Medical Information Exchange | `1,011` | `2,219` — derivation: the `caller_package` rows of `call-edges.csv` | `19` | `3` | VERIFIED |
 | Barcode Medication Administration | `132` | `944` | `15` | `2` | VERIFIED |
 | Beneficiary Travel | `67` | `432` | `10` | `2` | VERIFIED |
 | Birmingham CIOFO | `20` | `59` | `3` | `2` | VERIFIED |
@@ -139,20 +139,20 @@ The four counted columns are defined as follows, and they are separate because t
 | CW GUIMAIL | `16` | `52` | `5` | `1` | VERIFIED |
 | Capacity Management | `111` | `525` | `9` | `2` | VERIFIED |
 | Care Management | `3` | `16` | `7` | `0` | VERIFIED |
-| Clinical Case Registries | `247` | `1,983` | `19` | `2` | VERIFIED |
+| Clinical Case Registries | `247` | `1,983` — derivation: the `caller_package` rows of `call-edges.csv` | `19` | `2` | VERIFIED |
 | Clinical Information Resource Network | `125` | `712` | `12` | `5` | VERIFIED |
 | Clinical Monitoring System | `79` | `297` | `5` | `2` | VERIFIED |
 | Clinical Procedures | `142` | `663` | `20` | `7` | VERIFIED |
-| Clinical Reminders | `523` | `2,241` | `24` | `9` | VERIFIED |
-| Consult Request Tracking | `227` | `1,238` | `22` | `13` | VERIFIED |
-| Controlled Substances | `299` | `1,860` | `12` | `1` | VERIFIED |
+| Clinical Reminders | `523` | `2,241` — derivation: the `caller_package` rows of `call-edges.csv` | `24` | `9` | VERIFIED |
+| Consult Request Tracking | `227` | `1,238` — derivation: the `caller_package` rows of `call-edges.csv` | `22` | `13` | VERIFIED |
+| Controlled Substances | `299` | `1,860` — derivation: the `caller_package` rows of `call-edges.csv` | `12` | `1` | VERIFIED |
 | Credentials Tracking | `2` | `1` | `1` | `0` | VERIFIED |
 | DRG Grouper | `508` | `1,027` | `6` | `41` | VERIFIED |
 | DSS Extracts | `307` | `1,822` | `16` | `3` | VERIFIED |
 | Dental | `147` | `761` | `10` | `1` | VERIFIED |
-| Dietetics | `636` | `2,357` | `9` | `9` | VERIFIED |
+| Dietetics | `636` | `2,357` — derivation: the `caller_package` rows of `call-edges.csv` | `9` | `9` | VERIFIED |
 | Drug Accountability | `202` | `962` | `9` | `3` | VERIFIED |
-| E Claims Management Engine | `220` | `1,589` | `14` | `5` | VERIFIED |
+| E Claims Management Engine | `220` | `1,589` — derivation: the `caller_package` rows of `call-edges.csv` | `14` | `5` | VERIFIED |
 | EEO Complaint Tracking | `29` | `128` | `5` | `1` | VERIFIED |
 | Electronic Health Modernization | `23` | `251` | `6` | `3` | VERIFIED |
 | Electronic Signature | `1` | `4` | `2` | `0` | VERIFIED |
@@ -163,10 +163,10 @@ The four counted columns are defined as follows, and they are separate because t
 | Enterprise Support Solution | `2` | `9` | `3` | `0` | VERIFIED |
 | Enterprise Terminology Services | `10` | `37` | `3` | `2` | VERIFIED |
 | Equipment Turn-In Request | `61` | `214` | `6` | `1` | VERIFIED |
-| Event Capture | `353` | `1,730` | `12` | `2` | VERIFIED |
+| Event Capture | `353` | `1,730` — derivation: the `caller_package` rows of `call-edges.csv` | `12` | `2` | VERIFIED |
 | Event Driven Reporting | `8` | `12` | `4` | `1` | VERIFIED |
 | Ext Rev Track | `64` | `164` | `4` | `1` | VERIFIED |
-| Fee Basis | `469` | `3,223` | `17` | `11` | VERIFIED |
+| Fee Basis | `469` | `3,223` — derivation: the `caller_package` rows of `call-edges.csv` | `17` | `11` | VERIFIED |
 | Foundations | `8` | `50` | `5` | `2` | VERIFIED |
 | Functional Independence | `7` | `30` | `7` | `1` | VERIFIED |
 | General Medical Record - Generator | `44` | `189` | `4` | `2` | VERIFIED |
@@ -176,37 +176,37 @@ The four counted columns are defined as follows, and they are separate because t
 | Graphics | `29` | `126` | `4` | `1` | VERIFIED |
 | HINQ | `136` | `641` | `12` | `4` | VERIFIED |
 | Health Data and Informatics | `71` | `286` | `9` | `16` | VERIFIED |
-| Health Level Seven | `268` | `1,533` | `6` | `45` | VERIFIED |
+| Health Level Seven | `268` | `1,533` — derivation: the `caller_package` rows of `call-edges.csv` | `6` | `45` | VERIFIED |
 | Health Summary | `294` | `1,316` | `26` | `19` | VERIFIED |
 | HealtheVet Desktop | `13` | `48` | `6` | `1` | VERIFIED |
 | Hines OIFO | `38` | `262` | `7` | `1` | VERIFIED |
 | Hospital Based Home Care | `81` | `497` | `9` | `1` | VERIFIED |
 | Houston VAMC | `23` | `85` | `3` | `1` | VERIFIED |
-| IFCAP | `1,640` | `10,529` | `15` | `11` | VERIFIED |
-| Imaging | `580` | `2,542` | `22` | `7` | VERIFIED |
+| IFCAP | `1,640` | `10,529` — derivation: the `caller_package` rows of `call-edges.csv` | `15` | `11` | VERIFIED |
+| Imaging | `580` | `2,542` — derivation: the `caller_package` rows of `call-edges.csv` | `22` | `7` | VERIFIED |
 | Incident Reporting | `4` | `9` | `3` | `0` | VERIFIED |
-| Income Verification Match | `197` | `1,126` | `14` | `5` | VERIFIED |
+| Income Verification Match | `197` | `1,126` — derivation: the `caller_package` rows of `call-edges.csv` | `14` | `5` | VERIFIED |
 | Incomplete Records Tracking | `78` | `678` | `8` | `1` | VERIFIED |
-| Inpatient Medications | `581` | `4,464` | `21` | `20` | VERIFIED |
+| Inpatient Medications | `581` | `4,464` — derivation: the `caller_package` rows of `call-edges.csv` | `21` | `20` | VERIFIED |
 | Insurance Capture Buffer | `41` | `160` | `8` | `1` | VERIFIED |
-| Integrated Billing | `2,515` | `17,467` | `30` | `31` | VERIFIED |
+| Integrated Billing | `2,515` | `17,467` — derivation: the `caller_package` rows of `call-edges.csv` | `30` | `31` | VERIFIED |
 | Integrated Patient Fund | `46` | `240` | `6` | `1` | VERIFIED |
 | Interim Management Support | `49` | `147` | `2` | `1` | VERIFIED |
 | Joint Legacy Viewer | `2` | `5` | `2` | `0` | VERIFIED |
-| Kernel | `940` | `4,206` | `17` | `147` | VERIFIED |
-| Lab Service | `1,370` | `8,723` | `25` | `19` | VERIFIED |
-| Lexicon Utility | `545` | `2,930` | `10` | `30` | VERIFIED |
+| Kernel | `940` | `4,206` — derivation: the `caller_package` rows of `call-edges.csv` | `17` | `147` | VERIFIED |
+| Lab Service | `1,370` | `8,723` — derivation: the `caller_package` rows of `call-edges.csv` | `25` | `19` | VERIFIED |
+| Lexicon Utility | `545` | `2,930` — derivation: the `caller_package` rows of `call-edges.csv` | `10` | `30` | VERIFIED |
 | Library | `1` | `8` | `3` | `0` | VERIFIED |
 | Lighthouse | `1` | `1` | `1` | `0` | VERIFIED |
 | List Manager | `48` | `181` | `5` | `62` | VERIFIED |
 | M XML Parser | `6` | `21` | `2` | `15` | VERIFIED |
 | MASH Utilities | `13` | `25` | `1` | `0` | VERIFIED |
 | MCCR Backbilling | `2` | `9` | `2` | `0` | VERIFIED |
-| MailMan | `253` | `1,342` | `6` | `120` | VERIFIED |
+| MailMan | `253` | `1,342` — derivation: the `caller_package` rows of `call-edges.csv` | `6` | `120` | VERIFIED |
 | Master Patient Index VistA | `72` | `528` | `12` | `45` | VERIFIED |
 | Medical Health E-Screening | `1` | `1` | `1` | `0` | VERIFIED |
-| Medicine | `361` | `1,332` | `11` | `8` | VERIFIED |
-| Mental Health | `646` | `1,671` | `16` | `9` | VERIFIED |
+| Medicine | `361` | `1,332` — derivation: the `caller_package` rows of `call-edges.csv` | `11` | `8` | VERIFIED |
+| Mental Health | `646` | `1,671` — derivation: the `caller_package` rows of `call-edges.csv` | `16` | `9` | VERIFIED |
 | Methicillin Resistant Staph Aurerus Initiative Reports | `16` | `120` | `6` | `1` | VERIFIED |
 | Micom | `11` | `26` | `2` | `1` | VERIFIED |
 | Mobile Mental Health Program | `1` | `1` | `1` | `0` | VERIFIED |
@@ -224,45 +224,45 @@ The four counted columns are defined as follows, and they are separate because t
 | ODS | `30` | `141` | `4` | `8` | VERIFIED |
 | Occurrence Screen | `90` | `487` | `6` | `1` | VERIFIED |
 | Old DMMS | `21` | `54` | `2` | `1` | VERIFIED |
-| Oncology | `502` | `2,281` | `10` | `2` | VERIFIED |
-| Order Entry Results Reporting | `1,433` | `6,870` | `40` | `44` | VERIFIED |
-| Outpatient Pharmacy | `907` | `7,783` | `29` | `31` | VERIFIED |
-| PAID | `462` | `2,361` | `9` | `2` | VERIFIED |
-| PCE Patient Care Encounter | `477` | `2,203` | `19` | `30` | VERIFIED |
+| Oncology | `502` | `2,281` — derivation: the `caller_package` rows of `call-edges.csv` | `10` | `2` | VERIFIED |
+| Order Entry Results Reporting | `1,433` | `6,870` — derivation: the `caller_package` rows of `call-edges.csv` | `40` | `44` | VERIFIED |
+| Outpatient Pharmacy | `907` | `7,783` — derivation: the `caller_package` rows of `call-edges.csv` | `29` | `31` | VERIFIED |
+| PAID | `462` | `2,361` — derivation: the `caller_package` rows of `call-edges.csv` | `9` | `2` | VERIFIED |
+| PCE Patient Care Encounter | `477` | `2,203` — derivation: the `caller_package` rows of `call-edges.csv` | `19` | `30` | VERIFIED |
 | Palo Alto HCS | `10` | `66` | `11` | `1` | VERIFIED |
 | Patient Assessment Documentation | `8` | `49` | `8` | `1` | VERIFIED |
 | Patient Data Exchange | `188` | `817` | `12` | `3` | VERIFIED |
 | Patient Representative | `1` | `8` | `3` | `0` | VERIFIED |
 | Pharmacy Benefits Management | `121` | `497` | `13` | `2` | VERIFIED |
-| Pharmacy Data Management | `381` | `1,673` | `18` | `20` | VERIFIED |
+| Pharmacy Data Management | `381` | `1,673` — derivation: the `caller_package` rows of `call-edges.csv` | `18` | `20` | VERIFIED |
 | Pharmacy Prescription Practice | `1` | `8` | `3` | `0` | VERIFIED |
 | Phoenix VAMC | `12` | `39` | `6` | `1` | VERIFIED |
 | Police and Security | `106` | `402` | `5` | `2` | VERIFIED |
 | Problem List | `95` | `617` | `14` | `10` | VERIFIED |
 | Progress Notes | `8` | `7` | `1` | `0` | VERIFIED |
-| Prosthetics | `488` | `3,087` | `18` | `3` | VERIFIED |
+| Prosthetics | `488` | `3,087` — derivation: the `caller_package` rows of `call-edges.csv` | `18` | `3` | VERIFIED |
 | Prosthetics Vision 4 Sight II | `18` | `152` | `6` | `1` | VERIFIED |
 | Providence VAMC | `5` | `33` | `8` | `1` | VERIFIED |
 | Quality Assurance Integration | `22` | `65` | `3` | `5` | VERIFIED |
 | Quasar | `110` | `789` | `11` | `2` | VERIFIED |
 | RPC Broker | `40` | `182` | `6` | `21` | VERIFIED |
-| Radiology Nuclear Medicine | `516` | `3,372` | `23` | `8` | VERIFIED |
+| Radiology Nuclear Medicine | `516` | `3,372` — derivation: the `caller_package` rows of `call-edges.csv` | `23` | `8` | VERIFIED |
 | Real Time Location System | `12` | `27` | `4` | `0` | VERIFIED |
-| Record Tracking | `154` | `1,234` | `6` | `7` | VERIFIED |
-| Registration | `2,184` | `13,057` | `36` | `109` | VERIFIED |
+| Record Tracking | `154` | `1,234` — derivation: the `caller_package` rows of `call-edges.csv` | `6` | `7` | VERIFIED |
+| Registration | `2,184` | `13,057` — derivation: the `caller_package` rows of `call-edges.csv` | `36` | `109` | VERIFIED |
 | Release Of Information | `29` | `120` | `6` | `1` | VERIFIED |
 | Remote Order Entry System | `140` | `658` | `6` | `1` | VERIFIED |
 | Richmond VAMC | `2` | `4` | `0` | `0` | VERIFIED |
 | Run Time Library | `30` | `124` | `7` | `2` | VERIFIED |
 | Salt Lake OIFO | `5` | `23` | `4` | `0` | VERIFIED |
-| Scheduling | `1,830` | `9,641` | `29` | `44` | VERIFIED |
+| Scheduling | `1,830` | `9,641` — derivation: the `caller_package` rows of `call-edges.csv` | `29` | `44` | VERIFIED |
 | Screen Handler for Fileman | `20` | `114` | `2` | `1` | VERIFIED |
 | Shift Handoff Tool | `19` | `74` | `7` | `1` | VERIFIED |
 | Silver Sprint OIFO Applications | `6` | `17` | `4` | `1` | VERIFIED |
 | Social Work | `1` | `8` | `3` | `0` | VERIFIED |
 | Spinal Cord Dysfunction | `4` | `5` | `1` | `0` | VERIFIED |
 | Suicide Hotline | `4` | `32` | `3` | `0` | VERIFIED |
-| Surgery | `694` | `4,022` | `20` | `9` | VERIFIED |
+| Surgery | `694` | `4,022` — derivation: the `caller_package` rows of `call-edges.csv` | `20` | `9` | VERIFIED |
 | Survey Generator | `39` | `224` | `5` | `1` | VERIFIED |
 | Text Integration Utility | `548` | `3,609` | `28` | `26` | VERIFIED |
 | Toolkit | `288` | `1,306` | `12` | `60` | VERIFIED |
@@ -270,7 +270,7 @@ The four counted columns are defined as follows, and they are separate because t
 | Utilization Management Rollup | `39` | `179` | `7` | `1` | VERIFIED |
 | Utilization Review | `38` | `325` | `3` | `1` | VERIFIED |
 | VA Certified Components - DSSI | `66` | `296` | `13` | `5` | VERIFIED |
-| VA FileMan | `861` | `3,486` | `7` | `168` | VERIFIED |
+| VA FileMan | `861` | `3,486` — derivation: the `caller_package` rows of `call-edges.csv` | `7` | `168` | VERIFIED |
 | VA Point of Service | `48` | `219` | `13` | `1` | VERIFIED |
 | VBECS | `63` | `254` | `11` | `3` | VERIFIED |
 | VDEF | `12` | `65` | `5` | `6` | VERIFIED |
@@ -293,7 +293,7 @@ The four counted columns are defined as follows, and they are separate because t
 | West Palm Beach VAMC | `21` | `91` | `6` | `1` | VERIFIED |
 | Womens Health | `128` | `800` | `12` | `5` | VERIFIED |
 | Wounded Injured and Ill Warriors | `10` | `53` | `6` | `1` | VERIFIED |
-| **All `175` packages** | `39,621` | `193,183` | — | — | VERIFIED |
+| **All `175` packages** | `39,621` | `193,183` — derivation: the column total, which is the row count of `call-edges.csv` | — | — | VERIFIED |
 
 Three facts about the table govern how it is read. `33` of the `175` packages are called by no other package and `86` by at most one, so a package's row states its own outbound reach far more often than its inbound one; the rollup counts a package's references to its own routines, so `Packages called` includes the package itself and a large routine count implies nothing about the inbound side; and an edge to a routine the export does not carry is counted in the caller's outbound edges while contributing no callee package, so `Packages called` bounds the distinct destinations and is not the edge count divided among them.
 
@@ -303,7 +303,7 @@ The blueprint's own work sits in IFCAP and reaches FileMan and Kernel for its da
 
 | Direction | Edges | Live citation | Tag |
 |---|---:|---|---|
-| IFCAP → VA FileMan | `3,721` | `Packages/IFCAP/Routines/PRCHPAT.m:24` — the PO lookup's `D ^DIC` | VERIFIED |
+| IFCAP → VA FileMan | `3,721` — derivation: the rows of `call-edges.csv` whose `caller_package` and `callee_package` are these two | `Packages/IFCAP/Routines/PRCHPAT.m:24` — the PO lookup's `D ^DIC` | VERIFIED |
 | Kernel → VA FileMan | `867` | `Packages/Kernel/Routines/XQ1V5.m:3` — a `D ^DIC` on file 19 | VERIFIED |
 | Health Level Seven → Kernel | `395` | `Packages/Health Level Seven/Routines/HLEMEP.m:6` — `$$NOW^XLFDT` | VERIFIED |
 | IFCAP → Kernel | `221` | `Packages/IFCAP/Routines/PRC203EN.m:4` — `$$PATCH^XPDUTL` on a patch check | VERIFIED |
@@ -317,7 +317,7 @@ The blueprint's own work sits in IFCAP and reaches FileMan and Kernel for its da
 
 The directions the table omits are omissions of measurement, not of interest: among the `20` ordered pairs of distinct packages in this group, the `11` above are the only ones `call-edges.csv` holds a row for. `IFCAP → Web Services Client`, `VA FileMan → IFCAP`, `Health Level Seven → IFCAP` and every other pair not listed carry `0` edges, so the graph runs downward into VA FileMan and Kernel, which the other three reference and which reference each other and no one else.
 
-IFCAP's `10,529` outbound edges divide into `4,885` to itself, `3,721` to VA FileMan, `221` to Kernel, `29` to Health Level Seven and `1,673` to everything else — `245` to the other eleven packages it references, and `1,428` whose callee package is empty because the export carries no file for it, so its `15` named destinations are those eleven, VA FileMan, Kernel, Health Level Seven and IFCAP itself. Its row is therefore the statement that a port of an IFCAP option replaces a body of code whose own package is by far its heaviest dependency: just under half of IFCAP's references stay inside IFCAP.
+IFCAP's `10,529` outbound edges divide into `4,885` to itself, `3,721` to VA FileMan, `221` to Kernel, `29` to Health Level Seven and `1,673` to everything else — `245` to the other eleven packages it references, and `1,428` whose callee package is empty because the export carries no file for it, so its `15` named destinations are those eleven, VA FileMan, Kernel, Health Level Seven and IFCAP itself. Its row is therefore the statement that a port of an IFCAP option replaces a body of code whose own package is by far its heaviest dependency: just under half of IFCAP's references stay inside IFCAP. Derivation: the `caller_package` and `callee_package` groups of `call-edges.csv` for IFCAP, whose parts sum to the `10,529`.
 
 ### 2.3 The `PRC` namespace is not the IFCAP directory
 
@@ -403,23 +403,23 @@ The table covers the twenty roots with the most referencing routines and then th
 
 | Root | Referencing routines | Packages referencing it | Writers | Readers | A writer, cited | A reader, cited | Tag |
 |---|---:|---|---:|---:|---|---|---|
-| `^TMP` | `12,106` | `147` (Integrated Billing `838`, Order Entry Results Reporting `837`, Scheduling `592`) | `10,114` | `1,992` | `Packages/IFCAP/Routines/PRC4INS2.m:10` — `K ^TMP($J,"PRC4INS2")` | `Packages/IFCAP/Routines/PRCFARRD.m:5` — `$D(^TMP("PRCFARR",$J))` | VERIFIED |
-| `^DD` | `4,827` | `127` (Registration `534`, VA FileMan `411`, Integrated Billing `373`) | `297` | `4,530` | `Packages/IFCAP/Routines/PRC5A.m:9` — `K ^DD(420.01,2,9.01)` | `Packages/IFCAP/Routines/PRCSREC2.m:39` — `$P(^DD(410,60,0),"^",2)` | VERIFIED |
-| `^DIC` | `4,484` | `136` (Registration `469`, Integrated Billing `460`, Scheduling `337`) | `249` | `4,235` | `Packages/IFCAP/Routines/PRXAINI2.m:14` — `S $P(^DIC(9.2,DA,10,0),U,3,4)=` | `Packages/IFCAP/Routines/PRC0B2.m:51` — `$O(^DIC(9.4,"B",PRCA,""))` | VERIFIED |
-| `^DPT` | `3,676` | `104` (Registration `672`, Scheduling `428`, Integrated Billing `385`) | `225` | `3,451` | `Packages/Albany OIFO/Routines/A1CKC.m:181` — `K ^DPT("AEL",DA,+X)` | `Packages/IFCAP/Routines/PRCHAM1.m:37` — `$D(^DPT(PRCHO,0))` | VERIFIED |
-| `^VA` | `2,848` | `117` (Kernel `234`, Scheduling `176`, Lab Service `171`) | `96` | `2,752` | `Packages/IFCAP/Routines/PRCSUT41.m:19` — `K ^VA(200,XDA,400)` | `Packages/IFCAP/Routines/PRC5129.m:61` — `$O(^VA(200,PRCI))` | VERIFIED |
-| `^UTILITY` | `2,325` | `120` (Registration `253`, VA FileMan `158`, Medicine `132`) | `1,800` | `525` | `Packages/IFCAP/Routines/PRCE58P0.m:24` — `K ^UTILITY($J)` | `Packages/IFCAP/Routines/PRCBTCP.m:4` — `$D(^UTILITY($J,1))` | VERIFIED |
-| `^%ZOSF` | `2,012` | `120` (Automated Medical Information Exchange `257`, Kernel `176`, Automated Lab Instruments `154`) | `20` | `1,992` | `Packages/Fee Basis/Routines/FBMRASVR.m:4` — `S @^%ZOSF("TRAP")` | `Packages/IFCAP/Routines/PRC4ICST.m:15` — `X ^%ZOSF("UCI")` | VERIFIED |
-| `^XTMP` | `1,881` | `92` (Registration `137`, Outpatient Pharmacy `129`, Scheduling `120`) | `1,448` | `433` | `Packages/IFCAP/Routines/PRC229.m:24` — `S ^XTMP("PRC229",0)=` | `Packages/A4AR Registration/Routines/A4ARIG0.m:5` — `$G(^XTMP("A4ARIG",$J,"BILL",0))` | VERIFIED |
-| `^PS` | `1,566` | `35` (Outpatient Pharmacy `575`, Inpatient Medications `466`, Pharmacy Data Management `263`) | `432` | `1,134` | `Packages/CMOP/Routines/PSX41PST.m:53` — `K ^PS(52.5,INDX,SDT,DFN,REC)` | `Packages/Albany OIFO/Routines/A1A1EXT.m:105` — `$G(^PS(59.7,1,49.99))` | VERIFIED |
-| `^SC` | `1,459` | `69` (Scheduling `534`, Order Entry Results Reporting `99`, Radiology Nuclear Medicine `58`) | `76` | `1,383` | `Packages/Consult Request Tracking/Routines/GMRC3P52.m:110` — `M ^SC("AHST1")=^SC("AHST")` | `Packages/Accounts Receivable/Routines/RCXVDC4.m:60` — `$G(^SC(RCXVP1,0))` | VERIFIED |
-| `^IBE` | `1,323` | `17` (Integrated Billing `1,029`, Automated Information Collection System `239`, Accounts Receivable `11`) | `172` | `1,151` | `Packages/Automated Information Collection System/Routines/IBD3KPT.m:27` — `S ^IBE(357.6,IBDIFN,17)=` | `Packages/Accounts Receivable/Routines/PRCA280.m:26` — `$P(^IBE(350.1,IBAT,0),"^")` | VERIFIED |
+| `^TMP` | `12,106` — derivation: the section 3.1 census rule applied to every routine file, counted per root | `147` (Integrated Billing `838`, Order Entry Results Reporting `837`, Scheduling `592`) | `10,114` | `1,992` | `Packages/IFCAP/Routines/PRC4INS2.m:10` — `K ^TMP($J,"PRC4INS2")` | `Packages/IFCAP/Routines/PRCFARRD.m:5` — `$D(^TMP("PRCFARR",$J))` | VERIFIED |
+| `^DD` | `4,827` — derivation: the section 3.1 census rule applied to every routine file, counted per root | `127` (Registration `534`, VA FileMan `411`, Integrated Billing `373`) | `297` | `4,530` | `Packages/IFCAP/Routines/PRC5A.m:9` — `K ^DD(420.01,2,9.01)` | `Packages/IFCAP/Routines/PRCSREC2.m:39` — `$P(^DD(410,60,0),"^",2)` | VERIFIED |
+| `^DIC` | `4,484` — derivation: the section 3.1 census rule applied to every routine file, counted per root | `136` (Registration `469`, Integrated Billing `460`, Scheduling `337`) | `249` | `4,235` | `Packages/IFCAP/Routines/PRXAINI2.m:14` — `S $P(^DIC(9.2,DA,10,0),U,3,4)=` | `Packages/IFCAP/Routines/PRC0B2.m:51` — `$O(^DIC(9.4,"B",PRCA,""))` | VERIFIED |
+| `^DPT` | `3,676` — derivation: the section 3.1 census rule applied to every routine file, counted per root | `104` (Registration `672`, Scheduling `428`, Integrated Billing `385`) | `225` | `3,451` | `Packages/Albany OIFO/Routines/A1CKC.m:181` — `K ^DPT("AEL",DA,+X)` | `Packages/IFCAP/Routines/PRCHAM1.m:37` — `$D(^DPT(PRCHO,0))` | VERIFIED |
+| `^VA` | `2,848` — derivation: the section 3.1 census rule applied to every routine file, counted per root | `117` (Kernel `234`, Scheduling `176`, Lab Service `171`) | `96` | `2,752` | `Packages/IFCAP/Routines/PRCSUT41.m:19` — `K ^VA(200,XDA,400)` | `Packages/IFCAP/Routines/PRC5129.m:61` — `$O(^VA(200,PRCI))` | VERIFIED |
+| `^UTILITY` | `2,325` — derivation: the section 3.1 census rule applied to every routine file, counted per root | `120` (Registration `253`, VA FileMan `158`, Medicine `132`) | `1,800` | `525` | `Packages/IFCAP/Routines/PRCE58P0.m:24` — `K ^UTILITY($J)` | `Packages/IFCAP/Routines/PRCBTCP.m:4` — `$D(^UTILITY($J,1))` | VERIFIED |
+| `^%ZOSF` | `2,012` — derivation: the section 3.1 census rule applied to every routine file, counted per root | `120` (Automated Medical Information Exchange `257`, Kernel `176`, Automated Lab Instruments `154`) | `20` | `1,992` | `Packages/Fee Basis/Routines/FBMRASVR.m:4` — `S @^%ZOSF("TRAP")` | `Packages/IFCAP/Routines/PRC4ICST.m:15` — `X ^%ZOSF("UCI")` | VERIFIED |
+| `^XTMP` | `1,881` — derivation: the section 3.1 census rule applied to every routine file, counted per root | `92` (Registration `137`, Outpatient Pharmacy `129`, Scheduling `120`) | `1,448` | `433` | `Packages/IFCAP/Routines/PRC229.m:24` — `S ^XTMP("PRC229",0)=` | `Packages/A4AR Registration/Routines/A4ARIG0.m:5` — `$G(^XTMP("A4ARIG",$J,"BILL",0))` | VERIFIED |
+| `^PS` | `1,566` — derivation: the section 3.1 census rule applied to every routine file, counted per root | `35` (Outpatient Pharmacy `575`, Inpatient Medications `466`, Pharmacy Data Management `263`) | `432` | `1,134` | `Packages/CMOP/Routines/PSX41PST.m:53` — `K ^PS(52.5,INDX,SDT,DFN,REC)` | `Packages/Albany OIFO/Routines/A1A1EXT.m:105` — `$G(^PS(59.7,1,49.99))` | VERIFIED |
+| `^SC` | `1,459` — derivation: the section 3.1 census rule applied to every routine file, counted per root | `69` (Scheduling `534`, Order Entry Results Reporting `99`, Radiology Nuclear Medicine `58`) | `76` | `1,383` | `Packages/Consult Request Tracking/Routines/GMRC3P52.m:110` — `M ^SC("AHST1")=^SC("AHST")` | `Packages/Accounts Receivable/Routines/RCXVDC4.m:60` — `$G(^SC(RCXVP1,0))` | VERIFIED |
+| `^IBE` | `1,323` — derivation: the section 3.1 census rule applied to every routine file, counted per root | `17` (Integrated Billing `1,029`, Automated Information Collection System `239`, Accounts Receivable `11`) | `172` | `1,151` | `Packages/Automated Information Collection System/Routines/IBD3KPT.m:27` — `S ^IBE(357.6,IBDIFN,17)=` | `Packages/Accounts Receivable/Routines/PRCA280.m:26` — `$P(^IBE(350.1,IBAT,0),"^")` | VERIFIED |
 | `^LAB` | `1,150` | `36` (Lab Service `728`, Automated Lab Instruments `267`, Order Entry Results Reporting `35`) | `96` | `1,054` | `Packages/Automated Lab Instruments/Routines/LAPOS.m:6` — `K ^LAB(62.06,"AD")` | `Packages/Automated Lab Instruments/Routines/LA1103.m:5` — `$O(^LAB(62.4,0))` | VERIFIED |
-| `^PRC` | `1,135` | `17` (IFCAP `960`, Prosthetics `103`, Drug Accountability `24`) | `246` | `889` | `Packages/IFCAP/Routines/PRC5192P.m:14` — `K ^PRC(442,"C",PRCDA,PRCDB)` | `Packages/IFCAP/Routines/PRC0C.m:72` — `$G(^PRC(420,+A,1,+C,4,B,2))` | VERIFIED |
+| `^PRC` | `1,135` — derivation: the section 3.1 census rule applied to every routine file, counted per root | `17` (IFCAP `960`, Prosthetics `103`, Drug Accountability `24`) | `246` | `889` | `Packages/IFCAP/Routines/PRC5192P.m:14` — `K ^PRC(442,"C",PRCDA,PRCDB)` | `Packages/IFCAP/Routines/PRC0C.m:72` — `$G(^PRC(420,+A,1,+C,4,B,2))` | VERIFIED |
 | `^ORD` | `1,066` | `65` (Order Entry Results Reporting `459`, Consult Request Tracking `53`, Kernel `52`) | `185` | `881` | `Packages/IFCAP/Routines/PRCPONI3.m:19` — `S $P(^ORD(101,DA,0),U,12)=%` | `Packages/IFCAP/Routines/PRXAINI3.m:10` — `$D(^ORD(100.99))` | VERIFIED |
-| `^DISV` | `1,048` | `48` (IFCAP `202`, Integrated Billing `186`, Registration `168`) | `972` | `76` | `Packages/IFCAP/Routines/PRCHT1.m:26` — `S ^DISV(DUZ,"DIE",DLB)=X` | `Packages/IFCAP/Routines/PRCPEAD2.m:10` — `$G(^DISV(DUZ,"^PRCP(445.2,"))` | VERIFIED |
-| `^DG` | `1,047` | `52` (Registration `434`, Scheduling `156`, Integrated Billing `92`) | `56` | `991` | `Packages/Registration/Routines/DGV53PT1.m:23` — `S $P(^DG(43,1,"PCL",0),U,3,4)=` | `Packages/Accounts Receivable/Routines/PRCAMDA1.m:50` — `$P(^DG(40.8,PRCADIV,0),U,1)` | VERIFIED |
-| `^XUSEC` | `1,037` | `82` (Outpatient Pharmacy `126`, Controlled Substances `85`, Kernel `68`) | `15` | `1,022` | `Packages/Kernel/Routines/XQ12.m:138` — `S $P(^XUSEC(19,XQLTL,0),U,5)=%` | `Packages/IFCAP/Routines/PRC5129.m:44` — `$D(^XUSEC("PRCPW MGRKEY",PRCI))` | VERIFIED |
+| `^DISV` | `1,048` — derivation: the section 3.1 census rule applied to every routine file, counted per root | `48` (IFCAP `202`, Integrated Billing `186`, Registration `168`) | `972` | `76` | `Packages/IFCAP/Routines/PRCHT1.m:26` — `S ^DISV(DUZ,"DIE",DLB)=X` | `Packages/IFCAP/Routines/PRCPEAD2.m:10` — `$G(^DISV(DUZ,"^PRCP(445.2,"))` | VERIFIED |
+| `^DG` | `1,047` — derivation: the section 3.1 census rule applied to every routine file, counted per root | `52` (Registration `434`, Scheduling `156`, Integrated Billing `92`) | `56` | `991` | `Packages/Registration/Routines/DGV53PT1.m:23` — `S $P(^DG(43,1,"PCL",0),U,3,4)=` | `Packages/Accounts Receivable/Routines/PRCAMDA1.m:50` — `$P(^DG(40.8,PRCADIV,0),U,1)` | VERIFIED |
+| `^XUSEC` | `1,037` — derivation: the section 3.1 census rule applied to every routine file, counted per root | `82` (Outpatient Pharmacy `126`, Controlled Substances `85`, Kernel `68`) | `15` | `1,022` | `Packages/Kernel/Routines/XQ12.m:138` — `S $P(^XUSEC(19,XQLTL,0),U,5)=%` | `Packages/IFCAP/Routines/PRC5129.m:44` — `$D(^XUSEC("PRCPW MGRKEY",PRCI))` | VERIFIED |
 | `^PSDRUG` | `942` | `33` (Outpatient Pharmacy `240`, Pharmacy Data Management `159`, Controlled Substances `143`) | `74` | `868` | `Packages/Auto Replenishment Ward Stock/Routines/PSGWADE1.m:28` — `S ^PSDRUG(PSGWDR,"PSG")=` | `Packages/Accounts Receivable/Routines/RCDMCR4B.m:185` — `$G(^PSDRUG(RXNAM,0))` | VERIFIED |
 | `^XMB` | `894` | `84` (MailMan `181`, Integrated Billing `71`, Kernel `50`) | `252` | `642` | `Packages/IFCAP/Routines/PRC5B4.m:60` — `S ^XMB(3.9,XMZ,2,PRCE,0)=PRCCT` | `Packages/IFCAP/Routines/PRC4ICST.m:14` — `$G(^XMB("NAME"))` | VERIFIED |
 | `^DGCR` | `879` | `12` (Integrated Billing `811`, Accounts Receivable `44`, Uncategorized `5`) | `140` | `739` | `Packages/Integrated Billing/Routines/IB20IN.m:88` — `K ^DGCR(399.1,"OCC")` | `Packages/Accounts Receivable/Routines/PRCAAPR.m:62` — `$G(^DGCR(399,RCBILL,0))` | VERIFIED |
@@ -427,7 +427,7 @@ The table covers the twenty roots with the most referencing routines and then th
 | `^XTV` | `267` | `38` (Kernel `103`, Order Entry Results Reporting `42`, Toolkit `36`) | `30` | `237` | `Packages/Imaging/Routines/MAGSPID.m:62` — `S $P(^XTV(8989.3,1,"SID"),U,1)=1` | `Packages/IFCAP/Routines/PRCFVEX.m:8` — `$G(^XTV(8989.3,1,"XUS"))` | VERIFIED |
 | `^XUTL` | `190` | `20` (Kernel `112`, Order Entry Results Reporting `26`, List Manager `7`) | `123` | `67` | `Packages/Engineering/Routines/ENEQLT.m:31` — `K ^XUTL("ENLT",ENDATE("I"))` | `Packages/Capacity Management/Routines/KMPRBD01.m:39` — `$D(^XUTL("XQ",JOB))` | VERIFIED |
 
-Four properties of the table are worth stating, because they are what a dependency map is read for. The scratch roots dominate the code: `^TMP`, `^UTILITY`, `^XTMP` and `^DISV` together hold `17,360` references, and each is a root a routine writes far more often than it only reads, which is what scratch storage looks like in a census. The dictionary and index roots are the reverse: `^DD` is read by `4,530` routines and written by `297`, and `^DIC` by `4,235` and `249`, so the two roots that describe the database are overwhelmingly read. IFCAP's own global, `^PRC`, is reached by `1,135` routines in `17` packages, and `960` of those routines are IFCAP's own — the dependency the ported option exercises. And `^TMP` is written by `10,114` routines, more than any other root, which is why a port that must not write a global has to replace that scratch storage rather than reproduce it, as the ported option already does by construction (`rust/ifcap-po-inquiry/SPEC.md:1266`).
+Four properties of the table are worth stating, because they are what a dependency map is read for. The scratch roots dominate the code: `^TMP`, `^UTILITY`, `^XTMP` and `^DISV` together hold `17,360` references, and each is a root a routine writes far more often than it only reads, which is what scratch storage looks like in a census. The dictionary and index roots are the reverse: `^DD` is read by `4,530` routines and written by `297`, and `^DIC` by `4,235` and `249`, so the two roots that describe the database are overwhelmingly read. IFCAP's own global, `^PRC`, is reached by `1,135` routines in `17` packages, and `960` of those routines are IFCAP's own — the dependency the ported option exercises. And `^TMP` is written by `10,114` routines, more than any other root, which is why a port that must not write a global has to replace that scratch storage rather than reproduce it, as the ported option already does by construction (`rust/ifcap-po-inquiry/SPEC.md:1266`). Derivation: the referencing-routine, writer and reader columns of section 3.3.
 
 ### 3.4 What the split does not see, and what it is not
 
@@ -461,7 +461,7 @@ The table in section 4.3 has one row per **distinct entry point**, which is the 
 | Check | Command | Result | Tag |
 |---|---|---|---|
 | The two entry-point sets are equal | `python3 -B -c "import csv; o={r['entry_point'] for r in csv.DictReader(open('blueprint/understand/data/options.csv')) if r['entry_point']}; c={r['entry_point'] for r in csv.DictReader(open('blueprint/understand/data/closures.csv')) if r['entry_point']}; print(len(o), len(c), o == c, len(o - c), len(c - o))"` | `670 670 True 0 0` | VERIFIED |
-| Data rows in each file | `wc -l blueprint/understand/data/options.csv blueprint/understand/data/closures.csv` | `1036` and `841`, one header line each | VERIFIED |
+| Data rows in each file | `wc -l blueprint/understand/data/options.csv blueprint/understand/data/closures.csv` | `1036` and `841`, one header line each — derivation: `wc -l` over each committed file, one of its lines the header | VERIFIED |
 | Rows by option type in `closures.csv` | the `option_type` column counted per value | `R` `619`, `A` `154`, `M` `55`, `P` `6`, `S` `6`, totalling `840` | VERIFIED |
 | Options that name no entry point | the `entry_point` column of `options.csv`, counted where empty | `195`, of every type: option `4628` is the one type A option among them, which is why the type A count above is `154` of the `155` in `options.csv` | VERIFIED |
 | Entry points whose root the export does not carry | the `root_exists` column, counted where `no` | `6` rows over `5` routines: `PRC`, `PRCMDOC`, `PRCMRD`, `PRCMTR` and `RC` | VERIFIED |
@@ -1146,7 +1146,7 @@ One row per distinct entry point, in entry-point order. The `Routines`, `Lines o
 | `V^PRCBCS` | 4381 | PRCBCS | `145` | `14,561` | 3 | PRCFSITE, PRC0B2, PRC0C, PRCFALCK, PRC0B1 +2 more (`7`) | VERIFIED |
 | `ZERO^PRCHCD0` | 10280 | PRCHCD0 | `1` | `52` | 0 | none | VERIFIED |
 
-The distribution the table shows is worth one paragraph, because it is what the later estimation reads. A closure at depth `3` is not a small object: across the `670` rows the routine count has a median of `127` and a maximum of `418`, the line count a median of `13,663` and a maximum of `58,561`, and the rows hold `92,534` routines and `9,975,843` lines between them — more than twice the export's `4,192,997` lines, because one FileMan or Kernel routine stands in hundreds of closures. The `frontier_at_limit` column of the file, not reproduced above, is non-zero on `831` of its `840` rows, which states that the cap and not exhaustion stopped the walk; that is one figure for the whole table, so it is stated here rather than in `670` cells.
+The distribution the table shows is worth one paragraph, because it is what the later estimation reads. A closure at depth `3` is not a small object: across the `670` rows the routine count has a median of `127` and a maximum of `418`, the line count a median of `13,663` and a maximum of `58,561`, and the rows hold `92,534` routines and `9,975,843` lines between them — more than twice the export's `4,192,997` lines, because one FileMan or Kernel routine stands in hundreds of closures. The `frontier_at_limit` column of the file, not reproduced above, is non-zero on `831` of its `840` rows, which states that the cap and not exhaustion stopped the walk; that is one figure for the whole table, so it is stated here rather than in `670` cells. Derivation: the `routine_count`, `line_count` and `frontier_at_limit` columns of `closures.csv`, counted over its rows.
 
 ### 4.4 The worked closure of the ported option
 

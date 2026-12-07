@@ -4,13 +4,15 @@ This ledger tracks the eight Step 2 artifacts under `blueprint/understand/` — 
 
 | ID | File | State | Cause | Missing items | Commit | Log IDs |
 |---|---|---|---|---|---|---|
-| P1-01 | `01-application-inventory.md` | COMPLETE | — | — | `Blueprint Step 2 (carried over): 01 Application inventory (P1-01)` | — |
-| P1-02 | `02-codebase-technical-documentation.md` | COMPLETE | — | — | `Blueprint Step 2 (carried over): 02 Codebase technical documentation (P1-02)` | — |
-| P1-03 | `03-current-state-architecture-diagrams.md` | COMPLETE | — | — | `Blueprint Step 2 (carried over): 03 Current-state architecture diagrams (P1-03)` | — |
-| P1-05 | `04-current-state-functional-specification.md` | COMPLETE | — | — | `Blueprint Step 2 (carried over): 04 Current-state functional specification (P1-05)` | — |
-| P1-06 | `05-component-dependency-maps.md` | COMPLETE | — | — | `Blueprint Step 2 (carried over): 05 Component dependency maps (P1-06)` | — |
-| P1-08 | `06-api-and-integration-catalog.md` | COMPLETE | — | — | `Blueprint Step 2 (carried over): 06 API and integration catalog (P1-08)` | — |
-| P1-04 | `07-business-rules-catalog.md` | COMPLETE | — | — | `Blueprint Step 2 (carried over): 07 Business rules catalog (P1-04)` | — |
-| P2-04 | `08-security-and-vulnerability-assessment.md` | COMPLETE | — | — | `Blueprint Step 2 (carried over): 08 Security and vulnerability assessment (P2-04)` | — |
+| P1-01 | `01-application-inventory.md` | COMPLETE | — | — | `c34d01002` "Add the Step 2 application inventory and the document checker for the blueprint set" | |
+| P1-02 | `02-codebase-technical-documentation.md` | COMPLETE | — | — | `80e5adc13` "Add the Step 2 codebase technical documentation to the blueprint set" | |
+| P1-03 | `03-current-state-architecture-diagrams.md` | COMPLETE | — | — | `9b8ccd5f6` "Blueprint Step 2 (carried over): 03 Current-state architecture diagrams (P1-03)" | |
+| P1-05 | `04-current-state-functional-specification.md` | COMPLETE | — | — | `c07de3c45` "Blueprint Step 2 (carried over): 04 Current-state functional specification (P1-05)" | |
+| P1-06 | `05-component-dependency-maps.md` | COMPLETE | — | — | `3692eec66` "Blueprint Step 2 (carried over): 05 Component dependency maps (P1-06)" | |
+| P1-08 | `06-api-and-integration-catalog.md` | COMPLETE | — | — | `0d849a6d7` "Blueprint Step 2 (carried over): 06 API and integration catalog (P1-08)" | |
+| P1-04 | `07-business-rules-catalog.md` | COMPLETE | — | — | `9a91c9662` "Blueprint Step 2 (carried over): 07 Business rules catalog (P1-04)" | |
+| P2-04 | `08-security-and-vulnerability-assessment.md` | COMPLETE | — | — | `5e9104707` "Blueprint Step 2 (carried over): 08 Security and vulnerability assessment (P2-04)" | |
 
-Row P1-01 is `COMPLETE` here because this ledger travels in the commit that completes `01-application-inventory.md`; each later Step 2 commit updates exactly one row from `NOT STARTED` to `COMPLETE` and fills its `Commit` column, and no commit adds an artifact without updating its row.
+Row P1-01 already read `COMPLETE` when this ledger was created at `8fedf5b7e`, and `01-application-inventory.md` followed in `c34d01002`; each of the other seven rows was set `COMPLETE` in its own artifact's commit, which also fills that row's `Commit` column. The ledger and the artifacts it reports still travel in one series, and no artifact landed while its row still read an earlier state.
+
+**Carry-over reason.** All eight artifacts are carried over for one reason, `No Understand run: written in this run`: `blueprint/` does not exist at base commit `3c2d7157`, so no earlier Understand run produced any of the eight artifacts, and that same reason is why the eight states above read as they do rather than as the outcome of work an earlier run had left behind. `blueprint/understand/00-index.md:3` and `blueprint/plan/CASE.md:167` cite this file as where the reason is recorded, and `blueprint/plan/00-index.md` names it beside the eight states.

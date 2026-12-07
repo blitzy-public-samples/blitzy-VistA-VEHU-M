@@ -40,9 +40,16 @@ export it came from.
 Usage: ``measure_options.py <repository root>``.
 
 The script reads the export line by line and never holds it whole.  It exits 0 on success with
-one summary line on stdout; any input problem exits non-zero with exactly one line on stderr
-and no output file, because a partial CSV would read as a complete measurement.  Two runs over
-the same tree produce byte-identical output.
+one summary line on stdout.
+
+The five Understand scripts share one failure contract.  Exit status 2 means the run could not
+do its work -- a missing or extra argument, a root that is not a directory, the option export
+absent, the export unparsable, or any other failure before the CSV is published -- and nothing
+was written, because a partial CSV would read as a complete measurement.  Exit status 1 is
+never used here: it is reserved for ``check_docs.py``'s report that holds a ``FAIL`` row.  Every
+fatal path writes exactly one line to stderr, beginning with this script's own file name and a
+colon -- ``measure_options.py: <message>`` -- with no ``error:`` prefix and no second line, and
+it names the input at fault.  Two runs over the same tree produce byte-identical output.
 """
 
 import csv
@@ -53,6 +60,7 @@ import tempfile
 
 # Input and output locations are relative to the repository root given on the command line;
 # they are never absolute, so the committed CSV and every message stay portable.
+PROGRAM = "measure_options.py"
 OPTION_EXPORT = "Packages/Kernel/Globals/19+OPTION.zwr"
 OUTPUT_PATH = "blueprint/understand/data/options.csv"
 
@@ -92,7 +100,13 @@ _ROUTINE_REFERENCE = re.compile(r"\^([%A-Za-z][%A-Za-z0-9]*)")
 
 
 class Fatal(Exception):
-    """An input problem that stops the run with one line on stderr."""
+    """An input problem that stops the run with one line on stderr and exit status 2."""
+
+
+def fail(message):
+    """Report the family's single failure line on stderr and return the fatal exit status."""
+    sys.stderr.write(f"{PROGRAM}: {message}\n")
+    return 2
 
 
 def _decode(raw):
@@ -284,18 +298,15 @@ def write_csv(root, rows):
 def main(argv):
     """Run the measurement and return the process exit status."""
     if len(argv) != 2:
-        sys.stderr.write("error: usage: measure_options.py <repository root>\n")
-        return 2
+        return fail("usage: <repository root>")
 
     root = argv[1]
     if not os.path.isdir(root):
-        sys.stderr.write(f"error: input root is not a directory: {root}\n")
-        return 2
+        return fail(f"input root is not a directory: {root}")
 
     export_path = os.path.join(root, *OPTION_EXPORT.split("/"))
     if not os.path.isfile(export_path):
-        sys.stderr.write(f"error: missing input file: {OPTION_EXPORT}\n")
-        return 1
+        return fail(f"missing input file: {OPTION_EXPORT}")
 
     try:
         zero_nodes, population, fields = scan(export_path)
@@ -303,11 +314,9 @@ def main(argv):
         validate(rows, zero_nodes, population)
         write_csv(root, rows)
     except Fatal as error:
-        sys.stderr.write(f"error: {error}\n")
-        return 1
+        return fail(str(error))
     except OSError as error:
-        sys.stderr.write(f"error: {OPTION_EXPORT}: {error.strerror or error}\n")
-        return 1
+        return fail(f"{OPTION_EXPORT}: {error.strerror or error}")
 
     counts = {}
     for row in rows:

@@ -374,7 +374,7 @@ The plan places the version upgrades of two runtimes in the plan's scope: the pi
 |---|---|---|---|
 | Pinned channel | `1.99.1` | `rust/ifcap-po-inquiry/rust-toolchain.toml:2` | VERIFIED |
 | Minimum version the manifest accepts | `1.99.1` | `rust/ifcap-po-inquiry/Cargo.toml:5` | VERIFIED |
-| Edition | `2024` | `rust/ifcap-po-inquiry/Cargo.toml:4` | VERIFIED |
+| Edition | `2024`, derivation: the edition pinned at `rust/ifcap-po-inquiry/Cargo.toml:4` | `rust/ifcap-po-inquiry/Cargo.toml:4` | VERIFIED |
 | Crate version | `0.1.0` | `rust/ifcap-po-inquiry/Cargo.toml:3` | VERIFIED |
 | Third-party dependencies | none: the `[dependencies]` table at `rust/ifcap-po-inquiry/Cargo.toml:20` is empty, and lines 18-19 record the intent — the standard library only, an offline `--locked` build and no registry access | `rust/ifcap-po-inquiry/Cargo.toml:18-20`; `Cargo.lock` lists the crate alone | VERIFIED |
 | Toolchain present on this host | cargo `1.99.1`, rustc `1.99.1` | `cargo --version`, `rustc --version` | VERIFIED |

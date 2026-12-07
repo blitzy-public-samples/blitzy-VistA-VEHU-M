@@ -89,8 +89,17 @@ closure and understate what an option reaches, so the two grammars answer two di
 questions and each is pinned by the numbers in its own file.
 
 Output is deterministic: rows sorted, '\n' endings, UTF-8, no timestamps and no absolute paths,
-so two runs are byte-identical. Every precondition failure exits non-zero with exactly one line
-on stderr and writes no CSV.
+so two runs are byte-identical.
+
+Failure behaviour follows the contract the five Understand scripts share. Exit status 0 means
+the two CSVs were written; exit status 2 means the run could not do its work and did not
+publish both CSVs, leaving the pair as it was or half updated; exit status 1 is never used
+here, because it is reserved for check_docs.py's report that holds a FAIL row. Every fatal path
+exits 2 having written exactly one line to stderr, beginning with this script's own file name
+and a colon -- measure_callgraph.py: <message> -- with no 'error:' prefix and no second line,
+and it names the input at fault: a missing or extra argument, a root that is not a directory, a
+routine tree or the option export absent, an unreadable routine file, or a temporary that
+cannot be written or renamed.
 
 Standard library only. Writes nothing outside blueprint/understand/data/ and reads Packages/
 read-only.
@@ -103,6 +112,10 @@ import string
 import sys
 import tempfile
 from collections import deque
+
+# Every failure line opens with the program's own file name, the shape all five Understand
+# scripts share, so an operator can tell which script reported it from the line alone.
+PROGRAM = "measure_callgraph.py"
 
 ROUTINES_ROOT = "Packages"
 CALLER_PACKAGE = "IFCAP"
@@ -257,8 +270,8 @@ REFERENCE_ELEMENT = re.compile(r"^\s*([%A-Za-z][%A-Za-z0-9]*)?\^([%A-Za-z][%A-Za
 
 
 def fail(message):
-    """Report exactly one line on stderr and exit non-zero, having written no output."""
-    sys.stderr.write(message + "\n")
+    """Report one prefixed line on stderr and exit with the family's failure status, 2."""
+    sys.stderr.write(PROGRAM + ": " + message + "\n")
     raise SystemExit(2)
 
 
@@ -628,14 +641,18 @@ def resolve_target(target, index, declared):
 
 
 def collect_reference_edges(root, index):
-    """Return the call-edges.csv rows for every routine the export carries.
+    """Yield the call-edges.csv rows for every routine the export carries, in table order.
 
     One row per distinct (caller, label, callee) pair, carrying the first line of the caller
     where the pair appears, so the table states the graph rather than every occurrence of it.
     The callee's package is joined by file name alone: a name the export carries no file for
     keeps an empty package and callee_is_routine_file=no.
+
+    The rows are yielded rather than collected, so memory holds one routine's references instead
+    of the export's 193,183 edges. Routine names are visited in sorted order and each routine's
+    rows are ordered by (first line, callee, tag), which is exactly the (caller, first line,
+    callee, tag) order the table is published in, so the stream is the sorted table.
     """
-    rows = []
     for routine in sorted(index):
         package, path = index[routine]
         first_line = {}
@@ -647,21 +664,19 @@ def collect_reference_edges(root, index):
                             first_line[(tag, callee)] = number
         except OSError as error:
             fail("cannot read %s: %s" % (os.path.relpath(path, root), error.strerror or error))
-        for (tag, callee), number in first_line.items():
+        for (tag, callee), number in sorted(
+            first_line.items(), key=lambda item: (item[1], item[0][1], item[0][0])
+        ):
             callee_package = index[callee][0] if callee in index else ""
-            rows.append(
-                (
-                    routine,
-                    package,
-                    tag,
-                    callee,
-                    callee_package,
-                    "yes" if callee_package else "no",
-                    number,
-                )
+            yield (
+                routine,
+                package,
+                tag,
+                callee,
+                callee_package,
+                "yes" if callee_package else "no",
+                number,
             )
-    rows.sort(key=lambda row: (row[0], row[6], row[3], row[2]))
-    return rows
 
 
 def collect_closure_graph(root, index):
@@ -737,12 +752,18 @@ def closure_metrics(root_routine, adjacency, line_counts):
 
 
 def build_closure_rows(population, adjacency, line_counts):
-    """Return the closures.csv data rows, in ascending option IEN order."""
+    """Return the closures.csv data rows, in ascending option IEN order.
+
+    A closure depends on the option's root routine alone, so each distinct root is walked once
+    and its five metrics are reused by every option that enters it: 474 roots stand behind the
+    840 rows at the base commit.
+    """
     rows = []
+    metrics = {}
     for ien, name, option_type, entry_point, root_routine in population:
-        routine_count, line_count, missing, max_depth, frontier = closure_metrics(
-            root_routine, adjacency, line_counts
-        )
+        if root_routine not in metrics:
+            metrics[root_routine] = closure_metrics(root_routine, adjacency, line_counts)
+        routine_count, line_count, missing, max_depth, frontier = metrics[root_routine]
         rows.append(
             (
                 ien,
@@ -787,53 +808,91 @@ def check_guards(per_routine):
                  % (GUARD_ROUTINE, number, tag, routine))
 
 
+def write_table(data_dir, name, header, rows, pending):
+    """Write one CSV's header and rows to a temporary and register the rename it needs.
+
+    The temporary is registered in pending before the first row is written, so the caller's
+    cleanup covers it however the write ends.
+    """
+    handle = tempfile.NamedTemporaryFile(
+        "w",
+        encoding="utf-8",
+        newline="",
+        dir=data_dir,
+        prefix="." + name + ".",
+        suffix=".tmp",
+        delete=False,
+    )
+    pending.append((handle.name, os.path.join(data_dir, name)))
+    with handle:
+        writer = csv.writer(handle, lineterminator="\n")
+        writer.writerow(header)
+        writer.writerows(rows)
+
+
+def tally_edge_rows(rows, tally):
+    """Yield each edge row unchanged, adding it to tally = [rows, joined, callers] as it passes.
+
+    The rows arrive grouped by caller, so the caller count is the number of times the caller
+    name changes and no set of caller names is held in memory.
+    """
+    caller = None
+    for row in rows:
+        tally[0] += 1
+        if row[5] == "yes":
+            tally[1] += 1
+        if row[0] != caller:
+            tally[2] += 1
+            caller = row[0]
+        yield row
+
+
 def write_csvs(root, edge_rows, closure_rows):
-    """Write both CSVs, replacing each output only once the whole pair is written."""
+    """Write both CSVs, replacing each output only once the whole pair is written.
+
+    The edge table is written first, its rows read while its temporary is open, and the closure
+    table second. Both temporaries are completed before either target is renamed, so a failure
+    before the first rename leaves both targets as they were. A failure of the second rename
+    happens after call-edges.csv was replaced, so on that path call-edges.csv holds its
+    complete new content while closures.csv still holds its previous content: the pair is never
+    destroyed, but it can be left half updated. No failure deletes a target or leaves a
+    temporary behind -- the cleanup below removes temporaries only and never a target, and a
+    temporary whose rename succeeded is already gone. The edge rows are counted as they are
+    written and never held; the counts are returned as (rows, rows whose callee is a routine
+    file, distinct callers).
+    """
     data_dir = os.path.join(root, DATA_SUBDIR)
     try:
         os.makedirs(data_dir, exist_ok=True)
     except OSError as error:
         fail("cannot create %s: %s" % (DATA_SUBDIR, error.strerror or error))
+    tally = [0, 0, 0]
     pending = []
     try:
-        for name, header, rows in (
-            (EDGES_CSV, EDGES_HEADER, edge_rows),
-            (CLOSURES_CSV, CLOSURES_HEADER, closure_rows),
-        ):
-            handle = tempfile.NamedTemporaryFile(
-                "w",
-                encoding="utf-8",
-                newline="",
-                dir=data_dir,
-                prefix="." + name + ".",
-                suffix=".tmp",
-                delete=False,
-            )
-            pending.append((handle.name, os.path.join(data_dir, name)))
-            with handle:
-                writer = csv.writer(handle, lineterminator="\n")
-                writer.writerow(header)
-                writer.writerows(rows)
+        write_table(data_dir, EDGES_CSV, EDGES_HEADER, tally_edge_rows(edge_rows, tally), pending)
+        write_table(data_dir, CLOSURES_CSV, CLOSURES_HEADER, closure_rows, pending)
         for temporary, target in pending:
             os.replace(temporary, target)
     except OSError as error:
-        for temporary, target in pending:
-            if not os.path.exists(temporary) and os.path.exists(target):
-                os.unlink(target)
         fail("cannot write %s: %s" % (DATA_SUBDIR, error.strerror or error))
     finally:
         for temporary, _ in pending:
-            if os.path.exists(temporary):
+            try:
                 os.unlink(temporary)
+            except OSError:
+                # A temporary that is already gone was renamed into place; one that cannot be
+                # removed must not mask the failure being reported, and no target is touched.
+                pass
+    return tally[0], tally[1], tally[2]
 
 
 def main(argv):
-    """Measure both dimensions, or exit non-zero with one stderr line naming the problem."""
+    """Measure both dimensions, or exit 2 with one stderr line naming the problem."""
     if len(argv) != 2:
-        fail("usage: measure_callgraph.py <repository-root>")
+        fail("usage: <repository root>")
     root = argv[1]
     if not os.path.isdir(root):
-        fail("repository root is not a directory: %s" % root)
+        fail("input root is not a directory: %s" % root)
     if not os.path.isdir(os.path.join(root, ROUTINES_ROOT)):
         fail("missing routine tree: %s" % ROUTINES_ROOT)
     if not os.path.isdir(os.path.join(root, CALLER_SUBDIR)):
@@ -861,19 +920,19 @@ def main(argv):
     check_declared(line_counts, index)
     check_guards(per_routine)
     closure_rows = build_closure_rows(population, adjacency, line_counts)
-    edge_rows = collect_reference_edges(root, index)
-    write_csvs(root, edge_rows, closure_rows)
-    joined = sum(1 for row in edge_rows if row[5] == "yes")
+    edge_count, joined, caller_count = write_csvs(
+        root, collect_reference_edges(root, index), closure_rows
+    )
     no_root = sum(1 for row in closure_rows if row[5] == "no")
     sys.stdout.write(
         "%s: %d edges (%d with a routine file, %d without), %d callers; "
         "%s: %d options at depth %d, %d with a root the export does not carry -> %s\n"
         % (
             EDGES_CSV,
-            len(edge_rows),
+            edge_count,
             joined,
-            len(edge_rows) - joined,
-            len({row[0] for row in edge_rows}),
+            edge_count - joined,
+            caller_count,
             CLOSURES_CSV,
             len(closure_rows),
             DEPTH_LIMIT,

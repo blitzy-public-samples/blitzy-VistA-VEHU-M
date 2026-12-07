@@ -37,7 +37,7 @@ Each rule was written from the opened line, with the inputs and outputs taken fr
 
 ## Assumptions
 
-- The rules are those of the `Packages/` tree in this checkout. Each routine's patch level is the one its second line records, for example `PRCHPAT.m` at `46,176` and `PRCHDP2.m` at `38,131,221`.
+- The rules are those of the `Packages/` tree in this checkout. Each routine's patch level is the one its second line records, for example `PRCHPAT.m` at `46,176` and `PRCHDP2.m` at `38,131,221`. Derivation: the second line of each routine file, which carries its patch level.
 - Coverage is taken from the source contract's branch inventory and not re-derived: a rule marked exercised is one the five recorded cases reach, and a rule marked not exercised is one no case reaches.
 - A rule's statement quotes what the code enforces. Where a stored value set holds a spelling that differs from its label, the stored spelling is used, as at `Packages/VA FileMan/Globals/DD.zwr:514968`.
 - The identity a rule runs under is the fixed session context the source contract records — `DUZ` `.5` and station `500` — and no rule records a credential, a key or an access code value: where a rule concerns an identity, it records the field's location and type only.
@@ -162,7 +162,7 @@ BR-PRCH-039 is the only rule in the display that depends on the page length rath
 | BR-PRCF-003 | A site parameter header whose entry count is below one writes `NO ENTRIES FOUND IN SITE PARAMETER FILE` and quits. | `PRCFSITE.m:9` | `^PRC(411,0)` piece 4 | transcript text; the quit | validation | VERIFIED |
 | BR-PRCF-004 | The default station is the station flagged primary in the `AC` index of file 411, and the lowest station IEN when no station is flagged. | `PRCFSITE.m:14` | `^PRC(411,"AC","Y",0)`; `^PRC(411,0)` | `PRC("SITE")` | state | VERIFIED |
 | BR-PRCF-005 | The fiscal year and quarter are derived from today's date, the months of October to December belonging to the next fiscal year's first quarter. | `PRCFSITE.m:15` | the `^%DT` result in `Y` | `PRC("FY")`, `PRC("QTR")` | state | VERIFIED |
-| BR-PRCF-006 | The station prompt offers only entries whose IEN is below `1000000`, so a substation with a larger number is not selectable as a station. | `PRCFSITE.m:18` | `Y` of the file 411 lookup | `DIC("S")` | lookup screen | VERIFIED |
+| BR-PRCF-006 | The station prompt offers only entries whose IEN is below `1000000` (derivation: the screen literal at the citation on this row), so a substation with a larger number is not selectable as a station. | `PRCFSITE.m:18` | `Y` of the file 411 lookup | `DIC("S")` | lookup screen | VERIFIED |
 | BR-PRCF-007 | A fiscal quarter answer is accepted only when it is one of `1` to `4`; anything else writes `Enter a number between 1 and 4 ONLY.` and repeats the prompt. | `PRCFSITE.m:24` | the answer `X` | `PRC("QTR")`, or transcript text and the re-prompt | validation | VERIFIED |
 | BR-PRCF-008 | The station's parameter record is copied into `PRC("PARAM")` once the station is chosen, and that copy is the value the print entries test before they run. | `PRCFSITE.m:26` | `^PRC(411,PRC("SITE"),0)` | `PRC("PARAM")` | state | VERIFIED |
 | BR-PRCF-009 | A user with no entry in the NEW PERSON file is refused with `YOU ARE NOT IN THE 'NEW PERSON' FILE.  CONTACT YOUR SITE MANAGER`. | `PRCFSITE.m:36` | `DUZ`, `^VA(200,+DUZ,0)` | transcript text; `%`; the quit | authorisation/keys | VERIFIED |

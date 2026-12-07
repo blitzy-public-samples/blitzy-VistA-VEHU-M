@@ -65,14 +65,21 @@ the totals reproduce what ``cat Packages/IFCAP/Routines/*.m | wc -l`` reports.
 
 Failure behaviour
 -----------------
-Any bad input stops the run with exactly one line on stderr, a non-zero exit
-status and no output file: a missing argument or a root that is not a directory,
-a missing or unreadable ``Packages.csv``, a missing ``Packages/``, a registry
-that is internally inconsistent (a malformed row, a package with no directory, a
-name or directory that repeats against a different partner), or disagrees
-routine totals.  The output is written to a temporary file in the destination
-directory and renamed with ``os.replace`` only after every check has passed, so
-a failed run leaves the destination untouched.
+The five Understand scripts share one failure contract.  Exit status ``0`` means
+the measurement was written, exit status ``2`` means the run could not do its
+work and nothing was published, and exit status ``1`` is never used here because
+it is reserved for ``check_docs.py``'s report that holds a ``FAIL`` row.
+
+Every fatal path exits ``2`` having written exactly one line to stderr, beginning
+with this script's own file name and a colon -- ``measure_inventory.py:
+<message>`` -- with no ``error:`` prefix and no second line, and it names the
+input at fault: a missing or extra argument, a root that is not a directory, a
+missing or unreadable ``Packages.csv``, a missing ``Packages/``, a registry that
+is internally inconsistent (a malformed row, a package with no directory, a name
+or directory that repeats against a different partner), or a routine total that
+disagrees with an independent walk.  The output is written to a temporary file in
+the destination directory and renamed with ``os.replace`` only after every check
+has passed, so a failed run leaves the destination untouched.
 
 Determinism
 -----------
@@ -179,11 +186,11 @@ _READ_CHUNK = 1 << 20
 
 
 class MeasurementError(Exception):
-    """A fail-closed diagnosis: one stderr line, no output file."""
+    """A fail-closed diagnosis: one stderr line, exit status 2, no output file."""
 
 
 def fail(message: str) -> NoReturn:
-    """Stop the run with a single-line diagnosis."""
+    """Stop the run with a single-line diagnosis reported under exit status 2."""
     raise MeasurementError(message)
 
 
@@ -660,10 +667,10 @@ def main(argv: Sequence[str]) -> int:
     """Measure the tree, write ``packages.csv`` and report one summary line."""
     try:
         if len(argv) != 2:
-            fail(f"usage: {PROGRAM} <repository root>")
+            fail("usage: <repository root>")
         root = argv[1]
         if not os.path.isdir(root):
-            fail(f"repository root {root!r} is not a directory")
+            fail(f"input root is not a directory: {root}")
         groups = read_registry(root)
         validate_registry(groups)
         directories = scan_packages(root)
@@ -675,7 +682,7 @@ def main(argv: Sequence[str]) -> int:
         written = write_output(root, text)
     except MeasurementError as exc:
         sys.stderr.write(f"{PROGRAM}: {exc}\n")
-        return 1
+        return 2
     registered = sum(
         1 for row in package_rows if row["registration"] == REGISTRATION_REGISTERED
     )
