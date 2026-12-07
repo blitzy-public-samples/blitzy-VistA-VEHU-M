@@ -353,7 +353,7 @@ Three readings of that table are worth stating. The prerequisite column never na
 
 ### 4.2 Blockers that are not code
 
-The matrix names what has to be ported before what. Three things stand in the way of the port that no edge in it records, and a fourth that the plan anticipated does not hold on this host.
+The matrix names what has to be ported before what. Three things stand in the way of the port that no edge in it records, and the toolchain row records a condition rather than a blocker, because no blocker beyond those three is present on this host.
 
 | Blocker | What it blocks | Evidence | Where it is recorded | Tag |
 |---|---|---|---|---|
@@ -455,7 +455,7 @@ Three readings follow. The slice is more than half inward-facing: `46.4` percent
 ## Missing
 
 - Nothing in this document's own inputs is absent. `blueprint/understand/data/call-edges.csv`, `blueprint/tools/plan/work.csv`, `blueprint/plan/11-work-breakdown-structure.md` and `blueprint/plan/CASE.md` are all in the tree at this commit, so no figure here is `NOT VERIFIED` for want of its source.
-- Two artifacts this document hands to were not in the tree when it was written and both have landed since, so each is named rather than assumed. [13 Implementation sequencing](13-implementation-sequencing.md) (P4-05) is present and states the order, the parallel streams and the critical path itself, in its sections `2 The sequence`, `5 Parallel streams and the resource that limits each` and `6 The critical path`; no ordering claim is made here in its place. [22 Customer responsibilities](22-customer-responsibilities.md) (P5-04) is present and owns the recording-capacity statement section 4.2 attributes to the customer, as `P-07` at `blueprint/plan/22-customer-responsibilities.md:87`; the row rests on `DG-03`, which is committed, rather than on that artifact's text.
+- Two artifacts this document hands to are named rather than assumed. [13 Implementation sequencing](13-implementation-sequencing.md) (P4-05) states the order, the parallel streams and the critical path itself, in its sections `2 The sequence`, `5 Parallel streams and the resource that limits each` and `6 The critical path`; no ordering claim is made here in its place. [22 Customer responsibilities](22-customer-responsibilities.md) (P5-04) owns the recording-capacity statement section 4.2 attributes to the customer, as `P-07` at `blueprint/plan/22-customer-responsibilities.md:87`; the row rests on `DG-03`, which is committed, rather than on that artifact's text.
 - No `DG-NN` entry is needed for this artifact. Every quantity it states was measured from a committed CSV on this tree, and the non-code blockers of section 4.2 resolve to `DG-01` and `DG-03` in `blueprint/plan/DEGRADATION-LOG.md` and to the risk register for the iFAMS question — cited here rather than raised.
 
 

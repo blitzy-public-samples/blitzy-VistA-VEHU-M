@@ -53,7 +53,7 @@ Every source below was opened in this checkout while this document was written. 
 - The five fields of an interface row are artifact 06's and this document adds none of its own to them; the plan attributes — the coexistence stance, the condition that ends the transition, the artifact that owns the future contract — sit in a separate table keyed by the same interface names, so section 2 stays diffable against artifact 06 row for row. — INFERRED
 - Coexistence ends for an option only when that option's parity evidence is accepted, a deliberate act no artifact of this set has performed; until then M is the source of truth and the Rust side is a claim about it. — VERIFIED
 - No interface is added by this document. The crate's only network surface is the bridge, the plan introduces no second one, and no row of section 2 proposes an endpoint, a port, a protocol or an authentication scheme that the tree does not already carry. — VERIFIED
-- A registry's presence is settled by a directory listing of the checkout at the base commit, not by a file name and not by an earlier document's expectation; where a listing contradicted the planning input this artifact was briefed with, the listing is what this document records. — VERIFIED
+- A registry's presence is settled by a directory listing of the checkout at the base commit, not by a file name and not by an expectation of any earlier document; where an expectation contradicted the listing, the listing is what this document records. — VERIFIED
 - A claim whose owning artifact is absent from the tree is tagged `NOT VERIFIED` and named under Missing, and no row is filled from the shape of the data. — VERIFIED
 
 ## Open questions
@@ -66,7 +66,7 @@ Every source below was opened in this checkout while this document was written. 
 
 ## Missing
 
-- `blueprint/plan/23-validation-and-acceptance-framework.md` (P5-05) is present in this tree, delivered after this artifact was written. It states the procedure that carries out the acceptance act section 3 turns on: section 3 cites the rule at `blueprint/plan/15-migration-strategy.md:149` and names `23` for the procedure, which this document states as a precondition of its own rather than quoting, and that is what the open questions carry as `NOT VERIFIED`.
+- `blueprint/plan/23-validation-and-acceptance-framework.md` (P5-05) states the procedure that carries out the acceptance act section 3 turns on: section 3 cites the rule at `blueprint/plan/15-migration-strategy.md:149` and names `23` for the procedure, which this document states as a precondition of its own rather than quoting, and that is what the open questions carry as `NOT VERIFIED`.
 - `blueprint/plan/02-high-level-design.md` (P3-06), `04-current-to-future-gap-analysis.md` (P3-04), `05-functional-requirements.md` (P3-02), `06-functional-parity-matrix.md` (P3-11), `07-requirements-traceability-matrix.md` (P3-12), `16-master-test-strategy.md` (P4-10) and `22-customer-responsibilities.md` (P5-04) are all present in this tree at their `blueprint/plan/` paths. This document names `04`, `16` and `23` as the owners of obligations it states, and it depends on none of the seven for a statement of its own.
 - No interface in this document is evidenced by a recording made in this run. No Docker command and no recording script runs here, so every capture-dependent claim about an interface quotes a committed artifact and none is re-measured.
 
@@ -190,7 +190,7 @@ A new status would be a contract change even where it looked like an improvement
 
 ## 5 Interfaces deliberately not migrated
 
-Five interfaces artifact 06 names that the IFCAP slice does not reach, then the entry points and facilities that stay in M without being interfaces of artifact 06 at all, then the one premise this artifact was briefed with that the tree does not support.
+Five interfaces artifact 06 names that the IFCAP slice does not reach, then the entry points and facilities that stay in M without being interfaces of artifact 06 at all, then the registry-presence facts the RPC conclusion rests on.
 
 | Interface | Why it is not migrated | Evidence | Tag |
 |---|---|---|---|
@@ -211,11 +211,11 @@ These are entry points and facilities rather than boundaries, so they have no ro
 | Every List Manager and ScreenMan option | both are screen subsystems whose state the port's session model does not carry, and the ScreenMan family is a write path as well | `54` routine files call `^VALM` and `7` call `^DDS` (`blueprint/plan/01-target-state-architecture.md:190`) | VERIFIED |
 | The original of every ported option | M keeps the routine and keeps running it; the port adds a comparison and never a replacement, so no interface here ever loses its M implementation | `blueprint/plan/01-target-state-architecture.md:193` | VERIFIED |
 
-### 5.2 The premise this artifact was briefed with, and what the listing says instead
+### 5.2 The registry-presence facts the RPC conclusion rests on
 
-The planning input for this artifact held that no RPC entry point can be reimplemented in Rust for this slice because the file-`8994` registry is absent. The registry is not absent. It is `Packages/RPC Broker/Globals/8994+REMOTE PROCEDURE.zwr` with `4558` entries (derivation: the count that export's zero node records), and it sits under `Packages/RPC Broker/Globals/` rather than under `Packages/Kernel/Globals/`, which is where a listing of the Kernel package alone would miss it (`blueprint/understand/06-api-and-integration-catalog.md:105`). The same input held that there is no VistALink package; VistALink is two packages whose routines carry the `XOBV` and `XOBS` prefixes, and what is genuinely absent is a package directory literally named `XOB*`.
+No RPC entry point is reimplemented in Rust for this slice, and the presence facts that conclusion rests on are these. The file-`8994` registry is present as `Packages/RPC Broker/Globals/8994+REMOTE PROCEDURE.zwr` with `4558` entries (derivation: the count that export's zero node records), and it sits under `Packages/RPC Broker/Globals/` rather than under `Packages/Kernel/Globals/`, which is where a listing of the Kernel package alone would miss it (`blueprint/understand/06-api-and-integration-catalog.md:105`). VistALink is present as two packages whose routines carry the `XOBV` and `XOBS` prefixes, and what is genuinely absent is a package directory literally named `XOB*`.
 
-The conclusion survives the correction and its reason does not. Three facts keep every RPC entry point in M, and all three are stated above rather than inferred from an absence: the four IFCAP entries implement routines outside the ported option's exercised closure (section 2.1); an RPC entry point is a Tier 3 interface by the plan's own classification; and the crate serves no RPC at all, its only network surface being the loopback bridge, which is not an RPC endpoint (`rust/ifcap-po-inquiry/SPEC.md:1273`). A plan built on the absent-registry premise would have had to invent the registry it thought was missing; a plan built on the corrected one finds that there is nothing to port, which is the stronger position because it rests on four cited registry lines instead of on a directory that is not there.
+Three facts keep every RPC entry point in M, and all three are stated above rather than inferred from an absence: the four IFCAP entries implement routines outside the ported option's exercised closure (section 2.1); an RPC entry point is a Tier 3 interface by the plan's own classification; and the crate serves no RPC at all, its only network surface being the loopback bridge, which is not an RPC endpoint (`rust/ifcap-po-inquiry/SPEC.md:1273`). The conclusion rests on four cited registry lines and on the crate's own surface, which is the stronger position, rather than on a directory that is not there.
 
 ## 6 The migration boundary in one table
 

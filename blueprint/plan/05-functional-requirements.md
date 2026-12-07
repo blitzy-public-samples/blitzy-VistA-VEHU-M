@@ -52,7 +52,7 @@ Three tags are used, and each means one thing throughout this file. `VERIFIED` m
 ## Assumptions
 
 - Every identifier in this file is assigned once and never renumbered; a requirement added later takes the next free number in its family, and a requirement whose option is never ported keeps its identifier and its tag rather than disappearing. — VERIFIED
-- `blueprint/plan/07-requirements-traceability-matrix.md` is the downstream owner of the identifier set. It is present in this tree at `blueprint/plan/07-requirements-traceability-matrix.md` and landed after this artifact was written; the identifiers are assigned once here, so section 1.3 states the full set in a fenced block that the matrix's rows are checked against rather than reconstructed from. — VERIFIED
+- `blueprint/plan/07-requirements-traceability-matrix.md` is the downstream owner of the identifier set. It is present in this tree at `blueprint/plan/07-requirements-traceability-matrix.md`; the identifiers are assigned once here, so section 1.3 states the full set in a fenced block that the matrix's rows are checked against rather than reconstructed from. — VERIFIED
 - A requirement's evidence state is the state of the evidence in the tree, not of the host: the suite was not re-run here, so every row that rests on `REPORT.md` is `INFERRED` even where the verdict is unambiguous. A row that reads `VERIFIED` rests on a line read in this checkout. — VERIFIED
 - The five captures are the whole of the recorded evidence for OPTION `1901`'s input classes; the corpus adds cases inside the same classes and adds no class of its own beyond the four the harness labels. — VERIFIED
 - OPTION `10270`'s requirements are written even though none can be tested, because a requirement states what a port must do and the absence that stops it is a fact about the tree rather than a reason to leave the statement unwritten. — VERIFIED
@@ -66,8 +66,8 @@ Three tags are used, and each means one thing throughout this file. `VERIFIED` m
 
 ## Missing
 
-- `blueprint/plan/06-functional-parity-matrix.md` is present in this tree at `blueprint/plan/06-functional-parity-matrix.md` and landed after this artifact was written, so what this file still lacks from it is any parity row: section 2 and section 3 name the options, cases and classes the matrix pairs with each identifier, and quote no parity row in its place.
-- `blueprint/plan/07-requirements-traceability-matrix.md` is present in this tree at `blueprint/plan/07-requirements-traceability-matrix.md` as well, and landed after this artifact was written, so what this file still lacks from it is the chain itself: section 7 names it as the owner of the requirement-to-package-to-item-to-test-to-criterion chain, and section 1.3 gives it the identifier set verbatim.
+- `blueprint/plan/06-functional-parity-matrix.md` is present in this tree at `blueprint/plan/06-functional-parity-matrix.md`; what this file still lacks from it is any parity row: section 2 and section 3 name the options, cases and classes the matrix pairs with each identifier, and quote no parity row in its place.
+- `blueprint/plan/07-requirements-traceability-matrix.md` is present in this tree at `blueprint/plan/07-requirements-traceability-matrix.md` as well; what this file still lacks from it is the chain itself: section 7 names it as the owner of the requirement-to-package-to-item-to-test-to-criterion chain, and section 1.3 gives it the identifier set verbatim.
 - The evidence OPTION `10270` would need does not exist and is not created here: no `tests/delivery.rs`, no `tests/fixtures/ifcap-delivery/**` fixture, no `tests/golden/ifcap/delivery/**` case and no `delivery/` reader. Section 3 states each requirement's tag as a consequence rather than filling the gap.
 - Nothing else is missing. Every source this document cites is present and was opened, and no claim below rests on a file that was listed but not read.
 

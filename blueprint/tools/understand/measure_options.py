@@ -15,11 +15,11 @@ them are type R or A.
 Position coding.  The zero node is position-coded by the file-19 dictionary, not numbered by
 field: piece 1 NAME (.01), 2 MENU TEXT (1), 3 OUT OF ORDER MESSAGE (2), 4 TYPE (4), 5 CREATOR
 (3.6), 6 LOCK (3.7), 12 PACKAGE (12).  Two of those pieces look like a package pointer and
-neither may be used as one.  ``^DD(19,3.6,0)="CREATOR^P200'^VA(200,^0;5"`` puts CREATOR at
+neither may be used as one.  ``^DD(19,3.6,0)="CREATOR^P200'^VA(200,^0;5^Q"`` puts CREATOR at
 piece 5, whose value 11740 is ``^VA(200,11740,0)="RADTECH,TWENTYFOUR^..."``, a VEHU demo user;
 selecting on it yields the 831 options that one user created across every package -- ``PSO
 OUTPUTS``, ``ONCO LIST MENU``, ``RA PROFQUICK``, ``TIU`` and ``GMRC`` options among them --
-and drops 388 options that do begin with PRC.  ``^DD(19,12,0)="PACKAGE^P9.4'^DIC(9.4,^0;12"``
+and drops 388 options that do begin with PRC.  ``^DD(19,12,0)="PACKAGE^P9.4'^DIC(9.4,^0;12^Q"``
 puts PACKAGE at piece 12, which is empty on 6,137 of the 13,257 options and on OPTION 1901
 itself, so it cannot define the population either.  Both pointers are emitted, as
 ``creator_ien`` and ``package_ien``, so either rule stays auditable from the file.
@@ -49,7 +49,7 @@ was written, because a partial CSV would read as a complete measurement.  Exit s
 never used here: it is reserved for ``check_docs.py``'s report that holds a ``FAIL`` row.  Every
 fatal path writes exactly one line to stderr, beginning with this script's own file name and a
 colon -- ``measure_options.py: <message>`` -- with no ``error:`` prefix and no second line, and
-it names the input at fault.  Two runs over the same tree produce byte-identical output.
+it names the path at fault.  Two runs over the same tree produce byte-identical output.
 """
 
 import csv
@@ -276,23 +276,40 @@ def validate(rows, zero_nodes, population):
 
 
 def write_csv(root, rows):
-    """Write the CSV beside a temporary file and publish it only once complete."""
+    """Write the CSV beside a temporary file and publish it only once complete.
+
+    A destination directory that cannot be created, or a file that cannot be published,
+    raises ``Fatal`` naming the output path, so the message never names an export that was
+    read successfully.
+    """
     target = os.path.join(root, *OUTPUT_PATH.split("/"))
     directory = os.path.dirname(target)
-    os.makedirs(directory, exist_ok=True)
-
-    descriptor, temporary = tempfile.mkstemp(prefix=".options-", suffix=".csv", dir=directory)
     try:
+        os.makedirs(directory, exist_ok=True)
+    except OSError as error:
+        raise Fatal(
+            f"{os.path.dirname(OUTPUT_PATH)}/ cannot be created: {error.strerror or error}"
+        )
+
+    temporary = ""
+    try:
+        descriptor, temporary = tempfile.mkstemp(prefix=".options-", suffix=".csv", dir=directory)
         with os.fdopen(descriptor, "w", encoding="utf-8", newline="") as stream:
             writer = csv.writer(stream, lineterminator="\n")
             writer.writerow(HEADER)
             writer.writerows(rows)
         os.chmod(temporary, 0o644)
         os.replace(temporary, target)
-    except BaseException:
-        if os.path.exists(temporary):
-            os.unlink(temporary)
-        raise
+    except OSError as error:
+        raise Fatal(f"{OUTPUT_PATH} cannot be written: {error.strerror or error}")
+    finally:
+        if temporary and os.path.exists(temporary):
+            # A cleanup that cannot finish must not replace the failure already being reported
+            # with an exception of its own, which would leave the run with no single line.
+            try:
+                os.unlink(temporary)
+            except OSError:
+                pass
 
 
 def main(argv):
@@ -310,13 +327,17 @@ def main(argv):
 
     try:
         zero_nodes, population, fields = scan(export_path)
+    except Fatal as error:
+        return fail(str(error))
+    except OSError as error:
+        return fail(f"{OPTION_EXPORT}: {error.strerror or error}")
+
+    try:
         rows = build_rows(population, fields)
         validate(rows, zero_nodes, population)
         write_csv(root, rows)
     except Fatal as error:
         return fail(str(error))
-    except OSError as error:
-        return fail(f"{OPTION_EXPORT}: {error.strerror or error}")
 
     counts = {}
     for row in rows:
