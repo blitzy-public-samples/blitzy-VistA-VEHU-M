@@ -599,7 +599,7 @@ def walk_error(exc):
     without it an unreadable directory would leave the census short and the run would publish a
     smaller call-edges.csv and closures.csv as though it had measured the whole tree.
     """
-    fail("unreadable routine directory %s: %s"
+    fail("unreadable routine directory %r: %s"
          % (exc.filename or ROUTINES_ROOT, exc.strerror or exc))
 
 
@@ -971,7 +971,7 @@ def main(argv):
         fail("usage: <repository root>")
     root = argv[1]
     if not os.path.isdir(root):
-        fail("input root is not a directory: %s" % root)
+        fail("input root is not a directory: %r" % root)
     if not os.path.isdir(os.path.join(root, ROUTINES_ROOT)):
         fail("missing routine tree: %s" % ROUTINES_ROOT)
     if not os.path.isdir(os.path.join(root, CALLER_SUBDIR)):

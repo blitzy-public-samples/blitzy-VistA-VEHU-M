@@ -272,7 +272,8 @@ def _fail(message: str) -> NoReturn:
 
 def _walk_error(error: OSError) -> None:
     """Fail closed on a directory the walk cannot read."""
-    _fail(f"unreadable input: {error.filename or 'directory'}: {error.strerror or error}")
+    path = error.filename or "directory"
+    _fail(f"unreadable input: {path!r}: {error.strerror or error}")
 
 
 def _resolve_root(argv: list[str]) -> str:
@@ -281,9 +282,9 @@ def _resolve_root(argv: list[str]) -> str:
         _fail("usage: <repository root>")
     root = argv[1]
     if not os.path.isdir(root):
-        _fail(f"input root is not a directory: {root}")
+        _fail(f"input root is not a directory: {root!r}")
     if not os.path.isdir(os.path.join(root, "Packages")):
-        _fail(f"no Packages/ directory under input root: {root}")
+        _fail(f"no Packages/ directory under input root: {root!r}")
     return root
 
 
@@ -358,7 +359,7 @@ def _scan(root: str) -> dict[str, tuple[int, int]]:
             phrase_lines += file_phrase_lines
 
     if files_scanned == 0:
-        _fail(f"no routine files found under {os.path.join(root, 'Packages')}")
+        _fail(f"no routine files found under {os.path.join(root, 'Packages')!r}")
 
     measured = {
         metric_id: (values[0], values[1]) for metric_id, values in counts.items()
@@ -445,7 +446,7 @@ def prepare_output_directory(root: str, parts: list[str]) -> str:
     try:
         os.makedirs(nominal, exist_ok=True)
     except OSError as error:
-        _fail(f"cannot create {nominal}: {error.strerror or error}")
+        _fail(f"cannot create {nominal!r}: {error.strerror or error}")
     created = os.path.realpath(nominal)
     if created != resolved_root and not created.startswith(prefix):
         _fail(

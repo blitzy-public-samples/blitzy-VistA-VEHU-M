@@ -371,7 +371,7 @@ def main(argv):
 
     root = argv[1]
     if not os.path.isdir(root):
-        return fail(f"input root is not a directory: {root}")
+        return fail(f"input root is not a directory: {root!r}")
 
     export_path = os.path.join(root, *OPTION_EXPORT.split("/"))
     if not os.path.isfile(export_path):

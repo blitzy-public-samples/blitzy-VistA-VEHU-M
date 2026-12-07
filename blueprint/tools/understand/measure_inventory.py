@@ -74,12 +74,13 @@ Every fatal path exits ``2`` having written exactly one line to stderr, beginnin
 with this script's own file name and a colon -- ``measure_inventory.py:
 <message>`` -- with no ``error:`` prefix and no second line, and it names the
 input at fault: a missing or extra argument, a root that is not a directory, a
-missing or unreadable ``Packages.csv``, a missing ``Packages/``, a registry that
-is internally inconsistent (a malformed row, a package with no directory, a name
-or directory that repeats against a different partner), or a routine total that
-disagrees with an independent walk.  The output is written to a temporary file in
-the destination directory and renamed with ``os.replace`` only after every check
-has passed, so a failed run leaves the destination untouched.
+missing or unreadable ``Packages.csv``, a missing ``Packages/``, a package
+directory under it that cannot be traversed, a registry that is internally
+inconsistent (a malformed row, a package with no directory, a name or directory
+that repeats against a different partner), or a routine total that disagrees
+with an independent walk.  The output is written to a temporary file in the
+destination directory and renamed with ``os.replace`` only after every check has
+passed, so a failed run leaves the destination untouched.
 
 Determinism
 -----------
@@ -379,6 +380,14 @@ def validate_registry(groups: Sequence[PackageGroup]) -> None:
 
 def measure_directory(directory: str) -> DirectoryInventory:
     """Count the routines, lines of M and global exports of one package directory."""
+    # Opening the directory refuses one the run cannot traverse, before the ``isdir`` test
+    # below can swallow the same error and report the package as holding no routines.  The
+    # scan lists nothing and caches nothing, so no measurement depends on it.
+    try:
+        with os.scandir(directory):
+            pass
+    except OSError as exc:
+        fail(f"unreadable input: {directory!r}: {exc.strerror or exc}")
     routines_dir = os.path.join(directory, ROUTINES_DIRNAME)
     globals_dir = os.path.join(directory, GLOBALS_DIRNAME)
     has_routines_dir = os.path.isdir(routines_dir)
@@ -437,10 +446,23 @@ def scan_packages(root: str) -> dict[str, DirectoryInventory]:
     return directories
 
 
+def walk_error(error: OSError) -> None:
+    """Fail closed on a directory the walk cannot read.
+
+    ``os.walk`` reports a directory it could not list by calling this and then carries on, so
+    without it an unreadable package would leave this count short, and the cross-check in
+    ``verify_routine_totals`` would agree with the same short count instead of naming the path.
+    """
+    path = error.filename or PACKAGES_DIRNAME
+    fail(f"unreadable input: {path!r}: {error.strerror or error}")
+
+
 def count_routine_files_by_walk(root: str) -> int:
     """Count ``*.m`` files under any ``Routines`` directory, independently of the scan."""
     total = 0
-    for directory, _subdirectories, filenames in os.walk(os.path.join(root, PACKAGES_DIRNAME)):
+    for directory, _subdirectories, filenames in os.walk(
+        os.path.join(root, PACKAGES_DIRNAME), onerror=walk_error
+    ):
         if os.path.basename(directory) != ROUTINES_DIRNAME:
             continue
         for filename in filenames:
@@ -706,7 +728,7 @@ def main(argv: Sequence[str]) -> int:
             fail("usage: <repository root>")
         root = argv[1]
         if not os.path.isdir(root):
-            fail(f"input root is not a directory: {root}")
+            fail(f"input root is not a directory: {root!r}")
         groups = read_registry(root)
         validate_registry(groups)
         directories = scan_packages(root)
