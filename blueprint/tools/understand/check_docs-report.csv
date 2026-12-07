@@ -18,7 +18,7 @@ check,path,line,result,detail
 1,blueprint/plan/16-master-test-strategy.md,,SKIP,absent at this commit
 1,blueprint/plan/17-transformation-feasibility-assessment.md,,PASS,named document present
 1,blueprint/plan/18-risk-register.md,,PASS,named document present
-1,blueprint/plan/19-defined-scope-of-delivery.md,,SKIP,absent at this commit
+1,blueprint/plan/19-defined-scope-of-delivery.md,,PASS,named document present
 1,blueprint/plan/20-engineering-outcome-specification.md,,SKIP,absent at this commit
 1,blueprint/plan/21-delivery-timeline.md,,PASS,named document present
 1,blueprint/plan/22-customer-responsibilities.md,,SKIP,absent at this commit
@@ -79,6 +79,12 @@ check,path,line,result,detail
 2,blueprint/plan/18-risk-register.md,36,PASS,how produced introduced by 'how produced': ## How produced
 2,blueprint/plan/18-risk-register.md,52,PASS,assumptions introduced by 'assumptions': ## Assumptions
 2,blueprint/plan/18-risk-register.md,63,PASS,open questions introduced by 'open questions': ## Open questions
+2,blueprint/plan/19-defined-scope-of-delivery.md,1,PASS,heading carries the number and all name tokens of the file name: # 19 Defined scope of delivery (P5-01)
+2,blueprint/plan/19-defined-scope-of-delivery.md,5,PASS,purpose/scope introduced by 'purpose and scope': ## Purpose and scope
+2,blueprint/plan/19-defined-scope-of-delivery.md,11,PASS,sources read introduced by 'sources read': ## Sources read
+2,blueprint/plan/19-defined-scope-of-delivery.md,32,PASS,how produced introduced by 'how produced': ## How produced
+2,blueprint/plan/19-defined-scope-of-delivery.md,47,PASS,assumptions introduced by 'assumptions': ## Assumptions
+2,blueprint/plan/19-defined-scope-of-delivery.md,57,PASS,open questions introduced by 'open questions': ## Open questions
 2,blueprint/plan/21-delivery-timeline.md,1,PASS,heading carries the number and all name tokens of the file name: # 21 Delivery timeline (P5-03)
 2,blueprint/plan/21-delivery-timeline.md,5,PASS,purpose/scope introduced by 'purpose and scope': ## Purpose and scope
 2,blueprint/plan/21-delivery-timeline.md,11,PASS,sources read introduced by 'sources read': ## Sources read
@@ -648,6 +654,67 @@ check,path,line,result,detail
 3,blueprint/plan/18-risk-register.md,226,PASS,"blueprint/plan/STATUS.md:44 -> blueprint/plan/STATUS.md, every cited line non-empty"
 3,blueprint/plan/18-risk-register.md,226,PASS,"blueprint/understand/data/notices.csv:3-4 -> blueprint/understand/data/notices.csv, every cited line non-empty"
 3,blueprint/plan/18-risk-register.md,228,PASS,"rust/ifcap-po-inquiry/SPEC.md:1266 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,17,PASS,"blueprint/tools/plan/scope.csv:14 -> blueprint/tools/plan/scope.csv, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,20,PASS,"blueprint/plan/DEGRADATION-LOG.md:137-158 -> blueprint/plan/DEGRADATION-LOG.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,21,PASS,"blueprint/plan/CASE.md:125-131 -> blueprint/plan/CASE.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,22,PASS,"rust/ifcap-po-inquiry/SPEC.md:1266 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,23,PASS,"rust/ifcap-po-inquiry/SPEC.md:4086 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,24,PASS,"rust/ifcap-po-inquiry/REPORT.md:2146 -> rust/ifcap-po-inquiry/REPORT.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,25,PASS,"Packages/Kernel/Globals/19+OPTION.zwr:14687-14691 -> Packages/Kernel/Globals/19+OPTION.zwr, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,26,PASS,"blueprint/plan/17-transformation-feasibility-assessment.md:81-82 -> blueprint/plan/17-transformation-feasibility-assessment.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,27,PASS,"blueprint/plan/18-risk-register.md:144 -> blueprint/plan/18-risk-register.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,28,PASS,"blueprint/plan/13-implementation-sequencing.md:80 -> blueprint/plan/13-implementation-sequencing.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,29,PASS,"blueprint/understand/01-application-inventory.md:414 -> blueprint/understand/01-application-inventory.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,30,PASS,"blueprint/understand/08-security-and-vulnerability-assessment.md:202 -> blueprint/understand/08-security-and-vulnerability-assessment.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,38,PASS,"blueprint/plan/CASE.md:125-131 -> blueprint/plan/CASE.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,40,PASS,"rust/ifcap-po-inquiry/SPEC.md:1268-1275 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,41,PASS,"blueprint/plan/CASE.md:137-140 -> blueprint/plan/CASE.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,51,PASS,"blueprint/understand/STATUS.md:3 -> blueprint/understand/STATUS.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,52,PASS,"rust/ifcap-po-inquiry/SPEC.md:4086 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,54,PASS,"blueprint/plan/DEGRADATION-LOG.md:137-158 -> blueprint/plan/DEGRADATION-LOG.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,59,PASS,"PRCHPAT.m:80 -> Packages/IFCAP/Routines/PRCHPAT.m, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,59,PASS,"PRCHRPT.m:11 -> Packages/IFCAP/Routines/PRCHRPT.m, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,59,PASS,"blueprint/plan/DEGRADATION-LOG.md:158 -> blueprint/plan/DEGRADATION-LOG.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,60,PASS,"blueprint/plan/18-risk-register.md:147 -> blueprint/plan/18-risk-register.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,62,PASS,"blueprint/plan/18-risk-register.md:145 -> blueprint/plan/18-risk-register.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,69,PASS,"blueprint/understand/08-security-and-vulnerability-assessment.md:202 -> blueprint/understand/08-security-and-vulnerability-assessment.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,78,PASS,"blueprint/understand/STATUS.md:7 -> blueprint/understand/STATUS.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,78,PASS,"blueprint/understand/STATUS.md:3 -> blueprint/understand/STATUS.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,81,PASS,"blueprint/tools/plan/scope.csv:15 -> blueprint/tools/plan/scope.csv, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,82,PASS,"rust/ifcap-po-inquiry/REPORT.md:2146 -> rust/ifcap-po-inquiry/REPORT.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,83,PASS,"blueprint/plan/DEGRADATION-LOG.md:137-158 -> blueprint/plan/DEGRADATION-LOG.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,89,PASS,"blueprint/understand/08-security-and-vulnerability-assessment.md:202 -> blueprint/understand/08-security-and-vulnerability-assessment.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,90,PASS,"blueprint/understand/01-application-inventory.md:414 -> blueprint/understand/01-application-inventory.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,114,PASS,"Packages/Kernel/Globals/19+OPTION.zwr:14687-14691 -> Packages/Kernel/Globals/19+OPTION.zwr, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,114,PASS,"rust/ifcap-po-inquiry/SPEC.md:1268 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,115,PASS,"rust/ifcap-po-inquiry/SPEC.md:1272 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,116,PASS,"rust/ifcap-po-inquiry/SPEC.md:1268 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,117,PASS,"rust/ifcap-po-inquiry/SPEC.md:1271 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,118,PASS,"rust/ifcap-po-inquiry/SPEC.md:1273 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,119,PASS,"blueprint/plan/17-transformation-feasibility-assessment.md:81-82 -> blueprint/plan/17-transformation-feasibility-assessment.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,120,PASS,"rust/ifcap-po-inquiry/SPEC.md:1273 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,130,PASS,"blueprint/plan/18-risk-register.md:144 -> blueprint/plan/18-risk-register.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,130,PASS,"rust/ifcap-po-inquiry/src/store.rs:198 -> rust/ifcap-po-inquiry/src/store.rs, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,133,PASS,"blueprint/plan/13-implementation-sequencing.md:80 -> blueprint/plan/13-implementation-sequencing.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,133,PASS,"blueprint/plan/18-risk-register.md:147 -> blueprint/plan/18-risk-register.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,144,PASS,"blueprint/plan/18-risk-register.md:157 -> blueprint/plan/18-risk-register.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,144,PASS,"blueprint/understand/01-application-inventory.md:414 -> blueprint/understand/01-application-inventory.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,145,PASS,"blueprint/plan/18-risk-register.md:145 -> blueprint/plan/18-risk-register.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,145,PASS,"blueprint/plan/DEGRADATION-LOG.md:173-184 -> blueprint/plan/DEGRADATION-LOG.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,147,PASS,"blueprint/plan/DEGRADATION-LOG.md:158 -> blueprint/plan/DEGRADATION-LOG.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,155,PASS,"blueprint/tools/plan/scope.csv:2 -> blueprint/tools/plan/scope.csv, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,156,PASS,"blueprint/tools/plan/scope.csv:3 -> blueprint/tools/plan/scope.csv, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,157,PASS,"blueprint/tools/plan/scope.csv:7 -> blueprint/tools/plan/scope.csv, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,158,PASS,"blueprint/tools/plan/scope.csv:8 -> blueprint/tools/plan/scope.csv, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,159,PASS,"blueprint/tools/plan/scope.csv:9 -> blueprint/tools/plan/scope.csv, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,160,PASS,"blueprint/tools/plan/scope.csv:10 -> blueprint/tools/plan/scope.csv, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,161,PASS,"blueprint/tools/plan/scope.csv:14 -> blueprint/tools/plan/scope.csv, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,162,PASS,"blueprint/tools/plan/scope.csv:15 -> blueprint/tools/plan/scope.csv, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,166,PASS,"blueprint/tools/plan/scope.csv:15 -> blueprint/tools/plan/scope.csv, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,166,PASS,"blueprint/understand/data/packages.csv:242 -> blueprint/understand/data/packages.csv, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,168,PASS,"blueprint/understand/01-application-inventory.md:81-82 -> blueprint/understand/01-application-inventory.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,178,PASS,"rust/ifcap-po-inquiry/SPEC.md:4086 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/19-defined-scope-of-delivery.md,179,PASS,"blueprint/plan/18-risk-register.md:163 -> blueprint/plan/18-risk-register.md, every cited line non-empty"
 3,blueprint/plan/21-delivery-timeline.md,17,PASS,"blueprint/plan/14-transformation-roadmap.md:92 -> blueprint/plan/14-transformation-roadmap.md, every cited line non-empty"
 3,blueprint/plan/21-delivery-timeline.md,18,PASS,"blueprint/plan/10-effort-estimation.md:172 -> blueprint/plan/10-effort-estimation.md, every cited line non-empty"
 3,blueprint/plan/21-delivery-timeline.md,19,PASS,"blueprint/plan/13-implementation-sequencing.md:100-115 -> blueprint/plan/13-implementation-sequencing.md, every cited line non-empty"
@@ -2670,6 +2737,16 @@ check,path,line,result,detail
 4,blueprint/plan/18-risk-register.md,175,PASS,Tag column 4: all 8 rows carry a valid tag
 4,blueprint/plan/18-risk-register.md,190,PASS,Tag column 5: all 14 rows carry a valid tag
 4,blueprint/plan/18-risk-register.md,222,PASS,Tag column 6: all 5 rows carry a valid tag
+4,blueprint/plan/19-defined-scope-of-delivery.md,15,PASS,Tag column 4: all 14 rows carry a valid tag
+4,blueprint/plan/19-defined-scope-of-delivery.md,36,PASS,Tag column 4: all 8 rows carry a valid tag
+4,blueprint/plan/19-defined-scope-of-delivery.md,76,PASS,Tag column 5: all 6 rows carry a valid tag
+4,blueprint/plan/19-defined-scope-of-delivery.md,87,PASS,Tag column 5: all 2 rows carry a valid tag
+4,blueprint/plan/19-defined-scope-of-delivery.md,96,PASS,Tag column 4: all 7 rows carry a valid tag
+4,blueprint/plan/19-defined-scope-of-delivery.md,112,PASS,Tag column 5: all 7 rows carry a valid tag
+4,blueprint/plan/19-defined-scope-of-delivery.md,128,PASS,Tag column 5: all 4 rows carry a valid tag
+4,blueprint/plan/19-defined-scope-of-delivery.md,141,PASS,Tag column 5: all 5 rows carry a valid tag
+4,blueprint/plan/19-defined-scope-of-delivery.md,153,PASS,Tag column 5: all 8 rows carry a valid tag
+4,blueprint/plan/19-defined-scope-of-delivery.md,176,PASS,Tag column 5: all 5 rows carry a valid tag
 4,blueprint/plan/21-delivery-timeline.md,15,PASS,Tag column 4: all 15 rows carry a valid tag
 4,blueprint/plan/21-delivery-timeline.md,37,PASS,Tag column 4: all 8 rows carry a valid tag
 4,blueprint/plan/21-delivery-timeline.md,71,PASS,Tag column 3: all 5 rows carry a valid tag
@@ -3593,6 +3670,8 @@ check,path,line,result,detail
 7,blueprint/plan/17-transformation-feasibility-assessment.md,179,PASS,"exemption (f) present in a committed measurement CSV: 1 figure(s), e.g. 10270"
 7,blueprint/plan/18-risk-register.md,,PASS,"33 figure(s) examined, every one backed or exempt"
 7,blueprint/plan/18-risk-register.md,30,PASS,"exemption (a) inside inline code or a fenced code block: 33 figure(s), e.g. 10270"
+7,blueprint/plan/19-defined-scope-of-delivery.md,,PASS,"54 figure(s) examined, every one backed or exempt"
+7,blueprint/plan/19-defined-scope-of-delivery.md,22,PASS,"exemption (a) inside inline code or a fenced code block: 54 figure(s), e.g. 1266"
 7,blueprint/plan/21-delivery-timeline.md,,PASS,"222 figure(s) examined, every one backed or exempt"
 7,blueprint/plan/21-delivery-timeline.md,22,PASS,"exemption (a) inside inline code or a fenced code block: 222 figure(s), e.g. 1640"
 7,blueprint/understand/00-index.md,,PASS,"1 figure(s) examined, every one backed or exempt"
@@ -3632,10 +3711,10 @@ check,path,line,result,detail
 7,blueprint/understand/07-business-rules-catalog.md,9,PASS,"exemption (a) inside inline code or a fenced code block: 72 figure(s), e.g. 21534"
 7,blueprint/understand/08-security-and-vulnerability-assessment.md,,PASS,"67 figure(s) examined, every one backed or exempt"
 7,blueprint/understand/08-security-and-vulnerability-assessment.md,20,PASS,"exemption (a) inside inline code or a fenced code block: 67 figure(s), e.g. 39621"
-SUMMARY,,,PASS,"check 1 (names): examined 38 document names; PASS 21, FAIL 0, SKIP 17"
-SUMMARY,,,PASS,"check 2 (opening block): examined 16 artifacts; PASS 96, FAIL 0, SKIP 1"
-SUMMARY,,,PASS,"check 3 (citation liveness): examined 2449 citations; PASS 2449, FAIL 0, SKIP 1; 16 documents carry citations; each cited file streamed once; run records not graded"
-SUMMARY,,,PASS,"check 4 (tag vocabulary): examined 209 Tag tables; PASS 209, FAIL 0, SKIP 1; a document with no Tag table is not a failure"
+SUMMARY,,,PASS,"check 1 (names): examined 38 document names; PASS 22, FAIL 0, SKIP 16"
+SUMMARY,,,PASS,"check 2 (opening block): examined 17 artifacts; PASS 102, FAIL 0, SKIP 1"
+SUMMARY,,,PASS,"check 3 (citation liveness): examined 2510 citations; PASS 2510, FAIL 0, SKIP 1; 17 documents carry citations; each cited file streamed once; run records not graded"
+SUMMARY,,,PASS,"check 4 (tag vocabulary): examined 219 Tag tables; PASS 219, FAIL 0, SKIP 1; a document with no Tag table is not a failure"
 SUMMARY,,,PASS,"check 5 (artifact-01 recount): examined 7 figures; PASS 7, FAIL 0, SKIP 0; recounted from Packages.csv and Packages/, never from a committed CSV"
 SUMMARY,,,PASS,"check 6 (option and closure coverage): examined 774 options; PASS 775, FAIL 0, SKIP 0; 774 options of type R or A; entry points: 670 in options.csv, 670 in closures.csv"
-SUMMARY,,,PASS,"check 7 (unbacked numbers): examined 5467 figures; PASS 56, FAIL 0, SKIP 0; exemption classes used: a 3530, b 1, g 0, e 777, c 0, d 30, h 33, f 1096; run records not graded"
+SUMMARY,,,PASS,"check 7 (unbacked numbers): examined 5521 figures; PASS 58, FAIL 0, SKIP 0; exemption classes used: a 3584, b 1, g 0, e 777, c 0, d 30, h 33, f 1096; run records not graded"
