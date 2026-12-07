@@ -9,7 +9,7 @@ check,path,line,result,detail
 1,blueprint/plan/07-requirements-traceability-matrix.md,,SKIP,absent at this commit
 1,blueprint/plan/08-acceptance-criteria.md,,SKIP,absent at this commit
 1,blueprint/plan/09-engineering-backlog.md,,SKIP,absent at this commit
-1,blueprint/plan/10-effort-estimation.md,,SKIP,absent at this commit
+1,blueprint/plan/10-effort-estimation.md,,PASS,named document present
 1,blueprint/plan/11-work-breakdown-structure.md,,PASS,named document present
 1,blueprint/plan/12-work-dependency-matrix.md,,SKIP,absent at this commit
 1,blueprint/plan/13-implementation-sequencing.md,,SKIP,absent at this commit
@@ -37,6 +37,12 @@ check,path,line,result,detail
 1,blueprint/understand/07-business-rules-catalog.md,,PASS,named document present
 1,blueprint/understand/08-security-and-vulnerability-assessment.md,,PASS,named document present
 1,blueprint/understand/STATUS.md,,PASS,"run record, not a document: deliberately not flagged"
+2,blueprint/plan/10-effort-estimation.md,1,PASS,heading carries the number and all name tokens of the file name: # 10 Effort estimation (P4-04)
+2,blueprint/plan/10-effort-estimation.md,5,PASS,purpose/scope introduced by 'purpose and scope': ## Purpose and scope
+2,blueprint/plan/10-effort-estimation.md,11,PASS,sources read introduced by 'sources read': ## Sources read
+2,blueprint/plan/10-effort-estimation.md,31,PASS,how produced introduced by 'how produced': ## How produced
+2,blueprint/plan/10-effort-estimation.md,48,PASS,assumptions introduced by 'assumptions': ## Assumptions
+2,blueprint/plan/10-effort-estimation.md,60,PASS,open questions introduced by 'open questions': ## Open questions
 2,blueprint/plan/11-work-breakdown-structure.md,1,PASS,heading carries the number and all name tokens of the file name: # 11 Work breakdown structure (P4-01)
 2,blueprint/plan/11-work-breakdown-structure.md,7,PASS,purpose/scope introduced by 'purpose and scope': ## Purpose and scope
 2,blueprint/plan/11-work-breakdown-structure.md,15,PASS,sources read introduced by 'sources read': ## Sources read
@@ -92,6 +98,43 @@ check,path,line,result,detail
 2,blueprint/understand/08-security-and-vulnerability-assessment.md,31,PASS,how produced introduced by 'how produced': ## How produced
 2,blueprint/understand/08-security-and-vulnerability-assessment.md,39,PASS,assumptions introduced by 'assumptions': ## Assumptions
 2,blueprint/understand/08-security-and-vulnerability-assessment.md,48,PASS,open questions introduced by 'open questions': ## Open questions
+3,blueprint/plan/10-effort-estimation.md,17,PASS,"blueprint/tools/plan/tiers.csv:621-624 -> blueprint/tools/plan/tiers.csv, every cited line non-empty"
+3,blueprint/plan/10-effort-estimation.md,18,PASS,"blueprint/tools/plan/work.csv:621-638 -> blueprint/tools/plan/work.csv, every cited line non-empty"
+3,blueprint/plan/10-effort-estimation.md,19,PASS,"blueprint/understand/data/options.csv:1 -> blueprint/understand/data/options.csv, every cited line non-empty"
+3,blueprint/plan/10-effort-estimation.md,22,PASS,"blueprint/plan/11-work-breakdown-structure.md:188 -> blueprint/plan/11-work-breakdown-structure.md, every cited line non-empty"
+3,blueprint/plan/10-effort-estimation.md,23,PASS,"blueprint/understand/05-component-dependency-maps.md:1151 -> blueprint/understand/05-component-dependency-maps.md, every cited line non-empty"
+3,blueprint/plan/10-effort-estimation.md,24,PASS,"blitzy/documentation/Project Guide - d3cd5e06-5ae1-42c7-8b11-7bb911fc681f.md:18-19 -> blitzy/documentation/Project Guide - d3cd5e06-5ae1-42c7-8b11-7bb911fc681f.md, every cited line non-empty"
+3,blueprint/plan/10-effort-estimation.md,25,PASS,"blueprint/plan/DEGRADATION-LOG.md:160-171 -> blueprint/plan/DEGRADATION-LOG.md, every cited line non-empty"
+3,blueprint/plan/10-effort-estimation.md,26,PASS,"blueprint/plan/CASE.md:171 -> blueprint/plan/CASE.md, every cited line non-empty"
+3,blueprint/plan/10-effort-estimation.md,28,PASS,"Packages/Kernel/Globals/19+OPTION.zwr:14687-14691 -> Packages/Kernel/Globals/19+OPTION.zwr, every cited line non-empty"
+3,blueprint/plan/10-effort-estimation.md,29,PASS,"PRCHRPT.m:11 -> Packages/IFCAP/Routines/PRCHRPT.m, every cited line non-empty"
+3,blueprint/plan/10-effort-estimation.md,58,PASS,"blueprint/plan/DEGRADATION-LOG.md:160-171 -> blueprint/plan/DEGRADATION-LOG.md, every cited line non-empty"
+3,blueprint/plan/10-effort-estimation.md,84,PASS,"blueprint/tools/plan/tiers.csv:621-624 -> blueprint/tools/plan/tiers.csv, every cited line non-empty"
+3,blueprint/plan/10-effort-estimation.md,92,PASS,"blueprint/tools/plan/tiers.csv:625 -> blueprint/tools/plan/tiers.csv, every cited line non-empty"
+3,blueprint/plan/10-effort-estimation.md,112,PASS,"blueprint/tools/plan/tiers.csv:630-633 -> blueprint/tools/plan/tiers.csv, every cited line non-empty"
+3,blueprint/plan/10-effort-estimation.md,114,PASS,"blueprint/tools/plan/tiers.csv:636 -> blueprint/tools/plan/tiers.csv, every cited line non-empty"
+3,blueprint/plan/10-effort-estimation.md,114,PASS,"blueprint/understand/05-component-dependency-maps.md:1151 -> blueprint/understand/05-component-dependency-maps.md, every cited line non-empty"
+3,blueprint/plan/10-effort-estimation.md,146,PASS,"PRCHRPT.m:11 -> Packages/IFCAP/Routines/PRCHRPT.m, every cited line non-empty"
+3,blueprint/plan/10-effort-estimation.md,150,PASS,"blueprint/plan/DEGRADATION-LOG.md:137-160 -> blueprint/plan/DEGRADATION-LOG.md, every cited line non-empty"
+3,blueprint/plan/10-effort-estimation.md,151,PASS,"blueprint/plan/DEGRADATION-LOG.md:160-171 -> blueprint/plan/DEGRADATION-LOG.md, every cited line non-empty"
+3,blueprint/plan/10-effort-estimation.md,152,PASS,"blueprint/plan/DEGRADATION-LOG.md:173-184 -> blueprint/plan/DEGRADATION-LOG.md, every cited line non-empty"
+3,blueprint/plan/10-effort-estimation.md,193,PASS,"blitzy/documentation/Project Guide - d3cd5e06-5ae1-42c7-8b11-7bb911fc681f.md:19 -> blitzy/documentation/Project Guide - d3cd5e06-5ae1-42c7-8b11-7bb911fc681f.md, every cited line non-empty"
+3,blueprint/plan/10-effort-estimation.md,193,PASS,"blueprint/tools/plan/tiers.csv:630 -> blueprint/tools/plan/tiers.csv, every cited line non-empty"
+3,blueprint/plan/10-effort-estimation.md,212,PASS,"blueprint/tools/plan/tiers.csv:637 -> blueprint/tools/plan/tiers.csv, every cited line non-empty"
+3,blueprint/plan/10-effort-estimation.md,214,PASS,"blueprint/plan/11-work-breakdown-structure.md:188 -> blueprint/plan/11-work-breakdown-structure.md, every cited line non-empty"
+3,blueprint/plan/10-effort-estimation.md,214,PASS,"blueprint/tools/plan/work.csv:621-638 -> blueprint/tools/plan/work.csv, every cited line non-empty"
+3,blueprint/plan/10-effort-estimation.md,215,PASS,"blueprint/tools/plan/tiers.csv:621-623 -> blueprint/tools/plan/tiers.csv, every cited line non-empty"
+3,blueprint/plan/10-effort-estimation.md,216,PASS,"blueprint/tools/plan/tiers.csv:624 -> blueprint/tools/plan/tiers.csv, every cited line non-empty"
+3,blueprint/plan/10-effort-estimation.md,238,PASS,"blueprint/tools/plan/work.csv:621-638 -> blueprint/tools/plan/work.csv, every cited line non-empty"
+3,blueprint/plan/10-effort-estimation.md,247,PASS,"blueprint/tools/plan/work.csv:624 -> blueprint/tools/plan/work.csv, every cited line non-empty"
+3,blueprint/plan/10-effort-estimation.md,254,PASS,"blueprint/tools/plan/work.csv:631 -> blueprint/tools/plan/work.csv, every cited line non-empty"
+3,blueprint/plan/10-effort-estimation.md,255,PASS,"blueprint/tools/plan/work.csv:632 -> blueprint/tools/plan/work.csv, every cited line non-empty"
+3,blueprint/plan/10-effort-estimation.md,266,PASS,"blueprint/tools/plan/work.csv:69 -> blueprint/tools/plan/work.csv, every cited line non-empty"
+3,blueprint/plan/10-effort-estimation.md,278,PASS,"blueprint/tools/plan/tiers.csv:637 -> blueprint/tools/plan/tiers.csv, every cited line non-empty"
+3,blueprint/plan/10-effort-estimation.md,290,PASS,"blueprint/tools/plan/scope.csv:3 -> blueprint/tools/plan/scope.csv, every cited line non-empty"
+3,blueprint/plan/10-effort-estimation.md,307,PASS,"blueprint/tools/plan/tiers.csv:634 -> blueprint/tools/plan/tiers.csv, every cited line non-empty"
+3,blueprint/plan/10-effort-estimation.md,308,PASS,"blueprint/tools/plan/tiers.csv:636 -> blueprint/tools/plan/tiers.csv, every cited line non-empty"
+3,blueprint/plan/10-effort-estimation.md,309,PASS,"blueprint/plan/DEGRADATION-LOG.md:160-171 -> blueprint/plan/DEGRADATION-LOG.md, every cited line non-empty"
 3,blueprint/plan/11-work-breakdown-structure.md,21,PASS,"blueprint/tools/plan/work.csv:621-638 -> blueprint/tools/plan/work.csv, every cited line non-empty"
 3,blueprint/plan/11-work-breakdown-structure.md,21,PASS,"blueprint/tools/plan/work.csv:639 -> blueprint/tools/plan/work.csv, every cited line non-empty"
 3,blueprint/plan/11-work-breakdown-structure.md,22,PASS,"blueprint/tools/plan/tiers.csv:621-624 -> blueprint/tools/plan/tiers.csv, every cited line non-empty"
@@ -1994,6 +2037,21 @@ check,path,line,result,detail
 3,blueprint/understand/08-security-and-vulnerability-assessment.md,192,PASS,"blueprint/understand/data/closures.csv:824 -> blueprint/understand/data/closures.csv, every cited line non-empty"
 3,blueprint/understand/08-security-and-vulnerability-assessment.md,194,PASS,"PRCFQ1.m:38 -> Packages/IFCAP/Routines/PRCFQ1.m, every cited line non-empty"
 3,blueprint/understand/08-security-and-vulnerability-assessment.md,197,PASS,"blueprint/understand/data/closures.csv:796 -> blueprint/understand/data/closures.csv, every cited line non-empty"
+4,blueprint/plan/10-effort-estimation.md,15,PASS,Tag column 5: all 13 rows carry a valid tag
+4,blueprint/plan/10-effort-estimation.md,35,PASS,Tag column 4: all 10 rows carry a valid tag
+4,blueprint/plan/10-effort-estimation.md,76,PASS,Tag column 6: all 5 rows carry a valid tag
+4,blueprint/plan/10-effort-estimation.md,90,PASS,Tag column 4: all 6 rows carry a valid tag
+4,blueprint/plan/10-effort-estimation.md,105,PASS,Tag column 7: all 4 rows carry a valid tag
+4,blueprint/plan/10-effort-estimation.md,131,PASS,Tag column 5: all 4 rows carry a valid tag
+4,blueprint/plan/10-effort-estimation.md,148,PASS,Tag column 4: all 3 rows carry a valid tag
+4,blueprint/plan/10-effort-estimation.md,174,PASS,Tag column 4: all 4 rows carry a valid tag
+4,blueprint/plan/10-effort-estimation.md,185,PASS,Tag column 4: all 3 rows carry a valid tag
+4,blueprint/plan/10-effort-estimation.md,199,PASS,Tag column 4: all 4 rows carry a valid tag
+4,blueprint/plan/10-effort-estimation.md,210,PASS,Tag column 4: all 6 rows carry a valid tag
+4,blueprint/plan/10-effort-estimation.md,225,PASS,Tag column 8: all 4 rows carry a valid tag
+4,blueprint/plan/10-effort-estimation.md,242,PASS,Tag column 10: all 19 rows carry a valid tag
+4,blueprint/plan/10-effort-estimation.md,276,PASS,Tag column 4: all 5 rows carry a valid tag
+4,blueprint/plan/10-effort-estimation.md,294,PASS,Tag column 3: all 8 rows carry a valid tag
 4,blueprint/plan/11-work-breakdown-structure.md,19,PASS,Tag column 5: all 10 rows carry a valid tag
 4,blueprint/plan/11-work-breakdown-structure.md,36,PASS,Tag column 4: all 10 rows carry a valid tag
 4,blueprint/plan/11-work-breakdown-structure.md,71,PASS,Tag column 4: all 6 rows carry a valid tag
@@ -2896,6 +2954,8 @@ check,path,line,result,detail
 6,blueprint/understand/04-current-state-functional-specification.md,1273,PASS,option 13346 of type R stated with an access marker
 6,blueprint/understand/04-current-state-functional-specification.md,1274,PASS,option 13347 of type R stated with an access marker
 6,blueprint/understand/data/closures.csv,,PASS,entry points match: 670 in options.csv and 670 in closures.csv
+7,blueprint/plan/10-effort-estimation.md,,PASS,"302 figure(s) examined, every one backed or exempt"
+7,blueprint/plan/10-effort-estimation.md,19,PASS,"exemption (a) inside inline code or a fenced code block: 302 figure(s), e.g. 1901"
 7,blueprint/plan/11-work-breakdown-structure.md,,PASS,"39 figure(s) examined, every one backed or exempt"
 7,blueprint/plan/11-work-breakdown-structure.md,25,PASS,"exemption (a) inside inline code or a fenced code block: 39 figure(s), e.g. 1035"
 7,blueprint/understand/00-index.md,,PASS,"1 figure(s) examined, every one backed or exempt"
@@ -2935,10 +2995,10 @@ check,path,line,result,detail
 7,blueprint/understand/07-business-rules-catalog.md,9,PASS,"exemption (a) inside inline code or a fenced code block: 72 figure(s), e.g. 21534"
 7,blueprint/understand/08-security-and-vulnerability-assessment.md,,PASS,"67 figure(s) examined, every one backed or exempt"
 7,blueprint/understand/08-security-and-vulnerability-assessment.md,20,PASS,"exemption (a) inside inline code or a fenced code block: 67 figure(s), e.g. 39621"
-SUMMARY,,,PASS,"check 1 (names): examined 38 document names; PASS 14, FAIL 0, SKIP 24"
-SUMMARY,,,PASS,"check 2 (opening block): examined 9 artifacts; PASS 54, FAIL 0, SKIP 1"
-SUMMARY,,,PASS,"check 3 (citation liveness): examined 1901 citations; PASS 1901, FAIL 0, SKIP 1; 9 documents carry citations; each cited file streamed once; run records not graded"
-SUMMARY,,,PASS,"check 4 (tag vocabulary): examined 119 Tag tables; PASS 119, FAIL 0, SKIP 1; a document with no Tag table is not a failure"
+SUMMARY,,,PASS,"check 1 (names): examined 38 document names; PASS 15, FAIL 0, SKIP 23"
+SUMMARY,,,PASS,"check 2 (opening block): examined 10 artifacts; PASS 60, FAIL 0, SKIP 1"
+SUMMARY,,,PASS,"check 3 (citation liveness): examined 1938 citations; PASS 1938, FAIL 0, SKIP 1; 10 documents carry citations; each cited file streamed once; run records not graded"
+SUMMARY,,,PASS,"check 4 (tag vocabulary): examined 134 Tag tables; PASS 134, FAIL 0, SKIP 1; a document with no Tag table is not a failure"
 SUMMARY,,,PASS,"check 5 (artifact-01 recount): examined 7 figures; PASS 7, FAIL 0, SKIP 0; recounted from Packages.csv and Packages/, never from a committed CSV"
 SUMMARY,,,PASS,"check 6 (option and closure coverage): examined 774 options; PASS 775, FAIL 0, SKIP 0; 774 options of type R or A; entry points: 670 in options.csv, 670 in closures.csv"
-SUMMARY,,,PASS,"check 7 (unbacked numbers): examined 4494 figures; PASS 39, FAIL 0, SKIP 0; exemption classes used: a 2560, b 1, g 0, e 777, c 0, d 30, h 33, f 1093; run records not graded"
+SUMMARY,,,PASS,"check 7 (unbacked numbers): examined 4796 figures; PASS 41, FAIL 0, SKIP 0; exemption classes used: a 2862, b 1, g 0, e 777, c 0, d 30, h 33, f 1093; run records not graded"
