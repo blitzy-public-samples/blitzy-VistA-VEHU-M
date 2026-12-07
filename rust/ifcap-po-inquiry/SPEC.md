@@ -4096,3 +4096,105 @@ It is on the destination branch. Its `src/` and `tests/` trees are `ab0e513abe21
 - snapshot_id:
 
 The team records acceptance here at `runPlaybook.md` phase 12, filling the three fields with the date, `image_digest` and `snapshot_id`. This round records no acceptance.
+
+## Delivery order variant
+
+Increment 1 is OPTION 10270 `PRCH DISPLAY DELIVERY ORDER`, type `R` [19+OPTION.zwr:81148-81153]. The request orders the gate before any code: this section cites the cross-reference and the field the variant screens on, and where the definition is absent from `Packages/` the run records the absence here, delivers the plan and writes no Increment 1 code. Both definitions are absent on this tree, so this section is the increment's whole deliverable — the gate record, the four statements verified before any change, the increment's measured size of zero, and the record the build step would have carried had the gate passed.
+
+**Tags in this section.** Every claim below carries one tag from the blueprint run's tag set: `VERIFIED`, `INFERRED` or `NOT VERIFIED`. The `SOURCE-RESOLVED` / `RUNTIME-VERIFIED` / `OPEN` vocabulary of line 7 continues to govern the sections above it; none of them is edited and none is restated here.
+
+### The option and the decisions the variant changes
+
+| Node | Value | Source |
+|---|---|---|
+| 0 | `PRCH DISPLAY DELIVERY ORDER^Display Delivery Order^^R^11740^^^^^^^^^1^1` | [19+OPTION.zwr:81148] |
+| 15, EXIT ACTION | `K PRCHDELV` | [19+OPTION.zwr:81151] |
+| 20, ENTRY ACTION | `S PRCHDELV=1` | [19+OPTION.zwr:81152] |
+| 25, ACTION | `EN3^PRCHRPT` | [19+OPTION.zwr:81153] |
+
+With `PRCHDELV` set, `PO^PRCHRPT` replaces the default screen `S PRCHP("S")="$P(^(0),U,2)<10!($P(^(0),U,2)=25)"` [PRCHRPT.m:9] with `S PRCHP("S")="$P($G(^(23)),U,11)=""D"""` [PRCHRPT.m:11], and `D EN3^PRCHPAT` [PRCHRPT.m:13] carries it into the lookup, which takes the `PRCHDELV` arm of `S D=$S($G(PRCHPC)=1:"APCS",$G(PRCHPC)=2:"APCP",$G(PRCHDELV):"APCD",1:"C")` [PRCHPAT.m:80] and looks up through `APCD` in place of `C`. That arm is the whole of the variant: one screen and one index on the display path the port already implements for OPTION 1901 through the same `EN3^PRCHRPT` entry [PRCHRPT.m:70-75]. VERIFIED
+
+### Gate record
+
+Each command is run from the repository root on the tree this section travels in.
+
+| Check | Command | Result | Tag |
+|---|---|---|---|
+| A, `APCD` among file 442's cross-references | `grep '^\^DD(442,' "Packages/VA FileMan/Globals/DD.zwr" \| grep -c 'APCD'` | `0`: the 27 cross-reference definitions at [DD.zwr:514205-514231] run AB, AC, AD, AE, AF, AG, AH, AI, AJ, AM, AM1, APC, B, C, D, E, F, G, H, I, J, K, L, M, MAPP, MCH and ST, and neither `APCD` nor the `APCS` and `APCP` indexes of the `PRCHPC` arms is among them | VERIFIED |
+| B, `APCD` anywhere in the data dictionary | `grep -c 'APCD' "Packages/VA FileMan/Globals/DD.zwr"` | `50`, and `grep 'APCD' "Packages/VA FileMan/Globals/DD.zwr" \| grep -o '^\^DD([0-9.]*' \| sort \| uniq -c` places every one of them outside file 442: 15 in 355.32, 5 in 790.1, 4 in 9000010.07, 11 in 9000010.11, 2 in 9000010.15, 3 in 9000010.18, 2 in 9000011, 1 in 9000011.1111, 5 in 9000080.11 and 2 in file 9000010 itself | VERIFIED |
+| C, `APCD` in the new-style index export | `grep -c 'APCD' "Packages/VA FileMan/Globals/0.11+INDEX.zwr"` | `0` | VERIFIED |
+| D, the field at node 23 piece 11 | `grep '^\^DD(442,23' "Packages/VA FileMan/Globals/DD.zwr"` | eight nodes at [DD.zwr:514835-514842], the first of them `^DD(442,23,0)="LAST DIGIT OF FISCAL YEAR^CJ1^^ ; ^S X="""" F I=1:1 Q:+X=X  S X=$E($P(^PRC(442,D0,0),""-"",2),I) I +X=X"`: field 23 is a computed single-value field whose value is derived from `^PRC(442,D0,0)`, so node 23 holds no piece 11 for a screen to test | VERIFIED |
+| E, `APCD` in the file-442 data | `wc -l < "Packages/IFCAP/Globals/442+PROCUREMENT & ACCOUNTING TRANSACTIONS.zwr"` and `grep -c 'APCD' "Packages/IFCAP/Globals/442+PROCUREMENT & ACCOUNTING TRANSACTIONS.zwr"` | `5` lines in total, `0` of them naming `APCD` | VERIFIED |
+| F, where the name appears at all | `grep -rl 'APCD' Packages/IFCAP` | `Packages/IFCAP/Routines/PRCHPAT.m` alone, at [PRCHPAT.m:80] | VERIFIED |
+
+**Decision.** The gate does not pass: the file-442 `APCD` cross-reference and the node-23 piece-11 field are absent from `Packages/`. The run records the absence here, delivers the plan complete and writes no Increment 1 code. VERIFIED
+
+The increment's data and expected output cannot be produced on this tree without inventing that definition, which the request forbids. The fixture `tests/fixtures/ifcap-delivery/delivery.zwr` must carry `APCD` nodes built as the definition prescribes; the expected transcripts `tests/fixtures/ifcap-delivery/expected/DO-0N.{transcript,returned}.txt` must be derived by hand from the definition and committed before any code; and the `delivery/` reader would have to decide what an `APCD` node means. Deriving any of the three from this tree would make a Rust-side guess the source of truth for the original, which parity invariant 3 forbids, and would make an expected value depend on the port, which invariant 5 forbids. VERIFIED
+
+### Branch inventory rows for this variant
+
+The four rows below are new and separate from section "Branch inventory". That inventory keeps its 108 data rows at [SPEC.md:1145-1252] and its tally of 47 exercised and implemented, 0 exercised and not implemented and 61 not exercised and not implemented [SPEC.md:1127-1131]; this section neither alters nor renumbers it, and the columns are the ones that section defines [SPEC.md:1139].
+
+| Branch | Tag | Source | FileMan file/field | Outcome | Coverage |
+|---|---|---|---|---|---|
+| `DO-01.b1` | `EN3^PRCHRPT` | [19+OPTION.zwr:81152] | none (local `PRCHDELV`) | The entry action sets `PRCHDELV=1` before the option runs its action | not exercised, not implemented |
+| `DO-01.b2` | `EN3^PRCHRPT` | [19+OPTION.zwr:81153], with the exit action `K PRCHDELV` at [19+OPTION.zwr:81151] | none (no decision) | The option calls `EN3^PRCHRPT`, the same entry the port already implements for OPTION 1901 [PRCHRPT.m:70-75], and kills `PRCHDELV` on exit | not exercised, not implemented |
+| `DO-02.b1` | `PO^PRCHRPT` | [PRCHRPT.m:11] | 442,23 LAST DIGIT OF FISCAL YEAR, computed and single-valued, so `^(23)` holds no piece 11 [DD.zwr:514835-514842] | The screen becomes `$P($G(^(23)),U,11)="D"` in place of the default screen at [PRCHRPT.m:9] | not exercised, not implemented |
+| `DO-03.b1` | `EN3^PRCHPAT` | [PRCHPAT.m:80] | 442 index `APCD`, absent from `DD.zwr` and `0.11+INDEX.zwr` | The index selection takes its `PRCHDELV` arm and looks up through `APCD` instead of `C` | not exercised, not implemented |
+
+The crate holds the selection only as the comment `//  S D=$S($G(PRCHPC)=1:"APCS",$G(PRCHPC)=2:"APCP",$G(PRCHDELV):"APCD",1:"C")` above `v.d = Some("C".to_string());` [src/inquiry.rs:715-716], so nothing of the variant exists in the crate: no function, no reader, no fixture and no case. VERIFIED
+
+A branch is carried over only where this document's inventory resolves it and a case exercises it; a branch no case exercises is not implemented, and a session that reaches one ends after the last prompt written [src/inquiry.rs:13-20] (section "Port rules", [SPEC.md:1051-1060]; section "Unexercised branches", [SPEC.md:1119]). These four sit in that group for that reason: no capture, recording or case exercises any of them, and the `PRCHDELV` flag that selects them is set by an option no case enters. VERIFIED
+
+### The four statements verified before any change
+
+| Statement | Command | Result on this tree | Tag |
+|---|---|---|---|
+| The checkout is at the base merge commit with a clean tree | `git log --oneline -1 3c2d7157` and `git status --porcelain` | `3c2d71573 Merge pull request #5`, and `git status --porcelain` prints nothing. The tree is clean at HEAD `39be7dae9`, 30 commits above that base and every one of them under `blueprint/`: `git diff --name-only 3c2d7157` lists `blueprint/plan`, `blueprint/tools` and `blueprint/understand` only | VERIFIED |
+| A 231-case recorded corpus is committed | `ls -d tests/golden/ifcap/corpus/CP-* tests/golden/ifcap/corpus/CE-* tests/golden/ifcap/corpus/CR-* \| wc -l` and `wc -l < tests/golden/ifcap/corpus/manifest.tsv` | `231` case folders, and `232` manifest lines, which are 231 rows and the header | VERIFIED |
+| `REPORT.md` part 3 reads `MATCHED 213 OF 213 IN-SCOPE CORPUS CASES` | `grep -c '^MATCHED 213 OF 213 IN-SCOPE CORPUS CASES$' REPORT.md` | `1`, at [REPORT.md:2146] | VERIFIED |
+| The crate's 209 tests pass | `cargo test --offline --locked --no-fail-fast -- --test-threads=1` from this folder | exit 0 with 209 passed: 169 library, 20 `tests/bridge.rs`, 8 `tests/corpus.rs` and 12 `tests/equivalence.rs`. The equivalence run prints `GC-01 PASS` to `GC-05 PASS` and the `MATCHED` line, and `REPORT.md` is byte-identical either side of the run (`sha256 50a067009ff7af80efd98ec7ae8906956ae72267e6f4c21c05c47cc7e4b4d8e4`) | VERIFIED |
+
+The figure in the fourth row is the one the request's build step states and the four Project Guides under `blitzy/documentation/` record (`209 of 209 tests pass`); on this tree it is measured rather than carried over. A host without the pinned toolchain could not decide that row, and this one can, so it is decided. VERIFIED
+
+### The increment's size: zero
+
+| Measure | Value | Derivation |
+|---|---|---|
+| Lines of M newly covered | 0 | no routine is touched, and no branch in the table above is implemented |
+| Routines touched | 0 | `git diff --name-only 3c2d7157 -- rust/ifcap-po-inquiry/src rust/ifcap-po-inquiry/tests` prints nothing |
+| Share of IFCAP | 0% | 0 of the 1,640 routine files and 118,645 lines of `Packages/IFCAP/Routines/` (`ls Packages/IFCAP/Routines/*.m \| wc -l`; `cat Packages/IFCAP/Routines/*.m \| wc -l`) |
+| Share of VistA | 0% | 0 of the 39,621 routine files and 4,192,997 lines of M in 175 `Routines/` folders (`find Packages -path "*/Routines/*.m" \| wc -l`; `find Packages -path "*/Routines/*.m" -exec cat {} + \| wc -l`; `find Packages -type d -name Routines \| wc -l`) |
+
+Every cell is a measured zero and not a projection. The increment also performs no store write: the inquiry reads `&Store` only (section "Port rules", `State`), and nothing in this record opens a `.zwr` file, keeps a record or writes a global. VERIFIED
+
+### What this section supersedes
+
+It supersedes the rejection of OPTION 10270 in the `PRCH DISPLAY DELIVERY ORDER` row of section "Workflow selection" [SPEC.md:53] for this increment only, by selecting the option's variant as the build increment and applying the gate before any code. That row's ground of rejection — the variant lies outside the purchase-order slice of OPTION 1901 — stands unchanged for the port of OPTION 1901, whose selection and verdict in that section remain untouched and in force, as do that round's other decisions in the same table [SPEC.md:42-59]. VERIFIED
+
+### The record the build step carries
+
+Rule 1 (BP v1) requires the build step to name the increment, the files it changes, the files that must stay unchanged and the tests that prove it. This section is that record. The increment carries no blueprint artifact ID, and no artifact is added, renamed or merged by it.
+
+- **Increment.** OPTION 10270 `PRCH DISPLAY DELIVERY ORDER`, `EN3^PRCHRPT` with `PRCHDELV` set [19+OPTION.zwr:81148-81153], delivered on this tree as this gate record and no code.
+- **Files it would change.** `src/inquiry.rs`, `src/lib.rs`, `src/golden.rs`, `tests/delivery.rs`, `tests/equivalence.rs`, `tests/fixtures/ifcap-delivery/**`, `tests/golden/ifcap/delivery/**`, `REPORT.md`, `RUNNING.md` and `Cargo.toml`. None of them is in changed form: `tests/delivery.rs`, `tests/fixtures/ifcap-delivery/` and `tests/golden/ifcap/delivery/` are absent, and `REPORT.md` and `tests/equivalence.rs` carry no part 4. VERIFIED
+- **Files that must stay unchanged.** `Packages/**`, `Cargo.lock`, `rust-toolchain.toml`, `frontend/**`, `src/mumps.rs`, `src/bridge.rs`, `src/bin/bridge.rs`, `src/store.rs`, `src/corpus.rs`, `src/bin/corpus_gen.rs`, `tests/bridge.rs`, `tests/corpus.rs`, `tests/golden/ifcap/GC-01` to `GC-05`, `tests/golden/ifcap/state/**`, `tests/golden/ifcap/corpus/**`, `tests/fixtures/ifcap/**`, `tests/fixtures/ifcap-corpus/**`, `scripts/kit/**`, `scripts/demo/**` and `readMeToRun.md`. The only file this increment changes is this one. VERIFIED
+- **Tests that would prove it.** SC-1 to SC-14 of the request's acceptance criteria, with the status each has on this tree in the table below.
+
+| Criterion | What it decides | Status on this tree |
+|---|---|---|
+| SC-1 | Existing behaviour unchanged | RUN and passing: 209 tests, `GC-01` to `GC-05` `PASS`, the `MATCHED` line unique in `REPORT.md`, world A at 29,874 nodes [SPEC.md:1303], and `REPORT.md` byte-identical either side of the run |
+| SC-2 to SC-8 | The three delivery cases, the `Err` case, world C isolation, the reader's fail-closed behaviour, reachability through the public API, and the integration run kept apart from the unit run | `NOT RUN`, `DG-01`: the function, the reader, the fixture and the cases do not exist |
+| SC-9 | Scripts, commit order and scope | RUN. The `bash -n` leg applies to no file, because no shell script is written for this increment. The scope leg holds: the diff above the base lists only `blueprint/**` and this file. The commit-order leg fails on this history, and the failure is recorded rather than corrected at `blueprint/plan/STATUS.md:118` |
+| SC-10 | Lint, format and documentation | RUN and passing: `cargo clippy --offline --locked --all-targets`, `cargo fmt --check` and `RUSTDOCFLAGS='-D warnings' cargo doc --offline --locked --no-deps --document-private-items` each exit 0 |
+| SC-11 | The final re-run | RUN over this file's tree as its last step before commit: SC-1 and SC-9 to SC-10 re-run in the same state, with the results above. The combined-tree re-run remains the boundary integration step's, as `blueprint/plan/STATUS.md:120` records |
+| SC-12 | No gap is carried silently | RUN for this file: a scan of the whole file returns no hit for any of the three placeholder tokens the request forbids, and the only gaps it states are `DG-01` and `DG-03`. The ledger and the log are the plan side's and are not edited here |
+| SC-13 | The measurable limits of the increment | `NOT RUN`, `DG-01`: LM-1 and LM-3 measure a function that was not built, and the numeric halves of LM-2 and LM-4 go with them |
+| SC-14 | The document gate | It does not cover this file: `blueprint/tools/understand/check_docs.py` grades the 32 blueprint documents, and its run and report belong to the plan side. This section is decided by the citation, tag, placeholder and date scans its own contract names |
+
+### The run records it resolves to
+
+`blueprint/plan/STATUS.md` carries one row per item of the run, and the row for this increment is `INC-1`, whose state is `NOT STARTED` and whose log columns name `DG-01` and `DG-03`. `blueprint/plan/DEGRADATION-LOG.md` carries the matching entries: `DG-01` for the gate that closes the increment, and `DG-03` for the absent recording of OPTION 10270, which leaves every delivery case `NOT COMPARED` rather than `PASS` even were the definitions supplied. Neither file is edited here: both belong to the plan side and travel in their own commit, as `blueprint/understand/STATUS.md` does. The record of this work is that commit together with the ledger, the log and `CASE.md`, because the increment writes no store and leaves no data write to audit. VERIFIED
+
+The sections above this one, `## Acceptance record` [SPEC.md:4084] included, are not edited: the figures they carry are the ones their own rounds recorded. VERIFIED
+
