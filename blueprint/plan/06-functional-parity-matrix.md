@@ -58,6 +58,7 @@ Each source below was opened in this checkout while this artifact was written, a
 - Whether the process exit of the recording command completes the record in progress, which is the single `\n` every capture ends with: the port implements the rule and all five captures agree with it, and O-10 at `rust/ifcap-po-inquiry/SPEC.md:1551` records the question as the team's. The row that rests on it is `INFERRED` for that reason. — NOT VERIFIED
 - Whether a later increment takes up the print, reprint and amendment entries of the same routines — `BR-PRCH-007`, `-008` and `-009`. None is ported, no case reaches one, and each is retired here; porting one would add a row rather than change a row below. — VERIFIED
 - Which corpus state is current: `rust/ifcap-po-inquiry/REPORT.md:2146` records `MATCHED 213 OF 213 IN-SCOPE CORPUS CASES`, an earlier count table in the same report records the pre-recording state, and `blueprint/plan/CASE.md:203` states the difference as two records of different rounds. This matrix reads the tree as it stands and tags its corpus-backed rows `INFERRED`. — INFERRED
+- Whether the record of this file's own delivery is repaired: `DG-10` records that the commit which added this artifact carried no `P3-11` ledger row, the row reading `COMPLETE` only three commits later, and that repairing the commit series needs a replay of published history no run may perform. The row and the matrix agree at HEAD, and no row below rests on the pairing. — VERIFIED
 
 ## Missing
 

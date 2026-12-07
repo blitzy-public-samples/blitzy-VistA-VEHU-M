@@ -98,8 +98,9 @@ here, because it is reserved for check_docs.py's report that holds a FAIL row. E
 exits 2 having written exactly one line to stderr, beginning with this script's own file name
 and a colon -- measure_callgraph.py: <message> -- with no 'error:' prefix and no second line,
 and it names the input at fault: a missing or extra argument, a root that is not a directory, a
-routine tree or the option export absent, an unreadable routine file, or a temporary that
-cannot be written or renamed.
+routine tree or the option export absent, an unreadable routine file, a routine directory the
+walk cannot read, a routine file that is not a regular file or that holds more than the byte
+limit, or a temporary that cannot be written or renamed.
 
 Standard library only. Writes nothing outside blueprint/understand/data/ and reads Packages/
 read-only.
@@ -108,9 +109,10 @@ read-only.
 import csv
 import os
 import re
+import stat
 import string
 import sys
-import tempfile
+# Temporary files are created with os.open(..., O_NOFOLLOW), so tempfile is not used here.
 from collections import deque
 
 # Every failure line opens with the program's own file name, the shape all five Understand
@@ -158,6 +160,12 @@ CLOSURES_HEADER = (
 # The closure is taken to a fixed depth: the root at 0, its direct callees at 1. Unbounded the
 # walk saturates the repository, so a cap that is too deep stops discriminating between options.
 DEPTH_LIMIT = 3
+
+# The largest routine file a run will read, in bytes. The export carries 39,621 routine files and
+# its largest is 77,038 bytes (Packages/Scheduling/Routines/SCANTYPEDEFS.m), so 4 MiB is more than
+# fifty times the largest routine any M file here reaches. A larger file is refused instead of
+# being streamed into memory, which is what makes every later read of an indexed file bounded.
+ROUTINE_BYTE_LIMIT = 4 << 20
 
 # The one option and entry point whose exercised closure the source contract states, with the
 # citation for each routine's place in that closure. Asserted: a mismatch means the tree is not
@@ -584,11 +592,50 @@ def read_option_population(root):
     return population
 
 
+def walk_error(exc):
+    """Fail closed on a routine directory the walk cannot read.
+
+    os.walk reports a directory it could not list by calling this and then carrying on, so
+    without it an unreadable directory would leave the census short and the run would publish a
+    smaller call-edges.csv and closures.csv as though it had measured the whole tree.
+    """
+    fail("unreadable routine directory %s: %s"
+         % (exc.filename or ROUTINES_ROOT, exc.strerror or exc))
+
+
+def require_regular_routine_file(root, path):
+    """Refuse a candidate no later read may open, before the routine index holds it.
+
+    A FIFO named like a routine would block the open forever and a symlink to a device file
+    would grow until memory ran out, so neither is opened: both are refused here. Checking once,
+    at index construction, bounds every later read, because each path the index carries is then
+    a regular file of at most ROUTINE_BYTE_LIMIT bytes. The path is named relative to root, as
+    every other failure line names the input at fault.
+    """
+    try:
+        status = os.stat(path)
+    except OSError as error:
+        fail("cannot read %s: %s" % (os.path.relpath(path, root), error.strerror or error))
+    relative = os.path.relpath(path, root)
+    if not stat.S_ISREG(status.st_mode):
+        fail("not a regular file: %s" % relative)
+    if status.st_size > ROUTINE_BYTE_LIMIT:
+        fail("%s is %d bytes, over the %d-byte routine file limit"
+             % (relative, status.st_size, ROUTINE_BYTE_LIMIT))
+
+
 def build_routine_index(root):
-    """Return ({routine: (package, path)}, [duplicate names]) over Packages/*/Routines/*.m."""
+    """Return ({routine: (package, path)}, [duplicate names]) over Packages/*/Routines/*.m.
+
+    Every candidate passes require_regular_routine_file before it enters the index, and an
+    unreadable directory stops the walk through walk_error, so the index is either the whole
+    export or the run has already failed with one line naming what it could not read.
+    """
     index = {}
     duplicates = set()
-    for dirpath, dirnames, filenames in os.walk(os.path.join(root, ROUTINES_ROOT)):
+    for dirpath, dirnames, filenames in os.walk(
+        os.path.join(root, ROUTINES_ROOT), onerror=walk_error
+    ):
         dirnames.sort()
         if os.path.basename(dirpath) != "Routines":
             continue
@@ -596,6 +643,7 @@ def build_routine_index(root):
         for filename in sorted(filenames):
             if not filename.endswith(".m"):
                 continue
+            require_regular_routine_file(root, os.path.join(dirpath, filename))
             name = filename[:-2]
             if name in index:
                 duplicates.add(name)
@@ -808,26 +856,61 @@ def check_guards(per_routine):
                  % (GUARD_ROUTINE, number, tag, routine))
 
 
+def prepare_output_directory(root, parts):
+    """Create the output directory inside the input root and return it fully resolved.
+
+    The containment test runs before the directory is created and again after it, so a
+    component swapped for a link between the two is refused rather than followed, and the
+    returned path is the one every later write uses.
+    """
+    resolved_root = os.path.realpath(root)
+    prefix = resolved_root if resolved_root.endswith(os.sep) else resolved_root + os.sep
+    nominal = os.path.join(root, *parts)
+    resolved = os.path.realpath(nominal)
+    if resolved != resolved_root and not resolved.startswith(prefix):
+        fail("%s/ resolves outside the input root, so the write is refused: %s"
+             % ("/".join(parts), resolved))
+    try:
+        os.makedirs(nominal, exist_ok=True)
+    except OSError as error:
+        fail("cannot create %s: %s" % ("/".join(parts), error.strerror or error))
+    created = os.path.realpath(nominal)
+    if created != resolved_root and not created.startswith(prefix):
+        fail("%s/ resolves outside the input root, so the write is refused: %s"
+             % ("/".join(parts), created))
+    return created
+
+
+def open_temporary(directory, prefix, suffix):
+    """Create a new temporary file under ``directory`` and return its descriptor and path.
+
+    ``O_CREAT|O_EXCL`` never reuses an existing name, a planted symlink included, and
+    ``O_NOFOLLOW`` means the final component can never be followed.
+    """
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0)
+    while True:
+        path = os.path.join(directory, prefix + os.urandom(8).hex() + suffix)
+        try:
+            return os.open(path, flags, 0o600), path
+        except FileExistsError:
+            continue
+
+
 def write_table(data_dir, name, header, rows, pending):
     """Write one CSV's header and rows to a temporary and register the rename it needs.
 
     The temporary is registered in pending before the first row is written, so the caller's
     cleanup covers it however the write ends.
     """
-    handle = tempfile.NamedTemporaryFile(
-        "w",
-        encoding="utf-8",
-        newline="",
-        dir=data_dir,
-        prefix="." + name + ".",
-        suffix=".tmp",
-        delete=False,
-    )
-    pending.append((handle.name, os.path.join(data_dir, name)))
-    with handle:
+    descriptor, temporary = open_temporary(data_dir, "." + name + ".", ".tmp")
+    pending.append((temporary, os.path.join(data_dir, name)))
+    with os.fdopen(descriptor, "w", encoding="utf-8", newline="") as handle:
         writer = csv.writer(handle, lineterminator="\n")
         writer.writerow(header)
         writer.writerows(rows)
+        # The file is created 0600 and the rename keeps that mode, so the tree's 0644 is set
+        # on the descriptor before it closes.
+        os.fchmod(handle.fileno(), 0o644)
 
 
 def tally_edge_rows(rows, tally):
@@ -861,11 +944,7 @@ def write_csvs(root, edge_rows, closure_rows):
     written and never held; the counts are returned as (rows, rows whose callee is a routine
     file, distinct callers).
     """
-    data_dir = os.path.join(root, DATA_SUBDIR)
-    try:
-        os.makedirs(data_dir, exist_ok=True)
-    except OSError as error:
-        fail("cannot create %s: %s" % (DATA_SUBDIR, error.strerror or error))
+    data_dir = prepare_output_directory(root, DATA_SUBDIR.split("/"))
     tally = [0, 0, 0]
     pending = []
     try:

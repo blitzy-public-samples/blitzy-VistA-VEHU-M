@@ -165,7 +165,7 @@ import os
 import re
 import stat
 import sys
-import tempfile
+# Temporary files are created with os.open(..., O_NOFOLLOW), so tempfile is not used here.
 from collections.abc import Iterator, Sequence
 from dataclasses import dataclass, field
 
@@ -520,32 +520,68 @@ def _csv_line(*values: str) -> str:
     return ",".join(cells)
 
 
+def prepare_output_directory(root: str, parts: Sequence[str]) -> str:
+    """Create the output directory inside the input root and return it fully resolved.
+
+    The containment test runs before the directory is created and again after it, so a
+    component swapped for a link between the two is refused rather than followed, and the
+    returned path is the one every later write uses.
+    """
+    resolved_root = os.path.realpath(root)
+    prefix = resolved_root if resolved_root.endswith(os.sep) else resolved_root + os.sep
+    nominal = os.path.join(root, *parts)
+    resolved = os.path.realpath(nominal)
+    if resolved != resolved_root and not resolved.startswith(prefix):
+        fail(
+            f"{'/'.join(parts)}/ resolves outside the input root, so the write is refused: "
+            f"{resolved}"
+        )
+    try:
+        os.makedirs(nominal, exist_ok=True)
+    except OSError as error:
+        fail(f"{'/'.join(parts)}/ cannot be created: {error.strerror or error}")
+    created = os.path.realpath(nominal)
+    if created != resolved_root and not created.startswith(prefix):
+        fail(
+            f"{'/'.join(parts)}/ resolves outside the input root, so the write is refused: "
+            f"{created}"
+        )
+    return created
+
+
+def open_temporary(directory: str, prefix: str, suffix: str) -> tuple[int, str]:
+    """Create a new temporary file under ``directory`` and return its descriptor and path.
+
+    ``O_CREAT|O_EXCL`` never reuses an existing name, a planted symlink included, and
+    ``O_NOFOLLOW`` means the final component can never be followed.
+    """
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0)
+    while True:
+        path = os.path.join(directory, prefix + os.urandom(8).hex() + suffix)
+        try:
+            return os.open(path, flags, 0o600), path
+        except FileExistsError:
+            continue
+
+
 def write_report(root: str, outcomes: Sequence[CheckOutcome]) -> str:
     """Publish the report atomically beside this script; return its relative path."""
-    directory = os.path.join(root, *REPORT_DIRECTORIES)
     relative_path = "/".join(REPORT_DIRECTORIES + (REPORT_FILENAME,))
-    try:
-        os.makedirs(directory, exist_ok=True)
-    except OSError as error:
-        directories = "/".join(REPORT_DIRECTORIES)
-        fail(f"{directories}/ cannot be created: {error.strerror or error}")
+    directory = prepare_output_directory(root, REPORT_DIRECTORIES)
     destination = os.path.join(directory, REPORT_FILENAME)
     text = render_report(outcomes)
     temporary_path = ""
     try:
-        with tempfile.NamedTemporaryFile(
-            mode="w",
-            encoding="utf-8",
-            newline="",
-            dir=directory,
-            prefix=REPORT_FILENAME + ".",
-            suffix=".tmp",
-            delete=False,
-        ) as handle:
-            temporary_path = handle.name
+        descriptor, temporary_path = open_temporary(
+            directory, REPORT_FILENAME + ".", ".tmp"
+        )
+        with os.fdopen(descriptor, "w", encoding="utf-8", newline="") as handle:
             handle.write(text)
             handle.flush()
             os.fsync(handle.fileno())
+            # The file is created 0600 and the rename keeps that mode, so the tree's 0644 is
+            # set on the descriptor before it closes.
+            os.fchmod(handle.fileno(), 0o644)
         os.replace(temporary_path, destination)
         temporary_path = ""
     except OSError as error:

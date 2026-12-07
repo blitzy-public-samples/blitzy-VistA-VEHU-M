@@ -108,10 +108,13 @@ N-07 <= N-06.
 
 Deterministic. Rows appear in metric order, line endings are ``"\\n"``, and no
 timestamp, absolute path or locale-dependent ordering enters the file, so two
-runs produce byte-identical output. Output goes to a temporary file created
-exclusively with ``tempfile.mkstemp`` in the destination directory, given the
-tree's 0644 mode, and moved into place with ``os.replace`` only after the whole
-scan and its cross-checks have passed.
+runs produce byte-identical output. The destination directory is resolved and
+required to sit inside the input root before it is created and again afterwards,
+so a symbolic link planted under the root cannot redirect the write outside it.
+Output goes to a temporary file created with ``os.open`` and
+``O_CREAT|O_EXCL|O_NOFOLLOW`` in that resolved directory, given the tree's 0644
+mode, and moved into place with ``os.replace`` only after the whole scan and its
+cross-checks have passed.
 
 Quiet and bounded. One summary line on stdout on success. The scan holds one
 line of source text at a time and never a whole routine file as text, reads
@@ -126,7 +129,7 @@ import os
 import re
 import stat
 import sys
-import tempfile
+# Temporary files are created with os.open(..., O_NOFOLLOW), so tempfile is not used here.
 from typing import Iterator, NoReturn
 
 PROGRAM = "measure_notices.py"
@@ -423,33 +426,72 @@ def _rows(measured: dict[str, tuple[int, int]]) -> list[tuple[str, str, str, str
     return rows
 
 
-def _write(rows: list[tuple[str, str, str, str, str, str, str]], out_path: str) -> None:
-    """Write the census to ``out_path`` through a temporary file."""
-    directory = os.path.dirname(out_path)
-    try:
-        os.makedirs(directory, exist_ok=True)
-    except OSError as error:
-        _fail(f"cannot create {directory}: {error.strerror or error}")
-    try:
-        descriptor, temporary = tempfile.mkstemp(
-            prefix=".notices-", suffix=".csv", dir=directory
+def prepare_output_directory(root: str, parts: list[str]) -> str:
+    """Create the output directory inside the input root and return it fully resolved.
+
+    The containment test runs before the directory is created and again after it, so a
+    component swapped for a link between the two is refused rather than followed, and the
+    returned path is the one every later write uses.
+    """
+    resolved_root = os.path.realpath(root)
+    prefix = resolved_root if resolved_root.endswith(os.sep) else resolved_root + os.sep
+    nominal = os.path.join(root, *parts)
+    resolved = os.path.realpath(nominal)
+    if resolved != resolved_root and not resolved.startswith(prefix):
+        _fail(
+            f"{'/'.join(parts)}/ resolves outside the input root, so the write is refused: "
+            f"{resolved}"
         )
-    except OSError as error:
-        _fail(f"cannot write {OUTPUT_RELATIVE}: {error.strerror or error}")
     try:
+        os.makedirs(nominal, exist_ok=True)
+    except OSError as error:
+        _fail(f"cannot create {nominal}: {error.strerror or error}")
+    created = os.path.realpath(nominal)
+    if created != resolved_root and not created.startswith(prefix):
+        _fail(
+            f"{'/'.join(parts)}/ resolves outside the input root, so the write is refused: "
+            f"{created}"
+        )
+    return created
+
+
+def open_temporary(directory: str, prefix: str, suffix: str) -> tuple[int, str]:
+    """Create a new temporary file under ``directory`` and return its descriptor and path.
+
+    ``O_CREAT|O_EXCL`` never reuses an existing name, a planted symlink included, and
+    ``O_NOFOLLOW`` means the final component can never be followed.
+    """
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0)
+    while True:
+        path = os.path.join(directory, prefix + os.urandom(8).hex() + suffix)
+        try:
+            return os.open(path, flags, 0o600), path
+        except FileExistsError:
+            continue
+
+
+def _write(rows: list[tuple[str, str, str, str, str, str, str]], root: str) -> None:
+    """Write the census under ``root`` through a temporary file."""
+    name = OUTPUT_RELATIVE.split("/")[-1]
+    directory = prepare_output_directory(root, OUTPUT_RELATIVE.split("/")[:-1])
+    out_path = os.path.join(directory, name)
+    temporary = ""
+    try:
+        descriptor, temporary = open_temporary(directory, name + ".", ".tmp")
         with os.fdopen(descriptor, "w", encoding="utf-8", newline="") as handle:
             writer = csv.writer(handle, lineterminator="\n")
             writer.writerow(COLUMNS)
             writer.writerows(rows)
-        # ``mkstemp`` creates the file 0600 and the rename keeps that mode, so the
-        # tree's 0644 is set before publishing.
-        os.chmod(temporary, 0o644)
+            # The file is created 0600 and the rename keeps that mode, so the tree's 0644 is
+            # set on the descriptor before publishing.
+            os.fchmod(handle.fileno(), 0o644)
         os.replace(temporary, out_path)
     except BaseException as error:
-        try:
-            os.unlink(temporary)
-        except OSError:
-            pass
+        if temporary:
+            try:
+                os.unlink(temporary)
+            except OSError:
+                pass
         if isinstance(error, OSError):
             _fail(f"cannot write {OUTPUT_RELATIVE}: {error.strerror or error}")
         raise
@@ -460,7 +502,7 @@ def main(argv: list[str]) -> int:
     root = _resolve_root(argv)
     measured = _scan(root)
     _verify(measured)
-    _write(_rows(measured), os.path.join(root, OUTPUT_RELATIVE))
+    _write(_rows(measured), root)
     print(
         f"notices.csv: {measured['N-01'][0]} routines, "
         f"{measured['N-02'][0]} line-3 notices, "

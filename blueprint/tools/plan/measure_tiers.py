@@ -197,7 +197,7 @@ import csv
 import os
 import re
 import sys
-import tempfile
+# Temporary files are created with os.open(..., O_NOFOLLOW), so tempfile is not used here.
 
 PROGRAM = "measure_tiers.py"
 
@@ -1634,24 +1634,63 @@ def reconciliation_rows(results, population, total_rows, catalogue, root):
     return rows
 
 
+def prepare_output_directory(root, parts):
+    """Create the output directory inside the input root and return it fully resolved.
+
+    The containment test runs before the directory is created and again after it, so a
+    component swapped for a link between the two is refused rather than followed, and the
+    returned path is the one every later write uses.
+    """
+    resolved_root = os.path.realpath(root)
+    prefix = resolved_root if resolved_root.endswith(os.sep) else resolved_root + os.sep
+    nominal = os.path.join(root, *parts)
+    resolved = os.path.realpath(nominal)
+    if resolved != resolved_root and not resolved.startswith(prefix):
+        raise Fatal(
+            f"{'/'.join(parts)}/ resolves outside the input root, so the write is refused: "
+            f"{resolved}"
+        )
+    try:
+        os.makedirs(nominal, exist_ok=True)
+    except OSError as error:
+        raise Fatal(f"cannot create {'/'.join(parts)}: {error.strerror or error}")
+    created = os.path.realpath(nominal)
+    if created != resolved_root and not created.startswith(prefix):
+        raise Fatal(
+            f"{'/'.join(parts)}/ resolves outside the input root, so the write is refused: "
+            f"{created}"
+        )
+    return created
+
+
+def open_temporary(directory, prefix, suffix):
+    """Create a new temporary file under ``directory`` and return its descriptor and path.
+
+    ``O_CREAT|O_EXCL`` never reuses an existing name, a planted symlink included, and
+    ``O_NOFOLLOW`` means the final component can never be followed.
+    """
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0)
+    while True:
+        path = os.path.join(directory, prefix + os.urandom(8).hex() + suffix)
+        try:
+            return os.open(path, flags, 0o600), path
+        except FileExistsError:
+            continue
+
+
 def write_csv(root, rows):
     """Write the rows beside the script, through a temporary file and a rename."""
-    relative_directory = OUTPUT_PATH.split("/")[:-1]
-    directory = os.path.join(root, *relative_directory)
+    directory = prepare_output_directory(root, OUTPUT_PATH.split("/")[:-1])
+    descriptor, temporary = open_temporary(directory, ".tiers-", ".csv")
     try:
-        os.makedirs(directory, exist_ok=True)
-    except OSError as error:
-        raise Fatal(f"cannot create {os.path.join(*relative_directory)}: {error.strerror or error}")
-    handle, temporary = tempfile.mkstemp(prefix=".tiers-", suffix=".csv", dir=directory)
-    os.close(handle)
-    try:
-        with open(temporary, "w", encoding="utf-8", newline="") as stream:
+        with os.fdopen(descriptor, "w", encoding="utf-8", newline="") as stream:
             writer = csv.writer(stream, lineterminator="\n")
             writer.writerow(HEADER)
             writer.writerows(rows)
-        # mkstemp creates 0600 and the rename keeps it, so set the tree's 0644 before publishing.
-        os.chmod(temporary, 0o644)
-        os.replace(temporary, os.path.join(root, *OUTPUT_PATH.split("/")))
+            # The temporary is created 0600 and the rename keeps it, so set the tree's 0644
+            # before publishing.
+            os.fchmod(stream.fileno(), 0o644)
+        os.replace(temporary, os.path.join(directory, OUTPUT_PATH.split("/")[-1]))
     except OSError as error:
         try:
             os.unlink(temporary)

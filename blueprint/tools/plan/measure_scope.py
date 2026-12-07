@@ -103,7 +103,7 @@ import csv
 import io
 import os
 import sys
-import tempfile
+# Temporary files are created with os.open(..., O_NOFOLLOW), so tempfile is not used here.
 from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import NoReturn
@@ -539,31 +539,65 @@ def render_csv(rows: Sequence[Sequence[str]]) -> str:
     return buffer.getvalue()
 
 
+def prepare_output_directory(root: str, parts: Sequence[str]) -> str:
+    """Create the output directory inside the input root and return it fully resolved.
+
+    The containment test runs before the directory is created and again after it, so a
+    component swapped for a link between the two is refused rather than followed, and the
+    returned path is the one every later write uses.
+    """
+    resolved_root = os.path.realpath(root)
+    prefix = resolved_root if resolved_root.endswith(os.sep) else resolved_root + os.sep
+    nominal = os.path.join(root, *parts)
+    resolved = os.path.realpath(nominal)
+    if resolved != resolved_root and not resolved.startswith(prefix):
+        fail(
+            f"{'/'.join(parts)}/ resolves outside the input root, so the write is refused: "
+            f"{resolved}"
+        )
+    try:
+        os.makedirs(nominal, exist_ok=True)
+    except OSError as exc:
+        fail(f"{'/'.join(parts)}/ cannot be created: {exc.strerror or exc}")
+    created = os.path.realpath(nominal)
+    if created != resolved_root and not created.startswith(prefix):
+        fail(
+            f"{'/'.join(parts)}/ resolves outside the input root, so the write is refused: "
+            f"{created}"
+        )
+    return created
+
+
+def open_temporary(directory: str, prefix: str, suffix: str) -> tuple[int, str]:
+    """Create a new temporary file under ``directory`` and return its descriptor and path.
+
+    ``O_CREAT|O_EXCL`` never reuses an existing name, a planted symlink included, and
+    ``O_NOFOLLOW`` means the final component can never be followed.
+    """
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0)
+    while True:
+        path = os.path.join(directory, prefix + os.urandom(8).hex() + suffix)
+        try:
+            return os.open(path, flags, 0o600), path
+        except FileExistsError:
+            continue
+
+
 def write_output(root: str, text: str) -> str:
     """Create the output directory and publish the CSV atomically; return its relative path."""
     relative_path = "/".join(OUTPUT_DIRECTORIES + (OUTPUT_FILENAME,))
-    destination_directory = os.path.join(root, *OUTPUT_DIRECTORIES)
+    destination_directory = prepare_output_directory(root, OUTPUT_DIRECTORIES)
     destination = os.path.join(destination_directory, OUTPUT_FILENAME)
-    try:
-        os.makedirs(destination_directory, exist_ok=True)
-    except OSError as exc:
-        fail(f"{'/'.join(OUTPUT_DIRECTORIES)}/ cannot be created: {exc.strerror or exc}")
     temporary_path = ""
     try:
-        with tempfile.NamedTemporaryFile(
-            mode="w",
-            encoding="utf-8",
-            newline="",
-            dir=destination_directory,
-            prefix=OUTPUT_FILENAME + ".",
-            suffix=".tmp",
-            delete=False,
-        ) as handle:
-            temporary_path = handle.name
+        descriptor, temporary_path = open_temporary(
+            destination_directory, OUTPUT_FILENAME + ".", ".tmp"
+        )
+        with os.fdopen(descriptor, "w", encoding="utf-8", newline="") as handle:
             handle.write(text)
             handle.flush()
             os.fsync(handle.fileno())
-        os.chmod(temporary_path, 0o644)
+            os.fchmod(handle.fileno(), 0o644)
         os.replace(temporary_path, destination)
         temporary_path = ""
     except OSError as exc:

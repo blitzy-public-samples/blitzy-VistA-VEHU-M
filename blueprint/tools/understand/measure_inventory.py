@@ -108,17 +108,18 @@ every run and never hardcoded as assertions):
   numbers over 234 registration rows (1,551 characters), is written in full and
   never truncated.
 
-The distinct-prefix and distinct-file-number figures above are what the tree
-yields, not the 331 and 3,124 stated in the plan: 3,124 is the count of non-empty
-File Numbers cells, and four values (A1B2, !PRCA, !PRQS, AUPN) repeat across
-groups.  Artifact 01 carries the measured values.
+The distinct counts above are derived from the tree on every run, and each is
+four short of its cell count because four values occur twice: A1B2, !PRCA,
+!PRQS and AUPN among the 332 non-empty Prefixes cells, 21603, 366.2, 404.54 and
+6930 among the 3,124 non-empty File Numbers cells.  Artifact 01 carries the
+measured values.
 """
 
 import csv
 import io
 import os
 import sys
-import tempfile
+# Temporary files are created with os.open(..., O_NOFOLLOW), so tempfile is not used here.
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 from typing import NoReturn
@@ -304,13 +305,11 @@ def read_registry(root: str) -> list[PackageGroup]:
             line_number = reader.line_num
             if not row or all(not value.strip() for value in row):
                 continue
-            if len(row) > len(REGISTRY_HEADER):
+            if len(row) != len(REGISTRY_HEADER):
                 fail(
                     f"{REGISTRY_FILENAME} line {line_number}: {len(row)} fields, "
-                    f"expected at most {len(REGISTRY_HEADER)}"
+                    f"expected {len(REGISTRY_HEADER)}"
                 )
-            if len(row) < len(REGISTRY_HEADER):
-                row = list(row) + [""] * (len(REGISTRY_HEADER) - len(row))
             package_name = row[_NAME_INDEX].strip()
             directory_name = row[_DIRECTORY_INDEX].strip()
             if package_name:
@@ -619,32 +618,69 @@ def render_csv(rows: Sequence[dict[str, str]]) -> str:
     return buffer.getvalue()
 
 
+def prepare_output_directory(root: str, parts: Sequence[str]) -> str:
+    """Create the output directory inside the input root and return it fully resolved.
+
+    The containment test runs before the directory is created and again after it, so a
+    component swapped for a link between the two is refused rather than followed, and the
+    returned path is the one every later write uses.
+    """
+    resolved_root = os.path.realpath(root)
+    prefix = resolved_root if resolved_root.endswith(os.sep) else resolved_root + os.sep
+    nominal = os.path.join(root, *parts)
+    resolved = os.path.realpath(nominal)
+    if resolved != resolved_root and not resolved.startswith(prefix):
+        fail(
+            f"{'/'.join(parts)}/ resolves outside the input root, so the write is refused: "
+            f"{resolved}"
+        )
+    try:
+        os.makedirs(nominal, exist_ok=True)
+    except OSError as exc:
+        fail(
+            f"{'/'.join(parts)}/ cannot be created: {exc.strerror or exc}"
+        )
+    created = os.path.realpath(nominal)
+    if created != resolved_root and not created.startswith(prefix):
+        fail(
+            f"{'/'.join(parts)}/ resolves outside the input root, so the write is refused: "
+            f"{created}"
+        )
+    return created
+
+
+def open_temporary(directory: str, prefix: str, suffix: str) -> tuple[int, str]:
+    """Create a new temporary file under ``directory`` and return its descriptor and path.
+
+    ``O_CREAT|O_EXCL`` never reuses an existing name, a planted symlink included, and
+    ``O_NOFOLLOW`` means the final component can never be followed.
+    """
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0)
+    while True:
+        path = os.path.join(directory, prefix + os.urandom(8).hex() + suffix)
+        try:
+            return os.open(path, flags, 0o600), path
+        except FileExistsError:
+            continue
+
+
 def write_output(root: str, text: str) -> str:
     """Create the data directory and publish the CSV atomically; return its relative path."""
     relative_path = "/".join(OUTPUT_DIRECTORIES + (OUTPUT_FILENAME,))
-    destination_directory = os.path.join(root, *OUTPUT_DIRECTORIES)
+    destination_directory = prepare_output_directory(root, OUTPUT_DIRECTORIES)
     destination = os.path.join(destination_directory, OUTPUT_FILENAME)
-    try:
-        os.makedirs(destination_directory, exist_ok=True)
-    except OSError as exc:
-        fail(
-            f"{'/'.join(OUTPUT_DIRECTORIES)}/ cannot be created: {exc.strerror or exc}"
-        )
     temporary_path = ""
     try:
-        with tempfile.NamedTemporaryFile(
-            mode="w",
-            encoding="utf-8",
-            newline="",
-            dir=destination_directory,
-            prefix=OUTPUT_FILENAME + ".",
-            suffix=".tmp",
-            delete=False,
-        ) as handle:
-            temporary_path = handle.name
+        descriptor, temporary_path = open_temporary(
+            destination_directory, OUTPUT_FILENAME + ".", ".tmp"
+        )
+        with os.fdopen(descriptor, "w", encoding="utf-8", newline="") as handle:
             handle.write(text)
             handle.flush()
             os.fsync(handle.fileno())
+            # The file is created 0600 and the rename keeps that mode, so the tree's 0644 is
+            # set on the descriptor before it closes.
+            os.fchmod(handle.fileno(), 0o644)
         os.replace(temporary_path, destination)
         temporary_path = ""
     except OSError as exc:
