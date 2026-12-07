@@ -65,7 +65,7 @@ The joins were made in one direction at a time and each was checked against the 
 
 - Whether the file-442 `APCD` cross-reference exists at the patch level `Packages/IFCAP/Routines/PRCHRPT.m:11` and `PRCHPAT.m:80` were written for; the node-23 piece-11 field the classes read is present on this tree as 442,48 `TYPE OF ORDER` (`Packages/VA FileMan/Globals/DD.zwr:514968`). Until it is supplied under `Packages/`, the five OPTION `10270` requirements stay `NOT VERIFIED` and `DG-01`'s restore step at `blueprint/plan/DEGRADATION-LOG.md:158` is the only route that changes them. — NOT VERIFIED
 - Whether the customer's recording host can produce a delivery-order recording at all, which decides whether the increment's chain could ever end at a compared case rather than at the gate record; `DG-03` is its entry. — NOT VERIFIED
-- Which tag a later run sets if it re-runs the parity target in its own lane: `FR-1901-01` to `FR-1901-10` would then read `VERIFIED` there while reading `INFERRED` here, a difference of basis rather than of state, because artifact 16 records that run in its own section rather than in this one. — INFERRED
+- Which tag a later run sets if it re-runs the parity target in its own run: `FR-1901-01` to `FR-1901-10` would then read `VERIFIED` there while reading `INFERRED` here, a difference of basis rather than of state, because artifact 16 records that run in its own section rather than in this one. — INFERRED
 
 ## Missing
 
@@ -99,7 +99,7 @@ Three tags, each meaning one thing throughout this file, on the rule artifact 05
 | INFERRED | the requirement's evidence is a verdict a recorded run wrote, and this artifact did not re-run that run | the `REPORT.md` line, the artifact that recorded the run, or artifact 05's own tag, cited and attributed rather than presented as this run's measurement | VERIFIED |
 | NOT VERIFIED | the requirement's chain ends at evidence the tree does not hold | the absence that makes the evidence impossible, named in the row | VERIFIED |
 
-Two consequences follow and are worth stating once. A row's tag is not raised by this file's own reading of the identifiers: every identifier in a `NOT VERIFIED` row may well resolve, and it does, while the requirement it names still has no evidence. And a row whose evidence a sibling artifact recorded keeps `INFERRED`, because the alternative would be to present another lane's run as this artifact's measurement — which is the one thing the tag vocabulary exists to prevent.
+Two consequences follow and are worth stating once. A row's tag is not raised by this file's own reading of the identifiers: every identifier in a `NOT VERIFIED` row may well resolve, and it does, while the requirement it names still has no evidence. And a row whose evidence a sibling artifact recorded keeps `INFERRED`, because the alternative would be to present another run's result as this artifact's measurement — which is the one thing the tag vocabulary exists to prevent.
 
 ## 2 The matrix
 
@@ -236,7 +236,7 @@ OPTION `1901` is the option the build has delivered, so its chain is the one tha
 | The requirement | `FR-1901-01` to `FR-1901-10` — ten input classes, five from the captures and five from the corpus classes | `blueprint/plan/05-functional-requirements.md:152-163` | `INFERRED`: the evidence is the recorded verdicts, not a run made here | INFERRED |
 | The work package | `WP-IFCAP-PRCH` — the option's `OPTION` row inside the package's `PACKAGE` row | `blueprint/tools/plan/work.csv:69` and `:630`; `blueprint/plan/11-work-breakdown-structure.md:149` | placed once, in the package that also holds the increment | VERIFIED |
 | The story | `ST-PRCH-1901` — the completed `T1` template, with its five tasks `Ta` to `Te` | `blueprint/plan/09-engineering-backlog.md:423` and `:622-626` | recorded as what delivery took, and the model for the ported stories that follow | VERIFIED |
-| The test | the `equivalence` target — the twelve tests that print the case verdicts and write the report; `SC-1` is the same command over the whole suite | `blueprint/plan/16-master-test-strategy.md:205-213`; the command at `:215` | recorded as passing in the lanes that ran it, and not re-run here | INFERRED |
+| The test | the `equivalence` target — the twelve tests that print the case verdicts and write the report; `SC-1` is the same command over the whole suite | `blueprint/plan/16-master-test-strategy.md:205-213`; the command at `:215` | recorded as passing in the runs that executed it, and not re-run here | INFERRED |
 | The acceptance criterion | `AC-WP-IFCAP-PRCH` — class B, the package holding the ported option | `blueprint/plan/08-acceptance-criteria.md:168` | `NOT RUN` for the package, because one of its `193` options is ported and the other `192` are not; the ported option's own clauses of it are met | VERIFIED |
 
 The criterion's state needs one sentence of care, because it is the point at which a package criterion and a requirement differ in scope. `AC-WP-IFCAP-PRCH` is a criterion on a package, so it reads `NOT RUN` while seventeen of the eighteen packages have no ported option at all and this one has one; the requirement `FR-1901-01` is a claim about one option, and it is satisfied by the option's own verdict. A reviewer who reads the criterion's `NOT RUN` as a failure of `FR-1901-01`'s chain would be reading a package's state as an option's.
