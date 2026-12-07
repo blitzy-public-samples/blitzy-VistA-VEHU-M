@@ -12,7 +12,7 @@ This inventory does not cover behaviour (artifacts 04 and 07), routine-to-routin
 
 ## Sources read
 
-Every source in this table was read directly in the checkout; none is quoted second-hand. The four `blitzy/documentation/Project Guide - ….md` files are the one family read selectively: two of them carry the 209-test composition this document attributes in "Verification surface", one carries the VEHU image tag, and the fourth carries no occurrence of either criterion.
+Every source in this table was read directly in the checkout; none is quoted second-hand. The four `blitzy/documentation/Project Guide - ….md` files are the one family read selectively: `Project Guide - 98f410cb-da9c-4258-aa61-effc9de33dba.md` carries both the 209-test composition this document attributes in "Verification surface" and the VEHU image tag, `Project Guide - 9dacbb0d-90ca-4191-95da-8021b1d2c3d1.md` carries the 209-test record and no image tag, `Project Guide - d3cd5e06-5ae1-42c7-8b11-7bb911fc681f.md` carries the image tag and no 209-test record, and `Project Guide - cba44d3a-fb41-4a16-9c11-e135b780df6e.md` carries neither.
 
 | Source | Path | How read | What it supplied | Tag |
 |---|---|---|---|---|
@@ -407,6 +407,8 @@ The upgrade path for that runtime is a customer-owned environment change, in the
 
 What this run measured, and what it carries from the crate's own record.
 
+The rows below carry the measurements of this run beside the values the plan records for the crate's own documentation: `SPEC.md`'s size, its four registers — the 41 contracts, the `R1`-`R6` resolution decisions, the `O-01`-`O-17` open items and the 39-entry conflict register — its 108-branch inventory, its run-evidence section and its acceptance record, and the size of `REPORT.md` and of `RUNNING.md`'s step list. Each of those figures carries the command that reproduces it on its row, so the documentation the port ships is described here by what it holds rather than by summary.
+
 | Claim | Figure or state | Where it is recorded | Tag |
 |---|---|---|---|
 | Existing test suite | 209 tests: 169 library, 20 `tests/bridge.rs`, 8 `tests/corpus.rs`, 12 `tests/equivalence.rs` | `blitzy/documentation/Project Guide - 98f410cb-da9c-4258-aa61-effc9de33dba.md:195` ("Exactly 209 tests (lib 169, bridge 20, corpus 8, equivalence 12)"); `blitzy/documentation/Project Guide - 9dacbb0d-90ca-4191-95da-8021b1d2c3d1.md:338` ("209 passed"); the request's baseline statements | INFERRED |
@@ -419,6 +421,15 @@ What this run measured, and what it carries from the crate's own record.
 | World A | 13 `.zwr` fixtures holding 29,874 nodes, derivation: the node count `rust/ifcap-po-inquiry/SPEC.md:1303` records | `ls rust/ifcap-po-inquiry/tests/fixtures/ifcap/`; the node count as `rust/ifcap-po-inquiry/SPEC.md:1303` records it | VERIFIED |
 | Acceptance record | `Not accepted.` | `rust/ifcap-po-inquiry/SPEC.md:4086` | VERIFIED |
 | Suite size in the acceptance record | 191 passed, on the Linux build host, at the commit that record names | `rust/ifcap-po-inquiry/SPEC.md:4088` | VERIFIED |
+| `SPEC.md` size | 4,098 lines at base commit `3c2d71573` and 4,200 at this branch's head, the 102 added lines being the appended "Delivery order variant" section whose heading stands at line 4100 (derivation: `git show 3c2d71573:rust/ifcap-po-inquiry/SPEC.md \| wc -l` = 4098; `wc -l rust/ifcap-po-inquiry/SPEC.md` = 4200) | `rust/ifcap-po-inquiry/SPEC.md` | VERIFIED |
+| `SPEC.md` contracts | 41 contract IDs, `PO-01` to `PO-41` (derivation: `grep -oE 'PO-[0-9]{2}' rust/ifcap-po-inquiry/SPEC.md \| sort -u \| wc -l` = 41) | the "Contracts" section at `rust/ifcap-po-inquiry/SPEC.md:249` | VERIFIED |
+| `SPEC.md` resolution decisions | the six decisions `R1` to `R6` (derivation: `grep -cE '^### R[1-6]' rust/ifcap-po-inquiry/SPEC.md` = 6) | "Resolution decisions binding src/inquiry.rs" at `rust/ifcap-po-inquiry/SPEC.md:864`, with `### R1` at `rust/ifcap-po-inquiry/SPEC.md:868` and `### R6` at `rust/ifcap-po-inquiry/SPEC.md:946` | VERIFIED |
+| `SPEC.md` open items | the 17 items `O-01` to `O-17` (derivation: `grep -cE '^\| O-[0-9]{2} \|' rust/ifcap-po-inquiry/SPEC.md` = 17) | "Open items" at `rust/ifcap-po-inquiry/SPEC.md:1538`, whose first row `O-01` sits at `rust/ifcap-po-inquiry/SPEC.md:1542` | VERIFIED |
+| `SPEC.md` conflict register | 39 entries: `C1` to `C18` and `K1` to `K21`, the `K` series being the register the plan calls the K-NN conflict register (derivation: `grep -cE '^\| C[0-9]+ \|' rust/ifcap-po-inquiry/SPEC.md` = 18; `grep -cE '^\| K[0-9]+ \|' rust/ifcap-po-inquiry/SPEC.md` = 21) | "Conflict register" at `rust/ifcap-po-inquiry/SPEC.md:1560` | VERIFIED |
+| `SPEC.md` branch inventory | 108 branch IDs of the form `PO-NN.bM`, one row each (derivation: `grep -cE '^\| PO-[0-9]{2}\.b[0-9]+ \|' rust/ifcap-po-inquiry/SPEC.md` = 108) | "Branch inventory" at `rust/ifcap-po-inquiry/SPEC.md:1141`, under "Unexercised branches" at `rust/ifcap-po-inquiry/SPEC.md:1119` | VERIFIED |
+| `SPEC.md` run evidence | the section running from line 2018 to line 4083, in 21 subsections (derivation: `grep -n '^## ' rust/ifcap-po-inquiry/SPEC.md` places "Run evidence" at 2018 and "Acceptance record" at 4084; `awk 'NR>=2018 && NR<=4083 && /^### /' rust/ifcap-po-inquiry/SPEC.md \| wc -l` = 21) | "Run evidence" at `rust/ifcap-po-inquiry/SPEC.md:2018` | VERIFIED |
+| `REPORT.md` size | 2,710 lines carrying parts 1 to 3 (derivation: `wc -l rust/ifcap-po-inquiry/REPORT.md` = 2710) | "Part 1: Run evidence" at `rust/ifcap-po-inquiry/REPORT.md:7`, "Part 2: Case results" at `rust/ifcap-po-inquiry/REPORT.md:2079` and "Part 3: Capture readiness" at `rust/ifcap-po-inquiry/REPORT.md:2116` | VERIFIED |
+| `RUNNING.md` steps | steps 1 to 8 (derivation: `grep -cE '^## Step [1-8]\.' rust/ifcap-po-inquiry/RUNNING.md` = 8) | `## Step 1. Prerequisites` at `rust/ifcap-po-inquiry/RUNNING.md:9` to `## Step 8. Parity corpus` at `rust/ifcap-po-inquiry/RUNNING.md:132` | VERIFIED |
 
 The 209 figure and the 191 figure are two records of two runs at two commits, and this inventory reports both rather than choosing between them: the 209 belongs to the request's baseline statements and to the two Project Guides that state its composition, the 191 to the crate's acceptance record, and neither run was made while writing this document.
 

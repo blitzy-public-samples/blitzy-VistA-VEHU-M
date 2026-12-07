@@ -17,8 +17,8 @@ Every source below was read in this checkout while this document was written, an
 | The classification | `blueprint/tools/plan/tiers.csv` | read directly: the header and all `637` lines — `619` `OPTION` rows, the four `TIER` rows at `blueprint/tools/plan/tiers.csv:621-624`, the five `CENSUS` rows at `:625-629`, the four `CALIBRATION` rows at `:630-633`, the three `RECONCILIATION` rows at `:634-636` and the `TOTAL` row at `:637` | every tier count, routine count and line count in sections 1, 4 and 6, the marker census, and the four calibration verdicts | VERIFIED |
 | The partition | `blueprint/tools/plan/work.csv` | read directly: the header, `619` `OPTION` rows, the `18` `PACKAGE` rows at `blueprint/tools/plan/work.csv:621-638` and the `TOTAL` row at `:639` | every row of section 5: the work-package identifiers, option counts, tier composition, closure-routine counts and package-local lines of M | VERIFIED |
 | The option census | `blueprint/understand/data/options.csv` | read directly: the header at `blueprint/understand/data/options.csv:1`, the record of option `1901` at `:95` and of option `10270` at `:838` | the type `R` population figure, and the entry point both reference options carry | VERIFIED |
-| The tier script | `blueprint/tools/plan/measure_tiers.py` | read directly: the calibration set at `blueprint/tools/plan/measure_tiers.py:186-190`, the marker sets at `:240-244`, the roll-and-scroll features at `:979`, the classifier at `:1022` and the refusal to write a count on a failed calibration at `:1286` | the rule that section 1 states once, and the order in which the script applies it | VERIFIED |
-| The partition script | `blueprint/tools/plan/measure_work.py` | read directly: the family rule at `blueprint/tools/plan/measure_work.py:19` and the line-of-M rule at `:64-74` | what a `PACKAGE` row's line count means, which is why a package row and the population total differ (section 6) | VERIFIED |
+| The tier script | `blueprint/tools/plan/measure_tiers.py` | read directly: the calibration set at `blueprint/tools/plan/measure_tiers.py:253-257`, the marker sets at `:307-311`, the roll-and-scroll features at `:1098`, the classifier at `:1135` and the refusal to write a count on a failed calibration at `:1399` | the rule that section 1 states once, and the order in which the script applies it | VERIFIED |
+| The partition script | `blueprint/tools/plan/measure_work.py` | read directly: the family rule at `blueprint/tools/plan/measure_work.py:19` and the line-of-M rule at `:70-80` | what a `PACKAGE` row's line count means, which is why a package row and the population total differ (section 6) | VERIFIED |
 | The work breakdown | `blueprint/plan/11-work-breakdown-structure.md` | read directly, in full | the package boundaries and their roll-ups, and the recorded relationship between package-local and population-wide routine counts at `blueprint/plan/11-work-breakdown-structure.md:188` | VERIFIED |
 | The dependency maps | `blueprint/understand/05-component-dependency-maps.md` | read directly: the worked closure of the ported option at `blueprint/understand/05-component-dependency-maps.md:1151` | the five routines and `455` lines of M the published closure of option `1901` names, which the measured walk extends | VERIFIED |
 | The effort records | `blitzy/documentation/Project Guide - 98f410cb-da9c-4258-aa61-effc9de33dba.md`, `... 9dacbb0d-...md`, `... cba44d3a-...md`, `... d3cd5e06-...md` | read directly: each record's overview at line `5`, and its total and completed hours at `blitzy/documentation/Project Guide - d3cd5e06-5ae1-42c7-8b11-7bb911fc681f.md:18-19` and the equivalent lines of the other three | the four effort records of section 2, and the completed-hours figure the rate ladder is derived from | VERIFIED |
@@ -67,7 +67,7 @@ The document was written once, in this run, and no figure in it was measured her
 
 ## 1 The tier rule, stated once
 
-One rule decides the class of every option in this estimate, and it is stated here once and nowhere else in the set. Every IFCAP option of type `R` registered in `Packages/Kernel/Globals/19+OPTION.zwr`, together with the routine closure it exercises, takes the class of the highest-tier feature found on the path the port would exercise. `measure_tiers.py` applies it at `blueprint/tools/plan/measure_tiers.py:1022` against the marker sets at `:240-244` and the roll-and-scroll features at `:979`; this section states it, and the CSV it writes carries the result.
+One rule decides the class of every option in this estimate, and it is stated here once and nowhere else in the set. Every IFCAP option of type `R` registered in `Packages/Kernel/Globals/19+OPTION.zwr`, together with the routine closure it exercises, takes the class of the highest-tier feature found on the path the port would exercise. `measure_tiers.py` applies it at `blueprint/tools/plan/measure_tiers.py:1135` against the marker sets at `:307-311` and the roll-and-scroll features at `:1098`; this section states it, and the CSV it writes carries the result.
 
 Two properties of the rule are easy to miss and both are load-bearing. The class is decided on the **exercised** closure — the tags the option's entry point actually reaches — and not on the whole text of every routine the option names, so a marker in a routine the option never reaches cannot decide its tier. And the rule takes the **highest** tier any feature on that path reaches, so one queue call anywhere on the path makes the whole option Tier 2 however many plain reads surround it.
 
@@ -77,7 +77,7 @@ Two properties of the rule are easy to miss and both are load-bearing. The class
 |---|---|---|---|---|---|
 | `T1` | read-only roll-and-scroll: a `READ`, a line write, a column write, a bell, a form feed — and no FileMan template, no date prompt, no queue and no screen control | `55` | `79` | `5,839` | VERIFIED |
 | `T2` | a FileMan print or sort template through `EN1^DIP`, a date prompt through `^%DT`, TaskMan queueing, List Manager or ScreenMan | `185` | `241` | `17,910` | VERIFIED |
-| `T3` | a write path, an RPC, an HL7 driver or a background job: an unguarded write or kill of a business global, an RPC entry, an HL7 protocol driver, a TaskMan scheduled entry point | `290` | `489` | `38,763` | VERIFIED |
+| `T3` | a write path, an RPC, an HL7 driver or a background job: a write or kill of a business global, counted whether or not it carries a postconditional and whether or not it sits on an `I`/`ELSE`-guarded line (the postconditional `K` at `PRCH1E.m:14` is such a write path), an RPC entry, an HL7 protocol driver, a TaskMan scheduled entry point | `290` | `489` | `38,763` | VERIFIED |
 | `T0` | not a tier of the rule: not classifiable from source, because the entry point names no routine or names one that is not a file under `Packages/IFCAP/Routines` | `89` | `0` | `0` | VERIFIED |
 | Total | the classified population, as the CSV's own `TOTAL` row states it | `619` | `678` | `52,594` | VERIFIED |
 
@@ -100,7 +100,7 @@ The CSV records two stated reasons for the difference, and both are definitional
 
 ### 1.3 The four calibration points the counts had to pass
 
-The script writes no tier count at all until four known options land in the tier the plan requires of them; on a failure it stops with one line and writes nothing (`blueprint/tools/plan/measure_tiers.py:1286`). Every count in section 1.1 is therefore post-calibration, and this table is the check that produced it.
+The script writes no tier count at all until four known options land in the tier the plan requires of them; on a failure it stops with one line and writes nothing (`blueprint/tools/plan/measure_tiers.py:1399`). Every count in section 1.1 is therefore post-calibration, and this table is the check that produced it.
 
 | Calibration point | Required tier | Measured tier | Routines | Lines of M | Verdict | Tag |
 |---|---|---|---|---|---|---|
@@ -143,7 +143,7 @@ The four are quoted and never summed. Each reports one change's hours, so adding
 
 ### 2.3 One option deep, not two
 
-The plan's calibration basis is option `1901` **and** Increment 1. Increment 1 produced no code, and therefore no data point: OPTION `10270` `PRCH DISPLAY DELIVERY ORDER` was closed by the delivery-order gate before any Rust was written, because the file-442 `APCD` cross-reference and the node-23 piece-11 field the variant screens on are absent from `Packages/` (the variant's screen is at `Packages/IFCAP/Routines/PRCHRPT.m:11`). Three log entries record the consequences, and each affects this artifact differently.
+The plan's calibration basis is option `1901` **and** Increment 1. Increment 1 produced no code, and therefore no data point: OPTION `10270` `PRCH DISPLAY DELIVERY ORDER` was closed by the delivery-order gate before any Rust was written, because the file-442 `APCD` cross-reference the variant looks up through is absent from `Packages/` (the variant's screen is at `Packages/IFCAP/Routines/PRCHRPT.m:11`, and the field it tests there is present as `442,48` `TYPE OF ORDER` at `Packages/VA FileMan/Globals/DD.zwr:514968`). Three log entries record the consequences, and each affects this artifact differently.
 
 | What a second point would have supplied | Why it is absent | Where it is recorded | Tag |
 |---|---|---|---|

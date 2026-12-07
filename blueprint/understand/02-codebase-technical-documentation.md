@@ -1,6 +1,6 @@
 # 02 Codebase technical documentation (P1-02)
 
-This document records how the code in the checkout is organised. It sets out the M export's routine layout, the eighteen IFCAP routine-name namespaces, the entry-point and tag conventions that bind a menu option to a routine label, the FileMan and Kernel calls the IFCAP routines make, and the modules of the Rust port crate. It is carried over rather than continued — no earlier Understand run produced it, so its carry-over reason is "No Understand run: written in this run" — and it states the code as it stands at base commit `3c2d7157` and gives no instruction.
+This document records how the code in the checkout is organised. It sets out the M export's routine layout, the thirty-three IFCAP routine-name namespaces, the entry-point and tag conventions that bind a menu option to a routine label, the FileMan and Kernel calls the IFCAP routines make, and the modules of the Rust port crate. It is carried over rather than continued — no earlier Understand run produced it, so its carry-over reason is "No Understand run: written in this run" — and it states the code as it stands at base commit `3c2d7157` and gives no instruction.
 
 ## Purpose and scope
 
@@ -40,14 +40,14 @@ The measurement batch under `blueprint/tools/understand/` ran once and wrote the
 | Fresh measurement | Command, run from the repository root | Result | Tag |
 |---|---|---|---|
 | Size distribution of a routine | `python3 -B -c "import pathlib;c=sorted(p.read_bytes().count(b'\n') for p in pathlib.Path('Packages').glob('*/Routines/*.m'));print(len(c),c[0],c[len(c)//2],c[-1])"` | `39621 1 87 1596` | VERIFIED |
-| Header convention census | the same walk, testing line 1 against the file's basename, line 2 against `^\s*V?\s*;;`, and line 3 for the directive notice | `39201 37236 8084` | VERIFIED |
-| Four-character prefix census | `for p in Packages/IFCAP/Routines/*.m; do basename "$p" .m \| cut -c1-4; done \| sort \| uniq -c \| sort -rn` | 33 prefixes, the 18 of section 2 and 15 others over 32 routines | VERIFIED |
+| Header convention census | the same walk, comparing the label that opens line 1 — the characters before the first space, `(` or `;` — with the file's basename case-sensitively, line 2 against `^\s*V?\s*;;`, and line 3 for the directive notice. The line-1 and line-2 counts come from `python3 -B -c "import pathlib,re;f=sorted(pathlib.Path('Packages').glob('*/Routines/*.m'));print(len(f),sum(1 for p in f if re.split(r'[ (;]',p.read_bytes().decode('latin-1').split('\n')[0])[0]==p.stem))"` and `python3 -B -c "import pathlib,re;r=re.compile(r'^\s*V?\s*;;');f=sorted(pathlib.Path('Packages').glob('*/Routines/*.m'));print(sum(1 for p in f if r.match(p.read_bytes().decode('latin-1').split('\n')[1] if p.read_bytes().decode('latin-1').count('\n')>1 else '')))"` | `39215 37236 8084` | VERIFIED |
+| Four-character prefix census | `for p in Packages/IFCAP/Routines/*.m; do basename "$p" .m \| cut -c1-4; done \| sort \| uniq -c \| sort -rn` | 33 prefixes, each with its section in section 2: the 18 largest at 2.1-2.18, the other 15 at 2.19-2.33 over the remaining 32 routines | VERIFIED |
 | Label census per prefix | `for t in EN EN1 EN2 EN3 D X ENT; do printf '%s %s\n' "$t" "$(grep -lE "^$t[ ;(]" Packages/IFCAP/Routines/*.m \| wc -l)"; done` | `EN 172`, `EN1 108`, `EN2 76`, `EN3 42`, `D 208`, `X 216`, `ENT 15` | VERIFIED |
-| Call-form and pattern censuses | the pattern of each row is stated in the row itself, in section 3 and in section 4 | carried row by row | VERIFIED |
+| Call-form and pattern censuses | the pattern of each row is stated in that row's `Pattern (Python re)` cell, in section 3.1 and in section 4, and each of those tables closes with the one command that reproduces every row's pair from it | carried row by row | VERIFIED |
 
 ## Assumptions
 
-- A routine is one file, and its name is the file name without `.m`: for `39,201` of the `39,621` routine files the label on line 1 equals the file's basename, and the remaining 420 files carry a line 1 that does not repeat the name in that form. — VERIFIED
+- A routine is one file, and its name is the file name without `.m`: for `39,215` of the `39,621` routine files the label that opens line 1 — the characters before the first space, `(` or `;`, compared case-sensitively — equals the file's basename, and the remaining 406 files carry a line 1 that does not repeat the name in that form. — VERIFIED
 - A routine's line count is its number of newline bytes, the quantity `wc -l` reports and the quantity `notices.csv` uses for `lines_of_m`. — VERIFIED
 - The median of the size distribution is the middle value of the sorted per-file counts: `39,621` counts are sorted ascending and the element at index `len(c)//2` is taken, which for an odd count is the exact middle one. — VERIFIED
 - The `1,640` IFCAP routines are the files directly under `Packages/IFCAP/Routines/`; a routine whose name is `PRC`-prefixed and lives in another package's folder is counted in that other package, which is why 32 of the export's `PRC`-prefixed routines sit outside `Packages/IFCAP/Routines/`. — VERIFIED
@@ -57,7 +57,6 @@ The measurement batch under `blueprint/tools/understand/` ran once and wrote the
 
 ## Open questions
 
-- Whether IFCAP registers any Remote Procedure entry point. `^XWB` appears in `0` of the `1,640` IFCAP routines (`grep -l '\^XWB' Packages/IFCAP/Routines/*.m | wc -l` = `0`), and the export carries `Packages/Kernel/Globals/8994.5+REMOTE APPLICATION.zwr` but not the file-8994 registry itself, so the RPC registry cannot be read from this tree and the absence of an IFCAP RPC entry point is unconfirmed. — NOT VERIFIED
 - What the `PRXA` and `PRXK` namespaces' routines are invoked by. No routine under `Packages/` carries a tagged call into either namespace, and their identifying comments carry no description for the `PRXAI###` and `PRXKO###` families; the invocation is therefore outside this export. — NOT VERIFIED
 
 ## 1 Routine layout
@@ -98,7 +97,7 @@ Three counts describe how faithfully the convention is followed across the expor
 
 | Feature | Routines | Command or source | Tag |
 |---|---|---|---|
-| Line 1's label equals the file's basename | `39,201` of `39,621` | the header census of "How produced" | VERIFIED |
+| Line 1's label equals the file's basename | `39,215` of `39,621` | the header census of "How produced" | VERIFIED |
 | Line 2 matches the build line `^\s*V?\s*;;` | `37,236` | the header census of "How produced" | VERIFIED |
 | Line 3 carries the directive notice | 8,084 | `notices.csv` row `N-02`, `files_matched`; the header census returns the same figure | VERIFIED |
 | The notice phrase appears somewhere in the file | 8,117 files, 8,122 lines | `notices.csv` row `N-03` | VERIFIED |
@@ -129,7 +128,7 @@ The consequence for this document is a counting rule. Section 2 counts the `1,64
 
 ## 2 IFCAP routine-name namespaces
 
-The `1,640` routines of `Packages/IFCAP/Routines/` sort into 33 four-character prefixes, of which the 18 below account for `1,608` routines and the remaining 15 prefixes for 32. Each subsection states the count with its command, the namespace's subject as the source states it, one entry point of the form `TAG^ROUTINE` with a live citation, and the tag conventions the namespace's routines actually carry.
+The `1,640` routines of `Packages/IFCAP/Routines/` sort into 33 four-character prefixes, and every one of them has a subsection below: the 18 largest account for `1,608` routines in sections 2.1 to 2.18, and the remaining 15 for the other 32 in sections 2.19 to 2.33. Each subsection states the count with its command, the namespace's subject as the source states it, one entry point of the form `TAG^ROUTINE` with a live citation where the export holds one and, where it holds none, a `NOT VERIFIED` statement of what the namespace's routines do not establish, and the tag conventions the namespace's routines actually carry.
 
 | Namespace | Routines | Share of IFCAP | Subject, in the representative comment's own words | Tag |
 |---|---|---|---|---|
@@ -151,8 +150,23 @@ The `1,640` routines of `Packages/IFCAP/Routines/` sort into 33 four-character p
 | `PRCD` | 7 | 0.4% | "DOCUMENT REQUIRED DATA ELEMENT" | VERIFIED |
 | `PRC1` | 7 | 0.4% | "PRC*5.1*153 INSTALL UTILITIES" | VERIFIED |
 | `PRXK` | 6 | 0.4% | "KERNEL - Package checksum checker" | VERIFIED |
+| `PRC4` | 6 | 0.4% | "version 4 IFCAP installation main program" | VERIFIED |
+| `PRC2` | 5 | 0.3% | "Post-Install to Update 410.9 entries" | VERIFIED |
+| `PRC7` | 4 | 0.2% | "conversion utility (esitmate disk space/decode validate code" | VERIFIED |
+| `PRCI` | 4 | 0.2% | "PRE INIT TO DELETE OLD FILES AND FIELDS" | VERIFIED |
+| `PRCR` | 3 | 0.2% | `DIRECTIVE 7127/MULT SIGNING OF P.O.` | VERIFIED |
+| `PRCC` | 1 | 0.1% | "IFCAP ARCHIVE/PURGE UTILITY ROUTINE" | VERIFIED |
+| `PRCZ` | 1 | 0.1% | "look at 424 to 424.1 relationship" | VERIFIED |
+| `PRX4` | 1 | 0.1% | "KERNEL - Package checksum checker" | VERIFIED |
+| `PRX5` | 1 | 0.1% | "KERNEL - Package checksum checker" | VERIFIED |
+| `PRX7` | 1 | 0.1% | "KERNEL - Package checksum checker" | VERIFIED |
+| `PRX9` | 1 | 0.1% | "KERNEL - Package checksum checker" | VERIFIED |
+| `PRXF` | 1 | 0.1% | "KERNEL - Package checksum checker" | VERIFIED |
+| `PRXJ` | 1 | 0.1% | "KERNEL - Package checksum checker" | VERIFIED |
+| `PRXM` | 1 | 0.1% | "REBUILD 970.06 TEMPLATE & MAP" | VERIFIED |
+| `PRXO` | 1 | 0.1% | "Post init routine for Unposted Dietetic Cost Report" | VERIFIED |
 
-The 15 prefixes outside that list, with their counts, are `PRC4` 6, `PRC2` 5, `PRC7` 4, `PRCI` 4, `PRCR` 3, and one each of `PRCC`, `PRCZ`, `PRX4`, `PRX5`, `PRX7`, `PRX9`, `PRXF`, `PRXJ`, `PRXM` and `PRXO`, which together hold 32 routines; `1,608` plus 32 is the `1,640` of the IFCAP folder. — VERIFIED
+The 15 prefixes below `PRXK` are the remainder: they hold the other 32 routines, each has its section at 2.19 to 2.33, and `1,608` plus 32 is the `1,640` of the IFCAP folder. — VERIFIED
 
 ### 2.1 `PRCH` — 538 routines
 
@@ -284,6 +298,113 @@ The 15 prefixes outside that list, with their counts, are `PRC4` 6, `PRC2` 5, `P
 - **What it does not state.** No routine under `Packages/` carries a tagged call into the namespace, so what invokes these routines is outside this export. — NOT VERIFIED
 - **Tags observed.** No `EN` or `D` entry labels and no `$$`-returning code in any of the 6 routines. — VERIFIED
 
+### 2.19 `PRC4` — 6 routines
+
+- **Count.** `ls Packages/IFCAP/Routines/PRC4*.m | wc -l` = `6`, 0.4% of the `1,640` IFCAP routines. — VERIFIED
+- **What it covers.** The version-4 IFCAP installation and the routine it sends to the site-tracking server: `Packages/IFCAP/Routines/PRC4INST.m:1` reads `PRC4INST ;WISC/RFJ-version 4 IFCAP installation main program ;30 Jun 92`, its continuation opens `PRC4INS1 ;WISC/RFJ-version 4 IFCAP installation continued ; 06/03/93  1:31 PM` at `Packages/IFCAP/Routines/PRC4INS1.m:1`, and the namespace's site-tracking member opens `PRC4ICST ;SLC/STAFF-SITE TRACKING SEND UPDATE TO SERVER ;3/16/93  15:10` at `Packages/IFCAP/Routines/PRC4ICST.m:1`. — VERIFIED
+- **Entry point.** `CLEAN^PRC46PT` is the post-init of the patch that ships `PRC46PT`, `^XPD(9.6,7885,"INIT")="CLEAN^PRC46PT"` at `Packages/Kernel/Globals/9.6+BUILD.zwr:803929`, and the installer enters its own continuation with `D CONTINUE^PRC4INS1` at `Packages/IFCAP/Routines/PRC4INST.m:60`. — VERIFIED
+- **Tags observed.** No `EN`, `D` or `X` entry labels in any of the 6 routines and `$$`-returning code in 1; the labels are installation entries, `CONTINUE` at `Packages/IFCAP/Routines/PRC4INS1.m:8`, `PATCH` at `Packages/IFCAP/Routines/PRC4INS2.m:6` and `CLEAN` at `Packages/IFCAP/Routines/PRC46PT.m:8`. — VERIFIED
+- **What it does not state.** The installer tests nine routine names before it installs anything at `Packages/IFCAP/Routines/PRC4INST.m:26`, and two of the nine, `PRCPINIT` and `PRCINIT`, have no file under `Packages/` (`ls Packages/IFCAP/Routines/PRCPINIT.m Packages/IFCAP/Routines/PRCINIT.m` reports both as absent). — VERIFIED
+
+### 2.20 `PRC2` — 5 routines
+
+- **Count.** `ls Packages/IFCAP/Routines/PRC2*.m | wc -l` = `5`, 0.3% of the `1,640` IFCAP routines. — VERIFIED
+- **What it covers.** One routine per patch rather than one functional family: `PRC203EN ;WCIOFO/LKG-ENVIRONMENTAL CHECK RTN ;7/26/99  11:29` at `Packages/IFCAP/Routines/PRC203EN.m:1`, `PRC216P ;BR/MNT - Post-Install to Update 410.9 entries ;11-22-19 8:24 am` at `Packages/IFCAP/Routines/PRC216P.m:1`, `PRC236P ;MNTVBB/RD - IFCAP FEDERAL SUPPLY CLASSIFICATION FILE updates ; August 6, 2024 @13:20` at `Packages/IFCAP/Routines/PRC236P.m:1`, `PRC247P ;RFS/MNTVBB - PRCHL GUI OPTION DECOMMISSION ; 06/10/2025 11:11am` at `Packages/IFCAP/Routines/PRC247P.m:1`, and the transaction utility `PRC229 ;HDSO/JAB - TRANSACTION UTILITY PROGRAM ; 27 FEB 2024` at `Packages/IFCAP/Routines/PRC229.m:1`. — VERIFIED
+- **Entry point.** The KIDS BUILD export records the install-time entry of four of them: `^XPD(9.6,11018,"INIT")="START^PRC216P"` at `Packages/Kernel/Globals/9.6+BUILD.zwr:1102970`, `^XPD(9.6,12607,"INIT")="EN^PRC236P"` at `Packages/Kernel/Globals/9.6+BUILD.zwr:1263463`, `^XPD(9.6,12831,"INIT")="DISOPT^PRC247P"` at `Packages/Kernel/Globals/9.6+BUILD.zwr:1289654`, and the untagged pre-init `^XPD(9.6,1929,"PRE")="PRC203EN"` at `Packages/Kernel/Globals/9.6+BUILD.zwr:205333`; `PRC229` is both the post-init `^XPD(9.6,12463,"INIT")="SCHED229^PRC229"` at `Packages/Kernel/Globals/9.6+BUILD.zwr:1249060` and the node-25 action `EN^PRC229` of option 15146 `PRC DELETE SITE/FCP=0` at `Packages/Kernel/Globals/19+OPTION.zwr:138950`. — VERIFIED
+- **Tags observed.** `EN` in 2 routines, one of them `EN ;Entry point to kill 0 site and 0 FCP entries from FUND CONTROL POINT file 420` at `Packages/IFCAP/Routines/PRC229.m:15`; no `D` or `X` labels, and `$$`-returning code in 4. — VERIFIED
+
+### 2.21 `PRC7` — 4 routines
+
+- **Count.** `ls Packages/IFCAP/Routines/PRC7*.m | wc -l` = `4`, 0.2% of the `1,640` IFCAP routines. — VERIFIED
+- **What it covers.** The version-4 conversion utilities and the v5 FMS message receiver: `PRC7A ;WISC/PLT-conversion utility (esitmate disk space/decode validate code ; 07/07/93  2:00 PM ; 02 Apr 93  12:12 PM` at `Packages/IFCAP/Routines/PRC7A.m:1`, and `PRC7B ;WISC/PLT-Receiver/Copy FND/PCL/PAC/CPF FMS message for V5 ; 06/29/94  2:30 PM` at `Packages/IFCAP/Routines/PRC7B.m:1`. — VERIFIED
+- **Entry point.** `C442B^PRC7A2(DA)` at `Packages/IFCAP/Routines/PRC7A1.m:110` is the file-442 decoder the count/decode walk calls, and `PRC7A` queues itself as a task, `S ZTRTN="TM^PRC7A"` at `Packages/IFCAP/Routines/PRC7A.m:15`, entered at the label `TM ;start processing` at `Packages/IFCAP/Routines/PRC7A.m:19`. — VERIFIED
+- **Tags observed.** `EN` in 1 routine, `EN ;Conversion message from sever FMS MESSAGE SEVER routine PRCOSRV2` at `Packages/IFCAP/Routines/PRC7B.m:9`; `ENT` in 1, `ENT K PRCOP,PRCFN,PRCFNA,PRCRN,PRCCN,PRCCT,TOTE` at `Packages/IFCAP/Routines/PRC7A.m:4`; no `D` or `X` labels, and `$$`-returning code in 4. — VERIFIED
+- **What it does not state.** The receiver's comment at `Packages/IFCAP/Routines/PRC7B.m:6` reads `;invoked from task manager (see trin^prcosrv2)`, while `Packages/IFCAP/Routines/PRCOSRV2.m` defines no `TRIN` label and builds its task from the message, `S ZTRTN=PRCRTN` at `Packages/IFCAP/Routines/PRCOSRV2.m:94`, so which routine the task enters is data rather than text. — VERIFIED
+
+### 2.22 `PRCI` — 4 routines
+
+- **Count.** `ls Packages/IFCAP/Routines/PRCI*.m | wc -l` = `4`, 0.2% of the `1,640` IFCAP routines. — VERIFIED
+- **What it covers.** Installation pre-init work and the file-445 input transform: `Packages/IFCAP/Routines/PRCIPR1.m:1` reads `PRCIPR1 ;WISC/CLH/LEM-PRE INIT TO DELETE OLD FILES AND FIELDS ;8/26/93  9:14 AM`, and `PRCIREC1`'s own comment at `Packages/IFCAP/Routines/PRCIREC1.m:4` reads `;This routine serves as the input transform for the field Inventory Point in File ^PRCP(445)`. — VERIFIED
+- **Entry point.** `START^PRCIREC1` is the input transform of field `445,.01`, `^DD(445,.01,0)="INVENTORY POINT^RFX^^0;1^D START^PRCIREC1"` at `Packages/VA FileMan/Globals/DD.zwr:525062`, and the label it names is at `Packages/IFCAP/Routines/PRCIREC1.m:6`; the namespace's other in-tree call is untagged, `D ^PRCIPR1A ;delete option/routine/template(s)` at `Packages/IFCAP/Routines/PRC5A.m:19`. — VERIFIED
+- **Tags observed.** No `EN`, `D` or `X` entry labels and no `$$`-returning code in any of the 4 routines; the labels are the transform entries `START` at `Packages/IFCAP/Routines/PRCIREC1.m:6` and `START` at `Packages/IFCAP/Routines/PRCIREC.m:7`, and the deletion tables `OPTION ;Menu options to be deleted` at `Packages/IFCAP/Routines/PRCIPR1A.m:49` and `RTN ;Routines to be deleted` at `Packages/IFCAP/Routines/PRCIPR1A.m:93`. — VERIFIED
+
+### 2.23 `PRCR` — 3 routines
+
+- **Count.** `ls Packages/IFCAP/Routines/PRCR*.m | wc -l` = `3`, 0.2% of the `1,640` IFCAP routines. — VERIFIED
+- **What it covers.** The multiple-signature voucher review the routine was written for: `PRCRIA ;GAI/CES/WASH IRMFO - DIRECTIVE 7127/MULT SIGNING OF P.O. ;8/27/96  15:36` at `Packages/IFCAP/Routines/PRCRIA.m:1`, with the date-range function `DATERNG(EARLY,LATE) ;Extrinsic Function - returns start & end dates` at `Packages/IFCAP/Routines/PRCRIA1.m:4` and the header and footer boxes of `PRCRIA10 ;TPA/RAK/WASH IRMFO - Header/Footer Boxes ;8/27/96  15:37` at `Packages/IFCAP/Routines/PRCRIA10.m:1`. — VERIFIED
+- **Entry point.** `PRCRIA` is the node-25 action of option 9931 `PRC REVIEW OF VOUCHERS` at `Packages/Kernel/Globals/19+OPTION.zwr:77670`, named at `Packages/Kernel/Globals/19+OPTION.zwr:77646`; inside the namespace the tagged calls are `HDRBOX^PRCRIA10(.TXT)` at `Packages/IFCAP/Routines/PRCRIA.m:10` and `S ZXX=$$DATERNG^PRCRIA1` at `Packages/IFCAP/Routines/PRCRIA.m:11`. — VERIFIED
+- **Tags observed.** `EN` in 1 routine (`EN ;` at `Packages/IFCAP/Routines/PRCRIA.m:5`), no `D` or `X` labels, and `$$`-returning code in 3. — VERIFIED
+
+### 2.24 `PRCC` — 1 routine
+
+- **Count.** `ls Packages/IFCAP/Routines/PRCC*.m | wc -l` = `1`, 0.1% of the `1,640` IFCAP routines. — VERIFIED
+- **What it covers.** The archive and purge utility: `PRCCL406 ;BP-OIFO/SWS-IFCAP ARCHIVE/PURGE UTILITY ROUTINE ;12/07/2005  12:16` at `Packages/IFCAP/Routines/PRCCL406.m:1`, whose `START` label at `Packages/IFCAP/Routines/PRCCL406.m:4` sets the counters the purge walks with. — VERIFIED
+- **Entry point.** The purgemaster worklist records `START^PRCCL406` as the routine entry point to run, `S X="START^PRCCL406"` at `Packages/IFCAP/Routines/PRCG237Q.m:86`, and the label it names is `START` at `Packages/IFCAP/Routines/PRCCL406.m:4`. — VERIFIED
+- **Tags observed.** No `EN`, `D` or `X` entry labels and no `$$`-returning code; the labels are `START` at `Packages/IFCAP/Routines/PRCCL406.m:4`, `KILL4406` at `Packages/IFCAP/Routines/PRCCL406.m:15` and `CLEAN` at `Packages/IFCAP/Routines/PRCCL406.m:24`. — VERIFIED
+
+### 2.25 `PRCZ` — 1 routine
+
+- **Count.** `ls Packages/IFCAP/Routines/PRCZ*.m | wc -l` = `1`, 0.1% of the `1,640` IFCAP routines. — VERIFIED
+- **What it covers.** A comparison of one file's entries against another: the only identifying comment is `PRCZZ ;look at 424 to 424.1 relationship` at `Packages/IFCAP/Routines/PRCZZ.m:1`, and the body walks `^PRC(424.1` at `Packages/IFCAP/Routines/PRCZZ.m:5`, tests each entry's order number against the file-424 record its second piece names at `Packages/IFCAP/Routines/PRCZZ.m:6`, and files the mismatches in `^TMP($J,"FEE",I)` at `Packages/IFCAP/Routines/PRCZZ.m:8`. The comment states the file relationship it examines and no purpose beyond it. — VERIFIED
+- **Entry point.** The routine defines no label beyond its own name on line 1 and its second line is the empty build line ` ;;` at `Packages/IFCAP/Routines/PRCZZ.m:2` rather than a package and patch line; no routine under `Packages/` carries a tagged call into the namespace, so what invokes it is outside this export. — NOT VERIFIED
+- **Tags observed.** No `EN`, `D` or `X` entry labels and no `$$`-returning code, because the file defines no label at all beyond the routine name on line 1. — VERIFIED
+
+### 2.26 `PRX4` — 1 routine
+
+- **Count.** `ls Packages/IFCAP/Routines/PRX4*.m | wc -l` = `1`, 0.1% of the `1,640` IFCAP routines. — VERIFIED
+- **What it covers.** A Kernel package checksum checker for patch `PRC*5.1*11`: `PRX4NTEG ;ISC/XTSUMBLD KERNEL - Package checksum checker ;AUG 12, 1995@11:34:10` at `Packages/IFCAP/Routines/PRX4NTEG.m:1`, built by the line ` ;;5.0;IFCAP;**11**;4/21/95` at `Packages/IFCAP/Routines/PRX4NTEG.m:2`, and carrying one routine name and checksum per line from `PRC0F ;;783401` at `Packages/IFCAP/Routines/PRX4NTEG.m:12`. — VERIFIED
+- **Entry point.** No routine under `Packages/` carries a tagged call into the namespace, so what invokes the checker is outside this export. — NOT VERIFIED
+- **Tags observed.** No `EN`, `D` or `X` entry labels and no `$$`-returning code; the labels are `CONT` at `Packages/IFCAP/Routines/PRX4NTEG.m:5`, `ONE` at `Packages/IFCAP/Routines/PRX4NTEG.m:8` and `ROU` at `Packages/IFCAP/Routines/PRX4NTEG.m:11`. — VERIFIED
+
+### 2.27 `PRX5` — 1 routine
+
+- **Count.** `ls Packages/IFCAP/Routines/PRX5*.m | wc -l` = `1`, 0.1% of the `1,640` IFCAP routines. — VERIFIED
+- **What it covers.** A Kernel package checksum checker: `PRX5NTEG ;ISC/XTSUMBLD KERNEL - Package checksum checker ;2950728.095655` at `Packages/IFCAP/Routines/PRX5NTEG.m:1`, whose build line names the Kernel version rather than an IFCAP patch, ` ;;7.3;2950728.095655` at `Packages/IFCAP/Routines/PRX5NTEG.m:2`, and whose first listed routine and checksum are `PRCFD8H ;;5151065` at `Packages/IFCAP/Routines/PRX5NTEG.m:11`. — VERIFIED
+- **Entry point.** No routine under `Packages/` carries a tagged call into the namespace, so what invokes the checker is outside this export. — NOT VERIFIED
+- **Tags observed.** No `EN`, `D` or `X` entry labels and no `$$`-returning code; the labels are `CONT` at `Packages/IFCAP/Routines/PRX5NTEG.m:4`, `ONE` at `Packages/IFCAP/Routines/PRX5NTEG.m:7` and `ROU` at `Packages/IFCAP/Routines/PRX5NTEG.m:10`. — VERIFIED
+
+### 2.28 `PRX7` — 1 routine
+
+- **Count.** `ls Packages/IFCAP/Routines/PRX7*.m | wc -l` = `1`, 0.1% of the `1,640` IFCAP routines. — VERIFIED
+- **What it covers.** A Kernel package checksum checker for patch `PRC*5.1*18`: `PRX7NTEG ;ISC/XTSUMBLD KERNEL - Package checksum checker ;2950908.084555` at `Packages/IFCAP/Routines/PRX7NTEG.m:1`, built by the line ` ;;5.0;IFCAP;**18**;4/21/95` at `Packages/IFCAP/Routines/PRX7NTEG.m:2`, and carrying one routine name and checksum per line from `PRC0A ;;3370954` at `Packages/IFCAP/Routines/PRX7NTEG.m:12`. — VERIFIED
+- **Entry point.** No routine under `Packages/` carries a tagged call into the namespace, so what invokes the checker is outside this export. — NOT VERIFIED
+- **Tags observed.** No `EN`, `D` or `X` entry labels and no `$$`-returning code; the labels are `CONT` at `Packages/IFCAP/Routines/PRX7NTEG.m:5`, `ONE` at `Packages/IFCAP/Routines/PRX7NTEG.m:8` and `ROU` at `Packages/IFCAP/Routines/PRX7NTEG.m:11`. — VERIFIED
+
+### 2.29 `PRX9` — 1 routine
+
+- **Count.** `ls Packages/IFCAP/Routines/PRX9*.m | wc -l` = `1`, 0.1% of the `1,640` IFCAP routines. — VERIFIED
+- **What it covers.** A Kernel package checksum checker for patch `PRC*4.0*22`: `PRX9NTEG ;ISC/XTSUMBLD KERNEL - Package checksum checker ;APR 24, 1995@11:14:41` at `Packages/IFCAP/Routines/PRX9NTEG.m:1`, built by the line ` ;;4.0;IFCAP;**22**;9/23/93` at `Packages/IFCAP/Routines/PRX9NTEG.m:2`, and carrying one routine name and checksum per line from `PRC0A ;;2867577` at `Packages/IFCAP/Routines/PRX9NTEG.m:12`. — VERIFIED
+- **Entry point.** No routine under `Packages/` carries a tagged call into the namespace, so what invokes the checker is outside this export. — NOT VERIFIED
+- **Tags observed.** No `EN`, `D` or `X` entry labels and no `$$`-returning code; the labels are `CONT` at `Packages/IFCAP/Routines/PRX9NTEG.m:5`, `ONE` at `Packages/IFCAP/Routines/PRX9NTEG.m:8` and `ROU` at `Packages/IFCAP/Routines/PRX9NTEG.m:11`. — VERIFIED
+
+### 2.30 `PRXF` — 1 routine
+
+- **Count.** `ls Packages/IFCAP/Routines/PRXF*.m | wc -l` = `1`, 0.1% of the `1,640` IFCAP routines. — VERIFIED
+- **What it covers.** A Kernel package checksum checker for patch `PRC*5.0*45`: `PRXFNTEG ;ISC/XTSUMBLD KERNEL - Package checksum checker ;FEB 13, 1996@10:46:41` at `Packages/IFCAP/Routines/PRXFNTEG.m:1`, built by the line ` ;;5.0;IFCAP;**45**;4/21/95` at `Packages/IFCAP/Routines/PRXFNTEG.m:2`, and carrying one routine name and checksum per line from `PRCSAPP1 ;;5871499` at `Packages/IFCAP/Routines/PRXFNTEG.m:12`. — VERIFIED
+- **Entry point.** No routine under `Packages/` carries a tagged call into the namespace, so what invokes the checker is outside this export. — NOT VERIFIED
+- **Tags observed.** No `EN`, `D` or `X` entry labels and no `$$`-returning code; the labels are `CONT` at `Packages/IFCAP/Routines/PRXFNTEG.m:5`, `ONE` at `Packages/IFCAP/Routines/PRXFNTEG.m:8` and `ROU` at `Packages/IFCAP/Routines/PRXFNTEG.m:11`. — VERIFIED
+
+### 2.31 `PRXJ` — 1 routine
+
+- **Count.** `ls Packages/IFCAP/Routines/PRXJ*.m | wc -l` = `1`, 0.1% of the `1,640` IFCAP routines. — VERIFIED
+- **What it covers.** A Kernel package checksum checker for patch `PRC*5.0*47`: `PRXJNTEG ;ISC/XTSUMBLD KERNEL - Package checksum checker ;2951215.133603` at `Packages/IFCAP/Routines/PRXJNTEG.m:1`, built by the line ` ;;5.0;IFCAP;**47**;` at `Packages/IFCAP/Routines/PRXJNTEG.m:2`, and carrying one routine name and checksum per line from `PRCBCC ;;13827944` at `Packages/IFCAP/Routines/PRXJNTEG.m:12`. — VERIFIED
+- **Entry point.** No routine under `Packages/` carries a tagged call into the namespace, so what invokes the checker is outside this export. — NOT VERIFIED
+- **Tags observed.** No `EN`, `D` or `X` entry labels and no `$$`-returning code; the labels are `CONT` at `Packages/IFCAP/Routines/PRXJNTEG.m:5`, `ONE` at `Packages/IFCAP/Routines/PRXJNTEG.m:8` and `ROU` at `Packages/IFCAP/Routines/PRXJNTEG.m:11`. — VERIFIED
+
+### 2.32 `PRXM` — 1 routine
+
+- **Count.** `ls Packages/IFCAP/Routines/PRXM*.m | wc -l` = `1`, 0.1% of the `1,640` IFCAP routines. — VERIFIED
+- **What it covers.** A rebuild of one input template and its map: `PRXMI4P9 ;WISC/LEM-REBUILD 970.06 TEMPLATE & MAP ;12/22/94  12:52 PM` at `Packages/IFCAP/Routines/PRXMI4P9.m:1`, built by ` ;;4.0;IFCAP;**9**;9/23/93` at `Packages/IFCAP/Routines/PRXMI4P9.m:2`, entered at `EN` at `Packages/IFCAP/Routines/PRXMI4P9.m:10` and carrying the four dictionary line sets `OLD423` and `NEW423` at `Packages/IFCAP/Routines/PRXMI4P9.m:29` and `:30`, `OLD422` and `NEW422` at `:31` and `:32`. — VERIFIED
+- **Entry point.** No routine under `Packages/` carries a tagged call into the namespace and the string `PRXMI4P9` appears in no build record of `Packages/Kernel/Globals/9.6+BUILD.zwr` (`grep -c PRXMI4P9 Packages/Kernel/Globals/9.6+BUILD.zwr` = `0`), so what invokes it is outside this export. — NOT VERIFIED
+- **Tags observed.** `EN` in the one routine (`EN N DA,DIC,STR,X,Y` at `Packages/IFCAP/Routines/PRXMI4P9.m:10`), no `D` or `X` labels and no `$$`-returning code. — VERIFIED
+
+### 2.33 `PRXO` — 1 routine
+
+- **Count.** `ls Packages/IFCAP/Routines/PRXO*.m | wc -l` = `1`, 0.1% of the `1,640` IFCAP routines. — VERIFIED
+- **What it covers.** A post-init that removes obsolete menu fields: `PRXOPOST ;Post init routine for Unposted Dietetic Cost Report ;` at `Packages/IFCAP/Routines/PRXOPOST.m:1`, built by ` ;;4.0;IFCAP;**34**;9/23/1993` at `Packages/IFCAP/Routines/PRXOPOST.m:2`, whose body looks up option `PRCH UNPOSTED DIETETIC REPORT` at `Packages/IFCAP/Routines/PRXOPOST.m:3` and deletes six of its fields at `Packages/IFCAP/Routines/PRXOPOST.m:4`. — VERIFIED
+- **Entry point.** No routine under `Packages/` carries a tagged call into the namespace, the routine is five lines long and defines no label at all, and the string `PRXOPOST` appears in no build record of `Packages/Kernel/Globals/9.6+BUILD.zwr` (`grep -c PRXOPOST Packages/Kernel/Globals/9.6+BUILD.zwr` = `0`), so what invokes it is outside this export. — NOT VERIFIED
+- **Tags observed.** No `EN`, `D` or `X` entry labels and no `$$`-returning code in the routine, which has no label beyond its own name on line 1. — VERIFIED
+
 
 ## 3 Entry points and tags
 
@@ -291,23 +412,29 @@ The 15 prefixes outside that list, with their counts, are `PRC4` 6, `PRC2` 5, `P
 
 M binds routines to each other through a few syntactic forms, and each form's meaning decides what a port has to reproduce: a call that returns, a call that does not, a function call that yields a value, and the two forms that step outside the compile-time text. The counts below are routines of `Packages/IFCAP/Routines/` that contain the form at least once, and occurrences are the number of matching sites.
 
-| Call form | Meaning | IFCAP routines | Occurrences | Live citation | Tag |
-|---|---|---|---|---|---|
-| `D TAG^RTN` | call a labelled entry point in another routine and return to the next command | `1,397` | `9,028` | `Packages/IFCAP/Routines/PRCHRPT.m:13` calls `EN3^PRCHPAT` | VERIFIED |
-| `DO TAG^RTN` | the spelled-out form of the same command | `2` | `4` | `Packages/IFCAP/Routines/PRCFARR.m:78` calls `EN^DDIOL` | VERIFIED |
-| `D ^RTN` | call the routine's first label, the entry point a routine exposes by its name | `1,078` | `4,035` | `Packages/IFCAP/Routines/PRCHRPT.m:6` calls `^PRCFSITE` | VERIFIED |
-| `$$TAG^RTN` | extrinsic function: call the tag and use the value it returns | `748` | `3,543` | `Packages/IFCAP/Routines/PRCVSUB.m:56` calls `$$GETFY^PRCVMON` | VERIFIED |
-| `G TAG^RTN` | jump to a labelled entry point in another routine, with no return | `275` | `1,622` | `Packages/IFCAP/Routines/PRC5B1.m:76` jumps to `PAC^PRC5B3` | VERIFIED |
-| `G ^RTN` | jump to another routine's first label, with no return | `229` | `371` | `Packages/IFCAP/Routines/PRCFAC0.m:20` jumps to `^PRCFAC01` | VERIFIED |
-| `JOB` | start a background job, detached from the current process | not measurable | not measurable | — | NOT VERIFIED |
-| `XECUTE` and the `X` command | execute a string of M held in a variable or a literal | `896` | `4,593` | `Packages/IFCAP/Routines/PRC4ICST.m:15` executes `^%ZOSF("UCI")`; the spelled keyword appears at `Packages/IFCAP/Routines/PRCTLAB.m:15` | VERIFIED |
-| indirection `@` | evaluate a name at run time, so the target is not in the text | `892` | `4,443` | `Packages/IFCAP/Routines/PRXAINI1.m:11` calls a routine named by `@(DN_$$B36(R))` | VERIFIED |
+| Call form | Pattern (Python re) | Meaning | IFCAP routines | Occurrences | Live citation | Tag |
+|---|---|---|---|---|---|---|
+| `D TAG^RTN` | `(?<![\w%$])D(?:O)?\s+%?[A-Z][A-Z0-9]*\^[%\w]+` | call a labelled entry point in another routine and return to the next command | `1,397` | `9,028` | `Packages/IFCAP/Routines/PRCHRPT.m:13` calls `EN3^PRCHPAT` | VERIFIED |
+| `DO TAG^RTN` | `(?<![\w%$])DO\s+%?[A-Z][A-Z0-9]*\^[%\w]+` | the spelled-out form of the same command | `2` | `4` | `Packages/IFCAP/Routines/PRCFARR.m:78` calls `EN^DDIOL` | VERIFIED |
+| `D ^RTN` | `(?<![\w%$])D(?:O)?\s+\^[%\w]+` | call the routine's first label, the entry point a routine exposes by its name | `1,078` | `4,035` | `Packages/IFCAP/Routines/PRCHRPT.m:6` calls `^PRCFSITE` | VERIFIED |
+| `$$TAG^RTN` | `\$\$%?[A-Z][A-Z0-9]*\^[%\w]+` | extrinsic function: call the tag and use the value it returns | `748` | `3,543` | `Packages/IFCAP/Routines/PRCVSUB.m:56` calls `$$GETFY^PRCVMON` | VERIFIED |
+| `G TAG^RTN` | `(?<![\w%$])G(?:OTO)?\s+%?[A-Z][A-Z0-9]*\^[%\w]+` | jump to a labelled entry point in another routine, with no return | `275` | `1,622` | `Packages/IFCAP/Routines/PRC5B1.m:76` jumps to `PAC^PRC5B3` | VERIFIED |
+| `G ^RTN` | `(?<![\w%$])G(?:OTO)?\s+\^[%\w]+` | jump to another routine's first label, with no return | `229` | `371` | `Packages/IFCAP/Routines/PRCFAC0.m:20` jumps to `^PRCFAC01` | VERIFIED |
+| `JOB` | none: no pattern tells the command from a variable named `J` | start a background job, detached from the current process | not measurable | not measurable | — | NOT VERIFIED |
+| `XECUTE` and the `X` command | `(?<![\w%$])(?:XECUTE\|X)\s` | execute a string of M held in a variable or a literal | `896` | `4,593` | `Packages/IFCAP/Routines/PRC4ICST.m:15` executes `^%ZOSF("UCI")`; the spelled keyword appears at `Packages/IFCAP/Routines/PRCTLAB.m:15` | VERIFIED |
+| indirection `@` | `(?<!"")@` | evaluate a name at run time, so the target is not in the text | `892` | `4,443` | `Packages/IFCAP/Routines/PRXAINI1.m:11` calls a routine named by `@(DN_$$B36(R))` | VERIFIED |
+
+The two count columns come from one command per row, printed below with the row's `Pattern (Python re)` cell put in place of `<pattern>`. The first number it prints is the `IFCAP routines` count — the files directly under `Packages/IFCAP/Routines/` the pattern matches at least once — and the second is the `Occurrences` count, every match over those files' whole text decoded as `latin-1` bytes. Inside a table cell an alternation bar is written with a backslash before it, `\|`, so the cell does not end there: `<pattern>` is the cell with that backslash read as the plain bar, and every other character as written. Every row of the table reproduces under this command but the `JOB` row, which states no count. — VERIFIED
+
+```text
+python3 -B -c "import pathlib,re;r=re.compile(r'<pattern>');fs=sorted(pathlib.Path('Packages/IFCAP/Routines').glob('*.m'));c=[len(r.findall(p.read_bytes().decode('latin-1'))) for p in fs];print(sum(1 for k in c if k),sum(c))"
+```
 
 Three of those rows carry a limit worth stating. The `JOB` row is `NOT VERIFIED` because no pattern distinguishes the command from a variable named `J` — `S J=0` and `J ^PRCFAC01` differ by one character — so this document states no count for it; the measurable form of background work in IFCAP is TaskMan queueing, and section 4 counts the 222 routines that reach `^%ZTLOAD` or `^%ZTSK`. The `XECUTE` and indirection rows use the same patterns as the committed notice census, so `notices.csv` row `N-06` holds the whole-export figure for the first (15,495 routines, 41,958 lines) and row `N-05` the figure for the second (24,079 routines, 106,459 lines); like those rows, the patterns count a line holding the letter `X` followed by whitespace, which a variable named `X` can also satisfy. — VERIFIED
 
 ### 3.2 Tags inside a routine
 
-A routine exposes every entry point it needs by placing a label in column 1. The label is a name, optionally followed by a formal parameter list, optionally followed by a comment; the first label of the file repeats the routine name, as it does in `39,201` of the `39,621` files, and every other label is reached by a `DO`, a `GOTO` or an extrinsic call from inside or outside the routine. `PRCHRPT.m` shows the pattern: `ST` at `Packages/IFCAP/Routines/PRCHRPT.m:5`, `PO` at `:9`, `EN` at `:17`, `EN3` at `:70`, `EN4` at `:77` and `EN5` at `:84`, each a separate entry point into the same file. — VERIFIED
+A routine exposes every entry point it needs by placing a label in column 1. The label is a name, optionally followed by a formal parameter list, optionally followed by a comment; the first label of the file repeats the routine name, as it does in `39,215` of the `39,621` files, and every other label is reached by a `DO`, a `GOTO` or an extrinsic call from inside or outside the routine. `PRCHRPT.m` shows the pattern: `ST` at `Packages/IFCAP/Routines/PRCHRPT.m:5`, `PO` at `:9`, `EN` at `:17`, `EN3` at `:70`, `EN4` at `:77` and `EN5` at `:84`, each a separate entry point into the same file. — VERIFIED
 
 The `EN` family is the load-bearing convention, and the source states what it means rather than leaving it to be guessed:
 
@@ -338,23 +465,31 @@ The option-to-entry-point binding is not confined to the IFCAP package's own opt
 
 The IFCAP routines delegate their data access and their device, date, queue and screen handling to FileMan and Kernel routines rather than to their own code. The table states each pattern's job, the number of IFCAP routines that reference it, its occurrence count, and one line of the source that shows it.
 
-| Pattern | What it does for the caller | IFCAP routines | Occurrences | Live citation | Tag |
-|---|---|---|---|---|---|
-| `^DIC` | FileMan lookup: prompts for and resolves a file entry | `597` | `1,166` | `Packages/IFCAP/Routines/PRC0B.m:22` | VERIFIED |
-| `^DIE`, `FILE^DIE`, `UPDATE^DIE` | FileMan file update: writes a record from a `DR` string or an array | `319` | `826` | `Packages/IFCAP/Routines/PRC0B.m:45` calls `^DIE`; `Packages/IFCAP/Routines/PRCOESE.m:224` calls `UPDATE^DIE` | VERIFIED |
-| `^%DT` | date input: validates a date and returns its FileMan internal form | `300` | `580` | `Packages/IFCAP/Routines/PRC0A.m:20` | VERIFIED |
-| `^%ZIS` and `^%ZIS*` | device open: selects the device and opens it for output | `227` | `631` | `Packages/IFCAP/Routines/PRC7A.m:13` | VERIFIED |
-| `^DIP*`, of which `EN1^DIP` | print or sort template: runs a FileMan print with a stored sort and format | `85` routines, `77` of them through `EN1^DIP` | `123`, `107` through `EN1^DIP` | `Packages/IFCAP/Routines/PRCPRDIN.m:8` | VERIFIED |
-| `^%ZTLOAD` and `^%ZTSK` | TaskMan: queue a task, or read the task header of the running job | `222` | `305` | `Packages/IFCAP/Routines/PRC0B2.m:26` | VERIFIED |
-| `^VALM*` | List Manager: build and drive a screen of selectable entries | `54` | `182` | `Packages/IFCAP/Routines/PRCOER.m:22` | VERIFIED |
-| `^DDS*` and `^DDST` | ScreenMan: drive a form, or read a form's field value | `7` | `59` | `Packages/IFCAP/Routines/PRCHQ1.m:32` | VERIFIED |
-| `^XWB*` | RPC: enter the remote-procedure broker from M | 0 | 0 | none: no IFCAP routine references `^XWB` | VERIFIED |
-| `^HL*` | HL7: build, send or receive a health-level-seven message | `26` | `318` | `Packages/IFCAP/Routines/PRCHAAC1.m:11` | VERIFIED |
-| `^(XWB\|XOB\|XUP\|XUS\|XQAL)` | any routine whose name starts with one of these broker or VistALink prefixes | `45` | `116` | `Packages/IFCAP/Routines/PRC153P.m:129` | VERIFIED |
+| Pattern | Pattern (Python re) | What it does for the caller | IFCAP routines | Occurrences | Live citation | Tag |
+|---|---|---|---|---|---|---|
+| `^DIC` | `\^DIC(?![A-Za-z])` | FileMan lookup: prompts for and resolves a file entry | `597` | `1,166` | `Packages/IFCAP/Routines/PRC0B.m:22` | VERIFIED |
+| `^DIE`, `FILE^DIE`, `UPDATE^DIE` | `(?:\^DIE\b\|FILE\^DIE\|UPDATE\^DIE)` | FileMan file update: writes a record from a `DR` string or an array | `319` | `826` | `Packages/IFCAP/Routines/PRC0B.m:45` calls `^DIE`; `Packages/IFCAP/Routines/PRCOESE.m:224` calls `UPDATE^DIE` | VERIFIED |
+| `^%DT` | `\^%DT\b` | date input: validates a date and returns its FileMan internal form | `300` | `580` | `Packages/IFCAP/Routines/PRC0A.m:20` | VERIFIED |
+| `^%ZIS` and `^%ZIS*` | `\^%ZIS` | device open: selects the device and opens it for output | `227` | `631` | `Packages/IFCAP/Routines/PRC7A.m:13` | VERIFIED |
+| `^DIP*`, of which `EN1^DIP` | `\^DIP`, and `EN1\^DIP` for the `EN1^DIP` counts | print or sort template: runs a FileMan print with a stored sort and format | `85` routines, `77` of them through `EN1^DIP` | `123`, `107` through `EN1^DIP` | `Packages/IFCAP/Routines/PRCPRDIN.m:8` | VERIFIED |
+| `^%ZTLOAD` and `^%ZTSK` | `(?:\^%ZTLOAD\|\^%ZTSK)` | TaskMan: queue a task, or read the task header of the running job | `222` | `305` | `Packages/IFCAP/Routines/PRC0B2.m:26` | VERIFIED |
+| `^VALM*` | `\^VALM` | List Manager: build and drive a screen of selectable entries | `54` | `182` | `Packages/IFCAP/Routines/PRCOER.m:22` | VERIFIED |
+| `^DDS*` and `^DDST` | `(?:\^DDS\|\^DDST)` | ScreenMan: drive a form, or read a form's field value | `7` | `59` | `Packages/IFCAP/Routines/PRCHQ1.m:32` | VERIFIED |
+| `^XWB*` | `\^XWB` | RPC: enter the remote-procedure broker from M | 0 | 0 | none: no IFCAP routine references `^XWB` | VERIFIED |
+| `^HL*` | `\^HL(?!7)` | HL7: build, send or receive a health-level-seven message | `26` | `318` | `Packages/IFCAP/Routines/PRCHAAC1.m:11` | VERIFIED |
+| `^(XWB\|XOB\|XUP\|XUS\|XQAL)` | `\^(?:XWB\|XOB\|XUP\|XUS\|XQAL)` | any routine whose name starts with one of these broker or VistALink prefixes | `45` | `116` | `Packages/IFCAP/Routines/PRC153P.m:129` | VERIFIED |
+
+The two count columns come from the command of section 3.1, printed below with the row's `Pattern (Python re)` cell put in place of `<pattern>`, and each row reproduces under it. Two patterns leave out a form the row's M name does not show. `\^DIC(?![A-Za-z])` excludes the letter-suffixed routines — `Packages/VA FileMan/Routines/DICN.m:1` adds an entry, `Packages/VA FileMan/Routines/DICR.m:1` repeats the cross-references of a triggered field, and `Packages/VA FileMan/Routines/DICD.m:1` displays, selects, deletes and edits — because those are separate interfaces: `174` IFCAP routines carry one of them, against the `597` that call `^DIC` itself. `\^HL(?!7)` excludes the literal text `^HL7` at `Packages/IFCAP/Routines/PRCHJR01.m:1` and `Packages/IFCAP/Routines/PRCVIBH.m:1`, which names a message standard rather than a routine; it costs the row `2` of its `320` matches and leaves its routine count as it stands. The `^DIP*` row takes two patterns, `\^DIP` for its whole count and `EN1\^DIP` for the part of it that routes through `EN1^DIP`. — VERIFIED
+
+```text
+python3 -B -c "import pathlib,re;r=re.compile(r'<pattern>');fs=sorted(pathlib.Path('Packages/IFCAP/Routines').glob('*.m'));c=[len(r.findall(p.read_bytes().decode('latin-1'))) for p in fs];print(sum(1 for k in c if k),sum(c))"
+```
 
 Three routines carry the weight the plan's tier classification places on them, and each is verified line by line. `Packages/IFCAP/Routines/PRCPRDIN.m:8` sets the print's `DIC`, `FLDS` and `DIS(0)` variables and then calls `D EN1^DIP`, so the Due-In report prints through a stored FileMan template. `Packages/IFCAP/Routines/PRCPREME.m:7` does the same for the Emergency Stock report, setting `FLDS="[PRCP REPORT:EMERGENCY]"` and calling `D EN1^DIP`. `Packages/IFCAP/Routines/PRCPRSSR.m:17` reads today's date with `D NOW^%DTC`, converts it with `DD^%DT` and prompts for a month and year with `D ^%DT`, and `Packages/IFCAP/Routines/PRCPRSSR.m:30` opens the TaskMan variables `ZTDESC`, `ZTRTN` and `ZTSAVE` for a queued run. A template, a date prompt and a queue are exactly the facilities a standard-library-only Rust port does not have, which is why those three routines are the evidence behind the second tier. — VERIFIED
 
 The `^XWB` row's zero is a measurement, not an omission: `grep -l '\^XWB' Packages/IFCAP/Routines/*.m | wc -l` answers `0`, while the wider broker-and-VistALink pattern matches 45 routines because it also counts a routine merely naming `^XUPROD` or `^XUS` in a comment. The committed census agrees at whole-export scale: `notices.csv` row `N-13` counts 3,226 routines naming a broker or VistALink routine anywhere in `Packages/`. — VERIFIED
+
+The zero is the direction of the dependency rather than the absence of an interface. The Remote Procedure registry is `Packages/RPC Broker/Globals/8994+REMOTE PROCEDURE.zwr`, whose zero node `^XWB(8994,0)="REMOTE PROCEDURE^8994^4746^4558"` declares `4,558` entries, and four of those entries name an IFCAP routine in their routine piece: `RMPR CHECK FUND CONTROL POINT` names `PRCH7PA4` at `Packages/RPC Broker/Globals/8994+REMOTE PROCEDURE.zwr:31980`, `PRCHL LIST` names `PRCHL4` at `Packages/RPC Broker/Globals/8994+REMOTE PROCEDURE.zwr:41829`, `PRCHL LIST X` names `PRCHL5` at `Packages/RPC Broker/Globals/8994+REMOTE PROCEDURE.zwr:41842` and `PRCHL ITEM DET` names `PRCHL6` at `Packages/RPC Broker/Globals/8994+REMOTE PROCEDURE.zwr:41851`. Three of the four routines say so at the tag the registry names — `END(RESULTS,DUZ,PRCSITE,PRCFCP) ;broker entry point` at `Packages/IFCAP/Routines/PRCH7PA4.m:74`, `EN(RESULT,DATE1,DATE2,FLEXF,FLEX2,FLEX3) ;broker entry point` at `Packages/IFCAP/Routines/PRCHL4.m:31` and `EN(RESULTS,IEN) ;broker entry point` at `Packages/IFCAP/Routines/PRCHL6.m:24` — so the broker enters the IFCAP routine and no IFCAP routine calls the broker. Artifact 06 records the same registry as present in its §1.1, censuses it entry by entry in its §2.1 and lists the four IFCAP entries in its §4 (`blueprint/understand/06-api-and-integration-catalog.md`). — VERIFIED
 
 ## 5 The Rust crate's modules
 

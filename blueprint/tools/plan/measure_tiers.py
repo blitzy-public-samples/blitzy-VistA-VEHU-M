@@ -18,9 +18,11 @@ from.  Type A, M, P, I, E, S and B rows are inventoried by artifact 04 and are n
 
 Marker source
 -------------
-``Packages/IFCAP/Routines/*.m``, 1,640 routines and 118,645 lines.  Two of those files are not
-valid UTF-8 and are read with replacement characters; line counts are newline counts, which
-equal ``wc -l`` because no file lacks a final newline.
+``Packages/IFCAP/Routines/*.m``, 1,640 routines and 118,645 lines.  Every one of those files is
+plain ASCII, so the ``errors="replace"`` decode is defensive only: the export's two non-UTF-8
+routine files are ``PSSPGX.m`` and ``PSSPGX1.m`` under Pharmacy Data Management, and this script
+never opens them.  Line counts are newline counts, which equal ``wc -l`` because no file lacks a
+final newline.
 
 The exercised closure, and the trap it exists to close
 ------------------------------------------------------
@@ -64,9 +66,15 @@ or ``MERGE`` whose target names a business global, ``^DIE``, ``^DIK``, ``^XWB*``
 ``^%ZTSCH``.  A business global is one whose root begins with ``PRC`` (the prefix
 ``Packages.csv`` registers for IFCAP) or is ``PROST``; ``^TMP``, ``^UTILITY``, ``^VA``,
 ``^XUTL``, ``^DIC``, ``^DD`` and ``^%Z*`` are scratch or Kernel state and never count as a
-business write.  ``XECUTE`` and indirection are deliberately not tier markers: they are
-measured once, by ``measure_notices.py``, and a second measurement of that dimension here would
-make two answers.
+business write.  A write counts whether or not it carries a postconditional and whether or not it
+sits on an ``I``/``ELSE``-guarded line.  The postconditional ``K`` at ``PRCH1E.m:14``, the form
+``K:$P(^PRCH(440.6,PRCRI,0),"^",17) ^PRCH(440.6,"ST","N~",PRCRI)``, is a Tier 3 write exactly
+as an unconditional ``K ^PRCH(...)`` is: a guard decides when the write runs, not whether the
+option has a write path, and a write path the port cannot reproduce is what this tier prices.
+The guard this rule is read against is the exercised-closure walk above, so a write in a label
+the entry point never reaches lies outside the exercised path and decides nothing.  ``XECUTE``
+and indirection are deliberately not tier markers: they are measured once, by
+``measure_notices.py``, and a second measurement of that dimension here would make two answers.
 
 Tier 2 -- FileMan print and sort templates (a call to routine ``DIP``, or a ``FLDS=`` / ``BY=``
 template reference), TaskMan queueing (``%ZTLOAD``, ``%ZTSK``), List Manager (``^VALM*``),
@@ -114,6 +122,65 @@ as claims it reports on, never as targets it adjusts itself to.  ``closures.csv`
 comparison only -- the depth-3 static bound it lists for option 1901, which is not an exercised
 closure -- and its absence is reported in that row rather than fatal, because no tier depends on
 it.
+
+Output contract
+---------------
+Columns, in order: ``row_kind``, ``key``, ``name``, ``tier``, ``option_count``,
+``closure_routine_count``, ``lines_of_m``, ``basis``, ``evidence``, ``verdict``.  The row kinds
+and their fixed order are: the ``OPTION`` rows sorted by numeric IEN, then the ``TIER`` rows in
+tier order, the ``CENSUS`` rows with ``CENSUS_TOTAL`` last, the four ``CALIBRATION`` rows, the
+``RECONCILIATION`` rows, and one ``TOTAL`` row.  Every cell is a string, and a cell is empty
+where the row kind does not use it.
+
+``row_kind`` -- one of ``OPTION``, ``TIER``, ``CENSUS``, ``CALIBRATION``, ``RECONCILIATION`` or
+``TOTAL``.
+
+``key`` -- the row's identity: the option IEN on an ``OPTION`` or ``CALIBRATION`` row, the tier
+code on a ``TIER`` row, the class name on a ``CENSUS`` class row with ``CENSUS_TOTAL`` for the
+summed row, ``AAP_PUBLISHED_CENSUS``, ``POPULATION`` or ``CLOSURE_1901`` on a ``RECONCILIATION``
+row, and ``TOTAL`` on the total row.
+
+``name`` -- the option name on an ``OPTION`` or ``CALIBRATION`` row, the tier's descriptive name
+on a ``TIER`` row, ``pre-closure class`` on the four class rows, ``pre-closure classes summed``
+on ``CENSUS_TOTAL``, the subject of the comparison on a ``RECONCILIATION`` row, and
+``every classified option`` on ``TOTAL``.
+
+``tier`` -- the assigned tier, one of ``T1``, ``T2``, ``T3`` or ``T0``, on an ``OPTION`` row; the
+tier code again on a ``TIER`` row; the measured tier on a ``CALIBRATION`` row; empty on the
+``CENSUS``, ``RECONCILIATION`` and ``TOTAL`` rows.
+
+``option_count`` -- literally ``1`` on every ``OPTION`` and ``CALIBRATION`` row, so a consumer can
+sum the column; the number of options the row covers on a ``TIER`` row and on ``CENSUS_TOTAL``;
+the class count on a ``CENSUS`` class row; the measured census total on
+``AAP_PUBLISHED_CENSUS`` and the measured population on ``POPULATION``; empty on
+``CLOSURE_1901``; and the sum of the ``TIER`` rows on ``TOTAL``.
+
+``closure_routine_count`` and ``lines_of_m`` -- the exercised closure of the option as a distinct
+routine count and as the whole-file line count of those routines, on an ``OPTION`` or
+``CALIBRATION`` row, ``0`` on a ``T0`` row because there is no IFCAP closure to count; the
+distinct union over the options of one tier on a ``TIER`` row, so a routine two tiers share is
+counted in each of them; empty on the ``CENSUS`` rows and on the ``AAP_PUBLISHED_CENSUS`` and
+``POPULATION`` rows; the measured exercised closure of option 1901 on ``CLOSURE_1901``; and the
+distinct union over every classified option on ``TOTAL``, which is smaller than the ``TIER`` rows
+add up to for exactly that reason.  A line count is a whole-file newline count and never the
+lines one path executes.
+
+``basis`` -- why the row says what it says: on an ``OPTION`` row, the deciding marker with its
+file, line and enclosing label, the supporting citation it carries and, when the walk could not
+resolve a node, ``; unresolvable <reference>``; on a ``TIER``, ``CENSUS``, ``CALIBRATION``,
+``RECONCILIATION`` or ``TOTAL`` row, the derivation of the counts the row states, with the
+published figure a calibration row is held against stated beside the measured one.
+
+``evidence`` -- on an ``OPTION`` row, the exercised closure's routine names separated by ``;``;
+empty on a ``T0`` row, whose exercised closure holds no IFCAP routine to name, as its closure
+and line counts are ``0``; on a ``RECONCILIATION`` row, the published claim as that artifact
+words it; empty on every other row kind.
+
+``verdict`` -- ``VERIFIED`` or ``NOT VERIFIED`` on an ``OPTION`` row, the second when a reference
+on the path could not be resolved; ``DERIVED`` on the ``TIER`` rows and the four ``CENSUS`` class
+rows; ``AGREES`` or ``DIFFERS`` on ``CENSUS_TOTAL``, on the ``RECONCILIATION`` rows and on
+``TOTAL``; and ``PASS`` on a ``CALIBRATION`` row, because a failing point stops the run before any
+row is written, so a ``FAIL`` calibration row cannot appear in the file.
 
 Determinism and failure behaviour
 ---------------------------------
@@ -568,7 +635,7 @@ class Routine:
     """One IFCAP routine file: its lines, its labels, and the reachable body of a label."""
 
     __slots__ = ("name", "lines", "labels", "enclosing", "first_label", "next_label",
-                 "_bodies", "_calls")
+                 "_bodies", "_calls", "_markers", "_features")
 
     def __init__(self, name, lines):
         self.name = name
@@ -598,6 +665,8 @@ class Routine:
         self.next_label = next_label
         self._bodies = {}
         self._calls = {}
+        self._markers = {}
+        self._features = {}
 
     def body(self, label):
         """The line indices the label can execute, following M fall-through.
@@ -639,6 +708,43 @@ class Routine:
             cached = calls_on_line(self.lines[index])
             self._calls[index] = cached
         return cached
+
+    def marker_fields(self, tag):
+        """The marker constructor arguments of one label, scanned once for every option.
+
+        Cached as immutable argument tuples rather than as ``Marker`` objects, because
+        ``scan_closure`` sets each marker's ``depth`` for one option's closure: handing out one
+        set of instances would carry one option's depth into another option's deciding basis.
+        """
+        cached = self._markers.get(tag)
+        if cached is None:
+            cached = scan_label_markers(self, tag)
+            self._markers[tag] = cached
+        return cached
+
+    def feature_hits(self, tag):
+        """The roll-and-scroll features the label's body carries, each with its first line.
+
+        Only the scan of the label's own body is cached: the closure walk still chooses which
+        node's citation wins, so the (depth, position) selection and its early exit stay there.
+        """
+        cached = self._features.get(tag)
+        if cached is not None:
+            return cached
+        found = {}
+        for index in self.body(tag) or ():
+            code = blank_strings(strip_comment(self.lines[index]))
+            if not code.strip():
+                continue
+            for name, detects in ROLL_AND_SCROLL:
+                if name in found or not detects(code):
+                    continue
+                found[name] = index
+            if len(found) == len(ROLL_AND_SCROLL):
+                break
+        hits = tuple((name, found[name]) for name, _ in ROLL_AND_SCROLL if name in found)
+        self._features[tag] = hits
+        return hits
 
     def line_count(self):
         """The whole-file line count, which is the newline count and so equals ``wc -l``."""
@@ -857,13 +963,17 @@ def template_support(routine, body, marker_index):
     return ""
 
 
-def scan_body(routine, tag):
-    """The tier markers reachable from one label of one routine."""
+def scan_label_markers(routine, tag):
+    """The marker constructor arguments of one label, scanned once for every option.
+
+    Kept apart from ``scan_body`` so the scan itself can be cached per label while each caller
+    still gets its own ``Marker`` instances, whose ``depth`` ``scan_closure`` sets per closure.
+    """
     three = []
     two = []
     body = routine.body(tag)
     if not body:
-        return three, two
+        return (), ()
     codes = [blank_strings(strip_comment(routine.lines[index])) for index in body]
     for position, index in enumerate(body):
         code = codes[position]
@@ -872,11 +982,11 @@ def scan_body(routine, tag):
         label = routine.enclosing[index]
         line = index + 1
         for word, root in written_globals(code):
-            three.append(Marker(TIER_THREE, f"{word} ^{root}", routine.name, line, label, ""))
+            three.append((TIER_THREE, f"{word} ^{root}", routine.name, line, label, "", 0))
         for match in GLOBAL_REFERENCE.finditer(code):
             name = match.group(1).upper()
             if name in TIER_THREE_ROUTINES or name.startswith(TIER_THREE_PREFIXES):
-                three.append(Marker(TIER_THREE, f"^{name}", routine.name, line, label, ""))
+                three.append((TIER_THREE, f"^{name}", routine.name, line, label, "", 0))
             elif name in TIER_TWO_QUEUE_ROUTINES:
                 opening = queue_block_open(routine, body, position)
                 support = (
@@ -884,22 +994,22 @@ def scan_body(routine, tag):
                     if opening is not None
                     else ""
                 )
-                two.append(Marker(TIER_TWO, f"queueing ^{name}", routine.name, line, label,
-                                  support, 0))
+                two.append((TIER_TWO, f"queueing ^{name}", routine.name, line, label,
+                            support, 0))
             elif name in TIER_TWO_TEMPLATE_ROUTINES:
-                two.append(Marker(TIER_TWO, f"template ^{name}", routine.name, line, label,
-                                  template_support(routine, body, index), 1))
+                two.append((TIER_TWO, f"template ^{name}", routine.name, line, label,
+                            template_support(routine, body, index), 1))
             elif name.startswith("VALM"):
-                two.append(Marker(TIER_TWO, f"List Manager ^{name}", routine.name, line, label,
-                                  "", 3))
+                two.append((TIER_TWO, f"List Manager ^{name}", routine.name, line, label,
+                            "", 3))
             elif name.startswith(TIER_TWO_PREFIXES):
-                two.append(Marker(TIER_TWO, f"ScreenMan ^{name}", routine.name, line, label,
-                                  "", 4))
+                two.append((TIER_TWO, f"ScreenMan ^{name}", routine.name, line, label,
+                            "", 4))
         match = TEMPLATE_REFERENCE.search(code)
         if match:
             kind = match.group(1)
-            two.append(Marker(TIER_TWO, f"template reference {kind}=", routine.name, line, label,
-                              "", 2))
+            two.append((TIER_TWO, f"template reference {kind}=", routine.name, line, label,
+                        "", 2))
         if UNTAGGED_DATE.search(code) and not TAGGED_DATE.search(code):
             window = list(range(max(0, position - 2), position + 1))
             for step in window:
@@ -910,10 +1020,19 @@ def scan_body(routine, tag):
                     f"%DT(\"A\") prompt text set at {routine.name}.m:{prompt_index + 1} "
                     f"(label {routine.enclosing[prompt_index]})"
                 )
-                two.append(Marker(TIER_TWO, "date prompt ^%DT", routine.name, line, label,
-                                  support, 5))
+                two.append((TIER_TWO, "date prompt ^%DT", routine.name, line, label,
+                            support, 5))
                 break
-    return three, two
+    return tuple(three), tuple(two)
+
+
+def scan_body(routine, tag):
+    """The tier markers reachable from one label of one routine."""
+    fields_three, fields_two = routine.marker_fields(tag)
+    return (
+        [Marker(*fields) for fields in fields_three],
+        [Marker(*fields) for fields in fields_two],
+    )
 
 
 def scan_closure(closure, catalogue):
@@ -996,18 +1115,12 @@ def roll_and_scroll(closure, catalogue):
     for position, (routine_name, tag) in enumerate(closure.nodes):
         depth = closure.nodes[(routine_name, tag)]
         routine = catalogue[routine_name]
-        for index in routine.body(tag):
-            code = blank_strings(strip_comment(routine.lines[index]))
-            if not code.strip():
+        for name, index in routine.feature_hits(tag):
+            if name in found:
                 continue
-            for name, detects in ROLL_AND_SCROLL:
-                if name in found or not detects(code):
-                    continue
-                label = routine.enclosing[index]
-                found[name] = (depth, position, f"{name} @ {routine_name}.m:{index + 1} "
-                                                f"(label {label})")
-            if len(found) == len(ROLL_AND_SCROLL):
-                break
+            label = routine.enclosing[index]
+            found[name] = (depth, position, f"{name} @ {routine_name}.m:{index + 1} "
+                                            f"(label {label})")
         if len(found) == len(ROLL_AND_SCROLL):
             break
     citations = []
@@ -1376,8 +1489,11 @@ def measure(root):
         str(total_count),
         str(len(all_routines)),
         str(sum(catalogue[name].line_count() for name in all_routines)),
-        "sum of the tier rows; AGREES only when it equals the measured type R population and "
-        "the count of OPTION rows",
+        "the option_count cell is the sum of the tier rows; the closure-routine and line cells "
+        "are the population-wide distinct figures over every classified option's exercised "
+        "closure, which the tier rows over-count because each TIER row is distinct only within "
+        "its own tier; AGREES only when it equals the measured type R population and the count "
+        "of OPTION rows",
         "",
         AGREES
         if total_count == len(results) == len(ordered)
@@ -1533,6 +1649,8 @@ def write_csv(root, rows):
             writer = csv.writer(stream, lineterminator="\n")
             writer.writerow(HEADER)
             writer.writerows(rows)
+        # mkstemp creates 0600 and the rename keeps it, so set the tree's 0644 before publishing.
+        os.chmod(temporary, 0o644)
         os.replace(temporary, os.path.join(root, *OUTPUT_PATH.split("/")))
     except OSError as error:
         try:

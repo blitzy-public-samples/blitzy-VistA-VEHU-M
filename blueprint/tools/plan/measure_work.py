@@ -20,8 +20,12 @@ The family rule
 ---------------
 Each option is placed in exactly one work package by the first rule that applies.
 
-1. ``entry_routine_family`` -- the option's exercised-closure root routine.  Its four-character
-   prefix is the family key when it begins ``PRC`` or ``PRX`` (``PRCHRPT`` -> ``PRCH``).
+1. ``entry_routine_family`` -- the option's exercised-closure root routine, taken from the
+   registered entry routine ``options.csv`` records for it.  Its four-character prefix is the
+   family key when it begins ``PRC`` or ``PRX`` (``EN3^PRCHRPT`` -> ``PRCH``).  Where the file
+   does not carry the option, or cannot be used at all, the closure list head stands in for the
+   registered entry routine and the row carries ``closure_head_family`` instead, so a degraded
+   partition never states that the registered entry routine decided the row.
 2. ``option_name_family`` -- otherwise the first whitespace-delimited token of the option name,
    when that token begins ``PRC`` or ``PRX`` and is at least four characters (``PRCAC WAIVED
    PART`` -> ``PRCA``).
@@ -43,7 +47,9 @@ for option 1901, so the reference option lands in ``PRCH`` -- gives the partitio
 the routine census ``measure_inventory.py`` measures for the same prefixes (``PRCH`` 538 files,
 ``PRCP`` 384, ``PRCF`` 193, ``PRCS`` 152).  The closure list head is used only when
 ``options.csv`` does not carry the option, so the script still partitions without that optional
-input.
+input; a family read from it is stamped ``closure_head_family``, never ``entry_routine_family``,
+and an ``options.csv`` that exists but cannot be used also puts one warning line on stderr naming
+the file and that fallback.
 
 Work-package ids are ``WP-IFCAP-<family>``.  A package is named from its family key alone: the
 most frequent second word is a numeric or abbreviated token in several families -- ``1358`` in
@@ -84,6 +90,16 @@ sorted by work-package id, then any ``UNASSIGNED`` rows, then one ``TOTAL`` row 
 timestamps, no absolute paths and no locale-dependent ordering, so two runs over one tree produce
 byte-identical files.  The file is written to a temporary file beside it and renamed only on
 success, so a failure leaves no half measurement behind.
+
+``family_basis`` states which input placed the row's option: ``entry_routine_family`` for a
+family read from the option's registered entry routine, ``closure_head_family`` for one read from
+the exercised closure's first routine, ``option_name_family`` for one read from the option's
+leading name token, and ``catch_all`` for an option none of those place.  A ``PACKAGE`` row states
+the basis most of its options carry.  An ``options.csv`` that exists but cannot be read, or whose
+header lacks one of ``ien``, ``name`` or ``entry_routine``, is reported in one warning line on
+stderr naming the file, the reason and the closure-list-head fallback, and the run continues,
+because that file is optional enrichment; an absent ``options.csv`` is not reported, the closure
+list head being then the only source the tree offers.
 
 Failure behaviour is closed.  A missing or empty ``tiers.csv``, a header that differs from the
 published columns, no ``OPTION`` rows, a duplicated option IEN, an unknown tier value or a
@@ -155,8 +171,9 @@ TIER_THREE = "T3"
 TIER_ZERO = "T0"
 TIER_VALUES = (TIER_ONE, TIER_TWO, TIER_THREE, TIER_ZERO)
 
-# The four bases a row can carry.
+# The four bases an OPTION row can carry.
 BASIS_ENTRY = "entry_routine_family"
+BASIS_CLOSURE_HEAD = "closure_head_family"
 BASIS_NAME = "option_name_family"
 BASIS_CATCH_ALL = "catch_all"
 
@@ -314,18 +331,22 @@ def read_option_index(root):
 
     The file is optional enrichment, never the population: where it is absent, unreadable or
     missing a column, the partition falls back to the closure list head and the option name, and
-    no option is lost.
+    no option is lost.  The second return value says which case it is: ``""`` when the file is
+    used or is legitimately absent, and a phrase naming why an ``options.csv`` that does exist
+    cannot be used, so the caller can warn about the degradation without restating this path
+    logic.
     """
     path = os.path.join(root, *OPTIONS_PATH.split("/"))
     if not os.path.isfile(path):
-        return {}
+        return {}, ""
     index = {}
     try:
         with open(path, "r", encoding="utf-8", errors="replace", newline="") as handle:
             reader = csv.DictReader(handle)
             columns = reader.fieldnames or ()
-            if any(column not in columns for column in OPTIONS_COLUMNS):
-                return {}
+            absent = [column for column in OPTIONS_COLUMNS if column not in columns]
+            if absent:
+                return {}, "its header lacks the column(s) " + ", ".join(absent)
             for row in reader:
                 ien = (row.get("ien") or "").strip()
                 if not ien or ien in index:
@@ -334,9 +355,11 @@ def read_option_index(root):
                     routine_basename(row.get("entry_routine")),
                     (row.get("name") or "").strip(),
                 )
-    except (OSError, csv.Error):
-        return {}
-    return index
+    except OSError as error:
+        return {}, f"it cannot be read: {error.strerror or error}"
+    except csv.Error as error:
+        return {}, f"it cannot be parsed: {error}"
+    return index, ""
 
 
 def family_of_name(name):
@@ -371,12 +394,18 @@ def assign_family(option, index):
         option.name = name
     # The registered entry routine is the closure's root.  The closure list head is only a
     # fallback: tiers.csv stores the closure alphabetically, so its first entry is the
-    # alphabetically first utility (PRCFSITE) rather than the routine the option enters at.
-    root = entry or (option.closure[0] if option.closure else "")
+    # alphabetically first utility (PRCFSITE) rather than the routine the option enters at.  The
+    # two are kept apart here so that the row's basis states which one decided it.
+    if entry:
+        root, root_basis = entry, BASIS_ENTRY
+    elif option.closure:
+        root, root_basis = option.closure[0], BASIS_CLOSURE_HEAD
+    else:
+        root, root_basis = "", ""
     family = family_of_routine(root)
     if family:
         option.family = family
-        option.basis = BASIS_ENTRY
+        option.basis = root_basis
         return
     family = family_of_name(option.name)
     if family:
@@ -549,7 +578,7 @@ def total_row(placed, unassigned, counts, package_count):
 def measure(root):
     """Partition the population and build every row of ``work.csv``."""
     options, upstream_total = read_tiers(root)
-    index = read_option_index(root)
+    index, options_problem = read_option_index(root)
 
     # A row whose IEN is empty is placed by no rule: rule 4 carries it to UNASSIGNED instead, so
     # it is a visible row rather than a silently dropped one and never joins a work package.
@@ -580,6 +609,14 @@ def measure(root):
         f"{total[COLUMN_LINES_OF_M]} lines of M, unassigned {len(unplaced)} -> {OUTPUT_PATH}"
     )
     warnings = []
+    # An options.csv that exists but cannot be used is a declared degradation and not a failure:
+    # the rows it would have decided are stamped closure_head_family, and this line states it.
+    if options_problem:
+        warnings.append(
+            f"warning: {OPTIONS_PATH} could not be used ({options_problem}); the family of an "
+            "option it does not supply is read from the closure list head instead of the "
+            "registered entry routine\n"
+        )
     if missing:
         warnings.append(
             "warning: no file under "
@@ -616,6 +653,7 @@ def write_csv(root, rows):
             writer = csv.writer(stream, lineterminator="\n")
             writer.writerow(HEADER)
             writer.writerows(rows)
+        os.chmod(temporary, 0o644)
         os.replace(temporary, os.path.join(root, *OUTPUT_PATH.split("/")))
     except OSError as error:
         try:

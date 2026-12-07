@@ -42,22 +42,24 @@ Fourteen rows, in this fixed order, with the verdict each one carries:
 ``S-07`` IFCAP_LINES_OF_M — lines, ``MEASURED``
 ``S-08`` IFCAP_ROUTINE_SHARE — percent, ``DERIVED``
 ``S-09`` IFCAP_LINE_SHARE — percent, ``DERIVED``
-``S-10`` NON_IFCAP_ROUTINE_COUNT — files, ``MEASURED``
-``S-11`` NON_IFCAP_LINES_OF_M — lines, ``MEASURED``
+``S-10`` NON_IFCAP_ROUTINE_COUNT — files, ``DERIVED``
+``S-11`` NON_IFCAP_LINES_OF_M — lines, ``DERIVED``
 ``S-12`` OPTION_FILE_BYTES — bytes, ``MEASURED``
 ``E-01`` ELIGIBILITY_BAND — band, ``INSIDE_500K_50M`` or ``OUTSIDE_500K_50M``
 ``REC-01`` PACKAGES_CSV_TOTAL_RECONCILIATION — verdict, ``AGREES``,
 ``DISAGREES(<value>)`` or ``NOT AVAILABLE``
 
-``S-08`` and ``S-09`` are arithmetic on the measured counts, formatted to three decimal
-places; ``S-10`` and ``S-11`` are the difference between the repository total and the IFCAP
-slice.  ``E-01`` is the eligibility band of the Agent Action Plan applied to ``S-02``: the
-band ``500000`` to ``50000000`` lines of M, inclusive, and nothing else, so the row records
-a measurement and no go/no-go opinion.  ``REC-01`` compares ``S-02`` with the
-``lines_of_m`` total row of ``blueprint/understand/data/packages.csv``; it is a cross-check
-carried out once, never a second measurement, and it reports ``NOT AVAILABLE`` — never an
-error — when that file, its total row or its value is absent, because this CSV is not
-downstream of it.  A disagreement is the finding to report, so ``S-02`` is never adjusted
+``S-08``, ``S-09``, ``S-10`` and ``S-11`` are all ``DERIVED``, because all four are
+arithmetic on measured rows, not readings of one: ``S-08`` and ``S-09`` are shares of the
+measured counts, formatted to three decimal places, and ``S-10`` and ``S-11`` are the
+difference between the repository total and the IFCAP slice.  ``E-01`` is the eligibility
+band of the Agent Action Plan applied to ``S-02``: the band ``500000`` to ``50000000`` lines
+of M, inclusive, stated in the AAP at section 0.7.2.4 in P2-08's evidence cell and nowhere
+else, so the row records a measurement and no go/no-go opinion.  ``REC-01`` compares ``S-02``
+with the ``lines_of_m`` total row of ``blueprint/understand/data/packages.csv``; it is a
+cross-check carried out once, never a second measurement, and it reports ``NOT AVAILABLE`` —
+never an error — when that file, its total row or its value is absent, because this CSV is
+not downstream of it.  A disagreement is the finding to report, so ``S-02`` is never adjusted
 to make the reconciliation agree.
 
 Line counting
@@ -76,7 +78,8 @@ Any bad input stops the run with exactly one line on stderr, a non-zero exit sta
 no output file: a missing argument, a root that is not a directory, a missing ``Packages/``,
 ``Packages.csv``, ``Packages/IFCAP/Routines/`` or ``19+OPTION.zwr``, a registry whose header
 row is not the seven columns this export ships or whose rows are wider than that header, an
-unreadable directory during the walk, and a tree whose IFCAP slice exceeds its own totals.
+unreadable directory during the walk, an unreadable routine file, and a tree whose IFCAP
+slice exceeds its own totals.
 The CSV is written to a temporary file in the destination directory and renamed with
 ``os.replace`` only after every row has been computed, so a failed run leaves the
 destination as it found it.
@@ -91,7 +94,7 @@ produce byte-identical files.
 Measured at base commit ``3c2d715`` (validation targets, derived from the tree on every run
 and never hardcoded as answers): 39,621 routine files, 4,192,997 lines of M, 175
 ``Routines/`` directories, 205 registered packages, 3,155 global exports, IFCAP at 1,640
-routines and 118,645 lines — 4.143 % of the routines and 2.830 % of the lines, leaving
+routines and 118,645 lines — 4.139 % of the routines and 2.830 % of the lines, leaving
 37,981 routines and 4,074,352 lines outside IFCAP — and 19,699,372 bytes of OPTION export,
 which places the tree inside the eligibility band.
 """
@@ -167,8 +170,8 @@ DERIVATION_NON_IFCAP_ROUTINES = "S-01 - S-06"
 DERIVATION_NON_IFCAP_LINES = "S-02 - S-07"
 DERIVATION_OPTION_BYTES = "stat -c %s Packages/Kernel/Globals/19+OPTION.zwr"
 DERIVATION_ELIGIBILITY_BAND = (
-    f"AAP 0.10 eligibility band on S-02 ({ELIGIBILITY_MINIMUM_LINES} <="
-    f" lines of M <= {ELIGIBILITY_MAXIMUM_LINES})"
+    f"AAP 0.7.2.4 (P2-08 evidence) eligibility band on S-02"
+    f" ({ELIGIBILITY_MINIMUM_LINES} <= lines of M <= {ELIGIBILITY_MAXIMUM_LINES})"
 )
 DERIVATION_RECONCILIATION = (
     f"compare S-02 with the {INVENTORY_LINES_METRIC} total row of {INVENTORY_CSV}"
@@ -191,14 +194,17 @@ def count_lines(path: str) -> int:
     newlines = 0
     size = 0
     last_byte = b""
-    with open(path, "rb") as handle:
-        while True:
-            chunk = handle.read(_READ_CHUNK)
-            if not chunk:
-                break
-            size += len(chunk)
-            newlines += chunk.count(b"\n")
-            last_byte = chunk[-1:]
+    try:
+        with open(path, "rb") as handle:
+            while True:
+                chunk = handle.read(_READ_CHUNK)
+                if not chunk:
+                    break
+                size += len(chunk)
+                newlines += chunk.count(b"\n")
+                last_byte = chunk[-1:]
+    except OSError as exc:
+        fail(f"unreadable input: {path}: {exc.strerror or exc}")
     if size == 0:
         return 0
     return newlines if last_byte == b"\n" else newlines + 1
@@ -487,7 +493,7 @@ def build_rows(
             str(routine_files - ifcap_routine_files),
             "files",
             DERIVATION_NON_IFCAP_ROUTINES,
-            VERDICT_MEASURED,
+            VERDICT_DERIVED,
         ),
         (
             "S-11",
@@ -495,7 +501,7 @@ def build_rows(
             str(lines_of_m - ifcap_lines_of_m),
             "lines",
             DERIVATION_NON_IFCAP_LINES,
-            VERDICT_MEASURED,
+            VERDICT_DERIVED,
         ),
         (
             "S-12",
@@ -557,6 +563,7 @@ def write_output(root: str, text: str) -> str:
             handle.write(text)
             handle.flush()
             os.fsync(handle.fileno())
+        os.chmod(temporary_path, 0o644)
         os.replace(temporary_path, destination)
         temporary_path = ""
     except OSError as exc:

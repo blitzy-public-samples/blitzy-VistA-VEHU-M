@@ -104,7 +104,7 @@ U-1 ranks first because it is the only unknown here that closes a deliverable th
 
 ### 3.1 The rule, and where it is stated once
 
-The tier rule is stated once in the set, in `blueprint/plan/10-effort-estimation.md` section 1, and applied by `blueprint/tools/plan/measure_tiers.py` at `blueprint/tools/plan/measure_tiers.py:1022` against its marker sets; this document neither restates it nor re-applies it. Two properties of that rule matter to a feasibility answer and both are load-bearing: the class is decided on the **exercised** closure — the tags the option's entry point actually reaches — so a facility in a routine the option never reaches cannot decide its tier; and the **highest** tier on that path wins, so one queue call anywhere makes the whole option Tier 2 however many plain reads surround it.
+The tier rule is stated once in the set, in `blueprint/plan/10-effort-estimation.md` section 1, and applied by `blueprint/tools/plan/measure_tiers.py` at `blueprint/tools/plan/measure_tiers.py:1135` against its marker sets; this document neither restates it nor re-applies it. Two properties of that rule matter to a feasibility answer and both are load-bearing: the class is decided on the **exercised** closure — the tags the option's entry point actually reaches — so a facility in a routine the option never reaches cannot decide its tier; and the **highest** tier on that path wins, so one queue call anywhere makes the whole option Tier 2 however many plain reads surround it.
 
 The four class names below are the CSV's own, at `blueprint/tools/plan/tiers.csv:621-624`. `T0` is not a tier of the rule: it holds the options whose entry point names no routine under `Packages/IFCAP/Routines`, and the CSV states that at `:624`.
 
@@ -167,7 +167,7 @@ Eligibility is one quantity, and `blueprint/tools/plan/scope.csv` owns it (CC-4)
 | `S-02` | `LINES_OF_M` at `:3` | `4192997` | `MEASURED` | VERIFIED |
 | `S-06` | `IFCAP_ROUTINE_COUNT` at `:7` | `1640` | `MEASURED` | VERIFIED |
 | `S-07` | `IFCAP_LINES_OF_M` at `:8` | `118645` | `MEASURED` | VERIFIED |
-| `E-01` | `ELIGIBILITY_BAND` at `:14`, whose derivation cell reads `AAP 0.10 eligibility band on S-02 (500000 <= lines of M <= 50000000)` | `500000-50000000` | `INSIDE_500K_50M` | VERIFIED |
+| `E-01` | `ELIGIBILITY_BAND` at `:14`, whose derivation cell reads `AAP 0.7.2.4 (P2-08 evidence) eligibility band on S-02 (500000 <= lines of M <= 50000000)` | `500000-50000000` | `INSIDE_500K_50M` | VERIFIED |
 | `REC-01` | `PACKAGES_CSV_TOTAL_RECONCILIATION` at `:15` | `4192997` | `AGREES` | VERIFIED |
 
 **The eligibility statement, in the form the review requires.** The measured total is `4,192,997` lines of M across `39,621` routine files (`S-02` and `S-01`), and that figure lies inside the `500,000`–`50,000,000` band the Blueprint eligibility rule requires. The verdict is the CSV's `INSIDE_500K_50M` on row `E-01`, which tests `S-02` against that band; it is not a comparison this document performed, and no second figure for the same quantity appears anywhere in it.

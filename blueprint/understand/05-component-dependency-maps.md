@@ -104,7 +104,7 @@ Filtering both the `$$` and the `DO` forms, or neither, would change the table r
 | Closure rows, and the distinct entry points they cover | `840` and `670` | `wc -l blueprint/understand/data/closures.csv` reports `841`, one of them the header | VERIFIED |
 | Routine files the run read, and the `Routines/` folders that hold them | `39,621` and `175` | `measure_callgraph.py`'s caller scope: every routine under every `Packages/*/Routines/` (`blueprint/tools/understand/measure_callgraph.py:17`) | VERIFIED |
 
-`measure_callgraph.py` prints its own summary line on every run — the two CSV names with their row, caller and option counts — and finishes only after asserting that the declared exercised closure of `EN3^PRCHRPT` and the known direct edges of `PRCHRPT.m` are both still found, so a grammar regression stops the run before either CSV is written (`blueprint/tools/understand/measure_callgraph.py:91`).
+`measure_callgraph.py` prints its own summary line on every run — the two CSV names with their row, caller and option counts, written in `main` at `blueprint/tools/understand/measure_callgraph.py:868` — and finishes only after asserting that the declared exercised closure of `EN3^PRCHRPT` and the known direct edges of `PRCHRPT.m` are both still found: `check_declared` at `blueprint/tools/understand/measure_callgraph.py:765-778` and `check_guards` at `:781-787`, both called from `main` at `:861-862`, so a grammar regression stops the run before either CSV is written.
 
 ## 2 Package rollups
 
@@ -317,7 +317,7 @@ The blueprint's own work sits in IFCAP and reaches FileMan and Kernel for its da
 
 The directions the table omits are omissions of measurement, not of interest: among the `20` ordered pairs of distinct packages in this group, the `11` above are the only ones `call-edges.csv` holds a row for. `IFCAP → Web Services Client`, `VA FileMan → IFCAP`, `Health Level Seven → IFCAP` and every other pair not listed carry `0` edges, so the graph runs downward into VA FileMan and Kernel, which the other three reference and which reference each other and no one else.
 
-IFCAP's `10,529` outbound edges divide into `4,885` to itself, `3,721` to VA FileMan, `221` to Kernel, `29` to Health Level Seven and `1,673` to the other ten packages it references, which is the whole of its `15` destinations. Its row is therefore the statement that a port of an IFCAP option replaces a body of code whose own package is by far its heaviest dependency: just under half of IFCAP's references stay inside IFCAP.
+IFCAP's `10,529` outbound edges divide into `4,885` to itself, `3,721` to VA FileMan, `221` to Kernel, `29` to Health Level Seven and `1,673` to everything else — `245` to the other eleven packages it references, and `1,428` whose callee package is empty because the export carries no file for it, so its `15` named destinations are those eleven, VA FileMan, Kernel, Health Level Seven and IFCAP itself. Its row is therefore the statement that a port of an IFCAP option replaces a body of code whose own package is by far its heaviest dependency: just under half of IFCAP's references stay inside IFCAP.
 
 ### 2.3 The `PRC` namespace is not the IFCAP directory
 
