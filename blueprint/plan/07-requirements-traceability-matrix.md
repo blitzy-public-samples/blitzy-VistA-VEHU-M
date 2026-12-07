@@ -70,7 +70,7 @@ The joins were made in one direction at a time and each was checked against the 
 ## Missing
 
 - The increment's delivery evidence: no `tests/delivery.rs`, no `tests/fixtures/ifcap-delivery/**`, no `tests/golden/ifcap/delivery/**` and no `inquire_delivery` exist, so section 4's chain ends at the gate criterion. This is `DG-01`'s subject and not a gap in the join.
-- One temporal difference, stated rather than papered over: the section `AC-INC-1-05` tests landed after artifact 08 was written, in `7f767c9b3`, and that artifact's row now records the criterion met against it at `blueprint/plan/08-acceptance-criteria.md:104`, as does this matrix. The increment itself stays `NOT STARTED` in both, because the gate closed it on the absent `APCD` cross-reference, so what reads as a difference is the date the criterion became satisfiable and not two states of it.
+- Not a gap in this join: the increment's criterion `AC-INC-1-05` is met on this tree — artifact 08 records it `RUN`, tagged `VERIFIED`, at `blueprint/plan/08-acceptance-criteria.md:104` — while the increment itself stays `NOT STARTED` in both records, because the gate closed it on the absent `APCD` cross-reference.
 - Nothing else. All seven dependency artifacts named in this file's inputs are in the tree and were read at the line or row cited, so no row of the matrix rests on an artifact this run could not open.
 
 ## 1 The row form and the five owners
@@ -221,7 +221,7 @@ Two source facts the checks rest on, read at their lines: the variant's screen i
 
 ### 4.3 What the chain ends at, and what it does not claim
 
-It ends at `AC-INC-1-05`, the gate record, and that criterion is met on this tree: `grep -c '^## Delivery order variant$' rust/ifcap-po-inquiry/SPEC.md` prints `1`, and the section it finds at `rust/ifcap-po-inquiry/SPEC.md:4100` states the five results, marks the increment `NOT STARTED`, names `APCD` as the cause and gives the increment's size as a measured zero. One difference between records is stated rather than smoothed over: artifact 08 records that criterion as `NOT RUN` at `blueprint/plan/08-acceptance-criteria.md:104`, because the section had not landed at that artifact's commit. The difference is one of time, not of state — the criterion was stated correctly for the tree artifact 08 saw, and it is met on the tree this artifact sees.
+It ends at `AC-INC-1-05`, the gate record, and that criterion is met on this tree: artifact 08 records it `RUN`, tagged `VERIFIED`, at `blueprint/plan/08-acceptance-criteria.md:104`, and the command the criterion names is the one this section applies — `grep -c '^## Delivery order variant$' rust/ifcap-po-inquiry/SPEC.md` prints `1`, and the section it finds at `rust/ifcap-po-inquiry/SPEC.md:4100` states the five results, marks the increment `NOT STARTED`, names `APCD` as the cause and gives the increment's size as a measured zero.
 
 Three claims the chain does not make. It does not claim the increment is built: zero routines are touched and zero lines of M are newly covered, which is a measured zero and not a projection. It does not claim parity for the variant: with no recording of it, a delivery case would read `NOT COMPARED`, which is `DG-03`. And it does not treat the gate result as a failure of the plan: the gate is the request's own condition, met before any code existed, and the record is the increment's delivered form.
 
