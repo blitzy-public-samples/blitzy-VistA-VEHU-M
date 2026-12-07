@@ -11,7 +11,7 @@ check,path,line,result,detail
 1,blueprint/plan/09-engineering-backlog.md,,SKIP,absent at this commit
 1,blueprint/plan/10-effort-estimation.md,,PASS,named document present
 1,blueprint/plan/11-work-breakdown-structure.md,,PASS,named document present
-1,blueprint/plan/12-work-dependency-matrix.md,,SKIP,absent at this commit
+1,blueprint/plan/12-work-dependency-matrix.md,,PASS,named document present
 1,blueprint/plan/13-implementation-sequencing.md,,SKIP,absent at this commit
 1,blueprint/plan/14-transformation-roadmap.md,,SKIP,absent at this commit
 1,blueprint/plan/15-migration-strategy.md,,SKIP,absent at this commit
@@ -49,6 +49,12 @@ check,path,line,result,detail
 2,blueprint/plan/11-work-breakdown-structure.md,32,PASS,how produced introduced by 'how produced': ## How produced
 2,blueprint/plan/11-work-breakdown-structure.md,49,PASS,assumptions introduced by 'assumptions': ## Assumptions
 2,blueprint/plan/11-work-breakdown-structure.md,60,PASS,open questions introduced by 'open questions': ## Open questions
+2,blueprint/plan/12-work-dependency-matrix.md,1,PASS,heading carries the number and all name tokens of the file name: # 12 Work dependency matrix (P4-03)
+2,blueprint/plan/12-work-dependency-matrix.md,7,PASS,purpose/scope introduced by 'purpose and scope': ## Purpose and scope
+2,blueprint/plan/12-work-dependency-matrix.md,13,PASS,sources read introduced by 'sources read': ## Sources read
+2,blueprint/plan/12-work-dependency-matrix.md,34,PASS,how produced introduced by 'how produced': ## How produced
+2,blueprint/plan/12-work-dependency-matrix.md,53,PASS,assumptions introduced by 'assumptions': ## Assumptions
+2,blueprint/plan/12-work-dependency-matrix.md,62,PASS,open questions introduced by 'open questions': ## Open questions
 2,blueprint/understand/00-index.md,,SKIP,"index file: no opening block is defined for it, so it is graded by checks 1, 3, 4 and 7 only"
 2,blueprint/understand/01-application-inventory.md,1,PASS,heading carries the number and all name tokens of the file name: # 01 Application inventory (P1-01)
 2,blueprint/understand/01-application-inventory.md,5,PASS,purpose/scope introduced by 'purpose and scope': ## Purpose and scope
@@ -168,6 +174,71 @@ check,path,line,result,detail
 3,blueprint/plan/11-work-breakdown-structure.md,166,PASS,"blueprint/tools/plan/work.csv:69 -> blueprint/tools/plan/work.csv, every cited line non-empty"
 3,blueprint/plan/11-work-breakdown-structure.md,186,PASS,"blueprint/tools/plan/work.csv:639 -> blueprint/tools/plan/work.csv, every cited line non-empty"
 3,blueprint/plan/11-work-breakdown-structure.md,203,PASS,"blueprint/understand/04-current-state-functional-specification.md:76 -> blueprint/understand/04-current-state-functional-specification.md, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,11,PASS,"blueprint/understand/05-component-dependency-maps.md:63 -> blueprint/understand/05-component-dependency-maps.md, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,21,PASS,"blueprint/tools/plan/work.csv:621-638 -> blueprint/tools/plan/work.csv, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,21,PASS,"blueprint/tools/plan/work.csv:69 -> blueprint/tools/plan/work.csv, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,23,PASS,"blueprint/tools/plan/tiers.csv:69 -> blueprint/tools/plan/tiers.csv, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,25,PASS,"Packages.csv:971 -> Packages.csv, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,26,PASS,"PRCHRPT.m:6 -> Packages/IFCAP/Routines/PRCHRPT.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,27,PASS,"PRCHPAT.m:80 -> Packages/IFCAP/Routines/PRCHPAT.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,28,PASS,"PRCFSITE.m:15 -> Packages/IFCAP/Routines/PRCFSITE.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,29,PASS,"PRCPRDIN.m:8 -> Packages/IFCAP/Routines/PRCPRDIN.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,29,PASS,"PRCPREME.m:7 -> Packages/IFCAP/Routines/PRCPREME.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,29,PASS,"PRCPRSSR.m:17 -> Packages/IFCAP/Routines/PRCPRSSR.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,30,PASS,"blueprint/plan/DEGRADATION-LOG.md:137 -> blueprint/plan/DEGRADATION-LOG.md, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,31,PASS,"blueprint/plan/STATUS.md:81 -> blueprint/plan/STATUS.md, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,60,PASS,"Packages.csv:971 -> Packages.csv, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,218,PASS,"PRCFSITE.m:15 -> Packages/IFCAP/Routines/PRCFSITE.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,219,PASS,"PRCSUT.m:1 -> Packages/IFCAP/Routines/PRCSUT.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,220,PASS,"PRCFYN.m:1 -> Packages/IFCAP/Routines/PRCFYN.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,221,PASS,"PRCFQ.m:1 -> Packages/IFCAP/Routines/PRCFQ.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,222,PASS,"PRCSES.m:1 -> Packages/IFCAP/Routines/PRCSES.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,223,PASS,"PRCSUT3.m:1 -> Packages/IFCAP/Routines/PRCSUT3.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,224,PASS,"PRCSDIC.m:1 -> Packages/IFCAP/Routines/PRCSDIC.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,225,PASS,"PRCFFU5.m:1 -> Packages/IFCAP/Routines/PRCFFU5.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,226,PASS,"PRCH58.m:1 -> Packages/IFCAP/Routines/PRCH58.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,227,PASS,"PRCPWI.m:1 -> Packages/IFCAP/Routines/PRCPWI.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,228,PASS,"PRCSC1.m:1 -> Packages/IFCAP/Routines/PRCSC1.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,234,PASS,"blueprint/tools/plan/tiers.csv:69 -> blueprint/tools/plan/tiers.csv, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,238,PASS,"PRCHRPT.m:6 -> Packages/IFCAP/Routines/PRCHRPT.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,239,PASS,"call-edges.csv:109548 -> blueprint/understand/data/call-edges.csv, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,240,PASS,"call-edges.csv:109552 -> blueprint/understand/data/call-edges.csv, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,241,PASS,"call-edges.csv:109555 -> blueprint/understand/data/call-edges.csv, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,243,PASS,"PRCHPAT.m:74 -> Packages/IFCAP/Routines/PRCHPAT.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,256,PASS,"DDS.m:1 -> Packages/VA FileMan/Routines/DDS.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,256,PASS,"DIC.m:1 -> Packages/VA FileMan/Routines/DIC.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,256,PASS,"DIE.m:1 -> Packages/VA FileMan/Routines/DIE.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,256,PASS,"DIK.m:1 -> Packages/VA FileMan/Routines/DIK.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,256,PASS,"DIP.m:1 -> Packages/VA FileMan/Routines/DIP.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,256,PASS,"DIQ.m:1 -> Packages/VA FileMan/Routines/DIQ.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,256,PASS,"DIR.m:1 -> Packages/VA FileMan/Routines/DIR.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,256,PASS,"DIWE.m:1 -> Packages/VA FileMan/Routines/DIWE.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,257,PASS,"XLFDT.m:1 -> Packages/Kernel/Routines/XLFDT.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,258,PASS,"XMD.m:1 -> Packages/MailMan/Routines/XMD.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,259,PASS,"XPAR.m:1 -> Packages/Toolkit/Routines/XPAR.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,260,PASS,"VALM1.m:1 -> Packages/List Manager/Routines/VALM1.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,261,PASS,"HLOPRS.m:1 -> Packages/Health Level Seven/Routines/HLOPRS.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,262,PASS,"PSAGIP.m:1 -> Packages/Drug Accountability/Routines/PSAGIP.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,263,PASS,"GECSSGET.m:1 -> Packages/Generic Code Sheet/Routines/GECSSGET.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,264,PASS,"VADPT.m:1 -> Packages/Registration/Routines/VADPT.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,265,PASS,"ENLIB2.m:1 -> Packages/Engineering/Routines/ENLIB2.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,266,PASS,"ORVOM.m:1 -> Packages/Order Entry Results Reporting/Routines/ORVOM.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,267,PASS,"SROPS.m:1 -> Packages/Surgery/Routines/SROPS.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,268,PASS,"ICPTCOD.m:1 -> Packages/CPT HCPCS Codes/Routines/ICPTCOD.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,269,PASS,"FBAAUTL3.m:1 -> Packages/Fee Basis/Routines/FBAAUTL3.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,280,PASS,"PRCFSITE.m:15 -> Packages/IFCAP/Routines/PRCFSITE.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,281,PASS,"ZTLOAD.m:1 -> Packages/Kernel/Routines/ZTLOAD.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,282,PASS,"ZIS.m:1 -> Packages/Kernel/Routines/ZIS.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,283,PASS,"ZISC.m:1 -> Packages/Kernel/Routines/ZISC.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,285,PASS,"ZISS.m:1 -> Packages/Kernel/Routines/ZISS.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,286,PASS,"ZTER.m:1 -> Packages/Kernel/Routines/ZTER.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,290,PASS,"D.m:1 -> Packages/Uncategorized/Routines/D.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,329,PASS,"blueprint/tools/plan/work.csv:621-638 -> blueprint/tools/plan/work.csv, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,352,PASS,"blueprint/tools/plan/work.csv:621-638 -> blueprint/tools/plan/work.csv, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,360,PASS,"blueprint/plan/DEGRADATION-LOG.md:137 -> blueprint/plan/DEGRADATION-LOG.md, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,361,PASS,"blueprint/plan/DEGRADATION-LOG.md:173 -> blueprint/plan/DEGRADATION-LOG.md, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,378,PASS,"PRCPWI.m:1 -> Packages/IFCAP/Routines/PRCPWI.m, every cited line non-empty"
+3,blueprint/plan/12-work-dependency-matrix.md,408,PASS,"PRCHDP1.m:1 -> Packages/IFCAP/Routines/PRCHDP1.m, every cited line non-empty"
 3,blueprint/understand/00-index.md,,SKIP,no routine.m:line or path:line citation found
 3,blueprint/understand/01-application-inventory.md,26,PASS,"rust/ifcap-po-inquiry/src/inquiry.rs:117-122 -> rust/ifcap-po-inquiry/src/inquiry.rs, every cited line non-empty"
 3,blueprint/understand/01-application-inventory.md,30,PASS,"rust/ifcap-po-inquiry/SPEC.md:9-16 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
@@ -2061,6 +2132,26 @@ check,path,line,result,detail
 4,blueprint/plan/11-work-breakdown-structure.md,138,PASS,Tag column 12: all 19 rows carry a valid tag
 4,blueprint/plan/11-work-breakdown-structure.md,196,PASS,Tag column 5: all 6 rows carry a valid tag
 4,blueprint/plan/11-work-breakdown-structure.md,220,PASS,Tag column 3: all 5 rows carry a valid tag
+4,blueprint/plan/12-work-dependency-matrix.md,17,PASS,Tag column 4: all 14 rows carry a valid tag
+4,blueprint/plan/12-work-dependency-matrix.md,38,PASS,Tag column 4: all 12 rows carry a valid tag
+4,blueprint/plan/12-work-dependency-matrix.md,80,PASS,Tag column 3: all 7 rows carry a valid tag
+4,blueprint/plan/12-work-dependency-matrix.md,92,PASS,Tag column 4: all 6 rows carry a valid tag
+4,blueprint/plan/12-work-dependency-matrix.md,113,PASS,Tag column 5: all 6 rows carry a valid tag
+4,blueprint/plan/12-work-dependency-matrix.md,124,PASS,Tag column 4: all 4 rows carry a valid tag
+4,blueprint/plan/12-work-dependency-matrix.md,137,PASS,Tag column 6: all 49 rows carry a valid tag
+4,blueprint/plan/12-work-dependency-matrix.md,195,PASS,Tag column 7: all 12 rows carry a valid tag
+4,blueprint/plan/12-work-dependency-matrix.md,216,PASS,Tag column 6: all 11 rows carry a valid tag
+4,blueprint/plan/12-work-dependency-matrix.md,236,PASS,Tag column 5: all 4 rows carry a valid tag
+4,blueprint/plan/12-work-dependency-matrix.md,254,PASS,Tag column 6: all 14 rows carry a valid tag
+4,blueprint/plan/12-work-dependency-matrix.md,277,PASS,Tag column 4: all 14 rows carry a valid tag
+4,blueprint/plan/12-work-dependency-matrix.md,300,PASS,Tag column 4: all 10 rows carry a valid tag
+4,blueprint/plan/12-work-dependency-matrix.md,317,PASS,Tag column 5: all 3 rows carry a valid tag
+4,blueprint/plan/12-work-dependency-matrix.md,331,PASS,Tag column 9: all 18 rows carry a valid tag
+4,blueprint/plan/12-work-dependency-matrix.md,358,PASS,Tag column 5: all 4 rows carry a valid tag
+4,blueprint/plan/12-work-dependency-matrix.md,373,PASS,Tag column 5: all 8 rows carry a valid tag
+4,blueprint/plan/12-work-dependency-matrix.md,390,PASS,Tag column 5: all 7 rows carry a valid tag
+4,blueprint/plan/12-work-dependency-matrix.md,406,PASS,Tag column 5: all 17 rows carry a valid tag
+4,blueprint/plan/12-work-dependency-matrix.md,432,PASS,Tag column 4: all 9 rows carry a valid tag
 4,blueprint/understand/00-index.md,,SKIP,no table with a Tag column
 4,blueprint/understand/01-application-inventory.md,17,PASS,Tag column 5: all 14 rows carry a valid tag
 4,blueprint/understand/01-application-inventory.md,38,PASS,Tag column 4: all 4 rows carry a valid tag
@@ -2958,6 +3049,8 @@ check,path,line,result,detail
 7,blueprint/plan/10-effort-estimation.md,19,PASS,"exemption (a) inside inline code or a fenced code block: 302 figure(s), e.g. 1901"
 7,blueprint/plan/11-work-breakdown-structure.md,,PASS,"39 figure(s) examined, every one backed or exempt"
 7,blueprint/plan/11-work-breakdown-structure.md,25,PASS,"exemption (a) inside inline code or a fenced code block: 39 figure(s), e.g. 1035"
+7,blueprint/plan/12-work-dependency-matrix.md,,PASS,"72 figure(s) examined, every one backed or exempt"
+7,blueprint/plan/12-work-dependency-matrix.md,19,PASS,"exemption (a) inside inline code or a fenced code block: 72 figure(s), e.g. 193183"
 7,blueprint/understand/00-index.md,,PASS,"1 figure(s) examined, every one backed or exempt"
 7,blueprint/understand/00-index.md,3,PASS,"exemption (a) inside inline code or a fenced code block: 1 figure(s), e.g. 7157"
 7,blueprint/understand/01-application-inventory.md,,PASS,"1040 figure(s) examined, every one backed or exempt"
@@ -2995,10 +3088,10 @@ check,path,line,result,detail
 7,blueprint/understand/07-business-rules-catalog.md,9,PASS,"exemption (a) inside inline code or a fenced code block: 72 figure(s), e.g. 21534"
 7,blueprint/understand/08-security-and-vulnerability-assessment.md,,PASS,"67 figure(s) examined, every one backed or exempt"
 7,blueprint/understand/08-security-and-vulnerability-assessment.md,20,PASS,"exemption (a) inside inline code or a fenced code block: 67 figure(s), e.g. 39621"
-SUMMARY,,,PASS,"check 1 (names): examined 38 document names; PASS 15, FAIL 0, SKIP 23"
-SUMMARY,,,PASS,"check 2 (opening block): examined 10 artifacts; PASS 60, FAIL 0, SKIP 1"
-SUMMARY,,,PASS,"check 3 (citation liveness): examined 1938 citations; PASS 1938, FAIL 0, SKIP 1; 10 documents carry citations; each cited file streamed once; run records not graded"
-SUMMARY,,,PASS,"check 4 (tag vocabulary): examined 134 Tag tables; PASS 134, FAIL 0, SKIP 1; a document with no Tag table is not a failure"
+SUMMARY,,,PASS,"check 1 (names): examined 38 document names; PASS 16, FAIL 0, SKIP 22"
+SUMMARY,,,PASS,"check 2 (opening block): examined 11 artifacts; PASS 66, FAIL 0, SKIP 1"
+SUMMARY,,,PASS,"check 3 (citation liveness): examined 2003 citations; PASS 2003, FAIL 0, SKIP 1; 11 documents carry citations; each cited file streamed once; run records not graded"
+SUMMARY,,,PASS,"check 4 (tag vocabulary): examined 154 Tag tables; PASS 154, FAIL 0, SKIP 1; a document with no Tag table is not a failure"
 SUMMARY,,,PASS,"check 5 (artifact-01 recount): examined 7 figures; PASS 7, FAIL 0, SKIP 0; recounted from Packages.csv and Packages/, never from a committed CSV"
 SUMMARY,,,PASS,"check 6 (option and closure coverage): examined 774 options; PASS 775, FAIL 0, SKIP 0; 774 options of type R or A; entry points: 670 in options.csv, 670 in closures.csv"
-SUMMARY,,,PASS,"check 7 (unbacked numbers): examined 4796 figures; PASS 41, FAIL 0, SKIP 0; exemption classes used: a 2862, b 1, g 0, e 777, c 0, d 30, h 33, f 1093; run records not graded"
+SUMMARY,,,PASS,"check 7 (unbacked numbers): examined 4868 figures; PASS 43, FAIL 0, SKIP 0; exemption classes used: a 2934, b 1, g 0, e 777, c 0, d 30, h 33, f 1093; run records not graded"
