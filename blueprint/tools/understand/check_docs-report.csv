@@ -38,7 +38,7 @@ check,path,line,result,detail
 1,blueprint/understand/08-security-and-vulnerability-assessment.md,,PASS,named document present
 1,blueprint/understand/STATUS.md,,PASS,"run record, not a document: deliberately not flagged"
 2,blueprint/plan/00-index.md,,SKIP,"index file: no opening block is defined for it, so it is graded by checks 1, 3, 4 and 7 only"
-2,blueprint/plan/01-target-state-architecture.md,1,PASS,heading carries the number and all name tokens of the file name: # 01 Target-state architecture (P3-05)
+2,blueprint/plan/01-target-state-architecture.md,1,PASS,heading carries the number and all name tokens of the file name: # 01 Target state architecture (P3-05)
 2,blueprint/plan/01-target-state-architecture.md,5,PASS,purpose/scope introduced by 'purpose and scope': ## Purpose and scope
 2,blueprint/plan/01-target-state-architecture.md,13,PASS,sources read introduced by 'sources read': ## Sources read
 2,blueprint/plan/01-target-state-architecture.md,36,PASS,how produced introduced by 'how produced': ## How produced
@@ -7534,8 +7534,8 @@ check,path,line,result,detail
 6,blueprint/understand/data/closures.csv,,PASS,entry points match: 670 in options.csv and 670 in closures.csv
 7,blueprint/plan/00-index.md,,PASS,"1 figure(s) examined, every one backed or exempt"
 7,blueprint/plan/00-index.md,108,PASS,"exemption (a) inside inline code or a fenced code block: 1 figure(s), e.g. 10270"
-7,blueprint/plan/01-target-state-architecture.md,,PASS,"71 figure(s) examined, every one backed or exempt"
-7,blueprint/plan/01-target-state-architecture.md,20,PASS,"exemption (a) inside inline code or a fenced code block: 71 figure(s), e.g. 1901"
+7,blueprint/plan/01-target-state-architecture.md,,PASS,"74 figure(s) examined, every one backed or exempt"
+7,blueprint/plan/01-target-state-architecture.md,20,PASS,"exemption (a) inside inline code or a fenced code block: 74 figure(s), e.g. 1901"
 7,blueprint/plan/02-high-level-design.md,,PASS,"141 figure(s) examined, every one backed or exempt"
 7,blueprint/plan/02-high-level-design.md,7,PASS,"exemption (a) inside inline code or a fenced code block: 139 figure(s), e.g. 1901"
 7,blueprint/plan/02-high-level-design.md,97,PASS,"exemption (f) present in a committed measurement CSV: 2 figure(s), e.g. 1901"
@@ -7638,4 +7638,4 @@ SUMMARY,,,PASS,"check 3 (citation liveness): examined 6093 citations; PASS 6093,
 SUMMARY,,,PASS,"check 4 (tag vocabulary): examined 424 Tag tables; PASS 424, FAIL 0, SKIP 1; a document with no Tag table is not a failure"
 SUMMARY,,,PASS,"check 5 (artifact-01 recount): examined 7 figures; PASS 7, FAIL 0, SKIP 0; recounted from Packages.csv and Packages/, never from a committed CSV"
 SUMMARY,,,PASS,"check 6 (option and closure coverage): examined 774 options; PASS 775, FAIL 0, SKIP 0; 774 options of type R or A; entry points: 670 in options.csv, 670 in closures.csv"
-SUMMARY,,,PASS,"check 7 (unbacked numbers): examined 9443 figures; PASS 100, FAIL 0, SKIP 0; exemption classes used: a 7233, b 38, g 0, e 777, c 34, d 30, h 197, f 1134; run records not graded"
+SUMMARY,,,PASS,"check 7 (unbacked numbers): examined 9446 figures; PASS 100, FAIL 0, SKIP 0; exemption classes used: a 7236, b 38, g 0, e 777, c 34, d 30, h 197, f 1134; run records not graded"

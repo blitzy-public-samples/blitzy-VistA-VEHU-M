@@ -61,7 +61,7 @@ Each source below was opened in this checkout while this artifact was written, a
 
 ## Missing
 
-- `blueprint/plan/07-requirements-traceability-matrix.md`, `blueprint/plan/16-master-test-strategy.md` and `blueprint/plan/23-validation-and-acceptance-framework.md` are not in the tree at this commit. This document names them as the owners of what follows from its rows (section 6) and quotes no row of theirs.
+- `blueprint/plan/07-requirements-traceability-matrix.md`, `blueprint/plan/16-master-test-strategy.md` and `blueprint/plan/23-validation-and-acceptance-framework.md` are present in this tree at those paths, each delivered after this artifact was written. This document names them as the owners of what follows from its rows (section 6), quotes no row of theirs, and takes nothing else from them.
 - The evidence OPTION `10270` would need does not exist and is not created here: no `tests/delivery.rs`, no fixture under `tests/fixtures/ifcap-delivery/`, no case under `tests/golden/ifcap/delivery/` and no `delivery/` reader (`rust/ifcap-po-inquiry/SPEC.md:4180`). Section 3 states each row's tag as a consequence rather than filling the gap.
 - Nothing else is missing. Every path cited below was opened and every line number resolves to a non-empty line; no row rests on a file that was listed but not read.
 

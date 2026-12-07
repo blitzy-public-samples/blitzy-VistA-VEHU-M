@@ -55,7 +55,7 @@ It also answers a question artifact 01 leaves open. `01-target-state-architectur
 
 ## Open questions
 
-- Whether the four remediations survive the parity invariants unchanged. `SEC-06`'s remediation as artifact 08 states it would give the session a caller-supplied principal, which CC-1 forbids; section 4 states the shape the verdict actually takes, with the session still running under the fixed context, and the acceptance procedure that would test it is `23-validation-and-acceptance-framework.md` (P5-05), absent from this tree. — NOT VERIFIED
+- Whether the four remediations survive the parity invariants unchanged. `SEC-06`'s remediation as artifact 08 states it would give the session a caller-supplied principal, which CC-1 forbids; section 4 states the shape the verdict actually takes, with the session still running under the fixed context, and the acceptance procedure that would test it is `23-validation-and-acceptance-framework.md` (P5-05), present in this tree at `blueprint/plan/23-validation-and-acceptance-framework.md`; this artifact states the shape of the verdict in its own terms and quotes no row of it. — NOT VERIFIED
 - How far each of the five facilities reaches in *options* rather than in routines. `tiers.csv` records each option's highest-tier marker and not a count per facility, so section 3.3 quotes the class population each facility keeps in M and the facility's routine reach from artifact 01 §4, and states plainly that the option count per facility is not measured. — NOT VERIFIED
 - Which option reaches the CLRS transmission path. Artifact 08 could not resolve it for `SEC-04`, `SEC-08` and `SEC-09`, so those three are counted in section 5 and carry no gating option and no work package, exactly as the register leaves them. — NOT VERIFIED
 - Whether the file-442 `APCD` cross-reference and the node-23 piece-11 field exist at the patch level the routine expects, which is what holds option `10270` at `NOT STARTED`: the gate record is `DG-01` and its restore step is the log's, not this artifact's. — NOT VERIFIED
@@ -405,7 +405,7 @@ The `9` are not dropped for being beyond this artifact's hands, and the register
 The target removes no package, no routine, no global and no data set, and section 2's distribution says so with `0` `retire` rows. Three things are nonetheless superseded by it, and each is stated where it is decided.
 
 - The single-implementation assumption for a ported display: today the only way to produce OPTION `1901`'s transcript is a person at a terminal against a live M system, and the target adds a second implementation and a byte-for-byte comparison, while the M original keeps running for every live session (`01-target-state-architecture.md` §2.1 and §5).
-- The absence of an executable statement of what a ported option does: the source contract and its parity evidence turn a display's behaviour into recorded cases a machine re-runs (`16-master-test-strategy.md`, P4-10, which is absent from this tree and named under Missing).
+- The absence of an executable statement of what a ported option does: the source contract and its parity evidence turn a display's behaviour into recorded cases a machine re-runs (`16-master-test-strategy.md`, P4-10, which is present in this tree at `blueprint/plan/16-master-test-strategy.md` and named under Missing).
 - The assumption that the ported display's authorisation is adequate because the M option's is: it is not, in either implementation, and `SEC-06` in section 4 is where the target stops inheriting the gap.
 
 ### 6.2 What the target needs that does not exist
@@ -416,7 +416,7 @@ The target removes no package, no routine, no global and no data set, and sectio
 - An authorisation guard at the session boundary: the `SEC-06` change, and it is the only one of the four that the ported option's own acceptance depends on.
 - The file-442 `APCD` cross-reference and the node-23 piece-11 field that OPTION `10270`'s variant screens on, which `Packages/` does not hold, so Increment 1 has no Rust side and no case (`blueprint/plan/DEGRADATION-LOG.md:137`, `DG-01`).
 - A recording of OPTION `10270` from the original, without which every delivery case would be `NOT COMPARED` rather than compared (`blueprint/plan/DEGRADATION-LOG.md:173`, `DG-03`).
-- The customer-side obligations the delivery rests on — source access, a build environment, a Docker host carrying the recording image, named reviewers, and the decisions including IFCAP's disposition under VA's iFAMS programme (`22-customer-responsibilities.md`, P5-04, absent from this tree).
+- The customer-side obligations the delivery rests on — source access, a build environment, a Docker host carrying the recording image, named reviewers, and the decisions including IFCAP's disposition under VA's iFAMS programme (`22-customer-responsibilities.md`, P5-04, present in this tree at `blueprint/plan/22-customer-responsibilities.md`).
 
 ### 6.3 What stays exactly as it is
 
@@ -442,9 +442,9 @@ One class of capability sits beyond this plan because it would need something th
 
 ## Missing
 
-- `23-validation-and-acceptance-framework.md` (P5-05) is absent from this tree, so the acceptance procedure that would test each section 4 remediation is `NOT VERIFIED`, as is the review window a reviewer would apply to a retained verdict.
-- `16-master-test-strategy.md` (P4-10) is absent, so where the proving tests of section 4 sit in the sequence of a port, and who records the delivery case `DG-03` names, are `NOT VERIFIED`.
-- `22-customer-responsibilities.md` (P5-04) is absent, so the owner of each obligation listed in section 6.2 is named there by artifact rather than by row.
-- `05-functional-requirements.md`, `06-functional-parity-matrix.md`, `07-requirements-traceability-matrix.md`, `15-migration-strategy.md`, `02-high-level-design.md` and `03-target-integration-architecture.md` are absent at this commit; section 6 points at the ones it needs — the switch-over and rollback rule is `15-migration-strategy.md`'s — and states no claim that rests on them.
+- `23-validation-and-acceptance-framework.md` (P5-05) is present in this tree at `blueprint/plan/23-validation-and-acceptance-framework.md`, delivered after this artifact was written; this artifact states each section 4 remediation and its proving test in its own terms and quotes no row of it, so the acceptance procedure that would test each section 4 remediation is `NOT VERIFIED`, as is the review window a reviewer would apply to a retained verdict.
+- `16-master-test-strategy.md` (P4-10) is present in this tree at `blueprint/plan/16-master-test-strategy.md`, delivered after this artifact was written; this artifact states each proving test in its own terms and quotes no row of it, so where the proving tests of section 4 sit in the sequence of a port, and who records the delivery case `DG-03` names, are `NOT VERIFIED`.
+- `22-customer-responsibilities.md` (P5-04) is present in this tree at `blueprint/plan/22-customer-responsibilities.md`, delivered after this artifact was written, and the owner of each obligation listed in section 6.2 is named in that section by artifact rather than by row.
+- `05-functional-requirements.md`, `06-functional-parity-matrix.md`, `07-requirements-traceability-matrix.md`, `15-migration-strategy.md`, `02-high-level-design.md` and `03-target-integration-architecture.md` are all present in this tree at their `blueprint/plan/` paths; section 6 points at the ones it needs — the switch-over and rollback rule is `15-migration-strategy.md`'s — and states no claim that rests on them.
 - The per-facility option count of section 3.3 is not measured anywhere in the tree, as that section states; it is `NOT VERIFIED` rather than approximated.
 - Nothing else is missing. Every quantity in this artifact comes from a committed CSV, every finding identifier resolves to the register at `blueprint/understand/08-security-and-vulnerability-assessment.md:188-200`, every work package resolves to `blueprint/tools/plan/work.csv:621-638`, and no degradation entry attaches to this artifact beyond `DG-00a`, which the order of work carries for every artifact of the set.
