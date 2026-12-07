@@ -6,7 +6,7 @@ check,path,line,result,detail
 1,blueprint/plan/04-current-to-future-gap-analysis.md,,PASS,named document present
 1,blueprint/plan/05-functional-requirements.md,,PASS,named document present
 1,blueprint/plan/06-functional-parity-matrix.md,,PASS,named document present
-1,blueprint/plan/07-requirements-traceability-matrix.md,,SKIP,absent at this commit
+1,blueprint/plan/07-requirements-traceability-matrix.md,,PASS,named document present
 1,blueprint/plan/08-acceptance-criteria.md,,PASS,named document present
 1,blueprint/plan/09-engineering-backlog.md,,PASS,named document present
 1,blueprint/plan/10-effort-estimation.md,,PASS,named document present
@@ -22,7 +22,7 @@ check,path,line,result,detail
 1,blueprint/plan/20-engineering-outcome-specification.md,,PASS,named document present
 1,blueprint/plan/21-delivery-timeline.md,,PASS,named document present
 1,blueprint/plan/22-customer-responsibilities.md,,PASS,named document present
-1,blueprint/plan/23-validation-and-acceptance-framework.md,,SKIP,absent at this commit
+1,blueprint/plan/23-validation-and-acceptance-framework.md,,PASS,named document present
 1,blueprint/plan/24-pricing.md,,PASS,named document present
 1,blueprint/plan/CASE.md,,PASS,"run record, not a document: deliberately not flagged"
 1,blueprint/plan/DEGRADATION-LOG.md,,PASS,"run record, not a document: deliberately not flagged"
@@ -73,6 +73,12 @@ check,path,line,result,detail
 2,blueprint/plan/06-functional-parity-matrix.md,36,PASS,how produced introduced by 'how produced': ## How produced
 2,blueprint/plan/06-functional-parity-matrix.md,46,PASS,assumptions introduced by 'assumptions': ## Assumptions
 2,blueprint/plan/06-functional-parity-matrix.md,55,PASS,open questions introduced by 'open questions': ## Open questions
+2,blueprint/plan/07-requirements-traceability-matrix.md,1,PASS,heading carries the number and all name tokens of the file name: # 07 Requirements traceability matrix (P3-12)
+2,blueprint/plan/07-requirements-traceability-matrix.md,7,PASS,purpose/scope introduced by 'purpose and scope': ## Purpose and scope
+2,blueprint/plan/07-requirements-traceability-matrix.md,15,PASS,sources read introduced by 'sources read': ## Sources read
+2,blueprint/plan/07-requirements-traceability-matrix.md,36,PASS,how produced introduced by 'how produced': ## How produced
+2,blueprint/plan/07-requirements-traceability-matrix.md,54,PASS,assumptions introduced by 'assumptions': ## Assumptions
+2,blueprint/plan/07-requirements-traceability-matrix.md,64,PASS,open questions introduced by 'open questions': ## Open questions
 2,blueprint/plan/08-acceptance-criteria.md,1,PASS,heading carries the number and all name tokens of the file name: # 08 Acceptance criteria (P4-09)
 2,blueprint/plan/08-acceptance-criteria.md,9,PASS,purpose/scope introduced by 'purpose and scope': ## Purpose and scope
 2,blueprint/plan/08-acceptance-criteria.md,17,PASS,sources read introduced by 'sources read': ## Sources read
@@ -163,6 +169,12 @@ check,path,line,result,detail
 2,blueprint/plan/22-customer-responsibilities.md,40,PASS,how produced introduced by 'how produced': ## How produced
 2,blueprint/plan/22-customer-responsibilities.md,52,PASS,assumptions introduced by 'assumptions': ## Assumptions
 2,blueprint/plan/22-customer-responsibilities.md,60,PASS,open questions introduced by 'open questions': ## Open questions
+2,blueprint/plan/23-validation-and-acceptance-framework.md,1,PASS,heading carries the number and all name tokens of the file name: # 23 Validation and acceptance framework (P5-05)
+2,blueprint/plan/23-validation-and-acceptance-framework.md,9,PASS,purpose/scope introduced by 'purpose and scope': ## Purpose and scope
+2,blueprint/plan/23-validation-and-acceptance-framework.md,27,PASS,sources read introduced by 'sources read': ## Sources read
+2,blueprint/plan/23-validation-and-acceptance-framework.md,51,PASS,how produced introduced by 'how produced': ## How produced
+2,blueprint/plan/23-validation-and-acceptance-framework.md,69,PASS,assumptions introduced by 'assumptions': ## Assumptions
+2,blueprint/plan/23-validation-and-acceptance-framework.md,79,PASS,open questions introduced by 'open questions': ## Open questions
 2,blueprint/plan/24-pricing.md,1,PASS,heading carries the number and all name tokens of the file name: # 24 Pricing (P5-06)
 2,blueprint/plan/24-pricing.md,7,PASS,purpose/scope introduced by 'purpose and scope': ## Purpose and scope
 2,blueprint/plan/24-pricing.md,13,PASS,sources read introduced by 'sources read': ## Sources read
@@ -1014,6 +1026,99 @@ check,path,line,result,detail
 3,blueprint/plan/06-functional-parity-matrix.md,273,PASS,"rust/ifcap-po-inquiry/SPEC.md:1273 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
 3,blueprint/plan/06-functional-parity-matrix.md,277,PASS,"blueprint/plan/08-acceptance-criteria.md:98-105 -> blueprint/plan/08-acceptance-criteria.md, every cited line non-empty"
 3,blueprint/plan/06-functional-parity-matrix.md,278,PASS,"rust/ifcap-po-inquiry/tests/equivalence.rs:621-647 -> rust/ifcap-po-inquiry/tests/equivalence.rs, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,5,PASS,"blueprint/plan/05-functional-requirements.md:100-113 -> blueprint/plan/05-functional-requirements.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,21,PASS,"blueprint/plan/05-functional-requirements.md:100-113 -> blueprint/plan/05-functional-requirements.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,22,PASS,"blueprint/tools/plan/work.csv:69 -> blueprint/tools/plan/work.csv, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,23,PASS,"blueprint/plan/11-work-breakdown-structure.md:138-158 -> blueprint/plan/11-work-breakdown-structure.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,24,PASS,"blueprint/plan/09-engineering-backlog.md:84-92 -> blueprint/plan/09-engineering-backlog.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,25,PASS,"blueprint/plan/08-acceptance-criteria.md:98-105 -> blueprint/plan/08-acceptance-criteria.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,26,PASS,"blueprint/plan/16-master-test-strategy.md:87-94 -> blueprint/plan/16-master-test-strategy.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,27,PASS,"blueprint/plan/CASE.md:171-181 -> blueprint/plan/CASE.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,28,PASS,"blueprint/plan/DEGRADATION-LOG.md:137-158 -> blueprint/plan/DEGRADATION-LOG.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,28,PASS,"blueprint/plan/STATUS.md:76 -> blueprint/plan/STATUS.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,29,PASS,"Packages/Kernel/Globals/19+OPTION.zwr:14687-14691 -> Packages/Kernel/Globals/19+OPTION.zwr, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,30,PASS,"PRCHPAT.m:80 -> Packages/IFCAP/Routines/PRCHPAT.m, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,30,PASS,"PRCHRPT.m:11 -> Packages/IFCAP/Routines/PRCHRPT.m, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,31,PASS,"Packages/VA FileMan/Globals/DD.zwr:514205-514231 -> Packages/VA FileMan/Globals/DD.zwr, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,32,PASS,"Packages/IFCAP/Globals/442+PROCUREMENT & ACCOUNTING TRANSACTIONS.zwr:1-5 -> Packages/IFCAP/Globals/442+PROCUREMENT & ACCOUNTING TRANSACTIONS.zwr, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,33,PASS,"rust/ifcap-po-inquiry/REPORT.md:2083-2111 -> rust/ifcap-po-inquiry/REPORT.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,34,PASS,"rust/ifcap-po-inquiry/SPEC.md:4100 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,44,PASS,"blueprint/tools/plan/work.csv:621-638 -> blueprint/tools/plan/work.csv, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,45,PASS,"blueprint/plan/09-engineering-backlog.md:421 -> blueprint/plan/09-engineering-backlog.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,47,PASS,"blueprint/plan/08-acceptance-criteria.md:168 -> blueprint/plan/08-acceptance-criteria.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,49,PASS,"rust/ifcap-po-inquiry/SPEC.md:4100 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,57,PASS,"blueprint/plan/08-acceptance-criteria.md:168 -> blueprint/plan/08-acceptance-criteria.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,58,PASS,"blueprint/plan/09-engineering-backlog.md:617 -> blueprint/plan/09-engineering-backlog.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,62,PASS,"blueprint/plan/DEGRADATION-LOG.md:137-158 -> blueprint/plan/DEGRADATION-LOG.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,66,PASS,"PRCHPAT.m:80 -> Packages/IFCAP/Routines/PRCHPAT.m, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,66,PASS,"PRCHRPT.m:11 -> Packages/IFCAP/Routines/PRCHRPT.m, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,66,PASS,"blueprint/plan/DEGRADATION-LOG.md:158 -> blueprint/plan/DEGRADATION-LOG.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,73,PASS,"blueprint/plan/08-acceptance-criteria.md:104 -> blueprint/plan/08-acceptance-criteria.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,73,PASS,"rust/ifcap-po-inquiry/SPEC.md:4100 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,84,PASS,"blueprint/plan/05-functional-requirements.md:94-113 -> blueprint/plan/05-functional-requirements.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,85,PASS,"blueprint/plan/05-functional-requirements.md:152-163 -> blueprint/plan/05-functional-requirements.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,86,PASS,"blueprint/tools/plan/work.csv:621-638 -> blueprint/tools/plan/work.csv, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,94,PASS,"blueprint/plan/05-functional-requirements.md:115-121 -> blueprint/plan/05-functional-requirements.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,106,PASS,"blueprint/plan/16-master-test-strategy.md:215 -> blueprint/plan/16-master-test-strategy.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,110,PASS,"Packages/Kernel/Globals/19+OPTION.zwr:14687-14691 -> Packages/Kernel/Globals/19+OPTION.zwr, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,110,PASS,"blueprint/plan/08-acceptance-criteria.md:168 -> blueprint/plan/08-acceptance-criteria.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,110,PASS,"blueprint/plan/09-engineering-backlog.md:621-625 -> blueprint/plan/09-engineering-backlog.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,110,PASS,"blueprint/tools/plan/work.csv:69 -> blueprint/tools/plan/work.csv, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,129,PASS,"Packages/Kernel/Globals/19+OPTION.zwr:81148-81153 -> Packages/Kernel/Globals/19+OPTION.zwr, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,129,PASS,"blueprint/plan/08-acceptance-criteria.md:104 -> blueprint/plan/08-acceptance-criteria.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,129,PASS,"blueprint/plan/09-engineering-backlog.md:421 -> blueprint/plan/09-engineering-backlog.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,129,PASS,"blueprint/tools/plan/work.csv:489 -> blueprint/tools/plan/work.csv, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,139,PASS,"blueprint/plan/DEGRADATION-LOG.md:137-158 -> blueprint/plan/DEGRADATION-LOG.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,143,PASS,"blueprint/plan/05-functional-requirements.md:197-202 -> blueprint/plan/05-functional-requirements.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,143,PASS,"blueprint/plan/09-engineering-backlog.md:316 -> blueprint/plan/09-engineering-backlog.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,154,PASS,"blueprint/plan/09-engineering-backlog.md:617 -> blueprint/plan/09-engineering-backlog.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,160,PASS,"blueprint/plan/05-functional-requirements.md:107-113 -> blueprint/plan/05-functional-requirements.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,176,PASS,"blueprint/plan/05-functional-requirements.md:152-163 -> blueprint/plan/05-functional-requirements.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,177,PASS,"blueprint/plan/05-functional-requirements.md:179-183 -> blueprint/plan/05-functional-requirements.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,178,PASS,"blueprint/plan/05-functional-requirements.md:197-202 -> blueprint/plan/05-functional-requirements.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,184,PASS,"blueprint/plan/05-functional-requirements.md:103 -> blueprint/plan/05-functional-requirements.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,196,PASS,"blueprint/plan/05-functional-requirements.md:179-183 -> blueprint/plan/05-functional-requirements.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,197,PASS,"blueprint/plan/11-work-breakdown-structure.md:149 -> blueprint/plan/11-work-breakdown-structure.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,197,PASS,"blueprint/tools/plan/work.csv:489 -> blueprint/tools/plan/work.csv, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,198,PASS,"blueprint/plan/09-engineering-backlog.md:421 -> blueprint/plan/09-engineering-backlog.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,199,PASS,"blueprint/plan/09-engineering-backlog.md:277 -> blueprint/plan/09-engineering-backlog.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,199,PASS,"rust/ifcap-po-inquiry/SPEC.md:4100 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,200,PASS,"blueprint/plan/09-engineering-backlog.md:287 -> blueprint/plan/09-engineering-backlog.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,200,PASS,"blueprint/plan/DEGRADATION-LOG.md:158 -> blueprint/plan/DEGRADATION-LOG.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,201,PASS,"blueprint/plan/09-engineering-backlog.md:297-301 -> blueprint/plan/09-engineering-backlog.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,202,PASS,"blueprint/plan/08-acceptance-criteria.md:100-104 -> blueprint/plan/08-acceptance-criteria.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,203,PASS,"blueprint/plan/08-acceptance-criteria.md:189 -> blueprint/plan/08-acceptance-criteria.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,203,PASS,"blueprint/plan/16-master-test-strategy.md:134 -> blueprint/plan/16-master-test-strategy.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,203,PASS,"blueprint/plan/DEGRADATION-LOG.md:173-184 -> blueprint/plan/DEGRADATION-LOG.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,204,PASS,"blueprint/plan/08-acceptance-criteria.md:104 -> blueprint/plan/08-acceptance-criteria.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,214,PASS,"Packages/VA FileMan/Globals/DD.zwr:514205-514231 -> Packages/VA FileMan/Globals/DD.zwr, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,216,PASS,"Packages/VA FileMan/Globals/DD.zwr:514835-514842 -> Packages/VA FileMan/Globals/DD.zwr, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,217,PASS,"Packages/IFCAP/Globals/442+PROCUREMENT & ACCOUNTING TRANSACTIONS.zwr:1-5 -> Packages/IFCAP/Globals/442+PROCUREMENT & ACCOUNTING TRANSACTIONS.zwr, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,218,PASS,"PRCHPAT.m:80 -> Packages/IFCAP/Routines/PRCHPAT.m, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,220,PASS,"PRCHRPT.m:11 -> Packages/IFCAP/Routines/PRCHRPT.m, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,220,PASS,"Packages/Kernel/Globals/19+OPTION.zwr:81152 -> Packages/Kernel/Globals/19+OPTION.zwr, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,224,PASS,"blueprint/plan/08-acceptance-criteria.md:104 -> blueprint/plan/08-acceptance-criteria.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,224,PASS,"rust/ifcap-po-inquiry/SPEC.md:4100 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,236,PASS,"blueprint/plan/05-functional-requirements.md:152-163 -> blueprint/plan/05-functional-requirements.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,237,PASS,"blueprint/plan/11-work-breakdown-structure.md:149 -> blueprint/plan/11-work-breakdown-structure.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,237,PASS,"blueprint/tools/plan/work.csv:69 -> blueprint/tools/plan/work.csv, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,238,PASS,"blueprint/plan/09-engineering-backlog.md:422 -> blueprint/plan/09-engineering-backlog.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,239,PASS,"blueprint/plan/16-master-test-strategy.md:205-213 -> blueprint/plan/16-master-test-strategy.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,240,PASS,"blueprint/plan/08-acceptance-criteria.md:168 -> blueprint/plan/08-acceptance-criteria.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,248,PASS,"rust/ifcap-po-inquiry/REPORT.md:2083 -> rust/ifcap-po-inquiry/REPORT.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,248,PASS,"rust/ifcap-po-inquiry/REPORT.md:2083-2111 -> rust/ifcap-po-inquiry/REPORT.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,249,PASS,"rust/ifcap-po-inquiry/REPORT.md:2141-2144 -> rust/ifcap-po-inquiry/REPORT.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,250,PASS,"rust/ifcap-po-inquiry/REPORT.md:2146 -> rust/ifcap-po-inquiry/REPORT.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,251,PASS,"rust/ifcap-po-inquiry/REPORT.md:2076 -> rust/ifcap-po-inquiry/REPORT.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,252,PASS,"blueprint/plan/16-master-test-strategy.md:185-201 -> blueprint/plan/16-master-test-strategy.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,254,PASS,"rust/ifcap-po-inquiry/SPEC.md:4086 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,262,PASS,"blueprint/tools/plan/work.csv:621-638 -> blueprint/tools/plan/work.csv, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,264,PASS,"blueprint/plan/05-functional-requirements.md:15 -> blueprint/plan/05-functional-requirements.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,264,PASS,"blueprint/plan/08-acceptance-criteria.md:159-176 -> blueprint/plan/08-acceptance-criteria.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,273,PASS,"blueprint/plan/05-functional-requirements.md:213 -> blueprint/plan/05-functional-requirements.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,274,PASS,"blueprint/plan/16-master-test-strategy.md:164 -> blueprint/plan/16-master-test-strategy.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,275,PASS,"blueprint/plan/08-acceptance-criteria.md:215-221 -> blueprint/plan/08-acceptance-criteria.md, every cited line non-empty"
+3,blueprint/plan/07-requirements-traceability-matrix.md,294,PASS,"blueprint/plan/05-functional-requirements.md:241 -> blueprint/plan/05-functional-requirements.md, every cited line non-empty"
 3,blueprint/plan/08-acceptance-criteria.md,5,PASS,"blueprint/plan/11-work-breakdown-structure.md:160 -> blueprint/plan/11-work-breakdown-structure.md, every cited line non-empty"
 3,blueprint/plan/08-acceptance-criteria.md,13,PASS,"blueprint/plan/CASE.md:75 -> blueprint/plan/CASE.md, every cited line non-empty"
 3,blueprint/plan/08-acceptance-criteria.md,23,PASS,"blueprint/tools/plan/work.csv:621-638 -> blueprint/tools/plan/work.csv, every cited line non-empty"
@@ -4221,6 +4326,79 @@ check,path,line,result,detail
 3,blueprint/plan/22-customer-responsibilities.md,133,PASS,"blueprint/plan/STATUS.md:91 -> blueprint/plan/STATUS.md, every cited line non-empty"
 3,blueprint/plan/22-customer-responsibilities.md,142,PASS,"blueprint/plan/14-transformation-roadmap.md:92 -> blueprint/plan/14-transformation-roadmap.md, every cited line non-empty"
 3,blueprint/plan/22-customer-responsibilities.md,145,PASS,"blueprint/plan/19-defined-scope-of-delivery.md:143-147 -> blueprint/plan/19-defined-scope-of-delivery.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,7,PASS,"rust/ifcap-po-inquiry/REPORT.md:2698 -> rust/ifcap-po-inquiry/REPORT.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,7,PASS,"rust/ifcap-po-inquiry/SPEC.md:4084 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,7,PASS,"rust/ifcap-po-inquiry/SPEC.md:4086 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,7,PASS,"rust/ifcap-po-inquiry/SPEC.md:4094-4096 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,23,PASS,"blueprint/plan/08-acceptance-criteria.md:100 -> blueprint/plan/08-acceptance-criteria.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,25,PASS,"blueprint/plan/14-transformation-roadmap.md:220 -> blueprint/plan/14-transformation-roadmap.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,25,PASS,"blueprint/plan/22-customer-responsibilities.md:87 -> blueprint/plan/22-customer-responsibilities.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,33,PASS,"rust/ifcap-po-inquiry/tests/equivalence.rs:621 -> rust/ifcap-po-inquiry/tests/equivalence.rs, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,34,PASS,"rust/ifcap-po-inquiry/tests/equivalence.rs:1531 -> rust/ifcap-po-inquiry/tests/equivalence.rs, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,35,PASS,"rust/ifcap-po-inquiry/REPORT.md:2083 -> rust/ifcap-po-inquiry/REPORT.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,36,PASS,"rust/ifcap-po-inquiry/SPEC.md:4084 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,37,PASS,"blueprint/plan/STATUS.md:92 -> blueprint/plan/STATUS.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,38,PASS,"blueprint/plan/DEGRADATION-LOG.md:87-93 -> blueprint/plan/DEGRADATION-LOG.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,39,PASS,"blueprint/plan/CASE.md:75 -> blueprint/plan/CASE.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,40,PASS,"blueprint/plan/08-acceptance-criteria.md:7 -> blueprint/plan/08-acceptance-criteria.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,41,PASS,"blueprint/plan/16-master-test-strategy.md:5 -> blueprint/plan/16-master-test-strategy.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,42,PASS,"blueprint/plan/09-engineering-backlog.md:91 -> blueprint/plan/09-engineering-backlog.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,43,PASS,"blueprint/plan/20-engineering-outcome-specification.md:125 -> blueprint/plan/20-engineering-outcome-specification.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,44,PASS,"blueprint/plan/22-customer-responsibilities.md:87 -> blueprint/plan/22-customer-responsibilities.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,45,PASS,"blueprint/plan/14-transformation-roadmap.md:220 -> blueprint/plan/14-transformation-roadmap.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,46,PASS,"blueprint/tools/plan/scope.csv:2 -> blueprint/tools/plan/scope.csv, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,47,PASS,"blueprint/tools/plan/tiers.csv:637 -> blueprint/tools/plan/tiers.csv, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,47,PASS,"blueprint/tools/plan/work.csv:639 -> blueprint/tools/plan/work.csv, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,49,PASS,"rust/ifcap-po-inquiry/src/golden.rs:516 -> rust/ifcap-po-inquiry/src/golden.rs, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,49,PASS,"rust/ifcap-po-inquiry/src/inquiry.rs:117 -> rust/ifcap-po-inquiry/src/inquiry.rs, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,65,PASS,"rust/ifcap-po-inquiry/SPEC.md:4100 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,72,PASS,"rust/ifcap-po-inquiry/tests/equivalence.rs:1937 -> rust/ifcap-po-inquiry/tests/equivalence.rs, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,73,PASS,"rust/ifcap-po-inquiry/src/golden.rs:516 -> rust/ifcap-po-inquiry/src/golden.rs, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,73,PASS,"rust/ifcap-po-inquiry/src/inquiry.rs:117 -> rust/ifcap-po-inquiry/src/inquiry.rs, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,75,PASS,"blueprint/plan/STATUS.md:110 -> blueprint/plan/STATUS.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,77,PASS,"blueprint/plan/DEGRADATION-LOG.md:124 -> blueprint/plan/DEGRADATION-LOG.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,95,PASS,"rust/ifcap-po-inquiry/REPORT.md:2083 -> rust/ifcap-po-inquiry/REPORT.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,96,PASS,"rust/ifcap-po-inquiry/REPORT.md:2146 -> rust/ifcap-po-inquiry/REPORT.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,97,PASS,"rust/ifcap-po-inquiry/REPORT.md:2148 -> rust/ifcap-po-inquiry/REPORT.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,98,PASS,"rust/ifcap-po-inquiry/REPORT.md:2137 -> rust/ifcap-po-inquiry/REPORT.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,103,PASS,"blueprint/tools/plan/scope.csv:2-3 -> blueprint/tools/plan/scope.csv, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,104,PASS,"blueprint/tools/plan/tiers.csv:637 -> blueprint/tools/plan/tiers.csv, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,104,PASS,"blueprint/tools/plan/work.csv:639 -> blueprint/tools/plan/work.csv, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,106,PASS,"blueprint/plan/DEGRADATION-LOG.md:137 -> blueprint/plan/DEGRADATION-LOG.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,106,PASS,"blueprint/plan/STATUS.md:102 -> blueprint/plan/STATUS.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,106,PASS,"rust/ifcap-po-inquiry/SPEC.md:4100 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,108,PASS,"rust/ifcap-po-inquiry/SPEC.md:4084 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,109,PASS,"blueprint/plan/22-customer-responsibilities.md:87 -> blueprint/plan/22-customer-responsibilities.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,121,PASS,"blueprint/plan/STATUS.md:110 -> blueprint/plan/STATUS.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,125,PASS,"rust/ifcap-po-inquiry/src/golden.rs:516 -> rust/ifcap-po-inquiry/src/golden.rs, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,125,PASS,"rust/ifcap-po-inquiry/tests/equivalence.rs:1937 -> rust/ifcap-po-inquiry/tests/equivalence.rs, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,141,PASS,"rust/ifcap-po-inquiry/SPEC.md:4084 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,149,PASS,"rust/ifcap-po-inquiry/SPEC.md:4086 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,156,PASS,"blueprint/plan/22-customer-responsibilities.md:87 -> blueprint/plan/22-customer-responsibilities.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,160,PASS,"rust/ifcap-po-inquiry/tests/equivalence.rs:621-647 -> rust/ifcap-po-inquiry/tests/equivalence.rs, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,166,PASS,"rust/ifcap-po-inquiry/tests/equivalence.rs:1531 -> rust/ifcap-po-inquiry/tests/equivalence.rs, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,180,PASS,"blueprint/plan/STATUS.md:118 -> blueprint/plan/STATUS.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,181,PASS,"blueprint/tools/understand/check_docs-report.csv:2 -> blueprint/tools/understand/check_docs-report.csv, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,182,PASS,"blueprint/plan/STATUS.md:110 -> blueprint/plan/STATUS.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,183,PASS,"rust/ifcap-po-inquiry/SPEC.md:4100 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,184,PASS,"blueprint/plan/DEGRADATION-LOG.md:173 -> blueprint/plan/DEGRADATION-LOG.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,185,PASS,"blueprint/plan/20-engineering-outcome-specification.md:125 -> blueprint/plan/20-engineering-outcome-specification.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,189,PASS,"rust/ifcap-po-inquiry/SPEC.md:4084 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,201,PASS,"blueprint/plan/14-transformation-roadmap.md:238 -> blueprint/plan/14-transformation-roadmap.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,210,PASS,"rust/ifcap-po-inquiry/SPEC.md:4084 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,218,PASS,"blueprint/plan/09-engineering-backlog.md:91 -> blueprint/plan/09-engineering-backlog.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,219,PASS,"blueprint/plan/22-customer-responsibilities.md:87 -> blueprint/plan/22-customer-responsibilities.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,227,PASS,"blueprint/plan/22-customer-responsibilities.md:87 -> blueprint/plan/22-customer-responsibilities.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,232,PASS,"rust/ifcap-po-inquiry/SPEC.md:4084 -> rust/ifcap-po-inquiry/SPEC.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,245,PASS,"rust/ifcap-po-inquiry/src/golden.rs:516 -> rust/ifcap-po-inquiry/src/golden.rs, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,245,PASS,"rust/ifcap-po-inquiry/src/inquiry.rs:117 -> rust/ifcap-po-inquiry/src/inquiry.rs, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,247,PASS,"rust/ifcap-po-inquiry/tests/equivalence.rs:1937 -> rust/ifcap-po-inquiry/tests/equivalence.rs, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,253,PASS,"blueprint/plan/DEGRADATION-LOG.md:87 -> blueprint/plan/DEGRADATION-LOG.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,254,PASS,"blueprint/plan/DEGRADATION-LOG.md:124 -> blueprint/plan/DEGRADATION-LOG.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,255,PASS,"blueprint/plan/DEGRADATION-LOG.md:137 -> blueprint/plan/DEGRADATION-LOG.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,256,PASS,"blueprint/plan/DEGRADATION-LOG.md:173 -> blueprint/plan/DEGRADATION-LOG.md, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,261,PASS,"blueprint/tools/understand/check_docs-report.csv:2 -> blueprint/tools/understand/check_docs-report.csv, every cited line non-empty"
+3,blueprint/plan/23-validation-and-acceptance-framework.md,262,PASS,"blueprint/plan/STATUS.md:110 -> blueprint/plan/STATUS.md, every cited line non-empty"
 3,blueprint/plan/24-pricing.md,19,PASS,"blueprint/tools/plan/tiers.csv:621-624 -> blueprint/tools/plan/tiers.csv, every cited line non-empty"
 3,blueprint/plan/24-pricing.md,19,PASS,"blueprint/tools/plan/tiers.csv:630 -> blueprint/tools/plan/tiers.csv, every cited line non-empty"
 3,blueprint/plan/24-pricing.md,20,PASS,"blueprint/tools/plan/work.csv:621-638 -> blueprint/tools/plan/work.csv, every cited line non-empty"
@@ -6210,6 +6388,20 @@ check,path,line,result,detail
 4,blueprint/plan/06-functional-parity-matrix.md,212,PASS,Tag column 4: all 5 rows carry a valid tag
 4,blueprint/plan/06-functional-parity-matrix.md,230,PASS,Tag column 8: all 7 rows carry a valid tag
 4,blueprint/plan/06-functional-parity-matrix.md,265,PASS,Tag column 5: all 3 rows carry a valid tag
+4,blueprint/plan/07-requirements-traceability-matrix.md,19,PASS,Tag column 4: all 14 rows carry a valid tag
+4,blueprint/plan/07-requirements-traceability-matrix.md,40,PASS,Tag column 4: all 11 rows carry a valid tag
+4,blueprint/plan/07-requirements-traceability-matrix.md,82,PASS,Tag column 4: all 7 rows carry a valid tag
+4,blueprint/plan/07-requirements-traceability-matrix.md,96,PASS,Tag column 1: all 3 rows carry a valid tag
+4,blueprint/plan/07-requirements-traceability-matrix.md,112,PASS,Tag column 7: all 10 rows carry a valid tag
+4,blueprint/plan/07-requirements-traceability-matrix.md,131,PASS,Tag column 7: all 5 rows carry a valid tag
+4,blueprint/plan/07-requirements-traceability-matrix.md,145,PASS,Tag column 7: all 6 rows carry a valid tag
+4,blueprint/plan/07-requirements-traceability-matrix.md,174,PASS,Tag column 5: all 5 rows carry a valid tag
+4,blueprint/plan/07-requirements-traceability-matrix.md,194,PASS,Tag column 5: all 9 rows carry a valid tag
+4,blueprint/plan/07-requirements-traceability-matrix.md,212,PASS,Tag column 4: all 5 rows carry a valid tag
+4,blueprint/plan/07-requirements-traceability-matrix.md,234,PASS,Tag column 5: all 5 rows carry a valid tag
+4,blueprint/plan/07-requirements-traceability-matrix.md,246,PASS,Tag column 4: all 5 rows carry a valid tag
+4,blueprint/plan/07-requirements-traceability-matrix.md,268,PASS,Tag column 4: all 6 rows carry a valid tag
+4,blueprint/plan/07-requirements-traceability-matrix.md,279,PASS,Tag column 4: all 6 rows carry a valid tag
 4,blueprint/plan/08-acceptance-criteria.md,21,PASS,Tag column 4: all 17 rows carry a valid tag
 4,blueprint/plan/08-acceptance-criteria.md,45,PASS,Tag column 4: all 11 rows carry a valid tag
 4,blueprint/plan/08-acceptance-criteria.md,84,PASS,Tag column 4: all 5 rows carry a valid tag
@@ -6419,6 +6611,19 @@ check,path,line,result,detail
 4,blueprint/plan/22-customer-responsibilities.md,112,PASS,Tag column 4: all 4 rows carry a valid tag
 4,blueprint/plan/22-customer-responsibilities.md,125,PASS,Tag column 4: all 7 rows carry a valid tag
 4,blueprint/plan/22-customer-responsibilities.md,139,PASS,Tag column 4: all 8 rows carry a valid tag
+4,blueprint/plan/23-validation-and-acceptance-framework.md,13,PASS,Tag column 3: all 7 rows carry a valid tag
+4,blueprint/plan/23-validation-and-acceptance-framework.md,31,PASS,Tag column 4: all 17 rows carry a valid tag
+4,blueprint/plan/23-validation-and-acceptance-framework.md,55,PASS,Tag column 4: all 11 rows carry a valid tag
+4,blueprint/plan/23-validation-and-acceptance-framework.md,93,PASS,Tag column 8: all 15 rows carry a valid tag
+4,blueprint/plan/23-validation-and-acceptance-framework.md,115,PASS,Tag column 3: all 5 rows carry a valid tag
+4,blueprint/plan/23-validation-and-acceptance-framework.md,135,PASS,Tag column 6: all 7 rows carry a valid tag
+4,blueprint/plan/23-validation-and-acceptance-framework.md,162,PASS,Tag column 5: all 6 rows carry a valid tag
+4,blueprint/plan/23-validation-and-acceptance-framework.md,178,PASS,Tag column 5: all 8 rows carry a valid tag
+4,blueprint/plan/23-validation-and-acceptance-framework.md,195,PASS,Tag column 7: all 7 rows carry a valid tag
+4,blueprint/plan/23-validation-and-acceptance-framework.md,216,PASS,Tag column 5: all 4 rows carry a valid tag
+4,blueprint/plan/23-validation-and-acceptance-framework.md,229,PASS,Tag column 4: all 5 rows carry a valid tag
+4,blueprint/plan/23-validation-and-acceptance-framework.md,243,PASS,Tag column 4: all 3 rows carry a valid tag
+4,blueprint/plan/23-validation-and-acceptance-framework.md,251,PASS,Tag column 4: all 4 rows carry a valid tag
 4,blueprint/plan/24-pricing.md,17,PASS,Tag column 5: all 13 rows carry a valid tag
 4,blueprint/plan/24-pricing.md,37,PASS,Tag column 4: all 10 rows carry a valid tag
 4,blueprint/plan/24-pricing.md,74,PASS,Tag column 4: all 6 rows carry a valid tag
@@ -7341,6 +7546,8 @@ check,path,line,result,detail
 7,blueprint/plan/06-functional-parity-matrix.md,11,PASS,"exemption (a) inside inline code or a fenced code block: 217 figure(s), e.g. 1901"
 7,blueprint/plan/06-functional-parity-matrix.md,106,PASS,"exemption (c) in a table row whose Tag cell is INFERRED or NOT VERIFIED: 31 figure(s), e.g. 1901"
 7,blueprint/plan/06-functional-parity-matrix.md,139,PASS,"exemption (f) present in a committed measurement CSV: 29 figure(s), e.g. 1901"
+7,blueprint/plan/07-requirements-traceability-matrix.md,,PASS,"128 figure(s) examined, every one backed or exempt"
+7,blueprint/plan/07-requirements-traceability-matrix.md,5,PASS,"exemption (a) inside inline code or a fenced code block: 128 figure(s), e.g. 1901"
 7,blueprint/plan/08-acceptance-criteria.md,,PASS,"73 figure(s) examined, every one backed or exempt"
 7,blueprint/plan/08-acceptance-criteria.md,25,PASS,"exemption (a) inside inline code or a fenced code block: 73 figure(s), e.g. 39621"
 7,blueprint/plan/09-engineering-backlog.md,,PASS,"2233 figure(s) examined, every one backed or exempt"
@@ -7378,6 +7585,8 @@ check,path,line,result,detail
 7,blueprint/plan/21-delivery-timeline.md,22,PASS,"exemption (a) inside inline code or a fenced code block: 222 figure(s), e.g. 1640"
 7,blueprint/plan/22-customer-responsibilities.md,,PASS,"29 figure(s) examined, every one backed or exempt"
 7,blueprint/plan/22-customer-responsibilities.md,11,PASS,"exemption (a) inside inline code or a fenced code block: 29 figure(s), e.g. 4086"
+7,blueprint/plan/23-validation-and-acceptance-framework.md,,PASS,"60 figure(s) examined, every one backed or exempt"
+7,blueprint/plan/23-validation-and-acceptance-framework.md,7,PASS,"exemption (a) inside inline code or a fenced code block: 60 figure(s), e.g. 4084"
 7,blueprint/plan/24-pricing.md,,PASS,"168 figure(s) examined, every one backed or exempt"
 7,blueprint/plan/24-pricing.md,19,PASS,"exemption (a) inside inline code or a fenced code block: 168 figure(s), e.g. 52594"
 7,blueprint/understand/00-index.md,,PASS,"1 figure(s) examined, every one backed or exempt"
@@ -7417,10 +7626,10 @@ check,path,line,result,detail
 7,blueprint/understand/07-business-rules-catalog.md,9,PASS,"exemption (a) inside inline code or a fenced code block: 72 figure(s), e.g. 21534"
 7,blueprint/understand/08-security-and-vulnerability-assessment.md,,PASS,"67 figure(s) examined, every one backed or exempt"
 7,blueprint/understand/08-security-and-vulnerability-assessment.md,20,PASS,"exemption (a) inside inline code or a fenced code block: 67 figure(s), e.g. 39621"
-SUMMARY,,,PASS,"check 1 (names): examined 38 document names; PASS 35, FAIL 0, SKIP 3"
-SUMMARY,,,PASS,"check 2 (opening block): examined 30 artifacts; PASS 180, FAIL 0, SKIP 1"
-SUMMARY,,,PASS,"check 3 (citation liveness): examined 5926 citations; PASS 5926, FAIL 0, SKIP 1; 30 documents carry citations; each cited file streamed once; run records not graded"
-SUMMARY,,,PASS,"check 4 (tag vocabulary): examined 395 Tag tables; PASS 395, FAIL 0, SKIP 1; a document with no Tag table is not a failure"
+SUMMARY,,,PASS,"check 1 (names): examined 38 document names; PASS 37, FAIL 0, SKIP 1"
+SUMMARY,,,PASS,"check 2 (opening block): examined 32 artifacts; PASS 192, FAIL 0, SKIP 1"
+SUMMARY,,,PASS,"check 3 (citation liveness): examined 6092 citations; PASS 6092, FAIL 0, SKIP 1; 32 documents carry citations; each cited file streamed once; run records not graded"
+SUMMARY,,,PASS,"check 4 (tag vocabulary): examined 422 Tag tables; PASS 422, FAIL 0, SKIP 1; a document with no Tag table is not a failure"
 SUMMARY,,,PASS,"check 5 (artifact-01 recount): examined 7 figures; PASS 7, FAIL 0, SKIP 0; recounted from Packages.csv and Packages/, never from a committed CSV"
 SUMMARY,,,PASS,"check 6 (option and closure coverage): examined 774 options; PASS 775, FAIL 0, SKIP 0; 774 options of type R or A; entry points: 670 in options.csv, 670 in closures.csv"
-SUMMARY,,,PASS,"check 7 (unbacked numbers): examined 9254 figures; PASS 94, FAIL 0, SKIP 0; exemption classes used: a 7044, b 38, g 0, e 777, c 34, d 30, h 197, f 1134; run records not graded"
+SUMMARY,,,PASS,"check 7 (unbacked numbers): examined 9442 figures; PASS 98, FAIL 0, SKIP 0; exemption classes used: a 7232, b 38, g 0, e 777, c 34, d 30, h 197, f 1134; run records not graded"

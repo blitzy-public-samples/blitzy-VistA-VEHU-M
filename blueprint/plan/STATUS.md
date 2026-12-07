@@ -73,7 +73,7 @@ One row per item. The 24 artifact rows come first in file-number order, then the
 | P3-04 | `blueprint/plan/04-current-to-future-gap-analysis.md` | COMPLETE | — | — | `Blueprint Step 3: 04 Current-to-future gap analysis (P3-04)` | DG-01, DG-03 |
 | P3-02 | `blueprint/plan/05-functional-requirements.md` | COMPLETE | — | — | `Blueprint Step 3: 05 Functional requirements (P3-02)` | — |
 | P3-11 | `blueprint/plan/06-functional-parity-matrix.md` | NOT STARTED | Not yet written: the artifact is committed later in this run, and the ledger travels ahead of the artifacts it lists | The whole artifact | pending | DG-00a |
-| P3-12 | `blueprint/plan/07-requirements-traceability-matrix.md` | NOT STARTED | Not yet written: the artifact is committed later in this run, and the ledger travels ahead of the artifacts it lists; when written it carries the Increment 1 gate result end to end | The whole artifact | pending | DG-00a, DG-01 |
+| P3-12 | `blueprint/plan/07-requirements-traceability-matrix.md` | COMPLETE | — | — | `Blueprint Step 3: 07 Requirements traceability matrix (P3-12)` | DG-01, DG-03 |
 | P4-09 | `blueprint/plan/08-acceptance-criteria.md` | COMPLETE | — | — | `Blueprint Step 3: 08 Acceptance criteria (P4-09)` | DG-01, DG-03 |
 | P4-02 | `blueprint/plan/09-engineering-backlog.md` | COMPLETE | — | — | `Blueprint Step 3: 09 Engineering backlog (P4-02)` | DG-00a, DG-01 |
 | P4-04 | `blueprint/plan/10-effort-estimation.md` | COMPLETE | — | — | `Blueprint Step 3: 10 Effort estimation (P4-04)` | DG-02 |
@@ -89,7 +89,7 @@ One row per item. The 24 artifact rows come first in file-number order, then the
 | P5-02 | `blueprint/plan/20-engineering-outcome-specification.md` | COMPLETE | — | — | `Blueprint Step 3: 20 Engineering outcome specification (P5-02)` | DG-00a, DG-01 |
 | P5-03 | `blueprint/plan/21-delivery-timeline.md` | COMPLETE | — | — | `Blueprint Step 3: 21 Delivery timeline (P5-03)` | DG-00a, DG-01, DG-02, DG-03, DG-04 |
 | P5-04 | `blueprint/plan/22-customer-responsibilities.md` | COMPLETE | — | — | `Blueprint Step 3: 22 Customer responsibilities (P5-04)` | DG-00a, DG-04 |
-| P5-05 | `blueprint/plan/23-validation-and-acceptance-framework.md` | NOT STARTED | Not yet written: the artifact is committed later in this run, and the ledger travels ahead of the artifacts it lists; it states the rollback that was declared and the recording that does not exist | The whole artifact | pending | DG-00a, DG-00c, DG-03 |
+| P5-05 | `blueprint/plan/23-validation-and-acceptance-framework.md` | COMPLETE | — | — | `Blueprint Step 3: 23 Validation and acceptance framework (P5-05)` | DG-00a, DG-00c, DG-03 |
 | P5-06 | `blueprint/plan/24-pricing.md` | COMPLETE | — | — | `Blueprint Step 3: 24 Pricing (P5-06)` | DG-02 |
 | measure_inventory.py | `blueprint/tools/understand/measure_inventory.py` | COMPLETE | — | — | 5253cb881 | — |
 | measure_options.py | `blueprint/tools/understand/measure_options.py` | COMPLETE | — | — | 892b3a345 | — |
