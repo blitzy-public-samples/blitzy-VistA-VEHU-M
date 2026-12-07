@@ -112,6 +112,9 @@ count this script writes is derived from the ``OPTION`` rows themselves: each ``
 ``option_count`` is held against the number of ``OPTION`` rows carrying that tier, and the
 upstream ``TOTAL`` row's ``option_count``, closure-routine count and line count against what this
 run reads and counts, with one warning line on stderr naming both figures for each disagreement.
+A diagnosis and a warning render the control characters they carry escaped, so each stays on the
+one line it is read as even where the argument or the upstream value it names carries a newline,
+a carriage return or an escape sequence.
 Standard library only; nothing is installed, imported or pinned.  No credential, secret or token
 value is read, printed or written.
 """
@@ -195,9 +198,39 @@ TOTAL_PACKAGE = "TOTAL"
 FAMILY_PREFIXES = ("PRC", "PRX")
 FAMILY_WIDTH = 4
 
+# Code points a diagnostic renders as \uNNNN: the two Unicode line separators and the bidi
+# controls, which split or reorder a stderr line without being a C0, C1 or DEL control character.
+UNICODE_CONTROLS = (0x200E, 0x200F, 0x2028, 0x2029, 0x202A, 0x202B, 0x202C, 0x202D, 0x202E,
+                    0x2066, 0x2067, 0x2068, 0x2069)
+
 
 class Fatal(Exception):
     """An input problem that stops the run before any output is written."""
+
+
+def sanitise(text):
+    """Render one diagnostic on exactly one line, escaping what could forge or reorder a line.
+
+    A newline, a carriage return, every other C0 control and DEL, every C1 control and the
+    Unicode line separators and bidi controls are written as the characters that name them, so a
+    value taken from an argument or from an upstream CSV stays inside the line the diagnosis or
+    the warning about it occupies.  Every other character passes through unchanged, so a benign
+    message stays byte-identical to the one this script published before the escaping was added.
+    """
+    rendered = []
+    for character in text:
+        code = ord(character)
+        if character == "\n":
+            rendered.append("\\n")
+        elif character == "\r":
+            rendered.append("\\r")
+        elif code < 0x20 or 0x7F <= code <= 0x9F:
+            rendered.append(f"\\x{code:02x}")
+        elif code in UNICODE_CONTROLS:
+            rendered.append(f"\\u{code:04x}")
+        else:
+            rendered.append(character)
+    return "".join(rendered)
 
 
 class Option:
@@ -774,19 +807,20 @@ def main(argv):
         return 2
     root = argv[1]
     if not os.path.isdir(root):
-        sys.stderr.write(f"error: input root is not a directory: {root}\n")
+        sys.stderr.write(f"error: input root is not a directory: {sanitise(root)}\n")
         return 2
     try:
         rows, summary, warnings = measure(root)
         write_csv(root, rows)
     except Fatal as error:
-        sys.stderr.write(f"error: {error}\n")
+        sys.stderr.write(f"error: {sanitise(str(error))}\n")
         return 1
     except OSError as error:
-        sys.stderr.write(f"error: {error.strerror or error}\n")
+        sys.stderr.write(f"error: {sanitise(str(error.strerror or error))}\n")
         return 1
     for warning in warnings:
-        sys.stderr.write(warning)
+        # Each warning carries its own terminator, so the text is escaped and that one line kept.
+        sys.stderr.write(sanitise(warning.rstrip("\n")) + "\n")
     print(summary)
     return 0
 

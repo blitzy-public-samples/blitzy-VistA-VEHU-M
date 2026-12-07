@@ -200,14 +200,20 @@ Fixed row order -- the option rows by numeric IEN, then the tier, census, calibr
 reconciliation and total rows -- ``\\n`` line endings, UTF-8, no timestamps, no absolute paths,
 no locale-dependent formatting and no dictionary-iteration order leaking into the output: two
 runs over one tree produce byte-identical files.  The CSV is written to a temporary file beside
-it and renamed only on success, so a failure leaves no half measurement behind.  Standard
-library only; nothing is installed, imported or pinned.  No credential, secret or token value
-is read, printed or written.
+it and renamed only on success, so a failure leaves no half measurement behind.  A routine entry
+that is not a regular file -- a FIFO, a device node or a socket a divergent ``Packages`` tree puts
+at a ``.m`` name -- is refused before it is opened, because the read of it would never return.
+Every failure is one line on stderr naming the input at fault, an unforeseen one included, with
+no traceback, no script path and no source excerpt.  Every diagnosis renders control characters
+escaped, so the root given on the command line cannot forge a second line or drive the terminal.
+Standard library only; nothing is installed, imported or pinned.  No credential, secret or token
+value is read, printed or written.
 """
 
 import csv
 import os
 import re
+import stat
 import sys
 # Temporary files are created with os.open(..., O_NOFOLLOW), so tempfile is not used here.
 
@@ -791,7 +797,14 @@ class Marker:
 
 
 def load_routine_directory(root, relative):
-    """Every routine file in one ``Routines`` directory, keyed by routine name, read once."""
+    """Every routine file in one ``Routines`` directory, keyed by routine name, read once.
+
+    Every ``*.m`` entry is stat-ed before it is opened and refused unless it is a regular file:
+    a FIFO or a device node a divergent tree puts at a routine name would block or grow the read
+    for ever, and a symlink to a regular routine is read through, as the sibling measurement
+    tools read it.  The refusal names the entry relative to the root, like every other input
+    failure, so the message stays portable.
+    """
     directory = os.path.join(root, *relative.split("/"))
     if not os.path.isdir(directory):
         raise Fatal(f"missing input directory: {relative}")
@@ -800,6 +813,12 @@ def load_routine_directory(root, relative):
         if not filename.endswith(".m"):
             continue
         path = os.path.join(directory, filename)
+        try:
+            status = os.stat(path)
+        except OSError as error:
+            raise Fatal(f"cannot read {relative}/{filename}: {error.strerror or error}")
+        if not stat.S_ISREG(status.st_mode):
+            raise Fatal(f"not a regular file: {relative}/{filename}")
         try:
             with open(path, "r", encoding="utf-8", errors="replace") as handle:
                 text = handle.read()
@@ -1204,7 +1223,10 @@ def classify(option, routine_sets):
     cap and the basis text come from the same code paths either way.  An option with no entry
     point, or one whose entry routine is a file in no package directory, has no closure that could
     be measured: it takes the Tier 1 fallback with a basis that says so and a ``NOT VERIFIED``
-    verdict, and its closure stays empty rather than invented.
+    verdict, and its closure stays empty rather than invented.  One whose routine set exists but
+    whose entry tag is no label in it has an empty closure as well, and that one is fatal: the run
+    stops naming the option and the entry it could not measure, because a tier assigned there
+    would price a walk that never started.
     """
     routine_name = option["entry_routine"]
     if not routine_name:
@@ -1247,6 +1269,16 @@ def classify(option, routine_sets):
                 f"screen control in the exercised closure"
             )
         else:
+            if not closure.nodes:
+                entry = (
+                    f"{option['entry_tag']}^{routine_name}"
+                    if option["entry_tag"]
+                    else f"^{routine_name}"
+                )
+                raise Fatal(
+                    f"option {option['ien']} {option['name']}: the exercised closure of "
+                    f"{entry} is empty, so no tier can be assigned"
+                )
             first_routine, first_tag = next(iter(closure.nodes))
             label_line = catalogue[first_routine].labels[first_tag]
             basis = (
@@ -1782,23 +1814,68 @@ def write_csv(root, rows):
         raise Fatal(f"cannot write {OUTPUT_PATH}: {error.strerror or error}")
 
 
+# Line separators and the bidirectional overrides: each would break one diagnosis into two lines
+# or reorder the text a reader sees, so each is rendered as its escape rather than passed through.
+LINE_AND_BIDI_CONTROLS = frozenset(
+    {0x2028, 0x2029, 0x200E, 0x200F}
+    | set(range(0x202A, 0x202F))
+    | set(range(0x2066, 0x206A))
+)
+
+
+def sanitise(text):
+    """Render one diagnosis on one line, with every control character escaped.
+
+    The root comes from the command line, so a newline or a carriage return in it would forge a
+    second diagnostic line and an ANSI escape would drive the operator's terminal.  Each such
+    character becomes the escape a reader can still see, ``\\n`` and ``\\r`` as themselves, every
+    other C0 control, DEL and every C1 control as ``\\xNN``, and a line separator or a
+    bidirectional override as ``\\uNNNN``.  Every other character passes through unchanged, so a
+    message made only of printable text is byte-identical to the text it was built from.
+    """
+    rendered = []
+    for character in text:
+        code = ord(character)
+        if character == "\n":
+            rendered.append("\\n")
+        elif character == "\r":
+            rendered.append("\\r")
+        elif code < 0x20 or 0x7F <= code <= 0x9F:
+            rendered.append(f"\\x{code:02x}")
+        elif code in LINE_AND_BIDI_CONTROLS:
+            rendered.append(f"\\u{code:04x}")
+        else:
+            rendered.append(character)
+    return "".join(rendered)
+
+
 def main(argv):
     """Run the measurement and return the process exit status."""
     if len(argv) != 2:
-        sys.stderr.write(f"error: usage: {PROGRAM} <repository root>\n")
+        sys.stderr.write(sanitise(f"error: usage: {PROGRAM} <repository root>") + "\n")
         return 2
     root = argv[1]
     if not os.path.isdir(root):
-        sys.stderr.write(f"error: input root is not a directory: {root}\n")
+        sys.stderr.write(sanitise(f"error: input root is not a directory: {root}") + "\n")
         return 2
     try:
         rows, summary = measure(root)
         write_csv(root, rows)
     except Fatal as error:
-        sys.stderr.write(f"error: {error}\n")
+        sys.stderr.write(sanitise(f"error: {error}") + "\n")
         return 1
     except OSError as error:
-        sys.stderr.write(f"error: {error.strerror or error}\n")
+        sys.stderr.write(sanitise(f"error: {error.strerror or error}") + "\n")
+        return 1
+    except Exception as error:
+        # A failure the code above did not foresee is reported the way a measured one is: one
+        # line naming the root, never a traceback with this script's path and source in it.
+        # KeyboardInterrupt and SystemExit are not Exception, so signal and exit behaviour is
+        # unchanged.
+        sys.stderr.write(
+            sanitise(f"error: measurement of {root} failed: {type(error).__name__}: {error}")
+            + "\n"
+        )
         return 1
     print(summary)
     return 0

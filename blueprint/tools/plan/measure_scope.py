@@ -78,8 +78,11 @@ Any bad input stops the run with exactly one line on stderr, a non-zero exit sta
 no output file: a missing argument, a root that is not a directory, a missing ``Packages/``,
 ``Packages.csv``, ``Packages/IFCAP/Routines/`` or ``19+OPTION.zwr``, a registry whose header
 row is not the seven columns this export ships or whose rows are wider than that header, an
-unreadable directory during the walk, an unreadable routine file, and a tree whose IFCAP
-slice exceeds its own totals.
+unreadable directory during the walk, an unreadable routine file, a routine entry that is
+not a regular file (a FIFO, a socket or a device node under a ``Routines/`` directory), and
+a tree whose IFCAP slice exceeds its own totals.  A diagnosis renders a newline, a carriage
+return and every other control or bidi character escaped, so a bad input always occupies
+exactly one stderr line.
 The CSV is written to a temporary file in the destination directory and renamed with
 ``os.replace`` only after every row has been computed, so a failed run leaves the
 destination as it found it.
@@ -102,6 +105,7 @@ which places the tree inside the eligibility band.
 import csv
 import io
 import os
+import stat
 import sys
 # Temporary files are created with os.open(..., O_NOFOLLOW), so tempfile is not used here.
 from collections.abc import Sequence
@@ -179,6 +183,14 @@ DERIVATION_RECONCILIATION = (
 
 _READ_CHUNK = 1 << 20
 
+# The characters a diagnosis escapes although they are not C0, C1 or DEL: the bidi controls
+# that reorder printed text and the two Unicode line separators, either of which would let a
+# value rearrange or split the line that names it.
+_BIDI_CONTROLS = frozenset(
+    {0x200E, 0x200F, *range(0x202A, 0x202F), *range(0x2066, 0x206A)}
+)
+_LINE_SEPARATORS = frozenset({0x2028, 0x2029})
+
 
 class MeasurementError(Exception):
     """A fail-closed diagnosis: one stderr line, exit status 2, no output file."""
@@ -187,6 +199,51 @@ class MeasurementError(Exception):
 def fail(message: str) -> NoReturn:
     """Stop the run with a single-line diagnosis."""
     raise MeasurementError(message)
+
+
+def sanitise(text: str) -> str:
+    """Render a diagnosis on exactly one line, escaping what could forge or repaint one.
+
+    A newline or a carriage return would end the line and let the rest of a value be read as
+    a second log line, a C0, DEL or C1 control would drive the operator's terminal — the
+    escape that begins a colour sequence included — and a bidi control would reorder the
+    text around it, so each of those is published as its escaped spelling: ``\\n``, ``\\r``,
+    ``\\xNN`` for a control byte and ``\\uNNNN`` for a separator or bidi code point.  Every
+    other character passes through unchanged, so a diagnosis over a benign path stays
+    byte-identical to the value it names.
+    """
+    pieces: list[str] = []
+    for character in text:
+        code = ord(character)
+        if character == "\n":
+            pieces.append("\\n")
+        elif character == "\r":
+            pieces.append("\\r")
+        elif code < 0x20 or code == 0x7F or 0x80 <= code <= 0x9F:
+            pieces.append(f"\\x{code:02x}")
+        elif code in _LINE_SEPARATORS or code in _BIDI_CONTROLS:
+            pieces.append(f"\\u{code:04x}")
+        else:
+            pieces.append(character)
+    return "".join(pieces)
+
+
+def require_regular_routine_file(root: str, path: str) -> None:
+    """Refuse a routine entry no line count may open, before it is opened.
+
+    A FIFO named like a routine blocks the open until a writer appears and a symlink to a
+    device that never reaches end of file never returns, so neither is opened: an entry
+    whose mode is not a regular file ends the run with one line instead.  The entry is named
+    relative to ``root``, as every other failure line names the input at fault, and no size
+    limit applies here, because the whole file's line count is what this dimension measures.
+    """
+    relative = os.path.relpath(path, root)
+    try:
+        status = os.stat(path)
+    except OSError as exc:
+        fail(f"cannot read {relative}: {exc.strerror or exc}")
+    if not stat.S_ISREG(status.st_mode):
+        fail(f"not a regular file: {relative}")
 
 
 def count_lines(path: str) -> int:
@@ -271,7 +328,9 @@ def scan_packages(root: str) -> TreeTotals:
                 continue
             if not in_routines_directory and not in_ifcap_slice:
                 continue
-            counted_lines = count_lines(os.path.join(dirpath, name))
+            routine_path = os.path.join(dirpath, name)
+            require_regular_routine_file(root, routine_path)
+            counted_lines = count_lines(routine_path)
             if in_routines_directory:
                 routine_files += 1
                 lines_of_m += counted_lines
@@ -634,7 +693,7 @@ def main(argv: Sequence[str]) -> int:
         )
         written = write_output(root, render_csv(rows))
     except MeasurementError as exc:
-        sys.stderr.write(f"{PROGRAM}: {exc}\n")
+        sys.stderr.write(f"{PROGRAM}: {sanitise(str(exc))}\n")
         return 2
     verdicts = {row[0]: row[5] for row in rows}
     print(
