@@ -68,9 +68,9 @@ One row per item. The 24 artifact rows come first in file-number order, then the
 | ID | File | State | Cause | Missing items | Commit | Log IDs |
 |---|---|---|---|---|---|---|
 | P3-05 | `blueprint/plan/01-target-state-architecture.md` | COMPLETE | — | — | `Blueprint Step 3: 01 Target state architecture (P3-05)` | — |
-| P3-06 | `blueprint/plan/02-high-level-design.md` | NOT STARTED | Not yet written: the artifact is committed later in this run, and the ledger travels ahead of the artifacts it lists | The whole artifact | pending | DG-00a |
-| P3-09 | `blueprint/plan/03-target-integration-architecture.md` | NOT STARTED | Not yet written: the artifact is committed later in this run, and the ledger travels ahead of the artifacts it lists | The whole artifact | pending | DG-00a |
-| P3-04 | `blueprint/plan/04-current-to-future-gap-analysis.md` | NOT STARTED | Not yet written: the artifact is committed later in this run, and the ledger travels ahead of the artifacts it lists | The whole artifact | pending | DG-00a |
+| P3-06 | `blueprint/plan/02-high-level-design.md` | COMPLETE | — | — | `Blueprint Step 3: 02 High-level design (P3-06)` | — |
+| P3-09 | `blueprint/plan/03-target-integration-architecture.md` | COMPLETE | — | — | `Blueprint Step 3: 03 Target integration architecture (P3-09)` | DG-04 |
+| P3-04 | `blueprint/plan/04-current-to-future-gap-analysis.md` | COMPLETE | — | — | `Blueprint Step 3: 04 Current-to-future gap analysis (P3-04)` | DG-01, DG-03 |
 | P3-02 | `blueprint/plan/05-functional-requirements.md` | NOT STARTED | Not yet written: the artifact is committed later in this run, and the ledger travels ahead of the artifacts it lists | The whole artifact | pending | DG-00a |
 | P3-11 | `blueprint/plan/06-functional-parity-matrix.md` | NOT STARTED | Not yet written: the artifact is committed later in this run, and the ledger travels ahead of the artifacts it lists | The whole artifact | pending | DG-00a |
 | P3-12 | `blueprint/plan/07-requirements-traceability-matrix.md` | NOT STARTED | Not yet written: the artifact is committed later in this run, and the ledger travels ahead of the artifacts it lists; when written it carries the Increment 1 gate result end to end | The whole artifact | pending | DG-00a, DG-01 |
