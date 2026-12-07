@@ -75,7 +75,7 @@ One row per item. The 24 artifact rows come first in file-number order, then the
 | P3-11 | `blueprint/plan/06-functional-parity-matrix.md` | NOT STARTED | Not yet written: the artifact is committed later in this run, and the ledger travels ahead of the artifacts it lists | The whole artifact | pending | DG-00a |
 | P3-12 | `blueprint/plan/07-requirements-traceability-matrix.md` | NOT STARTED | Not yet written: the artifact is committed later in this run, and the ledger travels ahead of the artifacts it lists; when written it carries the Increment 1 gate result end to end | The whole artifact | pending | DG-00a, DG-01 |
 | P4-09 | `blueprint/plan/08-acceptance-criteria.md` | COMPLETE | — | — | `Blueprint Step 3: 08 Acceptance criteria (P4-09)` | DG-01, DG-03 |
-| P4-02 | `blueprint/plan/09-engineering-backlog.md` | NOT STARTED | Not yet written: the artifact is committed later in this run, and the ledger travels ahead of the artifacts it lists; Increment 1 is its first story, recorded as not started | The whole artifact | pending | DG-00a, DG-01 |
+| P4-02 | `blueprint/plan/09-engineering-backlog.md` | COMPLETE | — | — | `Blueprint Step 3: 09 Engineering backlog (P4-02)` | DG-00a, DG-01 |
 | P4-04 | `blueprint/plan/10-effort-estimation.md` | COMPLETE | — | — | `Blueprint Step 3: 10 Effort estimation (P4-04)` | DG-02 |
 | P4-01 | `blueprint/plan/11-work-breakdown-structure.md` | COMPLETE | — | — | `Blueprint Step 3: 11 Work breakdown structure (P4-01)` | — |
 | P4-03 | `blueprint/plan/12-work-dependency-matrix.md` | COMPLETE | — | — | `Blueprint Step 3: 12 Work dependency matrix (P4-03)` | — |
