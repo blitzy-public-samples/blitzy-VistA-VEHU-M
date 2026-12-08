@@ -1,0 +1,15 @@
+metric_id,metric,value,unit,derivation,verdict
+S-01,ROUTINE_FILE_COUNT,39621,files,"find Packages -path ""*/Routines/*.m"" | wc -l",MEASURED
+S-02,LINES_OF_M,4192997,lines,"find Packages -path ""*/Routines/*.m"" -exec cat {} + | wc -l",MEASURED
+S-03,ROUTINES_DIRECTORY_COUNT,175,directories,find Packages -type d -name Routines | wc -l,MEASURED
+S-04,REGISTERED_PACKAGE_COUNT,205,packages,"awk -F, 'NR>1 && $1!=""""' Packages.csv | wc -l",MEASURED
+S-05,GLOBAL_EXPORT_COUNT,3155,files,"find Packages -path ""*/Globals/*.zwr"" | wc -l",MEASURED
+S-06,IFCAP_ROUTINE_COUNT,1640,files,find Packages/IFCAP/Routines -name '*.m' | wc -l,MEASURED
+S-07,IFCAP_LINES_OF_M,118645,lines,find Packages/IFCAP/Routines -name '*.m' -exec cat {} + | wc -l,MEASURED
+S-08,IFCAP_ROUTINE_SHARE,4.139,percent,S-06 / S-01 * 100,DERIVED
+S-09,IFCAP_LINE_SHARE,2.830,percent,S-07 / S-02 * 100,DERIVED
+S-10,NON_IFCAP_ROUTINE_COUNT,37981,files,S-01 - S-06,DERIVED
+S-11,NON_IFCAP_LINES_OF_M,4074352,lines,S-02 - S-07,DERIVED
+S-12,OPTION_FILE_BYTES,19699372,bytes,stat -c %s Packages/Kernel/Globals/19+OPTION.zwr,MEASURED
+E-01,ELIGIBILITY_BAND,500000-50000000,band,AAP 0.7.2.4 (P2-08 evidence) eligibility band on S-02 (500000 <= lines of M <= 50000000),INSIDE_500K_50M
+REC-01,PACKAGES_CSV_TOTAL_RECONCILIATION,4192997,verdict,compare S-02 with the lines_of_m total row of blueprint/understand/data/packages.csv,AGREES

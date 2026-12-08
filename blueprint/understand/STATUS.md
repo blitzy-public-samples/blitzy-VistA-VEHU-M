@@ -1,0 +1,18 @@
+# Step 2 status ledger
+
+This ledger tracks the eight Step 2 artifacts under `blueprint/understand/` — `01-application-inventory.md` (P1-01), `02-codebase-technical-documentation.md` (P1-02), `03-current-state-architecture-diagrams.md` (P1-03), `04-current-state-functional-specification.md` (P1-05), `05-component-dependency-maps.md` (P1-06), `06-api-and-integration-catalog.md` (P1-08), `07-business-rules-catalog.md` (P1-04) and `08-security-and-vulnerability-assessment.md` (P2-04) — and the state of each one. All eight began in state `NOT STARTED`, because no earlier Understand run exists: `blueprint/` is absent at base commit `3c2d7157` and `git ls-files | grep -c '^blueprint/'` returns 0, so no artifact was `COMPLETE` and nothing had to be preserved byte-identical. A row moves from `NOT STARTED` to `COMPLETE` in the same commit that completes its artifact, with that commit's message in the `Commit` column, which is what lets a later run read this file, keep every `COMPLETE` artifact unchanged and complete only the listed missing items. The plan-side ledger `blueprint/plan/STATUS.md` separately tracks the 24 Part 1 artifacts, the eight measurement scripts and Increment 1, and the append-only `blueprint/plan/DEGRADATION-LOG.md` holds the `DG-NN` entries a row cites, so no item is counted twice here.
+
+| ID | File | State | Cause | Missing items | Commit | Log IDs |
+|---|---|---|---|---|---|---|
+| P1-01 | `01-application-inventory.md` | COMPLETE | — | — | `c34d01002` "Add the Step 2 application inventory and the document checker for the blueprint set" | DG-04, DG-05 |
+| P1-02 | `02-codebase-technical-documentation.md` | COMPLETE | — | — | `80e5adc13` "Add the Step 2 codebase technical documentation to the blueprint set" | |
+| P1-03 | `03-current-state-architecture-diagrams.md` | COMPLETE | — | — | `9b8ccd5f6` "Blueprint Step 2 (carried over): 03 Current-state architecture diagrams (P1-03)" | |
+| P1-05 | `04-current-state-functional-specification.md` | COMPLETE | — | — | `c07de3c45` "Blueprint Step 2 (carried over): 04 Current-state functional specification (P1-05)" | |
+| P1-06 | `05-component-dependency-maps.md` | COMPLETE | — | — | `3692eec66` "Blueprint Step 2 (carried over): 05 Component dependency maps (P1-06)" | |
+| P1-08 | `06-api-and-integration-catalog.md` | COMPLETE | — | — | `0d849a6d7` "Blueprint Step 2 (carried over): 06 API and integration catalog (P1-08)" | |
+| P1-04 | `07-business-rules-catalog.md` | COMPLETE | — | — | `9a91c9662` "Blueprint Step 2 (carried over): 07 Business rules catalog (P1-04)" | |
+| P2-04 | `08-security-and-vulnerability-assessment.md` | COMPLETE | — | — | `5e9104707` "Blueprint Step 2 (carried over): 08 Security and vulnerability assessment (P2-04)" | |
+
+Row P1-01 already read `COMPLETE` when this ledger was created at `8fedf5b7e`, and `01-application-inventory.md` followed in `c34d01002`; each of the other seven rows was set `COMPLETE` in its own artifact's commit, which also fills that row's `Commit` column. The ledger and the artifacts it reports still travel in one series, and no artifact landed while its row still read an earlier state.
+
+**Carry-over reason.** All eight artifacts are carried over for one reason, `No Understand run: written in this run`: `blueprint/` does not exist at base commit `3c2d7157`, so no earlier Understand run produced any of the eight artifacts, and that same reason is why the eight states above read as they do rather than as the outcome of work an earlier run had left behind. `blueprint/understand/00-index.md:3` and `blueprint/plan/CASE.md:167` cite this file as where the reason is recorded, and `blueprint/plan/00-index.md` names it beside the eight states.
