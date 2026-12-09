@@ -327,21 +327,23 @@ config:
   xyChart: { showDataLabel: true }
 ---
 gantt
-    dateFormat X
+    %% Mermaid reads a decimal time value as no date at all, so each week figure is
+    %% written in milliseconds and the axis prints whole seconds, one second a week.
+    dateFormat x
     axisFormat %s
     title Base-case effort-weeks from start
     section Duration groups
-    Purchasing family, wave 1 :g1, 0, 271.2
-    Remaining IFCAP families :g2, 271.2, 771.9
-    Cross-package waves :g3, 0, 796.8
+    Purchasing family, wave 1 :g1, 0, 271200
+    Remaining IFCAP families :g2, 271200, 771900
+    Cross-package waves :g3, 0, 796800
     section Milestones
-    M-01 :milestone, m1, 0, 0
-    M-02 :milestone, m2, 0, 0
-    M-05 :milestone, m5, 271.2, 0
-    M-06 :milestone, m6, 635.9, 0
-    M-07 :milestone, m7, 796.8, 0
-    M-08 :milestone, m8, 639.9, 0
-    M-09 :milestone, m9, 796.8, 0
+    M-01 :milestone, m1, 0, 0d
+    M-02 :milestone, m2, 0, 0d
+    M-05 :milestone, m5, 271200, 0d
+    M-06 :milestone, m6, 635900, 0d
+    M-07 :milestone, m7, 796800, 0d
+    M-08 :milestone, m8, 639900, 0d
+    M-09 :milestone, m9, 796800, 0d
 ```
 
 *The three duration groups end at 271.2, 771.9 and 796.8 effort-weeks from the start, and the chain reaches readiness for acceptance at 796.8; one second of the axis stands for one effort-week. Gantt chart, Mermaid, base case.*

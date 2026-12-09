@@ -126,7 +126,7 @@ config:
 ---
 xychart-beta
     title "Future-state rules by delivery scope"
-    x-axis ["In delivery scope", "Designed, not delivered", "New behaviour to confirm"]
+    x-axis ["In delivery scope", "Designed, not delivered", "New behaviour"]
     y-axis "Rules" 0 --> 7
     bar [6, 3, 3]
 ```

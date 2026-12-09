@@ -115,7 +115,7 @@ flowchart TD
 ---
 config:
   theme: base
-  themeVariables: { fontFamily: "Liberation Sans", primaryColor: "#FFFFFF", primaryBorderColor: "#0072B2", lineColor: "#333333", xyChart: { plotColorPalette: "#0072B2" } }
+  themeVariables: { fontFamily: "Liberation Sans", primaryColor: "#FFFFFF", primaryBorderColor: "#0072B2", lineColor: "#333333", noteBkgColor: "#FFFFFF", noteBorderColor: "#0072B2", noteTextColor: "#333333", xyChart: { plotColorPalette: "#0072B2" } }
   xyChart: { showDataLabel: true }
 ---
 stateDiagram-v2
@@ -124,7 +124,7 @@ stateDiagram-v2
     Coexisting: Coexisting (M serves, Rust compared)
     CutOver: Cut over (Rust serves the ported option)
     OnVistA --> Coexisting: the facility version is ingested and compared
-    Coexisting --> Coexisting: a difference is classified and handled
+    note right of Coexisting: a difference is classified and handled there
     Coexisting --> CutOver: parity is accepted for every in-scope case
     CutOver --> Coexisting: rollback inside the review window
     CutOver --> [*]
