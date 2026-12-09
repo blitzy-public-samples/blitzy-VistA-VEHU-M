@@ -670,7 +670,16 @@ The map draws fifteen nodes, and each is listed once. They are the systems outsi
 
 Only one interface changes side: the bridge's session routes are served by both sides while M remains the source of truth.
 
-Six further catalogue rows are accounted for inside the rows above rather than given a row of their own. They are the permission check applied to the dispatch and the four transport types that decide a link's driver. They also cover the device-type count that decides a link's direction and the transmission tag that drives a link. The last two are the bridge's catch-all 404 and one application parameter file the message builder does not read.
+Six further catalogue rows are accounted for inside the rows above rather than given a row of their own.
+
+| Catalogue row | What it covers |
+|------------------------------------|--------------------------------------------------|
+| The permission check on the remote procedure dispatch | a control inside the dispatch's own contract, so it needs no boundary of its own |
+| The four transport types of the logical link registry | what decides a link's transport driver |
+| The device-type count of the logical link registry | what decides a link's direction |
+| The transmission tag that drives a link | the driver recorded as the link's caller |
+| The bridge's catch-all 404 | one obligation of the page and status routes rather than a route of its own |
+| The application parameter file the message builder does not read | no row: no IFCAP caller is recorded for it, and an older path reads it instead of the builder the slice calls |
 
 Seven obligations bind every interface, and each is a prohibition on a later change rather than a description.
 
