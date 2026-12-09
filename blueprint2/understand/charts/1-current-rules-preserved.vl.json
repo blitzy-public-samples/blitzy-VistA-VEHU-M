@@ -1,0 +1,76 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "The port already reproduces 26 of the 52 IFCAP business rules, and each of the five routines leaves some unported. Stacked bar, Vega-Lite.",
+  "data": {
+    "values": [
+      {"routine": "PRCHRPT", "preserved": "yes", "rules": 6},
+      {"routine": "PRCHRPT", "preserved": "no", "rules": 6},
+      {"routine": "PRCHPAT", "preserved": "yes", "rules": 3},
+      {"routine": "PRCHPAT", "preserved": "no", "rules": 8},
+      {"routine": "PRCHDP1", "preserved": "yes", "rules": 8},
+      {"routine": "PRCHDP1", "preserved": "no", "rules": 2},
+      {"routine": "PRCHDP2", "preserved": "yes", "rules": 5},
+      {"routine": "PRCHDP2", "preserved": "no", "rules": 4},
+      {"routine": "PRCFSITE", "preserved": "yes", "rules": 4},
+      {"routine": "PRCFSITE", "preserved": "no", "rules": 6}
+    ]
+  },
+  "width": 480,
+  "height": 300,
+  "layer": [
+    {
+      "mark": "bar",
+      "encoding": {
+        "x": {
+          "field": "routine",
+          "type": "nominal",
+          "title": "Routine",
+          "sort": ["PRCHRPT", "PRCHPAT", "PRCHDP1", "PRCHDP2", "PRCFSITE"],
+          "axis": {"labelAngle": 0}
+        },
+        "y": {
+          "field": "rules",
+          "type": "quantitative",
+          "title": "Business rules",
+          "stack": "zero"
+        },
+        "order": {"field": "preserved", "sort": "descending"},
+        "color": {
+          "field": "preserved",
+          "type": "nominal",
+          "title": "Preserved by the port",
+          "scale": {
+            "domain": ["yes", "no"],
+            "range": ["#009E73", "#E69F00"]
+          },
+          "legend": {"orient": "bottom"}
+        }
+      }
+    },
+    {
+      "mark": {"type": "text", "baseline": "middle", "fontSize": 10, "color": "#000000"},
+      "transform": [
+        {"filter": "datum.rules > 0"},
+        {
+          "stack": "rules",
+          "groupby": ["routine"],
+          "sort": [{"field": "preserved", "order": "descending"}],
+          "as": ["seg_start", "seg_end"]
+        },
+        {"calculate": "(datum.seg_start + datum.seg_end) / 2", "as": "seg_mid"}
+      ],
+      "encoding": {
+        "x": {
+          "field": "routine",
+          "type": "nominal",
+          "title": "Routine",
+          "sort": ["PRCHRPT", "PRCHPAT", "PRCHDP1", "PRCHDP2", "PRCFSITE"],
+          "axis": {"labelAngle": 0}
+        },
+        "y": {"field": "seg_mid", "type": "quantitative"},
+        "text": {"field": "rules", "type": "quantitative", "format": ","}
+      }
+    }
+  ],
+  "config": {"font": "Liberation Sans", "view": {"stroke": null}}
+}

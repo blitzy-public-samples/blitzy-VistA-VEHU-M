@@ -1,0 +1,20 @@
+name,value,unit,source
+t1_lines,10388,lines of M,blueprint/tools/plan/tiers.csv:621
+t2_lines,26163,lines of M,blueprint/tools/plan/tiers.csv:622
+t3_lines,46034,lines of M,blueprint/tools/plan/tiers.csv:623
+hours_per_line_low,0.1072,hours per line of M,blueprint/plan/10-effort-estimation.md:188
+hours_per_line_base,0.3342,hours per line of M,blueprint/plan/10-effort-estimation.md:189
+hours_per_line_high,0.5612,hours per line of M,blueprint/plan/10-effort-estimation.md:190
+contingency_t1,0.15,share of base hours,"Commercial assumptions, to be confirmed by Blitzy"
+contingency_t2,0.30,share of base hours,"Commercial assumptions, to be confirmed by Blitzy"
+contingency_t3,0.50,share of base hours,"Commercial assumptions, to be confirmed by Blitzy"
+delivery_rate_usd_per_hour,150,USD per hour,"Commercial assumptions, to be confirmed by Blitzy"
+share_deducted,0.05,share,"the request's basis rule: 5 per cent of the full estimate is deducted and the 95 per cent remainder is priced"
+m_lines_in_scope,66894,lines of M,blueprint/tools/plan/tiers.csv:636
+rust_lines_per_m_line,7.4091,lines of Rust per line of M,blueprint/plan/10-effort-estimation.md:218
+rust_lines_projected,495624,lines of Rust,blueprint/plan/10-effort-estimation.md:218
+platform_rate_usd_per_line,1.00,USD per line of Rust,"Commercial assumptions, to be confirmed by Blitzy"
+critical_path_hours_low,10223,hours,blueprint/plan/13-implementation-sequencing.md:221
+critical_path_hours_base,31870,hours,blueprint/plan/13-implementation-sequencing.md:221
+critical_path_hours_high,53519,hours,blueprint/plan/13-implementation-sequencing.md:221
+hours_per_effort_week,40,hours per effort-week,"an assumption of this calculation: 40 hours of engineering effort per effort-week, Low confidence for any elapsed-time reading"

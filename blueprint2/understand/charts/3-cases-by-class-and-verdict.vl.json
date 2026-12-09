@@ -1,0 +1,89 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Every in-scope case matches: 213 of 213, with 13 boundary cases outside the claim. Stacked bar, Vega-Lite.",
+  "data": {
+    "values": [
+      {"case_class": "CP", "verdict": "MATCH", "cases": 200},
+      {"case_class": "CP", "verdict": "BOUNDARY", "cases": 0},
+      {"case_class": "CP", "verdict": "MISMATCH", "cases": 0},
+      {"case_class": "CP", "verdict": "NOT COMPARED", "cases": 0},
+      {"case_class": "CP", "verdict": "QUARANTINED", "cases": 0},
+      {"case_class": "IN", "verdict": "MATCH", "cases": 13},
+      {"case_class": "IN", "verdict": "BOUNDARY", "cases": 0},
+      {"case_class": "IN", "verdict": "MISMATCH", "cases": 0},
+      {"case_class": "IN", "verdict": "NOT COMPARED", "cases": 0},
+      {"case_class": "IN", "verdict": "QUARANTINED", "cases": 0},
+      {"case_class": "BOUNDARY", "verdict": "MATCH", "cases": 0},
+      {"case_class": "BOUNDARY", "verdict": "BOUNDARY", "cases": 13},
+      {"case_class": "BOUNDARY", "verdict": "MISMATCH", "cases": 0},
+      {"case_class": "BOUNDARY", "verdict": "NOT COMPARED", "cases": 0},
+      {"case_class": "BOUNDARY", "verdict": "QUARANTINED", "cases": 0},
+      {"case_class": "CR", "verdict": "MATCH", "cases": 5},
+      {"case_class": "CR", "verdict": "BOUNDARY", "cases": 0},
+      {"case_class": "CR", "verdict": "MISMATCH", "cases": 0},
+      {"case_class": "CR", "verdict": "NOT COMPARED", "cases": 0},
+      {"case_class": "CR", "verdict": "QUARANTINED", "cases": 0}
+    ]
+  },
+  "width": 480,
+  "height": 300,
+  "layer": [
+    {
+      "mark": "bar",
+      "encoding": {
+        "x": {
+          "field": "case_class",
+          "type": "nominal",
+          "title": "Case class",
+          "sort": ["CP", "IN", "BOUNDARY", "CR"],
+          "axis": {"labelAngle": 0}
+        },
+        "y": {
+          "field": "cases",
+          "type": "quantitative",
+          "title": "Corpus cases",
+          "stack": "zero"
+        },
+        "order": {"field": "verdict", "sort": "descending"},
+        "color": {
+          "field": "verdict",
+          "type": "nominal",
+          "title": "Verdict",
+          "scale": {
+            "domain": ["MATCH", "BOUNDARY", "MISMATCH", "NOT COMPARED", "QUARANTINED"],
+            "range": ["#009E73", "#E69F00", "#D55E00", "#CC79A7", "#56B4E9"]
+          },
+          "legend": {"orient": "bottom"}
+        }
+      }
+    },
+    {
+      "mark": {"type": "text", "baseline": "middle", "fontSize": 10, "color": "#000000"},
+      "transform": [
+        {"filter": "datum.cases > 0"},
+        {
+          "stack": "cases",
+          "groupby": ["case_class"],
+          "sort": [{"field": "verdict", "order": "descending"}],
+          "as": ["seg_start", "seg_end"]
+        },
+        {"calculate": "(datum.seg_start + datum.seg_end) / 2", "as": "seg_mid"}
+      ],
+      "encoding": {
+        "x": {
+          "field": "case_class",
+          "type": "nominal",
+          "title": "Case class",
+          "sort": ["CP", "IN", "BOUNDARY", "CR"],
+          "axis": {"labelAngle": 0}
+        },
+        "y": {"field": "seg_mid", "type": "quantitative"},
+        "text": {"field": "cases", "type": "quantitative", "format": ","}
+      }
+    }
+  ],
+  "config": {
+    "font": "Liberation Sans",
+    "view": {"stroke": null}
+  }
+}
