@@ -14,7 +14,7 @@ Two questions decide what can be built on the current system. First, are the rul
 
 **The thin slice proves one read-only option.** The ported purchase-order inquiry reproduces 26 of the 52 rules. This evidence covers one recorded corpus of 231 cases of one VistA option, on one pinned VistA image, recorded on one host. Process sign-off items remain open, and it makes no claim about other VistA instances.
 
-Next step: confirm the three new-behaviour rules, FBR-08 to FBR-10, so the target design's write-path behaviour can be settled before an increment depends on it.
+Next step: confirm the three new-behaviour rules, FBR-08 to FBR-10. The target design's write-path behaviour must be settled before an increment depends on it.
 
 ## Business rules catalog
 
@@ -133,7 +133,7 @@ xychart-beta
     bar [6, 3, 3]
 ```
 
-*Six of the twelve future-state rules are in delivery scope, three are designed but not delivered, and three are new behaviours for the customer to confirm. Bar chart, Mermaid.*
+*Six of the twelve future-state rules are in delivery scope, and three are designed but not delivered. Three are new behaviours for the customer to confirm. Bar chart, Mermaid.*
 
 | Delivery scope class | Rules | Which rules fall in it | What it means for delivery |
 | --- | --- | --- | --- |
@@ -245,7 +245,7 @@ The census is the population the review reasons about, and its figures are copie
 | OPEN, or OPEN with a device operand | 2,657 | 9,247 |
 | Unguarded write to a global root | 12,062 | 57,078 |
 
-An earlier figure of 5,860 routines under the directive notice is superseded. The measured population is 8,084 routines whose third line carries the phrase, out of 39,621 scanned. The counts bound the review and do not describe the ported option. Its closure carries no XECUTE, no ZSYSTEM call and no computed jump, so later increments meet the constructs, not this one.
+The measured population is 8,084 routines whose third line carries the phrase, out of 39,621 scanned. The counts bound the review and do not describe the ported option. Its closure carries no XECUTE, no ZSYSTEM call and no computed jump, so later increments meet the constructs, not this one.
 
 Four findings sit in code the port reproduces, and each carries a target verdict. Three need a change and one needs to be kept.
 
@@ -316,43 +316,54 @@ The three modify verdicts each need code that does not exist yet. They are an au
 | Security and vulnerability assessment (controls) | the eleven controls observed working, and the line implementing each | blueprint/understand/08-security-and-vulnerability-assessment.md:155-169 | VERIFIED |
 | Security and vulnerability assessment (what was not assessed) | no dynamic analysis, fuzzing, penetration test or dependency scan; nothing of the Kernel stack, HL7 traffic, network deployment or operations | blueprint/understand/08-security-and-vulnerability-assessment.md:171-180 | VERIFIED |
 | Security and vulnerability assessment (census) | every census figure and its derivation | blueprint/understand/08-security-and-vulnerability-assessment.md:59-75; blueprint/understand/data/notices.csv metric rows N-01 to N-13 | VERIFIED |
-| Security and vulnerability assessment (superseded figure) | the earlier figure of 5,860 routines, and 8,084 as the measured population | blueprint/understand/08-security-and-vulnerability-assessment.md:75 | VERIFIED |
+| Security and vulnerability assessment; Assumptions and open questions | the earlier figure of 5,860 routines, and 8,084 as the measured population | blueprint/understand/08-security-and-vulnerability-assessment.md:75 | VERIFIED |
 | Security and vulnerability assessment (finding register) | the option or component each finding gates, and the four in migrated code | blueprint/understand/08-security-and-vulnerability-assessment.md:186-200 | VERIFIED |
 | Security and vulnerability assessment (migrated-code verdicts) | SEC-06, SEC-11 and SEC-12 as modify and SEC-13 as retain, with each defect's line | blueprint/plan/04-current-to-future-gap-analysis.md:379-398 | INFERRED |
 
 **How each figure was measured**
 
-- The 52 rules are the row count of the two rule tables: 42 rows in the BR-PRCH range and 10 in the BR-PRCF range.
+- The 52 rules are the row count of the two rule tables. The BR-PRCH range holds 42 rows and the BR-PRCF range holds 10.
 - The 26 reproduced rules are 22 BR-PRCH rows plus 4 BR-PRCF rows, namely BR-PRCF-001, BR-PRCF-004, BR-PRCF-005 and BR-PRCF-006. The other 26 are not reproduced, and 26 plus 26 is 52.
-- The per-routine split in the first breakdown table: 6 plus 6 is 12 for PRCHRPT, 3 plus 8 is 11 for PRCHPAT, 8 plus 2 is 10 for PRCHDP1, 5 plus 4 is 9 for PRCHDP2, and 4 plus 6 is 10 for PRCFSITE, which sums to 52. The yes column, 6 plus 3 plus 8 plus 5 plus 4, is 26.
+- The per-routine split in the first breakdown table adds up row by row:
+
+| Routine | Preserved yes plus no | Rules in all |
+| --- | --- | --- |
+| PRCHRPT | 6 plus 6 | 12 |
+| PRCHPAT | 3 plus 8 | 11 |
+| PRCHDP1 | 8 plus 2 | 10 |
+| PRCHDP2 | 5 plus 4 | 9 |
+| PRCFSITE | 4 plus 6 | 10 |
+
+Those five rows sum to 52. The yes column, 6 plus 3 plus 8 plus 5 plus 4, is 26.
+
 - The split by kind of rule: the ten rows sum to 52 rules and to 26 preserved. Both packages counted: State is 10 rules with 8 preserved, Lookup screen 7 with 4 and Validation 16 with 2. Formatting is 9 of 9, Control flow 7 with 2 and Key check 3 with 1. Formatting and the single PRCF lookup-screen rule have no rule left unported. Validation is 2 of 16, being 12 PRCH rules and 4 PRCF rules.
-- The findings: 3 High plus 6 Medium plus 4 Low is 13, and 4 in migrated code plus 9 outside it is also 13.
+- The findings: 3 High plus 6 Medium plus 4 Low is 13. Of those 13, 4 sit in migrated code and 9 outside it.
 - The rules by delivery scope: 6 in delivery scope plus 3 designed and not delivered plus 3 new behaviours is 12.
 - The 14 future-state requirements are one for each of eleven rules plus three for FBR-09, which is 11 plus 3.
 - The thin slice's share of the rules is 26 of 52, the same 26 rows the port reproduces.
-- The census counts every routine file once, so 8,084 routines whose third line carries the notice are 8,084 of the 39,621 files scanned, and the 8,117 files carrying the phrase on any line exceed that count because the phrase also occurs away from the third line.
+- The census counts every routine file once. So 8,084 routines whose third line carries the notice are 8,084 of the 39,621 files scanned. The 8,117 files carrying the phrase on any line exceed that count, because the phrase also occurs away from the third line.
 - The rest of IFCAP: 1,640 routine files less the five catalogued is 1,635, and 118,645 lines less the 455 published is 118,190.
 
 **Assumptions and open questions**
 
 - Business rules outside the ported path are not catalogued. IFCAP's other routine files, 1,635 of its 1,640, and 118,190 of its 118,645 lines of M, hold rules that no row here states. A rule found later is unknown here rather than absent. Low confidence.
-- The recording was made on one Apple Silicon host under amd64 emulation: one corpus, one pinned image, worldvista/vehu:202609, no claim about other VistA instances. High confidence, recorded.
+- The recording was made on one Apple Silicon host under amd64 emulation. It covers one corpus and one pinned image, worldvista/vehu:202609, and makes no claim about other VistA instances. High confidence, recorded.
 - Coverage is counted per branch, not per rule: 47 of the 108 branches are exercised and implemented, so 61 are not. High confidence, recorded.
 - The assessment is a code-level review with no dynamic testing. No fuzzing, no penetration test, no dependency scan and no hostile input were run, and no order-level data was reviewed. High confidence, because the review states the limit plainly.
 - No facility version other than the one pinned image was measured, so the share of differences per class is unknown. Every statement about a facility is design intent. The five groups and the named candidates are stated by the customer and are Low or Medium as their rows say. The components that enforce the facility rules are planned rather than built.
-- The 14 future-state requirements have no backlog item and no acceptance criterion yet, so the rules are traced to components and tests but not to work already planned. Low confidence.
-- Some severity bands rest on a judgement about reachability rather than on the opened line. Those rows carry the weaker tag in the review, and the bands are applied against the stated criteria so a reader can disagree with one.
+- The 14 future-state requirements have no backlog item and no acceptance criterion yet. The rules are traced to components and tests, but not to work already planned. Low confidence.
+- Some severity bands rest on a judgement about reachability rather than on the opened line. Each band's criterion is stated, so a reader can disagree with one.
 - The directive-notice figure moved from 5,860 routines to 8,084 between the earlier statement and the measurement of the export. The measured figure is the one used here, and neither number is a re-count of the other.
 - Section names follow the Blueprint artifact list. The Blueprint Program Overview deck was not available to confirm them.
-- Every stakeholder statement used here is attributed to VA supply chain stakeholder input, and each was stated by the customer and is not verified:
+- Every stakeholder statement used here is attributed to VA supply chain stakeholder input. Each was stated by the customer and is not verified:
   - Scale: 174 hospitals, about 1,300 clinics and about 138 VistA instances, each customized so that front ends and back ends differ. Medium.
   - Patching: national patches are applied by each facility on its own schedule. Medium.
   - Facility types: the five groups, among them about 60 community hospitals. Medium.
   - Direction: configure and do not customize, and modernize one functional area at a time through defined interfaces. Medium.
   - Visibility: inventory is visible only locally, which limits emergency response under the fourth mission. Medium.
-  - Order flow: a purchase request on form 2237, a fulfilment and shipping notice, a discrepancy notice, and over-deliveries reconciled because the VA cannot accept gifts. Medium.
+  - Order flow: a purchase request on form 2237, then a fulfilment and shipping notice, then a discrepancy notice. Over-deliveries are reconciled because the VA cannot accept gifts. Medium.
   - Data quality: item and vendor descriptions are mostly free text, and past attempts to normalize data across instances did not succeed. Low.
-  - Practice: some facilities buy through the system of record and others with purchase cards outside it, and small repeated purchases stay under card limits. Low.
+  - Practice: some facilities buy through the system of record and others with purchase cards outside it. Small repeated purchases stay under card limits. Low.
   - Candidates: Augusta, which has its own warehouse, and Huntington, a community hospital supplied from another center's warehouse. Low.
   - Performers: Lebanon VA Medical Center in Pennsylvania as the top performer, and Ann Arbor as an innovation hub. Low.
 
