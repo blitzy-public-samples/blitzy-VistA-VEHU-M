@@ -22,7 +22,7 @@ The price multiplies effort in hours by $150 an hour. Effort is each tier's line
 | T2, a FileMan facility | 26,163 | 0.1072 / 0.3342 / 0.5612 | 2,804.7 / 8,743.7 / 14,682.7 | 30 per cent | 3,646 / 11,367 / 19,087 |
 | T3, a write path or an interface | 46,034 | 0.1072 / 0.3342 / 0.5612 | 4,934.8 / 15,384.6 / 25,834.3 | 50 per cent | 7,402 / 23,077 / 38,751 |
 
-The delivery rate and the three tier contingencies are commercial assumptions, to be confirmed by Blitzy. The hours per line of M are the plan's rate ladder, derived from one ported option's record divided by its measured lines.
+The delivery rate and the three tier contingencies are commercial assumptions, to be confirmed by Blitzy. The hours per line of M are the plan's rate ladder. The high rate is 321 completed hours divided by the option's 572 measured lines. The low rate is that high rate times the option's own 4,238 lines of the crate's 22,187. The base rate is the midpoint of the low and the high rate.
 
 Hours before contingency are lines times hours per line: 10,388 × 0.1072 = 1,113.6, and the same for every cell. Hours after contingency are those hours times one plus the tier's contingency: 1,113.6 × 1.15 = 1,280.6, shown as 1,281. The contingency is applied once, to the base hours, and never to hours that already carry it.
 
@@ -61,14 +61,15 @@ Path 2 charges for usage over the same scope: the lines of M ingested, and the l
 |---|---|---|---|
 | Lines of M | 66,894 | 3,345 | 63,549 |
 | Lines of Rust expected | 495,624 | 24,781 | 470,843 |
+| The customer's own engineering hours | not stated in any input | none | none |
 
 Lines of Rust are projected at 7.4091 lines of Rust per line of M: 4,238 Rust lines divided by the 572 lines of M the one ported option's exercised closure holds, so 66,894 × 7.4091 = 495,624. The ratio rests on one ported option, so the Rust volume is a projection and not a measurement of the remaining work, and it carries Low confidence.
 
-At $1.00 per line generated, a commercial assumption to be confirmed by Blitzy, the price is the priced basis in unrounded lines times the rate: 470,842.80 × $1.00 = 470,842.80, rounded to the nearest $1,000 = $471,000.
+The rate is $1.00 per line generated, a commercial assumption to be confirmed by Blitzy. The price is the projected lines of Rust on the 95 per cent basis times that rate. The product is 495,624 × 0.95 × $1.00 = 470,842.80, rounded to the nearest $1,000 = $471,000. The table above shows that same 0.95 remainder as 470,843 lines, rounded to a whole line.
 
 Low, base and high are equal. A count carries no range, and the plan holds one projection, so spreading a range across three cells would put an invented figure where a declared one belongs.
 
-**The customer's own engineering hours are not priced.** Recording the captures, reviewing the evidence and signing it off are counted in hours and priced nowhere, and no input states the hours. They are shown as a separate line and not priced: no figure is invented for them.
+**The customer's own engineering hours are not priced.** Recording the captures, reviewing the evidence and signing it off are counted in hours and priced nowhere. The table above carries them as its last row, shown separately with no figure and no rate, so nothing is invented for them. Confidence: Low, because no input states the hours.
 
 Path 2 carries no duration, and `none` is the value recorded for it. The duration in this record is the critical path of the porting work, which Path 1 buys and Path 2 leaves to the customer's own team, and no input states a chain for that team to work along.
 
@@ -79,7 +80,7 @@ The base price is $5,477,000. Each row shows the effect on that figure of a 10 p
 | Assumption | Value | Source | Effect of a 10 per cent change on the base price |
 |---|---|---|---|
 | Delivery rate | $150 per hour | Commercial assumptions, to be confirmed by Blitzy | +$547,714 |
-| Hours per line of M | 0.1072 / 0.3342 / 0.5612 | the plan's rate ladder: one ported option's completed hours divided by its measured lines | +$547,714, the same as the rate because the two are multiplied together in one product |
+| Hours per line of M | 0.1072 / 0.3342 / 0.5612 | `blueprint/plan/10-effort-estimation.md:186-190`: the high rate is 321 completed hours ÷ 572 measured lines = 0.5612; the low rate is that high rate × 4,238 ÷ 22,187 = 0.1072; the base rate is the midpoint of the two = 0.3342 | +$547,714, the same as the rate because the two are multiplied together in one product |
 | Tier 1 contingency | 15 per cent | Commercial assumptions, to be confirmed by Blitzy | +$7,421 |
 | Tier 2 contingency | 30 per cent | Commercial assumptions, to be confirmed by Blitzy | +$37,379 |
 | Tier 3 contingency | 50 per cent | Commercial assumptions, to be confirmed by Blitzy | +$109,615 |
@@ -91,7 +92,7 @@ The base price is $5,477,000. Each row shows the effect on that figure of a 10 p
 | Lines of Rust projected | 495,624, at 7.4091 lines of Rust per line of M | the plan's usage projection from the one ported option | Path 2: +$47,084 |
 | Hours per effort-week | 40 | an assumption of this calculation: 40 hours of engineering effort per week | no price effect; at 44 hours a week the duration is 232.3 / 724.3 / 1,216.3 effort-weeks |
 
-**The 4.14-point note.** The delivered thin slice is 572 of the 66,894 in-scope lines, or 0.86 per cent, derivation 572 ÷ 66,894 = 0.8551 per cent, recorded at 321 completed hours. The 5 per cent deduction is larger than the effort proportional to that delivery: the deduction is 616 / 1,922 / 3,227 hours, while the delivered share of the full estimate is 105 / 329 / 552 hours, derivation 12,329 / 38,436 / 64,543 × 572 ÷ 66,894. The difference is 511 / 1,593 / 2,675 hours of work that is neither delivered nor inside the priced 95 per cent basis. Confidence: Low. It is a point for Blitzy to decide, not an error to correct: either the deduction or the delivered figure moves, and which one moves is a commercial choice.
+**The 4.14-point note.** The 5 per cent deduction exceeds the delivered 0.86 per cent of in-scope lines by 4.14 percentage points, derivation 5 − 0.8551 = 4.1449. The delivered thin slice is 572 of the 66,894 in-scope lines, or 0.86 per cent, derivation 572 ÷ 66,894 = 0.8551 per cent, recorded at 321 completed hours. The 5 per cent deduction is larger than the effort proportional to that delivery: the deduction is 616 / 1,922 / 3,227 hours, while the delivered share of the full estimate is 105 / 329 / 552 hours, derivation 12,329 / 38,436 / 64,543 × 572 ÷ 66,894. The difference is 511 / 1,593 / 2,675 hours of work that is neither delivered nor inside the priced 95 per cent basis. Confidence: Low. It is a point for Blitzy to decide, not an error to correct: either the deduction or the delivered figure moves, and which one moves is a commercial choice.
 
 **The union figure, and why it is not the basis.** The plan's programme figure over the population union is 9,986 / 31,133 / 52,279 hours, derivation 66,894 × the rate ladder × the blended contingency of 1.3926. It is not the basis here because the pricing method prices the per-tier rows, and the tier rows and the union differ only in how a shared routine is counted: the three tiers sum to 82,585 lines, while the union counts 66,894 lines once. Both readings are reported so that a reader sees the gap, and the union is not substituted for the basis.
 
@@ -151,7 +152,7 @@ Three things are applied exactly once. The contingency is applied once, to the b
 
 **The tier rows, the measured closure and the union.** `blueprint/tools/plan/tiers.csv:621-623` holds the three tier rows, with `10,388`, `26,163` and `46,034` lines of M. `blueprint/tools/plan/tiers.csv:629` holds option `1901`'s exercised closure: seven routines and `572` lines. `blueprint/tools/plan/tiers.csv:636` holds the population union: `619` options, `787` closure routines and `66,894` lines. VERIFIED.
 
-**The package-local lines that are deliberately not the basis.** The `18` `PACKAGE` rows of `blueprint/tools/plan/work.csv:621-638` sum to `83,244` lines of M, and the `TOTAL` row at `blueprint/tools/plan/work.csv:639` states the union of `66,894` lines over `18` packages. Path 1 quotes the package-local sum only to show why the union, and not that sum, is the denominator the union reading uses. VERIFIED.
+**The package-local lines that are deliberately not the basis.** The `18` `PACKAGE` rows of `blueprint/tools/plan/work.csv:621-638` sum to `83,244` lines of M, and the `TOTAL` row at `blueprint/tools/plan/work.csv:639` states the union of `66,894` lines over `18` packages. Path 1 contrasts the tier-local sum of `82,585` lines with the `66,894` lines the union carries once. It states there that the union reading is not the basis of this price. The package-local sum is a third reading of the same population, recorded here and quoted nowhere as a basis. VERIFIED.
 
 **Reconciliation of the printed tier-local sum.** The estimation prints the tier-local total as `12,329` / `38,436` / `64,542` hours at `blueprint/plan/10-effort-estimation.md:231` by adding cells that are each already rounded to the nearest hour. The unrounded products sum to `12,328.97552`, `38,436.04122` and `64,543.10692`, so the high figure this record uses is `64,543` hours and not the printed `64,542`. The difference is one hour of rounding and no input is in dispute. INFERRED, from the arithmetic of `:228-230`.
 

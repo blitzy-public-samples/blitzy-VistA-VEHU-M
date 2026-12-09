@@ -588,8 +588,8 @@ Executive summary. The corpus verdict and the four case classes, VERIFIED, `rust
 **How each figure was measured**
 
 - The in-scope population is 66,894 lines of M over 619 options and 787 closure routines, read from the total row of the tier measurement rather than added here.
-- The delivered share is 572 divided by 66,894, which is 0.8546 per cent and is shown as 0.86 per cent. The 572 is the delivered option's exercised walk, which is wider than its published closure of five routines and 455 lines.
-- The 4.14 points remaining are 5 per cent less the delivered 0.8546 per cent. The remaining lines are 2,773, being 5 per cent of 66,894 less the 572 delivered, and the 95 per cent slice is 66,894 times 0.95, which is 63,549. The three slices add back to 66,894.
+- The delivered share is 572 divided by 66,894, which is 0.8551 per cent and is shown as 0.86 per cent. The 572 is the delivered option's exercised walk, which is wider than its published closure of five routines and 455 lines.
+- The 4.14 points remaining are 5 per cent less the delivered 0.8551 per cent. The remaining lines are 2,773, being 5 per cent of 66,894 less the 572 delivered, and the 95 per cent slice is 66,894 times 0.95, which is 63,549. The three slices add back to 66,894.
 - The full estimate is 12,329 / 38,436 / 64,543 hours: each tier's lines of M times the hours per line for the case times one plus the tier contingency, summed over the three tiers and rounded once at the end.
 - The 5 per cent deducted is that estimate times 0.05, which is 616 / 1,922 / 3,227 hours. The 95 per cent basis is the estimate less the deduction, which is 11,713 / 36,514 / 61,316 hours.
 - The tier cells on the 95 per cent basis are each tier's own product rounded, and they sum to the priced basis at every case: 1,217 + 3,464 + 7,032 = 11,713, 3,793 + 10,798 + 21,923 = 36,514, and 6,369 + 18,133 + 36,814 = 61,316.
