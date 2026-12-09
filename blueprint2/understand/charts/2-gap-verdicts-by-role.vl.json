@@ -1,6 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-  "description": "Only IFCAP changes among the 206 packages: 205 are retained and one is modified, and nothing is added or retired. Stacked bar, Vega-Lite.",
+  "description": "Only IFCAP changes among the 206 packages: 205 are retained and one is modified, and nothing is added or retired. Packages are grouped by role class because a chart of 206 packages would break the readability limit. The per-package verdicts are in data/2-package-verdicts.csv. Stacked bar, Vega-Lite.",
   "data": {
     "values": [
       {"role_class": "unchanged", "verdict": "retain", "packages": 153},
@@ -23,10 +23,10 @@
       {"role_class": "unregistered", "verdict": "modify", "packages": 0},
       {"role_class": "unregistered", "verdict": "add", "packages": 0},
       {"role_class": "unregistered", "verdict": "retire", "packages": 0},
-      {"role_class": "under port", "verdict": "retain", "packages": 0},
-      {"role_class": "under port", "verdict": "modify", "packages": 1},
-      {"role_class": "under port", "verdict": "add", "packages": 0},
-      {"role_class": "under port", "verdict": "retire", "packages": 0}
+      {"role_class": "under-port", "verdict": "retain", "packages": 0},
+      {"role_class": "under-port", "verdict": "modify", "packages": 1},
+      {"role_class": "under-port", "verdict": "add", "packages": 0},
+      {"role_class": "under-port", "verdict": "retire", "packages": 0}
     ]
   },
   "width": 480,
@@ -39,7 +39,7 @@
           "field": "role_class",
           "type": "nominal",
           "title": "Role class",
-          "sort": ["unchanged", "service", "registry-only", "globals-only", "unregistered", "under port"],
+          "sort": ["unchanged", "service", "registry-only", "globals-only", "unregistered", "under-port"],
           "axis": {"labelAngle": 0}
         },
         "y": {
@@ -62,7 +62,7 @@
       }
     },
     {
-      "mark": {"type": "text", "baseline": "middle", "fontSize": 10, "color": "#000000"},
+      "mark": {"type": "text", "baseline": "middle", "fontSize": 10, "color": "#333333"},
       "transform": [
         {"filter": "datum.packages > 0"},
         {
@@ -71,17 +71,18 @@
           "sort": [{"field": "verdict", "order": "descending"}],
           "as": ["seg_start", "seg_end"]
         },
-        {"calculate": "(datum.seg_start + datum.seg_end) / 2", "as": "seg_mid"}
+        {"calculate": "(datum.seg_start + datum.seg_end) / 2", "as": "seg_mid"},
+        {"calculate": "datum.packages < 8 ? datum.seg_end + 5 : datum.seg_mid", "as": "label_y"}
       ],
       "encoding": {
         "x": {
           "field": "role_class",
           "type": "nominal",
           "title": "Role class",
-          "sort": ["unchanged", "service", "registry-only", "globals-only", "unregistered", "under port"],
+          "sort": ["unchanged", "service", "registry-only", "globals-only", "unregistered", "under-port"],
           "axis": {"labelAngle": 0}
         },
-        "y": {"field": "seg_mid", "type": "quantitative"},
+        "y": {"field": "label_y", "type": "quantitative"},
         "text": {"field": "packages", "type": "quantitative", "format": ","}
       }
     }
