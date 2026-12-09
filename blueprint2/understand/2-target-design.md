@@ -111,6 +111,8 @@ flowchart TD
 | Cut-over control | holds each facility's state and the rollback path | enables the ported option's code base for that facility, and can move it back | Rust | designed; no wave yet |
 | Common application code base | the Rust code every facility runs | delivers the ported behaviour the facility now uses | Rust | exists today for one option |
 
+Six of these nine parts are enforcing components. Three of them carry their rating in the component table of the high-level design. The other three are rated here. The common application code base carries Medium confidence, the facility version ingest Low and the facility parity proof Medium.
+
 ```mermaid
 ---
 config:
@@ -332,6 +334,8 @@ flowchart LR
 | VistALink | the second inbound message surface | resolves a message name in the same registry | M | exists today |
 | Web services | the outbound service registries | reaches services outside VistA | M | exists today |
 | TaskMan entry points | the queued entry points | run work the scheduler queued | M | exists today |
+
+Ten of these parts are enforcing components. Seven of them carry their rating in the component table of the high-level design. The other three are rated here. The common application code base carries Medium confidence, the inventory status record Low and the facility rollout plan Low.
 
 Cut-over control has one dependency: it enables the ported option's code. Each picture draws that same dependency from the component it shows. This one draws it to the option groups. The one-option picture draws it to the code base, and the component picture draws it to the ported workflow.
 
