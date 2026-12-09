@@ -1,0 +1,7 @@
+path,case,quantity,unit,full,deducted,remaining,rate,rate_unit,price_unrounded_usd,price_rounded_usd,duration_effort_weeks
+path_1,low,effort_hours,hours,12329,616,11713,150,USD_per_hour,1756879.01,1757000,255.6
+path_1,base,effort_hours,hours,38436,1922,36514,150,USD_per_hour,5477135.87,5477000,796.8
+path_1,high,effort_hours,hours,64543,3227,61316,150,USD_per_hour,9197392.74,9197000,1338.0
+path_2,low,rust_lines,lines_of_rust,495624,24781,470843,1.00,USD_per_line,470842.80,471000,none
+path_2,base,rust_lines,lines_of_rust,495624,24781,470843,1.00,USD_per_line,470842.80,471000,none
+path_2,high,rust_lines,lines_of_rust,495624,24781,470843,1.00,USD_per_line,470842.80,471000,none
