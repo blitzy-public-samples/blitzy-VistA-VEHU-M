@@ -2,13 +2,13 @@
 
 ## Executive summary
 
-Tier 1 of the IFCAP port is feasible and demonstrated on one option; Tiers 2 and 3 are not demonstrated, and Tier 3 cannot be proved correct under the method's own evidence rules. IFCAP is the VistA package for purchasing and stock control; a corpus is the fixed set of recorded cases one option is compared against, and a tier is an effort class set by the hardest feature an option needs. A pinned image is a fixed, versioned copy of VistA used for every recording. A buyer is buying a proven method applied option by option, not a national replacement in one step.
+Tier 1 of the IFCAP port is feasible and demonstrated on one option. Tiers 2 and 3 are not demonstrated, and Tier 3 cannot be proved correct under the method's own evidence rules. IFCAP is the VistA package for purchasing and stock control. A corpus is the fixed set of recorded cases one option is compared against. A tier is an effort class set by the hardest feature an option needs. A pinned image is a fixed, versioned copy of VistA used for every recording. A buyer is buying a proven method applied option by option, not a national replacement in one step.
 
 OPTION 1901, the read-only purchase-order inquiry, matches 213 of 213 in-scope corpus cases, with 13 boundary and 5 crash-recovery cases counted apart. This evidence covers one recorded corpus of 231 cases of one VistA option, on one pinned VistA image, recorded on one host. Process sign-off items remain open, and it makes no claim about other VistA instances.
 
-The ported walk is 572 of 66,894 in-scope lines, so 0.86 per cent is delivered and 4.14 points of the first 5 per cent remain. The same walk is 0.48 per cent of IFCAP's 118,645 lines and 0.014 per cent of VistA's 4,192,997 lines. It is 7 of IFCAP's 1,640 routine files, which is 0.43 per cent. On the 95 per cent basis, which is the full estimate less the 5 per cent deduction, Path 1 — the path where Blitzy completes the work — carries 11,713 / 36,514 / 61,316 hours at low, base and high, and 36,514 base hours is the quantity a price would be a function of.
+The ported walk is 572 of 66,894 in-scope lines. So 0.86 per cent is delivered and 4.14 points of the first 5 per cent remain. The same walk is 0.48 per cent of IFCAP's 118,645 lines and 0.014 per cent of VistA's 4,192,997 lines. It is 7 of IFCAP's 1,640 routine files, which is 0.43 per cent. The 95 per cent basis is the full estimate less the 5 per cent deduction. Path 1 — the path where Blitzy completes the work — carries 11,713 / 36,514 / 61,316 hours at low, base and high. The 36,514 base hours are the quantity a price would be a function of.
 
-Twenty-one risks are registered and eleven are severe; three sit on work the port has not reached, namely write paths, other facility versions and facility onboarding that is not yet sized.
+Twenty-one risks are registered and eleven are severe. Three sit on work the port has not reached, namely write paths, other facility versions and facility onboarding that is not yet sized.
 
 Two decisions come next: confirm the three new-behaviour rules, and set the prices for the two paths.
 
@@ -75,13 +75,13 @@ Tier 2 and Tier 3 are not demonstrated; Tier 3 write paths stay in M under the p
 
 The Tier 1 evidence was recorded on one pinned image, worldvista/vehu:202609. This evidence covers one recorded corpus of 231 cases of one VistA option, on one pinned VistA image, recorded on one host. Process sign-off items remain open, and it makes no claim about other VistA instances.
 
-The export is eligible, and that answer is separate from the tier answers: 4,192,997 lines of M, the language VistA is written in, across 39,621 routine files, inside the 500,000 to 50,000,000 line band the eligibility rule sets. IFCAP holds 1,640 of those files and 118,645 of those lines, which is 4.139 per cent of the routine files and 2.830 per cent of the lines; the in-scope population is the 619 options, 787 closure routines and 66,894 lines they exercise.
+The export is eligible, and that answer is separate from the tier answers. It holds 4,192,997 lines of M, the language VistA is written in, across 39,621 routine files. That sits inside the 500,000 to 50,000,000 line band the eligibility rule sets. IFCAP holds 1,640 of those files and 118,645 of those lines. That is 4.139 per cent of the routine files and 2.830 per cent of the lines. The in-scope population is the 619 options, 787 closure routines and 66,894 lines they exercise.
 
-The next increment is OPTION 10270, the delivery-order variant, and its gate is closed here. It is a Tier 1 option, and the reason it is not built is one dictionary definition rather than code difficulty: the field its screen reads is present, while the file-442 cross-reference the lookup selects is absent. The run records the gate and adds no lines of M. Its three delivery cases, DO-01 to DO-03, read NOT COMPARED for want of a recording. Confidence: High that it is not built.
+The next increment is OPTION 10270, the delivery-order variant, and its gate is closed here. It is a Tier 1 option, and the reason it is not built is one dictionary definition rather than code difficulty. The field its screen reads is present, while the file-442 cross-reference the lookup selects is absent. The run records the gate and adds no lines of M. Its three delivery cases, DO-01 to DO-03, read NOT COMPARED for want of a recording. Confidence: High that it is not built.
 
 ## Risk register
 
-Twenty-one risks are registered: sixteen recorded risks and five that follow from the twelve future-state rules. Each carries one category, a severity computed from an impact band and a likelihood band, a mitigation naming what implements it, an owner type and never a person, and a confidence. The matrix below the visuals shows how the two bands set the severity.
+Twenty-one risks are registered: sixteen recorded risks and five that follow from the twelve future-state rules. Each row carries a category, a severity from the two bands, a mitigation, an owner type that is never a person, and a confidence. The matrix below the visuals shows how the two bands set the severity.
 
 ```mermaid
 ---
@@ -225,7 +225,7 @@ The register itself, the sixteen recorded risks first and the five future-state 
 | R-FS-04 | Regional and national views need follow-ons outside scope; the common record alone gives no national visibility | Programme | Medium | High | Medium | The common record is in scope, and the views are a follow-on | VA programme | Low |
 | R-FS-05 | Pilot groups and reference sites need customer confirmation; the candidates are unverified stakeholder statements | Customer | Medium | High | Medium | Both are named as customer decisions | Customer | Low |
 
-Eleven of the 21 risks are severe, and three of them sit on work the port has not reached: R-FS-01 on unsized onboarding, R-FS-02 on other facility versions and R-FS-03 on write paths the port does not have.
+Eleven of the 21 risks are severe, and three of them sit on work the port has not reached. R-FS-01 sits on unsized onboarding, R-FS-02 on other facility versions and R-FS-03 on write paths the port does not have.
 
 The five future-state risks follow from rules the common application must enforce, so each is design intent carrying Low confidence.
 
@@ -262,7 +262,7 @@ This evidence covers one recorded corpus of 231 cases of one VistA option, on on
 
 Seven obligations come from outside the delivery. Customer responsibilities names each one beside the milestone it gates, one of the nine points whose evidence must exist.
 
-Two conclusions sit beside those four. No acceptance decision is taken by the delivery: acceptance stays a recorded deliberate act on evidence that already exists. And no rate, price, term, calendar date or staffing level is bought, because every duration is stated in effort-weeks, each 40 hours of engineering effort, from the start.
+Two conclusions sit beside those four. No acceptance decision is taken by the delivery: acceptance stays a recorded deliberate act on evidence that already exists. And no rate, price, term, calendar date or staffing level is bought. Every duration is stated in effort-weeks, each 40 hours of engineering effort, from the start.
 
 The twelve future-state rules fall into three delivery scope classes, and the class decides what the delivery owes for each rule.
 
@@ -272,13 +272,13 @@ The twelve future-state rules fall into three delivery scope classes, and the cl
 | Designed, not delivered | FBR-02, FBR-06, FBR-07 | Designed so that facility-by-facility adoption has a shape, and excluded from the delivery |
 | New behaviour, customer to confirm | FBR-08, FBR-09, FBR-10 | Intended parity differences on write paths, marked customer to confirm before they are built |
 
-Every statement the delivery makes about a facility, its configuration or its cut-over is design intent, carrying Medium where a recorded obligation fixes it and Low where none does. Other facility versions are not measured, so the share of differences in each class is unknown.
+Every statement the delivery makes about a facility, its configuration or its cut-over is design intent. Confidence is Medium where a recorded obligation fixes it and Low where none does. Other facility versions are not measured, so the share of differences in each class is unknown.
 
-The rules are listed once, with the reason each exists and the component that enforces it, in the Business rules and security appendix, Future-state business rules. The three new-behaviour rules change what the application does rather than how it is delivered, and they are the first of the two decisions the offer waits on.
+The Business rules and security appendix lists the rules once, under Future-state business rules, each with its reason and the component that enforces it. The three new-behaviour rules change what the application does rather than how it is delivered. They are the first of the two decisions the offer waits on.
 
 ## Engineering outcome specification
 
-Every later ported option is held to four measurable limits, applied to its own display and its own world. A limit is a threshold a reviewer applies without judgement, and where nothing can be measured it reads not measured, with its reason, rather than a projected number. The same four apply to every option, so no later increment can invent a softer measure.
+Every later ported option is held to the same four measurable limits, applied to its own display and its own world. A limit is a threshold a reviewer applies without judgement, and no later increment can invent a softer measure. Where nothing can be measured it reads not measured, with its reason, rather than a projected number.
 
 ```mermaid
 ---
@@ -320,11 +320,11 @@ flowchart TD
 | LM-3 hostile input | seconds and an outcome | Ten thousand inputs, one of 1,048,576 bytes, with a caret, a NUL, control characters and a four-byte character | Two permitted outcomes only, no panic, each within five seconds | Not measured: there is no function to feed |
 | LM-4 compatibility | versions, byte identity, a compile | Read the three pins; diff two pinned files; compile the existing tests unedited | Rust 1.99.1, edition 2024, empty dependency table, both files byte-identical | The static halves hold and 209 tests pass; the additive clause is vacuous |
 
-The standard carries to every later option unchanged: the same four limits, the same units and run counts, the same base comparison, and a tightening that is stated rather than silent. A limit is never loosened, and none is met by normalising a transcript, editing a capture, retrying a recording until it agrees, or supplying a caller's identity.
+The standard carries to every later option unchanged. It keeps the same four limits, the same units and run counts, and the same base comparison. A tightening is stated rather than silent. A limit is never loosened. None is met by normalising a transcript, editing a capture, retrying a recording until it agrees, or supplying a caller's identity.
 
 Three measures complete the standard and none is a timing. Parity coverage requires every exercised input class to carry at least one recorded case, and the delivered option covers four classes of four. Documentation completeness is the share of the document checker's seven checks that pass, which is seven of seven. Reproducibility means two recording runs produce byte-identical transcripts, and a recording whose digest list disagrees is rejected rather than compared.
 
-The delivered option is the model outcome, and the increment is recorded as not measured rather than as met: three of the four limits have no subject here, because the function and the world it would add do not exist. What turns those rows into values is a restore, the missing definition and a recording, in that order.
+The delivered option is the model outcome, and the increment is recorded as not measured rather than as met. Three of the four limits have no subject here, because the function and the world it would add do not exist. What turns those rows into values is a restore, the missing definition and a recording, in that order.
 
 The increment behind that standard is not built: its gate is closed, and its cases DO-01 to DO-03 read NOT COMPARED. It adds zero lines of M. Confidence: High that it is not built.
 
@@ -396,7 +396,7 @@ What is true when each milestone is reached, and where each one stands.
 | M-08 | All 18 work packages are closed and 619 options decided | Waits on M-05 and M-06 |
 | M-09 | Readiness for acceptance: every criterion satisfied and its evidence recorded | Waits on M-07 and M-08 |
 
-The three groups are three readings of the same hours. The purchasing family reaches its latest finish at 271.2 effort-weeks on 10,846 base hours, the remaining IFCAP families at 771.9 on 30,876 cumulative base hours, and the cross-package waves at 796.8 on 31,870, which is also the chain's last finish because those waves contain the critical path. The low and high cases are 255.6 and 1,338.0 effort-weeks on the same arithmetic.
+The three groups are three readings of the same hours. The purchasing family reaches its latest finish at 271.2 effort-weeks on 10,846 base hours. The remaining IFCAP families reach 771.9 effort-weeks on 30,876 cumulative base hours. The cross-package waves reach 796.8 effort-weeks on 31,870 base hours, which is also the chain's last finish because those waves contain the critical path. The low and high cases are 255.6 and 1,338.0 effort-weeks on the same arithmetic.
 
 What the timeline does not promise matters as much as what it does. No staffing level is fixed, so effort-weeks measure effort and not elapsed time. A reader who divides them by a team size makes that reader's own assumption. Confidence: Low. A milestone is reached when its evidence exists, not when a phase was scheduled. No calendar date appears anywhere, because the start is the customer's to supply.
 
@@ -412,7 +412,7 @@ Five conditions slip the chain, and each is a fact about a missing input rather 
 
 ## Customer responsibilities
 
-Seven obligations belong to the customer, and none of them carries an hour figure anywhere in the inputs. Each is named in words rather than by an identifier, and each is joined to the milestone it gates, so what waits on an unanswered obligation is visible rather than implied.
+Seven obligations belong to the customer, and none of them carries an hour figure anywhere in the inputs. Each is named in words rather than by an identifier and joined to the milestone it gates. So what waits on an unanswered obligation is visible rather than implied.
 
 ```mermaid
 ---
@@ -460,13 +460,13 @@ flowchart LR
 
 No input states the customer's engineering hours, so the obligations are named without a figure for the customer's own effort. Confidence: Low.
 
-One environment change is inside the scope and is not a hosting move. A YottaDB release upgrade happens inside the recording image: the image stays where it is and only its release changes. The check that proves parity survives the move is a re-record of the five captures and the corpus on the new release, with the same verdicts, before any claim rests on it.
+One environment change is inside the scope and is not a hosting move. A YottaDB release upgrade happens inside the recording image: the image stays where it is and only its release changes. The check that proves parity survives the move is a re-record of the five captures and the corpus on the new release. It must return the same verdicts before any claim rests on it.
 
-A missed obligation is recorded rather than absorbed: it becomes a ledger row and a log entry, committed with the work it degrades, and no claim resting on it is softened or filled with an invented figure. A case with no recording stays not compared, and nothing is called accepted because time passed.
+A missed obligation is recorded rather than absorbed. It becomes a ledger row and a log entry, committed with the work it degrades. No claim resting on it is softened or filled with an invented figure. A case with no recording stays not compared, and nothing is called accepted because time passed.
 
 ## Validation and acceptance framework
 
-Required evidence is anything a reviewer can open without running anything: the capture verdicts, the corpus verdict line, the per-case verdicts behind it, the two-run identity of the recording, the digest list, the gate record, the static gates and the acceptance record itself. Fifteen evidence items make up the set, and fourteen exist on this tree. The fifteenth is the customer's own, and it is the one an acceptance is made of.
+Required evidence is anything a reviewer can open without running anything. Fifteen evidence items make up the set, and fourteen exist on this tree. The fifteenth is the customer's own, and it is the one an acceptance is made of.
 
 ```mermaid
 ---
@@ -491,33 +491,48 @@ flowchart TD
 
 | Node | What it is | The review window it opens | Confidence |
 |---|---|---|---|
-| M-01 gate recorded | The five checks over OPTION 10270 and the result that closes it | Window RW-1, five working days | High |
-| M-02 baseline re-confirmed | The delivered option's captures, corpus and test counts as they stand | Window RW-2, five working days | High |
-| M-03 fixture world | The fixtures and expected transcripts, before any Rust change | None of its own: RW-3 opens at M-04 | High |
-| M-04 recording | The recording, two runs identical, digest list last | Window RW-3, ten working days, reviewed case by case | High |
-| M-05 family closed | The purchasing family's Tier 1 work ported and proved | Window RW-4, ten working days | High |
-| M-06 foundations ported | The three foundations everything calls | None of its own: it opens no window | High |
-| M-07 mid-chain closed | The mid-chain packages and the consumers | None of its own: it opens no window | High |
-| M-08 slice delivered | All 18 work packages closed and 619 options decided | None of its own: it opens no window | High |
-| M-09 readiness for acceptance | Every criterion satisfied and its evidence recorded | Window RW-5, ten working days | High |
-| Accept, accept with conditions, or reject | The reviewer's recorded decision, the only thing that constitutes acceptance | None: the evidence set is read in full | High |
+| M-01 gate recorded | The five checks over OPTION 10270 and the result that closes it | RW-1, five working days | High |
+| M-02 baseline re-confirmed | The delivered option's captures, corpus and test counts as they stand | RW-2, five working days | High |
+| M-03 fixture world | The fixtures and expected transcripts, before any Rust change | None: RW-3 opens at M-04 | High |
+| M-04 recording | The recording, two runs identical, digest list last | RW-3, ten working days, reviewed case by case | High |
+| M-05 family closed | The purchasing family's Tier 1 work ported and proved | RW-4, ten working days | High |
+| M-06 foundations ported | The three foundations everything calls | None: it opens no window | High |
+| M-07 mid-chain closed | The mid-chain packages and the consumers | None: it opens no window | High |
+| M-08 slice delivered | All 18 work packages closed and 619 options decided | None: it opens no window | High |
+| M-09 readiness for acceptance | Every criterion satisfied and its evidence recorded | RW-5, ten working days | High |
+| Accept, accept with conditions, or reject | The reviewer's recorded decision, which alone constitutes acceptance | None: the evidence set is read in full | High |
 
-Verdict handling is the crate's own vocabulary of five verdicts, and a reviewer meets a sixth value, the capture verdict Pass, beside them. Two of the six can support an acceptance.
+Eight of the fifteen are named below, and each proves one thing.
+
+| Evidence item | What it proves |
+|---|---|
+| Capture verdicts | Each capture passed |
+| Corpus verdict line | Every in-scope case matches |
+| Per-case verdicts | Each case behind it |
+| Two-run identity | Two identical runs |
+| Digest list | Files unaltered |
+| Gate record | Increment gate closed |
+| Static gates | Lint, format and docs hold |
+| Acceptance record | Today it reads not accepted |
+
+Each item's source is cited under Citations in the Evidence appendix.
+
+Verdict handling is the crate's own five verdicts, and a reviewer meets a sixth, the capture verdict Pass. Two of the six can support an acceptance.
 
 | Verdict | Effect at acceptance |
 |---|---|
 | Pass | Supports acceptance for a capture case, and a pass that becomes a failure blocks it as a regression |
 | Match | Supports acceptance for a corpus case, for the cases it names and no others |
-| Mismatch | Blocks acceptance, and is closed by a correction to the port and a re-run, never by editing a recording |
+| Mismatch | Blocks acceptance, and is closed by a port correction and a re-run, never by editing a recording |
 | Boundary | Reported outside the equivalence, never counted towards an acceptance, and never a pass |
-| Quarantined | Reported, never counted towards an acceptance, and it blocks the option whose evidence it belongs to until the review work attached to it is done |
+| Quarantined | Reported, never counted towards an acceptance, and it blocks its option until the review work attached to it is done |
 | Not compared | Never supports acceptance: a case with no usable recording cannot carry a parity claim for its option |
 
-Acceptance is a recorded, deliberate act and it is not inferred. Until the reviewer writes the decision into the acceptance record the item is not accepted, however complete its evidence, and the record reads not accepted today. Three decisions are exhaustive, accept, accept with conditions or reject, and there is no accepted-in-part state.
+Acceptance is a recorded, deliberate act and is not inferred. Until the reviewer writes the decision into the acceptance record the item is not accepted, however complete its evidence. Three decisions are exhaustive, accept, accept with conditions or reject. No accepted-in-part state exists.
 
-A review window opens on a milestone and on nothing else, and closes five or ten working days later. A window that closes without a decision records no decision, and the item is not treated as accepted by default. The decision, the ledger row and any log entry it relies on are committed together.
+A review window opens on a milestone only. It closes five or ten working days later. A window that closes without a decision records none, and the item is not accepted by default. The decision, the ledger row and any log entry it relies on are committed together.
 
-A rejected item is routed rather than dropped: it becomes a story naming the failing criterion. It returns through the same evidence items it failed on. Four moves are refused outright, because each would destroy the evidence chain rather than repair it.
+A rejected item is routed rather than dropped: it becomes a story naming the failing criterion. It returns through the same evidence items it failed on. Four moves are refused outright: each would destroy the evidence chain rather than repair it.
 
 | Refused move | What the refusal prevents |
 |---|---|
@@ -526,9 +541,9 @@ A rejected item is routed rather than dropped: it becomes a story naming the fai
 | Closing a gap with a case that has no recording | An absence counted as evidence |
 | Accepting anything on a promise | A promise standing where a recorded result belongs |
 
-Recording, review and sign-off are the customer's, and no artifact can produce any of the three. Three of the seven obligations are met on this tree and four are not, and the four that are not are what an acceptance is made of.
+Recording, review and sign-off are the customer's, and no artifact can produce any of the three. Three of the seven obligations are met on this tree and four are not. The four that are not are what an acceptance is made of.
 
-The delivered option is the model acceptance, with its evidence recorded and its acceptance not taken. Five captures pass, and the corpus line reads 213 of 213 in-scope cases matched, with the 13 boundary and 5 crash-recovery cases counted apart. The 209 tests run with none failing. Yet the record reads not accepted, because three process points and one file-listing rule await a human decision. A review is not an acceptance. Confidence: High, recorded.
+The delivered option is the model acceptance, its evidence recorded and its acceptance not taken. Five captures pass, and the corpus line reads 213 of 213 in-scope cases matched, with the 13 boundary and 5 crash-recovery cases counted apart. All 209 tests pass. The record reads not accepted, because three process points and one file-listing rule await a human decision. A review is not an acceptance. Confidence: High, recorded.
 
 This evidence covers one recorded corpus of 231 cases of one VistA option, on one pinned VistA image, recorded on one host. Process sign-off items remain open, and it makes no claim about other VistA instances.
 
@@ -669,6 +684,7 @@ Executive summary. The corpus verdict and the four case classes, VERIFIED, `rust
 - The same block prints its three value labels at a size the renderer derives for itself from the bars' width and height and the label length, about four and a half times the axis text, because `xyChart` carries axis-label and title sizes and a switch for the value labels but no size for them, and the block's header may carry only palette theme variables. The labels are the recorded counts themselves, and both anomalies are library behaviour that no repository file can change.
 - The quadrant positions are bands, not measurements: low maps to 0.20, medium to 0.62 and high to 0.85 on each axis, and points sharing a cell are spread along the likelihood axis in identifier order so that each is visible.
 - The effort chart draws its bars in the three case colours. Its numerals, axis text and legend print in black (#000000), over mid-grey axis rules (#888888) and light-grey gridlines (#dddddd). Those ink and rule colours are the renderer's own furniture, so they carry no data meaning.
+- The delivery timeline's milestone labels are placed beside their diamonds only while the axis room left allows them. Mermaid draws any wider label over its own diamond at every width. No in-block lever exists, because an init directive stops the renderer detecting the diagram at all. The print separates the crowded labels through the chart width the build supplies.
 
 **Assumptions and open questions**
 
