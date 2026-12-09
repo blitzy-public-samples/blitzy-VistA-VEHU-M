@@ -48,7 +48,7 @@
       }
     },
     {
-      "mark": {"type": "text", "baseline": "middle", "fontSize": 10, "color": "#000000"},
+      "mark": {"type": "text", "baseline": "middle", "fontSize": 10},
       "transform": [
         {"filter": "datum.rules > 0"},
         {

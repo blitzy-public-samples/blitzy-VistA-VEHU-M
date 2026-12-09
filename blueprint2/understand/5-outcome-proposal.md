@@ -599,6 +599,7 @@ Executive summary. The corpus verdict and the four case classes, VERIFIED, `rust
 - The hours the 5 per cent deduction reaches beyond the delivered work are the 4.14 points read against the full estimate, which is 511 / 1,593 / 2,675 hours.
 - The risk count is 21: sixteen recorded risks and five future-state risks. Eleven of the 21 are severe and four of the five future-state risks' owners are customer-facing or programme-facing.
 - The quadrant positions are bands, not measurements: low maps to 0.20, medium to 0.62 and high to 0.85 on each axis, and points sharing a cell are spread along the likelihood axis in identifier order so that each is visible.
+- The effort chart draws its bars in the three case colours. Its numerals, axis text and legend print in black (#000000), over mid-grey axis rules (#888888) and light-grey gridlines (#dddddd). Those ink and rule colours are the renderer's own furniture, so they carry no data meaning.
 
 **Assumptions and open questions**
 

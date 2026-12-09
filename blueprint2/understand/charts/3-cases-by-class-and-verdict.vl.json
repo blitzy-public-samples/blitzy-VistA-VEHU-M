@@ -58,9 +58,9 @@
       }
     },
     {
-      "mark": {"type": "text", "baseline": "middle", "fontSize": 10, "color": "#000000"},
+      "mark": {"type": "text", "baseline": "middle", "fontSize": 10},
       "transform": [
-        {"filter": "datum.cases > 0"},
+        {"filter": "datum.cases >= 8"},
         {
           "stack": "cases",
           "groupby": ["case_class"],
@@ -78,6 +78,24 @@
           "axis": {"labelAngle": 0}
         },
         "y": {"field": "seg_mid", "type": "quantitative"},
+        "text": {"field": "cases", "type": "quantitative", "format": ","}
+      }
+    },
+    {
+      "mark": {"type": "text", "baseline": "bottom", "dy": -4, "fontSize": 10},
+      "transform": [
+        {"joinaggregate": [{"op": "sum", "field": "cases", "as": "class_total"}], "groupby": ["case_class"]},
+        {"filter": "datum.cases > 0 && datum.cases < 8"}
+      ],
+      "encoding": {
+        "x": {
+          "field": "case_class",
+          "type": "nominal",
+          "title": "Case class",
+          "sort": ["CP", "IN", "BOUNDARY", "CR"],
+          "axis": {"labelAngle": 0}
+        },
+        "y": {"field": "class_total", "type": "quantitative"},
         "text": {"field": "cases", "type": "quantitative", "format": ","}
       }
     }

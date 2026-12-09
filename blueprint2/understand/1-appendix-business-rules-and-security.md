@@ -4,13 +4,13 @@
 
 Two questions decide what can be built on the current system. First, are the rules the VistA purchasing code enforces today known well enough to reproduce? VistA is the VA's health information system, and IFCAP is its purchasing and funds-control package. Second, is the security posture of the code already ported, and of the export it came from, recorded honestly enough to inherit? The answers rest on 52 catalogued business rules, 12 future-state rules and 13 recorded security findings.
 
-**The port reproduces 26 of the 52 rules** in the five routines of the ported option's exercised closure, 455 lines of M (MUMPS). The other 26 rules sit on entry points the ported option never enters.
+**The port reproduces 26 of the 52 rules** in the five routines of the ported option's published closure, 455 lines of M (MUMPS). The measured exercised walk is seven routines and 572 lines. The other 26 rules sit on entry points the ported option never enters.
 
 **Twelve future-state rules define the target**: six in delivery scope, three designed but not delivered, and three new behaviours the customer has to confirm.
 
 **Thirteen security findings are recorded: three High, six Medium and four Low.** No High finding sits in migrated code. Four Medium or Low findings do: SEC-06, SEC-11 and SEC-12 each need a change, and SEC-13 is retained by design.
 
-**The census shows how much a later port meets**: of the export's 39,621 routines, 8,084 carry the directive notice and 24,079 hold name indirection. No choice of option avoids the constructs that turn data into code.
+**The census shows how much a later port meets**: of the export's 39,621 routines, 8,084 carry the directive notice and 24,079 hold name indirection. The directive notice is the VA notice on the third line of an M routine. Name indirection is a reference computed at run time. No choice of option avoids the constructs that turn data into code.
 
 **The thin slice proves one read-only option.** The ported purchase-order inquiry reproduces 26 of the 52 rules. This evidence covers one recorded corpus of 231 cases of one VistA option, on one pinned VistA image, recorded on one host. Process sign-off items remain open, and it makes no claim about other VistA instances.
 
@@ -18,11 +18,13 @@ Next step: confirm the three new-behaviour rules, FBR-08 to FBR-10, so the targe
 
 ## Business rules catalog
 
-A business rule here is one decision the M code makes. It governs which stored record a session can reach, which value a field accepts, what the user is told, and what the code changes. The catalogue stops at the exercised closure of the one ported option: five routines, files of M code, and 455 lines of M. The rest of IFCAP, 1,640 routine files and 118,645 lines of M, is not catalogued here.
+A business rule here is one decision the M code makes. It governs which stored record a session can reach, which value a field accepts, what the user is told, and what the code changes. The catalogue stops at the published closure of the one ported option: five routines and 455 lines of M, out of IFCAP's 1,640 routines.
 
 ### Current-state business rules
 
-Fifty-two rules are catalogued. Forty-two belong to the four order and display routines, identified BR-PRCH-001 to BR-PRCH-042. Ten belong to the site routine, identified BR-PRCF-001 to BR-PRCF-010. The port reproduces 26 and leaves 26 on entry points the ported option never enters. Coverage is counted per branch, not per rule: 47 of the contract's 108 branches are exercised and implemented.
+Fifty-two rules are catalogued: 42 in the four order and display routines, BR-PRCH-001 to BR-PRCH-042, and 10 in the site routine, BR-PRCF-001 to BR-PRCF-010. The port reproduces 26 and leaves 26 on entry points the ported option never enters. Coverage is counted per branch, not per rule: 47 of the contract's 108 branches are exercised and implemented.
+
+This evidence covers one recorded corpus of 231 cases of one VistA option, on one pinned VistA image, recorded on one host. Process sign-off items remain open, and it makes no claim about other VistA instances. The pinned image is worldvista/vehu:202609.
 
 ![The port already reproduces 26 of the 52 IFCAP business rules, and each of the five routines leaves some unported. Stacked bar, Vega-Lite.](charts/1-current-rules-preserved.svg)
 
@@ -54,7 +56,7 @@ No segment of that chart is zero: every routine both reproduces rules and leaves
 | PRCF | Key check | 2 | 1 | 1 |
 | Both | All kinds | 52 | 26 | 26 |
 
-Formatting is the one kind the port reproduces in full, at nine rules of nine. Validation is the weakest: 2 of 16 validation rules across both packages. The list below gives every rule once, in identifier order, with a plain-English statement and the routine and label that enforce it.
+Two kinds have no rule left unported: Formatting at nine rules of nine, and the PRCF Lookup screen at one of one. Validation is the weakest: 2 of 16 validation rules across both packages. The list below gives every rule once, in identifier order, with a plain-English statement and the routine and label that enforce it.
 
 | ID | The rule in plain English | Where it is enforced | Preserved by the port |
 | --- | --- | --- | --- |
@@ -111,7 +113,7 @@ Formatting is the one kind the port reproduces in full, at nine rules of nine. V
 | BR-PRCF-009 | A user with no entry in the new person file is refused with a message asking them to contact the site manager. | PRCFSITE, label DUZ | no |
 | BR-PRCF-010 | The primary-station input asks whether to replace the station already flagged, then whether to make this one primary. | PRCFSITE, label PRIMARY | no |
 
-Two limits belong beside that list, and both are recorded as open questions in the Evidence appendix. The catalogue holds the rules of one path. The 1,640 routine files and 118,645 lines of the rest of IFCAP were not catalogued. A rule outside the ported path is therefore unknown rather than absent, and that gap is Low confidence. Coverage is also per branch, not per rule. A rule marked no is not a defect, only a rule of an entry point the ported option never enters.
+Two limits belong beside that list, and both are recorded as open questions in the Evidence appendix. The catalogue holds the rules of one path. IFCAP's other routine files, 1,635 of its 1,640, and 118,190 of its 118,645 lines of M, were not catalogued. A rule outside the ported path is therefore unknown rather than absent, and that gap is Low confidence. Coverage is also per branch, not per rule. A rule marked no is not a defect, only a rule of an entry point the ported option never enters.
 
 ### Future-state business rules
 
@@ -127,7 +129,7 @@ config:
 xychart-beta
     title "Future-state rules by delivery scope"
     x-axis ["In delivery scope", "Designed, not delivered", "New behaviour"]
-    y-axis "Rules" 0 --> 7
+    y-axis "Rules" 0 --> 8
     bar [6, 3, 3]
 ```
 
@@ -144,7 +146,7 @@ xychart-beta
 | FBR-01 | One common application. All facilities run the same Rust code base. Local differences are configuration, never a separate code fork. | About 138 VistA instances were each customized, so front ends and back ends differ; the stated direction is configure, do not customize. VA supply chain stakeholder input, Medium. | Common application code base | In delivery scope | Medium |
 | FBR-02 | Facility by facility adoption. Each facility moves to the common application on its own schedule and keeps its current VistA until its cut-over is accepted. There is no national big-bang switch. | National patches are applied by each facility on its own schedule, so a national switch would cut over facilities at different states. VA supply chain stakeholder input, Medium. | Cut-over control | Designed, not delivered | Medium |
 | FBR-03 | Ingest every facility version. Each facility's routines and settings are ingested and compared with the common baseline before that facility is onboarded. | Past attempts to normalize data across instances did not succeed, so a facility's own version has to be read before it is onboarded. VA supply chain stakeholder input, Low. | Facility version ingest | In delivery scope | Low |
-| FBR-04 | Classify every difference. Each facility difference is one of: the same job done another way (map to the common behavior), a legitimate local need (make it a configuration option), a defect (fix it in the common application), or obsolete (retire it with the facility's sign-off). | The differences are not all defects: some are the same job done another way, and some are legitimate local needs. VA supply chain stakeholder input, Medium. | Difference register | In delivery scope | Low |
+| FBR-04 | Classify every difference. Each facility difference is one of: the same job done another way (map to the common behavior), a legitimate local need (make it a configuration option), a defect (fix it in the common application), or obsolete (retire it with the facility's sign-off). | Every instance was customized, so front ends and back ends differ, and each difference needs one handling. VA supply chain stakeholder input, Medium for the customization; the four classes are design intent. | Difference register | In delivery scope | Low |
 | FBR-05 | Proof per facility. A facility cuts over only when the common application, with that facility's configuration, matches that facility's recorded behavior for every in-scope case, or when each intended difference has been signed off. | Nothing about a facility's behaviour is known until it is recorded, so its cut-over rests on its own recordings. Design intent. | Facility parity proof | In delivery scope | Medium |
 | FBR-06 | Cluster facilities. Group facilities by type (the five-group taxonomy in the stakeholder appendix) and pilot at least one facility per group before wider rollout. | The five groups are joint DoD-VA hospitals, polytrauma hospitals, standard medical centers, community hospitals (about 60) and multi-campus health systems. Named candidates were Augusta, which has its own warehouse, and Huntington, a community hospital supplied from another center's warehouse. VA supply chain stakeholder input, Medium for the groups and Low for the candidates. | Facility rollout plan | Designed, not delivered | Low |
 | FBR-07 | Reference site. Use the best-performing facility in a group as the reference for its target behavior, where the customer confirms which facility that is. | A group's best performer sets the behaviour the other facilities in the group are measured against. Lebanon VA Medical Center in Pennsylvania was named as the top performer, and Ann Arbor as an innovation hub; both are unverified. VA supply chain stakeholder input, Low. | Facility rollout plan | Designed, not delivered | Low |
@@ -154,13 +156,13 @@ xychart-beta
 | FBR-11 | Defined interfaces between modules. Modules exchange data only through defined interfaces, so a module can be modernized without changing the modules it feeds or is fed by. | The stated direction is to modernize one functional area at a time, as separate applications connected by defined interfaces. VA supply chain stakeholder input, Medium. | Module interface contracts | In delivery scope | Medium |
 | FBR-12 | Read-only visibility above the facility. Each facility can publish a common inventory status record for regional and national views, including emergency response. Building those national views is a follow-on outside Blueprint pricing; the common record is in scope. | Inventory is visible only locally, so leadership cannot see stock across facilities, which limits emergency response under the VA's fourth mission. VA supply chain stakeholder input, Medium. | Inventory status record | In delivery scope, common record only | Low |
 
-The rules in delivery scope are the ones the target design can enforce with parts it has or is building. The three rollout rules are designed for a later agreement to take up without redesign. The three new behaviours change what the system does rather than reproduce it. Each is marked for the customer to confirm and raised as an intended parity difference. That is a case where the Rust version would deliberately differ from the M original. And confidence rates the component, not the rule. The twelve rules need 14 testable requirements, stated with their traces in Requirements and acceptance.
+The rules in delivery scope are the ones the target design can enforce with parts it has or is building. The three rollout rules are designed for a later agreement to take up without redesign. The three new behaviours change what the system does rather than reproduce it. Each is marked for the customer to confirm and raised as an intended parity difference. That is a case where the Rust version would deliberately differ from the M original. Confidence rates the component, not the rule. Because no facility version other than the pinned image was measured, the share of differences per class is unknown. Every statement here about a facility is design intent, at Low or Medium as its row says. The twelve rules need 14 testable requirements, stated with their traces in Requirements and acceptance, Requirements traceability matrix.
 
 ## Security and vulnerability assessment
 
 This assessment is a code-level review, not a penetration test.
 
-Thirteen findings are recorded against six classes of weakness, each with a severity band and a CWE number (Common Weakness Enumeration) where one applies. Three bands are used, and no finding carries a score: no CVSS vector was computed, so no number stands in for a judgement about reachability. Four findings sit in code the port reproduces; the other nine sit in M routines that a later increment would bring in.
+Thirteen findings are recorded against six classes of weakness, each with a severity band and a CWE number (Common Weakness Enumeration) where one applies. Three bands are used, and no finding carries a score: no CVSS score, the standard severity score, was computed.
 
 ```mermaid
 ---
@@ -172,11 +174,11 @@ config:
 xychart-beta
     title "Findings by severity band"
     x-axis ["High", "Medium", "Low"]
-    y-axis "Findings" 0 --> 7
+    y-axis "Findings" 0 --> 8
     bar [3, 6, 4]
 ```
 
-*Three High findings, six Medium and four Low; the scale has no Critical band and no CVSS score was computed. Bar chart, Mermaid.*
+*Three High findings, none in migrated code, six Medium and four Low; the scale has no Critical band and no CVSS score was computed. Bar chart, Mermaid.*
 
 | Severity band | Findings | Which findings | The criterion in plain words |
 | --- | --- | --- | --- |
@@ -184,7 +186,7 @@ xychart-beta
 | Medium | 6 | SEC-02, SEC-05, SEC-06, SEC-08, SEC-10, SEC-11 | The same kind of sink is reachable, but a control in the code limits it, or the gap sits in the port's own authority model. |
 | Low | 4 | SEC-03, SEC-07, SEC-12, SEC-13 | The code departs from a hardening expectation with no reachable asset in this tree, or the risk is a recorded design decision. |
 
-No band rests on a score, so a reader who disagrees with a grade can test it against its criterion. The findings group by class of weakness as follows.
+No band rests on a score, so no number stands in for a judgement about reachability. A reader who disagrees with a grade can test it against its criterion. The findings group by class of weakness as follows.
 
 | Class of weakness (CWE) | Count | Findings | Severity | Where it sits | The fix that removes it |
 | --- | --- | --- | --- | --- | --- |
@@ -192,9 +194,9 @@ No band rests on a score, so a reader who disagrees with a grade can test it aga
 | Device and file I/O (CWE-78, CWE-22) | 2 | SEC-04, SEC-05 | High, Medium | The IFCAP transfer routines and the item-file routine | Pass a program and its arguments as a list with no shell, and resolve a name inside a configured root. |
 | Privilege and authorisation (CWE-862, CWE-778) | 2 | SEC-06, SEC-07 | Medium, Low | The IFCAP display path and a vendor-edit path | Require a checked principal at the session boundary, and record the refusal. |
 | Credential material (CWE-257, CWE-312, CWE-522) | 3 | SEC-08, SEC-09, SEC-10 | Medium, High, Medium | The IFCAP transfer routines and the parameter editor | Keep the credential out of every store, generated file and transcript. |
-| Data integrity (CWE-345, CWE-754) | 2 | SEC-11, SEC-12 | Medium, Low | The Rust crate's capture reader and store | Hold the trust root outside the capture folder, and check the store is complete. |
+| Data integrity (CWE-345, CWE-754) | 2 | SEC-11, SEC-12 | Medium, Low | The Rust crate's capture reader and store | Hold the trust root, the source a check treats as authoritative, outside the capture folder, and check the store is complete. |
 | The loopback bridge (CWE-306) | 1 | SEC-13 | Low | The Rust crate's bridge, in front of every ported option | Keep the literal loopback bind and both header refusals under test. |
-| All six classes | 13 | SEC-01 to SEC-13 | 3 High, 6 Medium, 4 Low | Nine in IFCAP, four in the Rust crate | Each finding's fix is set out in full in the CSV. |
+| All six classes | 13 | SEC-01 to SEC-13 | 3 High, 6 Medium, 4 Low | Ten in IFCAP, three in the Rust crate | Each finding's fix is set out in full in the CSV. |
 
 The three High findings follow individually, widest reach first: nine code places, then three, then one.
 
@@ -210,7 +212,9 @@ The controls that hold are recorded too, each read at the line that implements i
 
 | Control observed working | Why it holds |
 | --- | --- |
-| The bridge binds a literal loopback address and refuses another page | The address is a constant and a taken port is reported; a non-loopback host and a foreign origin are both refused. |
+| The socket is bound to a literal loopback address | The address is a constant, binding is attempted once, and a taken port is reported rather than silently moved. |
+| A non-loopback host, or an absolute-form authority, is refused | A target authority that is not loopback is refused before the headers are read; a Host header is checked once its syntax is validated. |
+| A foreign origin is refused and no preflight is granted | A session request carrying another page's origin is refused, and a preflight for a session path answers 404 with no cross-origin grant. |
 | A body over the limit is refused before it is read | An oversized request answers with an error instead of being buffered. |
 | Live connections are bounded | Accepting pauses at the bound, so a client cannot exhaust the process's descriptors. |
 | The live child runs without a shell | The program is a literal and each recorded argument is a separate element of a list. |
@@ -235,7 +239,7 @@ The census is the population the review reasons about, and its figures are copie
 | Routines scanned, and lines of M | 39,621 | 4,192,997 |
 | Third line carries the VA directive notice | 8,084 | 8,084 |
 | The notice phrase on any line | 8,117 | 8,122 |
-| No notice on the third line | 31,537 | not counted |
+| No notice on the third line | 31,537 | 31,537 |
 | Name indirection | 24,079 | 106,459 |
 | The XECUTE command | 15,495 | 41,958 |
 | OPEN, or OPEN with a device operand | 2,657 | 9,247 |
@@ -278,21 +282,29 @@ The three modify verdicts each need code that does not exist yet. They are an au
 | MISMATCH | Verdict: the Rust output differs from the recording |
 | Thin slice | The one VistA option already ported to Rust and compared: the read-only purchase-order inquiry |
 | Rust | The memory-safe programming language of the common application |
+| Bridge | The local loopback web connection that joins the M side and the Rust side |
 | Coexistence | The period when an option or facility is served by M while the Rust version is compared beside it |
 | Cut-over | The recorded decision that moves an option or a facility from M to Rust |
 | CWE | Common Weakness Enumeration: the public catalogue of software weakness types |
 | Pinned image | A fixed, versioned copy of a VistA system used for every recording |
 | Facility configuration | The settings that express a facility's legitimate local needs in the common application |
+| Directive notice | The VA notice stamped on the third line of an M routine; the census counts the routines that carry it |
+| Name indirection | A reference whose name is computed at run time, written in M with an @ sign |
+| CVSS | The standard severity score for a software weakness; no score was computed for these findings |
+| Trust root | The source a check treats as authoritative for the data it verifies |
 
 **Citations**
 
 | Where it is used | What it backs | Citation | Tag |
 | --- | --- | --- | --- |
-| Executive summary; Current-state business rules | 52 rules, 42 under BR-PRCH and 10 under BR-PRCF, in five routines and 455 lines of M | blueprint/understand/07-business-rules-catalog.md:60-74 | VERIFIED |
-| Current-state business rules | every rule statement, and the routine and label that enforce it | blueprint/understand/07-business-rules-catalog.md:84-171 | VERIFIED |
+| Executive summary; Business rules catalog; Current-state business rules | 52 rules, 42 under BR-PRCH and 10 under BR-PRCF, in five published routines and 455 lines of M; seven routines and 572 lines on the measured exercised walk | blueprint/understand/07-business-rules-catalog.md:60-74; blueprint/tools/plan/tiers.csv:629 | VERIFIED |
+| Business rules catalog | what a rule is here and where the catalogue stops: 1,635 of IFCAP's 1,640 routine files, and 118,190 of its 118,645 lines of M, are not catalogued | blueprint/understand/07-business-rules-catalog.md:54-58; blueprint/understand/07-business-rules-catalog.md:263-292 | VERIFIED |
+| Executive summary; Current-state business rules | the pinned VistA image the recordings were made on, worldvista/vehu:202609 | rust/ifcap-po-inquiry/REPORT.md:2685-2692 | VERIFIED |
+| Current-state business rules | the recorded corpus of 231 cases, the host it was recorded on, and the process sign-off items still open | rust/ifcap-po-inquiry/tests/golden/ifcap/corpus/manifest.tsv:2-232; rust/ifcap-po-inquiry/REPORT.md:2696-2698; rust/ifcap-po-inquiry/readMeToRun.md:74-76 | VERIFIED |
+| Current-state business rules | every rule statement, and the routine and label that enforce it | blueprint/understand/07-business-rules-catalog.md:84-171; Packages/IFCAP/Routines/PRCHRPT.m:51-63; Packages/IFCAP/Routines/PRCHDP2.m:2-31 | VERIFIED |
 | Current-state business rules | the two reproduction tables, 26 rules reproduced and 26 not | blueprint/understand/07-business-rules-catalog.md:196-258 | VERIFIED |
 | Current-state business rules | coverage counted per branch: 47 exercised and implemented of 108 | blueprint/understand/07-business-rules-catalog.md:198; rust/ifcap-po-inquiry/SPEC.md:1125 | VERIFIED |
-| Current-state business rules | the rest of IFCAP, 1,640 routine files and 118,645 lines of M | blueprint/understand/07-business-rules-catalog.md:52; blueprint/understand/07-business-rules-catalog.md:277 | VERIFIED |
+| Current-state business rules; Business rules catalog | IFCAP's totals of 1,640 routine files and 118,645 lines of M | blueprint/understand/07-business-rules-catalog.md:52; blueprint/understand/07-business-rules-catalog.md:277 | VERIFIED |
 | Future-state business rules | the twelve rule texts, reproduced unchanged | The customer's future-state rule table | VERIFIED |
 | Future-state business rules | the enforcing components and the confidence of each | Design intent, planned for the target state | INFERRED |
 | Future-state business rules (FBR-06, FBR-07) | the five facility groups, the named candidates, the top performer and the innovation hub, as stated and not verified | VA supply chain stakeholder input | NOT VERIFIED |
@@ -313,18 +325,21 @@ The three modify verdicts each need code that does not exist yet. They are an au
 - The 52 rules are the row count of the two rule tables: 42 rows in the BR-PRCH range and 10 in the BR-PRCF range.
 - The 26 reproduced rules are 22 BR-PRCH rows plus 4 BR-PRCF rows, namely BR-PRCF-001, BR-PRCF-004, BR-PRCF-005 and BR-PRCF-006. The other 26 are not reproduced, and 26 plus 26 is 52.
 - The per-routine split in the first breakdown table: 6 plus 6 is 12 for PRCHRPT, 3 plus 8 is 11 for PRCHPAT, 8 plus 2 is 10 for PRCHDP1, 5 plus 4 is 9 for PRCHDP2, and 4 plus 6 is 10 for PRCFSITE, which sums to 52. The yes column, 6 plus 3 plus 8 plus 5 plus 4, is 26.
-- The split by kind of rule: the ten rows sum to 52 rules and to 26 preserved, and formatting is the only kind with no rule left unported, at 9 of 9. Validation is 2 of 16, being 12 PRCH rules and 4 PRCF rules.
+- The split by kind of rule: the ten rows sum to 52 rules and to 26 preserved. Both packages counted: State is 10 rules with 8 preserved, Lookup screen 7 with 4 and Validation 16 with 2. Formatting is 9 of 9, Control flow 7 with 2 and Key check 3 with 1. Formatting and the single PRCF lookup-screen rule have no rule left unported. Validation is 2 of 16, being 12 PRCH rules and 4 PRCF rules.
 - The findings: 3 High plus 6 Medium plus 4 Low is 13, and 4 in migrated code plus 9 outside it is also 13.
 - The rules by delivery scope: 6 in delivery scope plus 3 designed and not delivered plus 3 new behaviours is 12.
 - The 14 future-state requirements are one for each of eleven rules plus three for FBR-09, which is 11 plus 3.
 - The thin slice's share of the rules is 26 of 52, the same 26 rows the port reproduces.
 - The census counts every routine file once, so 8,084 routines whose third line carries the notice are 8,084 of the 39,621 files scanned, and the 8,117 files carrying the phrase on any line exceed that count because the phrase also occurs away from the third line.
+- The rest of IFCAP: 1,640 routine files less the five catalogued is 1,635, and 118,645 lines less the 455 published is 118,190.
 
 **Assumptions and open questions**
 
-- Business rules outside the ported path are not catalogued. The 1,640 routine files and 118,645 lines of the rest of IFCAP hold rules that no row here states, so a rule found later is unknown here rather than absent. Low confidence.
+- Business rules outside the ported path are not catalogued. IFCAP's other routine files, 1,635 of its 1,640, and 118,190 of its 118,645 lines of M, hold rules that no row here states. A rule found later is unknown here rather than absent. Low confidence.
+- The recording was made on one Apple Silicon host under amd64 emulation: one corpus, one pinned image, worldvista/vehu:202609, no claim about other VistA instances. High confidence, recorded.
+- Coverage is counted per branch, not per rule: 47 of the 108 branches are exercised and implemented, so 61 are not. High confidence, recorded.
 - The assessment is a code-level review with no dynamic testing. No fuzzing, no penetration test, no dependency scan and no hostile input were run, and no order-level data was reviewed. High confidence, because the review states the limit plainly.
-- Every statement about a facility is design intent, because no facility version other than the one pinned image was measured. The five groups and the named candidates are stated by the customer and are Low or Medium as their rows say, and the components that enforce the facility rules are planned rather than built.
+- No facility version other than the one pinned image was measured, so the share of differences per class is unknown. Every statement about a facility is design intent. The five groups and the named candidates are stated by the customer and are Low or Medium as their rows say. The components that enforce the facility rules are planned rather than built.
 - The 14 future-state requirements have no backlog item and no acceptance criterion yet, so the rules are traced to components and tests but not to work already planned. Low confidence.
 - Some severity bands rest on a judgement about reachability rather than on the opened line. Those rows carry the weaker tag in the review, and the bands are applied against the stated criteria so a reader can disagree with one.
 - The directive-notice figure moved from 5,860 routines to 8,084 between the earlier statement and the measurement of the export. The measured figure is the one used here, and neither number is a re-count of the other.
@@ -343,6 +358,6 @@ The three modify verdicts each need code that does not exist yet. They are an au
 
 **Data files**
 
-- data/1-security-findings.csv
-- charts/1-current-rules-preserved.vl.json
-- charts/1-current-rules-preserved.svg
+- [data/1-security-findings.csv](data/1-security-findings.csv)
+- [charts/1-current-rules-preserved.vl.json](charts/1-current-rules-preserved.vl.json)
+- [charts/1-current-rules-preserved.svg](charts/1-current-rules-preserved.svg)

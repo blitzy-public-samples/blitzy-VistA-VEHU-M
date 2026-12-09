@@ -27,7 +27,7 @@
       }
     },
     {
-      "mark": {"type": "text", "baseline": "bottom", "dy": -4, "fontSize": 9, "color": "#000000"},
+      "mark": {"type": "text", "baseline": "bottom", "dy": -4, "fontSize": 10},
       "encoding": {
         "x": {"field": "tier", "type": "nominal", "title": "Tier", "sort": ["T1", "T2", "T3"], "axis": {"labelAngle": 0}},
         "xOffset": {"field": "case_name", "type": "nominal", "sort": ["Low", "Base", "High"], "title": "Case"},
