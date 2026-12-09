@@ -1,6 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-  "description": "Effort rises with the tier's difficulty, from 3,992 base hours at Tier 1 to 23,077 at Tier 3. Grouped bar, Vega-Lite.",
+  "description": "Write-path options carry most of the effort, 23,077 base hours at Tier 3, in the widest range of 7,402 to 38,751 hours. Grouped bar, Vega-Lite.",
   "data": {
     "values": [
       {"tier": "T1", "case_name": "Low", "hours": 1281},
@@ -56,8 +56,7 @@
         "type": "text",
         "baseline": "bottom",
         "dy": -4,
-        "fontSize": 9,
-        "color": "#000000"
+        "fontSize": 11
       },
       "encoding": {
         "x": {

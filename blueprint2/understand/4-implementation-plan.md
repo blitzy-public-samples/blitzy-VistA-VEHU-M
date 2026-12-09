@@ -2,7 +2,7 @@
 
 ## Executive summary
 
-The work is the IFCAP slice of VistA: 619 purchasing and inventory menu options, the M routines each option runs, and the evidence that proves each Rust port reproduces the original. It is planned as 623 stories grouped into 18 work packages and worked in 14 ordered steps, with each option and each facility moved only on recorded parity.
+The work is the IFCAP slice of VistA: 619 purchasing and inventory menu options, the M routines each option runs, and the evidence that proves each Rust port reproduces the original. It is planned as 623 stories grouped into 18 work packages and worked in 14 ordered steps, with each option and each facility moved only on recorded parity. The staffing level and the option-by-option rollout are approved on that recorded parity.
 
 Five findings carry the decision.
 
@@ -10,7 +10,7 @@ Five findings carry the decision.
 - **Effort is 38,436 hours at base by tier, and 31,133 hours is the programme figure.** The tier sum counts a shared routine once per tier, so it overstates the work by 15,691 lines. The population union of 66,894 lines, counted once, is the figure to price. The range is 9,986 to 52,279 hours.
 - **The critical path is 796.8 effort-weeks at base, and it is effort and not elapsed time.** No staffing level is fixed anywhere in the plan, so the duration is 40 hours of engineering work per week on the longest chain of dependent steps. Fixing the engineer count is what turns it into elapsed time.
 - **Authority moves option by option on evidence.** Five waves move 289 of the 619 options; the 330 write-path options stay in M permanently. A wave rolls back by reverting one Rust commit, never by changing a routine under the VistA packages.
-- **The proof standard already exists.** The one ported option passes 209 tests and matches 213 of 213 in-scope cases, and every later option is held to that standard. This evidence covers one recorded corpus of 231 cases of one VistA option, on one pinned VistA image, recorded on one host. Process sign-off items remain open, and it makes no claim about other VistA instances.
+- **The proof standard already exists.** The one ported option passes 209 tests and matches 213 of 213 in-scope cases, with the 13 boundary and 5 crash-recovery cases counted apart. Every later option is held to that standard. This evidence covers one recorded corpus of 231 cases of one VistA option, on one pinned VistA image, recorded on one host. Process sign-off items remain open, and it makes no claim about other VistA instances.
 
 **Next step: fix the staffing level.** A team size turns the effort-weeks into elapsed time, and nothing else in the plan is waiting on a decision the customer has not already been asked for.
 
@@ -27,21 +27,21 @@ config:
 ---
 xychart-beta
     title "Stories by wave"
-    x-axis ["Wave 1", "Wave 2", "Wave 3", "Wave 4", "Wave 5", "Security"]
+    x-axis ["Wave 1 (193)", "Wave 2 (229)", "Wave 3 (94)", "Wave 4 (14)", "Wave 5 (89)", "Security (4)"]
     y-axis "Stories" 0 --> 250
     bar [193, 229, 94, 14, 89, 4]
 ```
 
-*The first two waves hold 422 of the 623 stories, and the last two close a handful of self-contained families. Bar chart, Mermaid.*
+*The first two waves hold 422 of the 619 option stories, and the last two close a handful of self-contained families. Bar chart, Mermaid.*
 
-| Bar | Stories | What the wave covers |
-| --- | ---: | --- |
-| Wave 1 | 193 | the increment family, `WP-IFCAP-PRCH`, the largest package |
-| Wave 2 | 229 | the three foundations everything calls |
-| Wave 3 | 94 | the mid-chain and the consumer families |
-| Wave 4 | 14 | the sink and the three self-contained families |
-| Wave 5 | 89 | the three families entered outside the IFCAP routine tree |
-| Security | 4 | the four findings in migrated code, carried as stories in wave 1 |
+| Bar | Value | Unit | What it means |
+| --- | ---: | --- | --- |
+| Wave 1 | 193 | option stories | the increment family, `WP-IFCAP-PRCH`, the largest package |
+| Wave 2 | 229 | option stories | the three foundations everything calls |
+| Wave 3 | 94 | option stories | the mid-chain and the consumer families |
+| Wave 4 | 14 | option stories | the sink and the three self-contained families |
+| Wave 5 | 89 | option stories | the three families entered outside the IFCAP routine tree |
+| Security | 4 | stories | the four findings in migrated code, carried as stories in wave 1 |
 
 The stories by wave and tier, counted per option:
 
@@ -58,9 +58,9 @@ The stories by wave and tier, counted per option:
 
 **Increment 1's story, and its gate.** OPTION 10270 `PRCH DISPLAY DELIVERY ORDER` is the first story of `WP-IFCAP-PRCH`, and it delivers no code. The variant selects a cross-reference on file 442 that is absent from the VistA packages, so its three cases are `NOT COMPARED`, it adds zero routines and zero lines of M, and its outcome is `NOT STARTED`: High confidence, because that is a recorded gate result and not an inference.
 
-**The four security stories.** Four of the thirteen security findings fall in migrated code: the display path's missing key check, the recording harness's digest trust, the store's missing-root error and the bridge's absent authentication. Three are to be modified and one retained. Each is a code change with its own proving test, sequenced before the port it gates, and none is closed today.
+**The four security stories.** Four of the thirteen security findings fall in migrated code: the display path's missing key check, the recording harness's digest trust, the store's missing-root error and the bridge's absent authentication. Three of them are code changes and one is a preservation. Each has its own proving test, sequenced before the port it gates, and none is closed today.
 
-**Coverage checks.** 619 story rows carry 619 distinct option identifiers, so no option is doubled and none dropped. 18 epics sit in 14 step positions, each appearing once. Every story's criterion resolves to one of 18 work-package keys or to the increment's own. Four stories carry the rule's fallback instead of a measured closure, and their first task resolves the entry point rather than porting it.
+**Coverage checks.** 619 story rows carry 619 distinct option identifiers, so no option is doubled and none dropped. 18 epics sit in 14 steps, four of which group three packages each, so the step table carries 22 package placements for 18 epics. Every story's criterion resolves to one of 18 work-package keys or to the increment's own. Four stories carry the rule's fallback instead of a measured closure, and their first task resolves the entry point rather than porting it.
 
 The full register lists all 623 stories with their epic, option, tier, wave and criterion: [data/4-backlog.csv](data/4-backlog.csv). It groups as five waves over 18 epics, and a decision turns on the wave-1 rows, which carry both the increment and the four security findings.
 
@@ -68,17 +68,25 @@ The full register lists all 623 stories with their epic, option, tier, wave and 
 
 Effort is quoted in hours of engineering effort, and every cell is either copied from a committed measurement or computed from the rate ladder this section states once. Three views exist and they differ by what they count: per tier, per work package, and over the population union. The third is the programme figure, because a routine shared by two tiers or two packages is ported once and not twice.
 
-![Effort rises with the tier's difficulty, from 3,992 base hours at Tier 1 to 23,077 at Tier 3. Grouped bar, Vega-Lite.](charts/4-effort-by-tier.svg)
+![Write-path options carry most of the effort, 23,077 base hours at Tier 3, in the widest range of 7,402 to 38,751 hours. Grouped bar, Vega-Lite.](charts/4-effort-by-tier.svg)
 
-*Effort rises with the tier's difficulty, from 3,992 base hours at Tier 1 to 23,077 at Tier 3. Grouped bar, Vega-Lite.*
+*Write-path options carry most of the effort, 23,077 base hours at Tier 3, in the widest range of 7,402 to 38,751 hours. Grouped bar, Vega-Lite.*
 
-| Tier | Options | Lines of M | Low, hours | Base, hours | High, hours |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| T1, read-only roll-and-scroll | 71 | 10,388 | 1,281 | 3,992 | 6,704 |
-| T2, FileMan template, date prompt, queue or screen control | 218 | 26,163 | 3,646 | 11,367 | 19,087 |
-| T3, write path, RPC, HL7 driver or background job | 330 | 46,034 | 7,402 | 23,077 | 38,751 |
+| Bar | Value | Unit | What it means |
+| --- | ---: | --- | --- |
+| T1, low case | 1,281 | hours after contingency | read-only roll-and-scroll options: 71 options, 10,388 lines of M |
+| T1, base case | 3,992 | hours after contingency | read-only roll-and-scroll options: 71 options, 10,388 lines of M |
+| T1, high case | 6,704 | hours after contingency | read-only roll-and-scroll options: 71 options, 10,388 lines of M |
+| T2, low case | 3,646 | hours after contingency | FileMan template, date prompt, queue or screen control: 218 options, 26,163 lines of M |
+| T2, base case | 11,367 | hours after contingency | FileMan template, date prompt, queue or screen control: 218 options, 26,163 lines of M |
+| T2, high case | 19,087 | hours after contingency | FileMan template, date prompt, queue or screen control: 218 options, 26,163 lines of M |
+| T3, low case | 7,402 | hours after contingency | write path, RPC, HL7 driver or background job: 330 options, 46,034 lines of M |
+| T3, base case | 23,077 | hours after contingency | write path, RPC, HL7 driver or background job: 330 options, 46,034 lines of M |
+| T3, high case | 38,751 | hours after contingency | write path, RPC, HL7 driver or background job: 330 options, 46,034 lines of M |
 
 Chart data and spec: [charts/4-effort-by-tier.vl.json](charts/4-effort-by-tier.vl.json)
+
+The rounded high-case cells sum to 64,542 hours; the unrounded products sum to 64,543.11 hours, and the tier sum rounds that to 64,543 hours.
 
 **The tier rule.** An option takes the class of the highest-tier feature on the routine path the port would actually exercise, not on the whole text of every routine the option names. A single queue call anywhere on that path makes the whole option Tier 2, however many plain reads surround it. The rule yields three tiers with no residual class: 71 plus 218 plus 330 is 619.
 
@@ -148,6 +156,7 @@ The 619 options are partitioned into 18 work packages by one rule, and the rule 
 config:
   theme: base
   themeVariables: { fontFamily: "Liberation Sans", primaryColor: "#FFFFFF", primaryBorderColor: "#0072B2", lineColor: "#333333", xyChart: { plotColorPalette: "#0072B2" } }
+  xyChart: { showDataLabel: true }
 ---
 mindmap
   root((Waves 1 to 3))
@@ -192,6 +201,7 @@ mindmap
 config:
   theme: base
   themeVariables: { fontFamily: "Liberation Sans", primaryColor: "#FFFFFF", primaryBorderColor: "#0072B2", lineColor: "#333333", xyChart: { plotColorPalette: "#0072B2" } }
+  xyChart: { showDataLabel: true }
 ---
 mindmap
   root((Waves 4 and 5))
@@ -269,58 +279,56 @@ A dependency here is one call in one routine's source text that reaches a routin
 config:
   theme: base
   themeVariables: { fontFamily: "Liberation Sans", primaryColor: "#FFFFFF", primaryBorderColor: "#0072B2", lineColor: "#333333", xyChart: { plotColorPalette: "#0072B2" } }
+  xyChart: { showDataLabel: true }
 ---
-flowchart LR
-  PRCH["PRCH, 193 options"]
-  PRCP["PRCP, 100"]
-  PRCF["PRCF, 71"]
-  PRCS["PRCS, 58"]
-  PRCB["PRCB, 52"]
-  PRCE["PRCE, 14"]
-  PRCD["PRCD, 12"]
-  PRCT["PRCT, 10"]
-  PRCG["PRCG, 8"]
-  PRCO["PRCO, 5"]
-  PRCV["PRCV, 2"]
-  PRC5["PRC5, 1"]
-  PRCH <--> PRCF
-  PRCE <--> PRCF
-  PRCB <--> PRCF
-  PRCH <--> PRCS
-  PRCE <--> PRCS
-  PRCB <--> PRCS
-  PRCG <--> PRCF
-  PRCF <--> PRCS
-  PRCE <--> PRCH
-  PRCP <--> PRCS
-  PRCO <--> PRCF
-  PRCH <--> PRCO
-  PRCP <--> PRCF
-  PRC5 <--> PRCB
-  PRCF <--> PRCG
-  PRCF <--> PRCO
-  PRCH <--> PRC5
-  PRCH <--> PRCE
-  PRCH <--> PRCV
-  PRCO <--> PRCS
-  PRCH --> PRCP
+flowchart TB
+  PRCH["PRCH"]
+  PRCP["PRCP"]
+  PRCF["PRCF"]
+  PRCS["PRCS"]
+  PRCB["PRCB"]
+  PRCE["PRCE"]
+  PRCD["PRCD"]
+  PRCT["PRCT"]
+  PRCG["PRCG"]
+  PRCO["PRCO"]
+  PRCV["PRCV"]
+  PRC5["PRC5"]
   PRCV --> PRCS
-  PRCV --> PRCP
-  PRC5 --> PRCF
-  PRCB --> PRCH
+  PRCE <--> PRCH
   PRCP --> PRCT
+  PRCG <--> PRCF
+  PRCO <--> PRCS
+  PRCH <--> PRC5
+  PRCE <--> PRCF
+  PRCG --> PRCE
+  PRCV --> PRCF
+  PRCG --> PRCH
+  PRC5 --> PRCS
+  PRCH <--> PRCS
+  PRCB <--> PRCF
+  PRCB --> PRCH
   PRC5 --> PRCO
   PRC5 --> PRCP
-  PRC5 --> PRCS
-  PRCB --> PRCP
+  PRCH --> PRCP
   PRCD --> PRCS
+  PRCO <--> PRCF
+  PRCV --> PRCP
+  PRC5 --> PRCF
+  PRCH <--> PRCV
+  PRCH <--> PRCO
+  PRCF <--> PRCS
+  PRCB --> PRCP
+  PRC5 <--> PRCB
   PRCE --> PRCB
-  PRCG --> PRCE
-  PRCG --> PRCH
-  PRCV --> PRCF
+  PRCP <--> PRCS
+  PRCE <--> PRCS
+  PRCP <--> PRCF
+  PRCH <--> PRCF
+  PRCB <--> PRCS
 ```
 
-*Three packages receive most of the calls: 369 weighted edges end on PRCF, 170 on PRCS and 33 on PRCP, which is 572 of the 705 cross-package edges. Flowchart, Mermaid.*
+*Three packages receive most calls: 369 weighted edges end on PRCF, 170 on PRCS and 80 on PRCH, 619 of the 705 cross-package edges. Flowchart, Mermaid.*
 
 | Package | Edges out | Target packages | Edges in | Source packages |
 | --- | ---: | ---: | ---: | ---: |
@@ -339,7 +347,7 @@ flowchart LR
 
 Six packages appear in no line above and carry no cross-package call in either direction: `WP-IFCAP-PRC1`, `WP-IFCAP-PRC2`, `WP-IFCAP-PRCA`, `WP-IFCAP-PRCM`, `WP-IFCAP-PRCN` and `WP-IFCAP-PRCR`. Three of them call nothing and are called by nothing; the other three hold options whose entry routines are files of another package or of no package directory, so no call of theirs is incident to the 18.
 
-**Where the weight sits.** The 705 edges concentrate on shared utilities: a site-context wrapper reached from nine packages, a yes/no reader from six, a queue-printouts helper from six and the control-point activity utilities from eight. The four foundation families carry 652 of the 705 edges, 92.5 per cent of the cross-package weight, so the interlock is narrow rather than diffuse.
+**Where the weight sits.** The 705 edges concentrate on shared utilities: a site-context wrapper reached from nine packages, a yes/no reader from six, a queue-printouts helper from six and the control-point activity utilities from eight. The four packages with the largest in-degree carry 652 of the 705 edges, 92.5 per cent of the cross-package weight. The interlock is narrow rather than diffuse.
 
 **Prerequisites and the blockers that are not code.** Every package's prerequisite list resolves to package identifiers. Three conditions stand outside the matrix and each is visible in the plan: a missing cross-reference on file 442 closes the increment's gate; no recording of the increment's option exists, and recordings are made by the team on its own host and not by a test; and a utility in a namespace no package owns is ported by the first package that needs it, which makes 345 edges into those namespaces a port obligation rather than a gap.
 
@@ -354,50 +362,51 @@ The order follows the calls, not the package list. A shared routine goes with th
 config:
   theme: base
   themeVariables: { fontFamily: "Liberation Sans", primaryColor: "#FFFFFF", primaryBorderColor: "#0072B2", lineColor: "#333333", xyChart: { plotColorPalette: "#0072B2" } }
+  xyChart: { showDataLabel: true }
 ---
 flowchart TD
-  subgraph W1["Wave 1, the increment family"]
-    S1["1 gate (critical)"]
-    S2["2 baseline"]
-    S3["3 build (critical)"]
-    S4["4 recording"]
-    S5["5 Tier 1 remainder (critical)"]
+  subgraph W1["Wave 1"]
+    S1(["1 gate (critical)"])
+    S2(["2 baseline"])
+    S3(["3 build (critical)"])
+    S4(["4 recording"])
+    S5(["5 Tier 1 remainder (critical)"])
   end
-  subgraph W2["Wave 2, the foundations"]
-    S6["6 PRCF (critical)"]
-    S7["7 PRCS (critical)"]
-    S8["8 PRCP (critical)"]
+  subgraph W2["Wave 2"]
+    S6(["6 PRCF (critical)"])
+    S7(["7 PRCS (critical)"])
+    S8(["8 PRCP (critical)"])
   end
-  subgraph W3["Wave 3, mid-chain and consumers"]
-    S9["9 PRCO, PRCB, PRCV (critical)"]
-    S10["10 PRCE (critical)"]
-    S11["11 PRCG, PRC5, PRCD (critical)"]
+  subgraph W3["Wave 3"]
+    S9(["9 PRCO, PRCB,<br/>PRCV (critical)"])
+    S10(["10 PRCE (critical)"])
+    S11(["11 PRCG, PRC5, PRCD (critical)"])
   end
-  subgraph W4["Wave 4, the sink and the self-contained families"]
-    S12["12 PRCT"]
-    S13["13 PRC1, PRC2, PRCR"]
+  subgraph W4["Wave 4"]
+    S12(["12 PRCT"])
+    S13(["13 PRC1, PRC2, PRCR"])
   end
-  subgraph W5["Wave 5, families off the IFCAP routine tree"]
-    S14["14 PRCA, PRCM, PRCN"]
+  subgraph W5["Wave 5"]
+    S14(["14 PRCA, PRCM, PRCN"])
   end
   S1 --> S2
-  S1 --> S3
-  S2 --> S3
-  S1 --> S4
-  S2 --> S5
-  S3 --> S5
-  S4 --> S5
-  S5 --> S6
-  S6 --> S7
-  S7 --> S8
-  S6 --> S8
-  S7 --> S9
-  S8 --> S9
-  S9 --> S10
-  S10 --> S11
   S8 --> S11
+  S3 --> S5
+  S6 --> S7
+  S10 --> S11
+  S5 --> S6
+  S1 --> S4
+  S6 --> S8
+  S2 --> S5
+  S1 --> S3
   S8 --> S12
+  S7 --> S9
   S2 --> S13
+  S9 --> S10
+  S4 --> S5
+  S7 --> S8
+  S8 --> S9
+  S2 --> S3
 ```
 
 *Nine steps set the length of the chain, and the third wave's last step is where it ends. Flowchart, Mermaid.*
@@ -436,65 +445,79 @@ flowchart TD
 
 ## Transformation roadmap
 
-The 14 steps become 15 phases, with one phase added ahead of them for the measurement and documentation base that closed before the sequence began. A phase's duration is its own quoted effort added to the latest finish among the phases it waits for, so two phases finish before phases numbered below them.
+The 14 steps become 15 phases: one phase added ahead of them for the measurement and documentation base that closed before the sequence began. Two phases, R12 and R13, finish before phases numbered below them.
 
 ```mermaid
 ---
 config:
   theme: base
   themeVariables: { fontFamily: "Liberation Sans", primaryColor: "#FFFFFF", primaryBorderColor: "#0072B2", lineColor: "#333333", xyChart: { plotColorPalette: "#0072B2" }, critBkgColor: "#D55E00", taskBkgColor: "#56B4E9" }
+  xyChart: { showDataLabel: true }
 ---
 gantt
-    dateFormat X
+    %% Values are milliseconds, so one second of the axis is one effort-week.
+    dateFormat x
     axisFormat %s
-    section Milestones at week 0
+    section Critical chain
+    R5 Tier 1 remainder (critical) :crit, r5, 0, 271150
+    R6 PRCF foundation (critical) :crit, r6, 271150, 384400
+    R7 PRCS foundation (critical) :crit, r7, 384400, 464050
+    R8 PRCP foundation (critical) :crit, r8, 464050, 635900
+    R9 mid-chain packages (critical) :crit, r9, 635900, 710150
+    R10 PRCE consumer (critical) :crit, r10, 710150, 771900
+    R11 last consumers, chain end (critical) :crit, r11, 771900, 796750
+    section Off the chain
+    R12 PRCT sink :r12, 635900, 639900
+    R13 self-contained families :r13, 0, 3850
+    R14 families off the IFCAP routine tree :r14, 0, 160825
+    section Milestones
     R0 measurement and documentation base :milestone, r0, 0, 0
     R2 baseline re-confirmed :milestone, r2, 0, 0
-    section Critical chain
-    R5 Tier 1 remainder (critical) :crit, r5, 0, 271
-    R6 PRCF foundation (critical) :crit, r6, 271, 384
-    R7 PRCS foundation (critical) :crit, r7, 384, 464
-    R8 PRCP foundation (critical) :crit, r8, 464, 636
-    R9 mid-chain packages (critical) :crit, r9, 636, 710
-    R10 PRCE consumer (critical) :crit, r10, 710, 772
-    R11 last consumers, chain end (critical) :crit, r11, 772, 797
-    section Off the chain
-    R12 PRCT sink :r12, 636, 640
-    R13 self-contained families :r13, 0, 4
-    R14 families off the IFCAP routine tree :r14, 0, 161
 ```
 
-*The chain ends at phase R11, at 796.8 base effort-weeks from the start, and two phases off it finish far earlier. Gantt, Mermaid, on which one second of the axis stands for one effort-week.*
+*The chain ends at phase R11, at 796.8 base effort-weeks from the start. Three phases off it finish far earlier, and one second of the axis stands for one effort-week. Gantt, Mermaid.*
 
-| Task | Start week | Duration in weeks | Low, hours | Base, hours | High, hours |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| R0 measurement and documentation base | 0 | 0 | 0 | 0 | 0 |
-| R2 baseline re-confirmed | 0 | 0 | 0 | 0 | 0 |
-| R5 Tier 1 remainder | 0 | 271.15 | 3,479 | 10,846 | 18,213 |
-| R6 PRCF foundation | 271.15 | 113.25 | 4,932 | 15,376 | 25,821 |
-| R7 PRCS foundation | 384.40 | 79.65 | 5,954 | 18,562 | 31,171 |
-| R8 PRCP foundation | 464.05 | 171.85 | 8,159 | 25,436 | 42,714 |
-| R9 mid-chain packages | 635.90 | 74.25 | 9,112 | 28,406 | 47,702 |
-| R10 PRCE consumer | 710.15 | 61.75 | 9,904 | 30,876 | 51,849 |
-| R11 last consumers | 771.90 | 24.85 | 10,223 | 31,870 | 53,519 |
-| R12 PRCT sink | 635.90 | 4.00 | 8,210 | 25,596 | 42,983 |
-| R13 self-contained families | 0 | 3.85 | 50 | 154 | 259 |
-| R14 families off the IFCAP routine tree | 0 | 160.83 | 2,063 | 6,433 | 10,802 |
+| Task | Start, hours (low / base / high) | Own effort and duration, hours (low / base / high) | Finish from start, hours (low / base / high) | Start, effort-weeks | Duration, effort-weeks |
+| --- | --- | --- | --- | ---: | ---: |
+| R5 Tier 1 remainder (critical) | 0 / 0 / 0 | 3,479 / 10,846 / 18,213 | 3,479 / 10,846 / 18,213 | 0 | 271.15 |
+| R6 PRCF foundation (critical) | 3,479 / 10,846 / 18,213 | 1,453 / 4,530 / 7,608 | 4,932 / 15,376 / 25,821 | 271.15 | 113.25 |
+| R7 PRCS foundation (critical) | 4,932 / 15,376 / 25,821 | 1,022 / 3,186 / 5,350 | 5,954 / 18,562 / 31,171 | 384.40 | 79.65 |
+| R8 PRCP foundation (critical) | 5,954 / 18,562 / 31,171 | 2,205 / 6,874 / 11,543 | 8,159 / 25,436 / 42,714 | 464.05 | 171.85 |
+| R9 mid-chain packages (critical) | 8,159 / 25,436 / 42,714 | 953 / 2,970 / 4,988 | 9,112 / 28,406 / 47,702 | 635.90 | 74.25 |
+| R10 PRCE consumer (critical) | 9,112 / 28,406 / 47,702 | 792 / 2,470 / 4,147 | 9,904 / 30,876 / 51,849 | 710.15 | 61.75 |
+| R11 last consumers, chain end (critical) | 9,904 / 30,876 / 51,849 | 319 / 994 / 1,670 | 10,223 / 31,870 / 53,519 | 771.90 | 24.85 |
+| R12 PRCT sink | 8,159 / 25,436 / 42,714 | 51 / 160 / 269 | 8,210 / 25,596 / 42,983 | 635.90 | 4.00 |
+| R13 self-contained families | 0 / 0 / 0 | 50 / 154 / 259 | 50 / 154 / 259 | 0 | 3.85 |
+| R14 families off the IFCAP routine tree | 0 / 0 / 0 | 2,063 / 6,433 / 10,802 | 2,063 / 6,433 / 10,802 | 0 | 160.83 |
+| R0 measurement and documentation base | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 0 | 0 |
+| R2 baseline re-confirmed | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 0 | 0 |
 
-The hour columns are each phase's finish counted from the start, not its own effort, which is why the chain's last row carries 53,519 hours and the whole roadmap's own efforts sum to 38,617 at base.
+The three hour columns read one way each. A phase starts at the latest finish among the phases it waits for, adds its own effort and finishes there. Each carries the low, base and high case; the two effort-week columns carry the base case alone, at 40 hours per effort-week. The own efforts sum to 38,617 hours at base.
+
+**The streams beside the chain, and the one resource that limits each.**
+
+| Stream | Phases | Milestones fed | The one resource that limits it |
+| --- | --- | --- | --- |
+| The increment chain | `R1`, `R3`, `R5` to `R14` | M-02, M-03, M-05 to M-08 | one Rust toolchain host: every phase builds and tests one crate against the same store, session model and capture reader |
+| Recording the originals | `R4`, and each later increment's recording | M-04, and M-09's evidence set | one customer-owned Docker host carrying the pinned recording image: a recording is an input, never an output |
+| Measurement and documentation | `R0` | the figures M-01 to M-08 rest on | nothing further: the stream is complete, and every figure here is quoted from its committed CSVs, not re-measured |
+| The customer's decisions | `R14`, and two decisions that gate the rest: IFCAP's disposition under VA's iFAMS programme, and the recording image's engine release | M-08, M-09 | one named customer reviewer, whose answers phases `R6` to `R14` read |
+| The self-contained families | `R13` | M-08 | the same toolchain host as the chain, so they do not in practice overlap it |
 
 **The three blocked phases, and the condition on a fourth.**
 
 | Phase | Why it cannot be durationed | What would change it |
 | --- | --- | --- |
-| R1, the gate | it delivers a decision and no porting hour is measurable in it: the file-442 cross-reference on which the variant depends is absent from the VistA packages while the field the screen tests is present | supplying the cross-reference at the patch level the routines were written for, after which the gate record changes from closed to reversing |
-| R3, the increment's build | it does not begin until the phase it waits on reverses, and building it without the definition would make a Rust-side guess the source of truth for the original | the same repair, with the fixture and the hand-derived expected outputs committed before any Rust change |
-| R4, the recording | no recording of the increment's option exists, and a recording is made on the customer's host rather than by the port | the recording itself, made twice per case with its digest list published last; until then its three cases are `NOT COMPARED` and never a pass |
+| R1, the gate | it delivers a decision and no porting hour is measurable in it: the file-442 cross-reference on which the variant depends is absent from the VistA packages while the field the screen tests is present, and its own hours are not separable from the `WP-IFCAP-PRCH` estimate, which is counted once in R5 | supplying the cross-reference at the patch level the routines were written for, after which the gate record changes from closed to reversing |
+| R3, the increment's build | it does not begin until the phase it waits on reverses, and building it without the definition would make a Rust-side guess the source of truth for the original; its hours sit in the same `WP-IFCAP-PRCH` estimate, counted once in R5 | the same repair, with the fixture and the hand-derived expected outputs committed before any Rust change |
+| R4, the recording | no recording of the increment's option exists, and a recording is made on the customer's host rather than by the port; its effort is the customer's own, stated in hours and priced nowhere, so no package estimate here carries it | the recording itself, made twice per case with its digest list published last; until then its three cases are `NOT COMPARED` and never a pass |
 | R5, the family's remainder | it carries a number, but the number cannot start: three of the four phases it waits on are blocked | the two repairs above, in that order |
 
-**What the roadmap does not promise.** No phase carries a date, no figure converts hours into elapsed time, and the last milestone is readiness for acceptance rather than acceptance itself. The milestones, from the increment's gate record to readiness for acceptance, are set out in the outcome proposal's Delivery timeline section, and each is reached when its evidence exists. Increment 1 remains `NOT STARTED` at High confidence, a recorded outcome of zero lines of M newly covered and zero routines touched.
+**The nine milestones.** Each is reached when its evidence exists; the outcome proposal's Delivery timeline section sets out their hours and statuses. M-01 records the delivery-order gate at `R1`, M-02 re-confirms the baseline at `R2` and M-03 commits the increment's fixtures at `R3`. M-04 records its display at `R4`, M-05 closes the increment family at `R5` and M-06 ports the three foundations at `R8`. M-07 ends the chain at `R11`, M-08 delivers the slice at `R14` and M-09 is readiness for acceptance.
 
-**The confidence on every hour.** Each figure inherits a one-point calibration, so the range is about 5.2 times wide and confidence is Low beyond the one Tier 1 option the evidence covers.
+**What the roadmap does not promise.** No phase carries a date, and no figure converts hours into elapsed time. The last milestone is readiness for acceptance rather than acceptance itself. Increment 1 remains `NOT STARTED` at High confidence, a recorded outcome of zero lines of M newly covered and zero routines touched.
+
+**The confidence on every hour.** Each figure inherits a one-point calibration. The range is about 5.2 times wide, and confidence is Low beyond the one Tier 1 option the evidence covers.
 
 ## Migration strategy
 
@@ -505,13 +528,14 @@ Code moves one option at a time, and authority moves only on a recorded acceptan
 config:
   theme: base
   themeVariables: { fontFamily: "Liberation Sans", primaryColor: "#FFFFFF", primaryBorderColor: "#0072B2", lineColor: "#333333", xyChart: { plotColorPalette: "#0072B2" } }
+  xyChart: { showDataLabel: true }
 ---
 stateDiagram-v2
     [*] --> MServes
     MServes: M serves every session
-    Recorded: recording of the original made
-    Coexisting: coexisting, compared per case
-    Accepted: acceptance recorded
+    Recorded: Recording of the original made
+    Coexisting: Coexisting, compared per case
+    Accepted: Acceptance recorded
     RustServes: Rust serves the accepted classes
     RolledBack: Rust commit reverted
     MServes --> Recorded: the team records the original
@@ -538,20 +562,21 @@ stateDiagram-v2
 config:
   theme: base
   themeVariables: { fontFamily: "Liberation Sans", primaryColor: "#FFFFFF", primaryBorderColor: "#0072B2", lineColor: "#333333", xyChart: { plotColorPalette: "#0072B2" } }
+  xyChart: { showDataLabel: true }
 ---
 flowchart TD
-  A["VistA keeps serving the facility"] --> B["Facility version ingested"]
-  B --> C["Difference register, one class per difference"]
+  A["VistA serves the facility"] --> B["Facility version ingested"]
+  B --> C["Difference register"]
   C --> D["Facility configuration"]
-  D --> E["Facility parity proof on that facility's recordings"]
-  E --> F{"Every in-scope case matches?"}
-  F -->|"no"| C
-  F -->|"yes"| G["Intended differences signed off"]
+  D --> E["Facility parity proof"]
+  E --> F{"Match or<br/>sign-off?"}
+  F -->|"a case does not match"| C
+  F -->|"matched or signed off"| G["Differences signed off"]
   G --> H["Acceptance recorded"]
-  H --> I["Cut-over on that facility's schedule"]
+  H --> I["Cut-over, own schedule"]
   I --> J["Rollback window"]
   J -->|"criterion fails"| A
-  K["Data migration, a follow-on outside the scope"]
+  K["Data migration follow-on"]
   style K stroke-dasharray: 5 5
 ```
 
@@ -559,17 +584,17 @@ flowchart TD
 
 | Node | What it holds | Confidence |
 | --- | --- | --- |
-| VistA keeps serving the facility | the current VistA stays authoritative for every session | High |
+| VistA serves the facility | the current VistA stays authoritative for every session | High |
 | Facility version ingested | the facility's routines and settings are read and compared with the common baseline | Low |
 | Difference register | each difference carries exactly one class and that class's handling | Low |
 | Facility configuration | legitimate local needs become configuration values, never a code fork | Medium |
 | Facility parity proof | the recorded cases are replayed for that facility's own recordings | Medium |
-| Every in-scope case matches | the decision point, where one unmatched case holds the facility back | Medium |
-| Intended differences signed off | each intended difference carries the customer's signature | Low |
+| Match or sign-off? | the decision point: an in-scope case that matches passes to acceptance, and one that does not returns to the register, where its difference is classified, configured or signed off | Medium |
+| Differences signed off | each intended difference carries the customer's signature | Low |
 | Acceptance recorded | the recorded act that moves authority | Medium |
-| Cut-over on that facility's schedule | one facility moves on its own schedule, with no national switch | Low |
+| Cut-over, own schedule | one facility moves on its own schedule, with no national switch | Low |
 | Rollback window | a facility returns to its VistA inside the window | Medium |
-| Data migration, a follow-on outside the scope | not part of this work; named so that no reader counts it as delivered | High |
+| Data migration follow-on | not part of this work; named so that no reader counts it as delivered | High |
 
 **The eight steps of a wave.** Each produces one record and has one owner: the contract derived from the M source and cited to it; the fixture world built from VistA exports and never from an expected output; the recording made twice with its digest list published last; the port whose entry point takes the data by reference and returns a transcript and a value; the per-case comparison and verdict; the acceptance record; the switch-over or its refusal; and the rollback of a wave whose criterion fails. The first five exist for one option today; the last three have never run.
 
@@ -586,7 +611,7 @@ flowchart TD
 | 5 | `WP-IFCAP-PRCA`, `WP-IFCAP-PRCM`, `WP-IFCAP-PRCN` | 89 | 49 | 14 |
 | Total | 18 families | 619 | 289 | 14 steps |
 
-Switchable means the Tier 1 and Tier 2 options, the classes with a route to authority in Rust. Wave 1 exits with nothing switched, which is a recorded outcome: its gate is closed, so M stays authoritative for the family.
+Switchable means the Tier 1 and Tier 2 options, the classes with a route to authority in Rust. Wave 1 exits with nothing switched, and its exit condition is unmet. Its state is recorded, which is what makes that exit legitimate; its gate is closed, so M stays authoritative for the family.
 
 **What does not migrate.** The stored data stays in its own database with no conversion and no second writer; VistA keeps running where it runs; the interface a user sees is unchanged; every write path stays in M; and the original of every ported option keeps running, so a wave can be rolled back to a working system at any point.
 
@@ -598,18 +623,19 @@ Switchable means the Tier 1 and Tier 2 options, the classes with a route to auth
 
 ## Master test strategy
 
-A verdict compares three things and nothing else: the ordered inputs of one case, the transcript and returned value the option produced, and the state of the store afterwards. The recording decides parity, never a reading of the code, and a case with no usable recording is reported as `NOT COMPARED` rather than passed.
+A verdict compares three things and nothing else: the ordered inputs of one case, the transcript and returned value the option produced, and the state of the store afterwards. The recording decides parity, never a reading of the code, and a case with no usable recording is reported as `NOT COMPARED` rather than passed. The team records each case on its own host, twice; a recording is an input to a step and never an output of one.
 
 ```mermaid
 ---
 config:
   theme: base
   themeVariables: { fontFamily: "Liberation Sans", primaryColor: "#FFFFFF", primaryBorderColor: "#0072B2", lineColor: "#333333", xyChart: { plotColorPalette: "#0072B2" } }
+  xyChart: { showDataLabel: true }
 ---
 flowchart TD
   A["Pin the VistA image"] --> B["Load the corpus"]
   B --> C["Record every case twice"]
-  C --> D{"Two runs and their exports identical?"}
+  C --> D{"Two runs and their<br/>exports identical?"}
   D -->|"no"| C
   D -->|"yes"| E["Publish the digest list last"]
   E --> F["Run the Rust side"]
@@ -622,10 +648,10 @@ flowchart TD
 
 | Node | What it does | Evidence it leaves |
 | --- | --- | --- |
-| Pin the VistA image | fixes one versioned copy of VistA for every recording | the image name and its digest, recorded with each case |
+| Pin the VistA image | fixes one versioned copy of VistA, worldvista/vehu:202609, for every recording | the image name and its digest, recorded with each case |
 | Load the corpus | restores the throwaway host from a frozen snapshot and loads the corpus world into it | a base export and its recorded name |
 | Record every case twice | records each case on a fresh host restored from the snapshot | two runs per case and the exports either side of the first |
-| Two runs and their exports identical | the check that makes a recording usable rather than merely present | `runs=IDENTICAL` and `exports=IDENTICAL` in the run summary |
+| Two runs and their exports identical? | the check that makes a recording usable rather than merely present | `runs=IDENTICAL` and `exports=IDENTICAL` in the run summary |
 | Publish the digest list last | makes a truncated recording unusable, because a run that stops early leaves no list | one digest file per case folder, covering every file |
 | Run the Rust side | runs the port against the same inputs through its public interface | the transcript and the returned value per case |
 | Compare byte for byte after normalisation | compares the two outputs, with the case's own documented rules and no other | the first differing line where it differs |
@@ -653,7 +679,7 @@ flowchart TD
 | the equivalence target | 12 | the capture verdicts, the corpus verdicts and the report's own shape |
 | all four | 209 | the crate as it stands, unchanged by later waves |
 
-The same run prints five capture verdicts as passing and the line `MATCHED 213 OF 213 IN-SCOPE CORPUS CASES`, and the report is unchanged by a re-run. Two exceptions are reported rather than patched: one byte-budget test may fail alone on a loaded host, and parallel runs of the bridge target have been unstable under load. The serial command is the one both survive, and no test is edited or given a laxer assertion to make a run pass.
+The same run prints five capture verdicts as passing and the line `MATCHED 213 OF 213 IN-SCOPE CORPUS CASES`, and the report is unchanged by a re-run. The corpus is 231 cases: 213 in scope, 13 boundary cases and 5 crash-recovery cases, and a boundary case never counts as a match. Two exceptions are reported rather than patched: one byte-budget test may fail alone on a loaded host, and parallel runs of the bridge target have been unstable under load. The serial command is the one both survive, and no test is edited or given a laxer assertion to make a run pass.
 
 **The coverage limit.** 47 of the 108 branches are exercised and implemented, and 61 are not exercised by the corpus, which is High confidence because the count is a recorded measurement. A branch no case exercises is outside the equivalence claim rather than silently covered, and a session that reaches one ends after the last prompt written and invents no output.
 
@@ -702,11 +728,11 @@ The same run prints five capture verdicts as passing and the line `MATCHED 213 O
 
 Every figure below is copied from the input at the line named, or computed from copied figures by the arithmetic stated in the next part.
 
-Backlog and its counts: `blueprint/plan/09-engineering-backlog.md:10` for the 18 epics and 623 stories, `:113` for the story classes and their counts, `:94` for the story and epic identifier forms, `:227` for the security stories, `blueprint2/understand/data/4-backlog.csv` for the 623 rows, their five wave values, their tier values and their 18 epics.
+Backlog and its counts: `blueprint/plan/09-engineering-backlog.md:10` for the 18 epics and 623 stories, `:113` for the story classes and their counts, `:94` for the story and epic identifier forms, `:226-231` for the security stories, `blueprint2/understand/data/4-backlog.csv` for the 623 rows, their five wave values, their tier values and their 18 epics.
 
 Wave quantities: `blueprint/plan/15-migration-strategy.md:243-250` for the five waves, their option counts, their tier splits and the 289 switchable options, and `blueprint/tools/plan/work.csv:621-639` for the package option, tier, closure and line cells.
 
-Effort: `blueprint/plan/10-effort-estimation.md:182-207` for the rate ladder and the blended contingency, `:222-236` for the tier table before and after contingency, `:243-263` for the 18 package rows and their sum, `:277-291` for the programme figure and the two line differences, `:218` for the projected lines of Rust, `:233` and `:255` for the four options with no measurable closure, `:134` and `:145-155` for the calibration record and its one-point weakness, `blueprint/tools/plan/tiers.csv:621-623` and `:636` for the tier rows and the population union.
+Effort: `blueprint/plan/10-effort-estimation.md:182-207` for the rate ladder and the blended contingency, `:222-236` for the tier table before and after contingency, `:243-263` for the 18 package rows and their sum, `:241` for the package contingency factor each row's effort applies, `:277-291` for the programme figure and the two line differences, `:218` for the projected lines of Rust, `:233` and `:255` for the four options with no measurable closure, `:134` and `:145-155` for the calibration record and its one-point weakness, `blueprint/tools/plan/tiers.csv:621-623` and `:636` for the tier rows and the population union.
 
 Partition: `blueprint/plan/11-work-breakdown-structure.md:98-130` for the partition rule and its alternatives, `:138-158` for the 18 package identifiers, `:186` and `:190` for the partition check and the routine-sharing difference, `:196-203` for the out-of-partition items, `blueprint/tools/plan/work.csv:621-639`.
 
@@ -714,11 +740,11 @@ Dependencies: `blueprint/plan/12-work-dependency-matrix.md:131-190` for the 49 d
 
 Sequencing: `blueprint/plan/13-implementation-sequencing.md:96-115` for the 14 steps, their packages, prerequisites and base effort, `:191-201` for the streams and the resource limiting each, `:203-224` for the nine-step critical path and its length, `:249-268` for the prerequisite audit.
 
-Roadmap: `blueprint/plan/14-transformation-roadmap.md:88-108` for the phases and their scope, `:122-149` for the own effort, prerequisite finish and duration of each phase, `:158-171` for the blocked phases, `:222-240` for the milestones.
+Roadmap: `blueprint/plan/14-transformation-roadmap.md:88-108` for the phases and their scope, `:110-116` for the two phases that finish before phases numbered below them, `:122-149` for the own effort, prerequisite finish and duration of each phase, `:158-171` for the blocked phases, `:222-240` for the milestones, `:242-252` for the parallel streams and the milestone each feeds.
 
-Migration: `blueprint/plan/15-migration-strategy.md:85-106` for the eight steps, `:136-148` for coexistence per option class, `:152-170` for the switch-over rule and the verdict vocabulary, `:196-229` for rollback, `:239-252` for the five waves and their totals, `:262` for the exclusions.
+Migration: `blueprint/plan/15-migration-strategy.md:85-106` for the eight steps, `:136-148` for coexistence per option class, `:152-170` for the switch-over rule and the verdict vocabulary, `:196-229` for rollback, `:239-252` for the five waves and their totals, `:118` and `:268-270` for the exclusions.
 
-Tests: `blueprint/plan/16-master-test-strategy.md:69-119` for what a verdict is about and the fail-closed list, `:83-136` for the four layers, `:168-183` for who records the captures, `:185-203` for verdict handling and precedence, `:205-226` for the suite as it stands and the two exceptions, `rust/ifcap-po-inquiry/REPORT.md:1354` for the 209 tests, `:2083` for the five capture verdicts, `:2146` for `MATCHED 213 OF 213 IN-SCOPE CORPUS CASES`, `:2489-2495` for 47 of 108 branches.
+Tests: `blueprint/plan/16-master-test-strategy.md:69-119` for what a verdict is about and the fail-closed list, `:83-136` for the four layers, `:168-183` for who records the captures, `:185-203` for verdict handling and precedence, `:205-226` for the suite as it stands and the two exceptions, `rust/ifcap-po-inquiry/REPORT.md:1354` for the 209 tests, `:2081-2114` for the five capture verdicts, `:2139-2144` for the recorded class counts, `:2146` for `MATCHED 213 OF 213 IN-SCOPE CORPUS CASES`, `:2382-2388` for the three cases moved from invalid input to boundary, `:2489-2495` for 47 of 108 branches, `rust/ifcap-po-inquiry/SPEC.md:1296` for the corpus specified as 16 invalid-input and 10 boundary cases, `rust/ifcap-po-inquiry/readMeToRun.md:74-76` for the recording host and the open items, and `rust/ifcap-po-inquiry/SPEC.md:1557-1558` for the open items that record the host.
 
 Scope: `blueprint/tools/plan/scope.csv:2-11` for the export's and the slice's routine and line counts.
 
@@ -733,6 +759,7 @@ Scope: `blueprint/tools/plan/scope.csv:2-11` for the export's and the slice's ro
 - Tier effort after contingency: each tier's lines of M multiplied by the rate and by its contingency, so 10,388 at the base rate and 15 per cent gives 3,992 hours, 26,163 at the base rate and 30 per cent gives 11,367, and 46,034 at the base rate and 50 per cent gives 23,077.
 - 12,329, 38,436 and 64,543 hours: the three tier rows summed cell by cell. The unrounded products sum to 64,543.11 hours at the high case, and that is the figure reported; the effort input prints 64,542 because it adds the rounded cells instead of the unrounded products. The base case sums to 38,436.04 and the low case to 12,328.98.
 - 12,387, 38,617 and 64,849 hours: the 18 package rows summed cell by cell.
+- Package contingency factor: 1 plus (Tier 1 options at 0.15, Tier 2 at 0.30, Tier 3 at 0.50) divided by the package's options. `WP-IFCAP-PRCH` is (14 at 0.15 plus 58 at 0.30 plus 121 at 0.50) divided by 193 options, plus 1, which is 1.4145.
 - 9,986, 31,133 and 52,279 hours: 66,894 lines of M multiplied by 0.1072, 0.3342 and 0.5612 hours per line, each multiplied by the blended 1.3926.
 - 1.3926: 10,388 at 1.15, plus 26,163 at 1.30, plus 46,034 at 1.50, divided by 82,585.
 - 0.5612 hours per line: 321 completed hours divided by 572 lines. 0.1072: 0.5612 multiplied by 0.1910, where 0.1910 is 4,238 divided by 22,187 lines of crate source. 0.3342: the midpoint of 0.1072 and 0.5612.
@@ -741,10 +768,10 @@ Scope: `blueprint/tools/plan/scope.csv:2-11` for the export's and the slice's ro
 - 31,870 hours on the critical path: the 11 package rows the path carries, derived as the package sum of 38,617 less the seven packages no later step waits for, which are 160, 11, 59, 84, 5,612, 0 and 821 hours and sum to 6,747.
 - Roadmap weeks: each phase's own effort in hours divided by 40, added to the latest finish of the phases it waits for. R5 is 10,846 divided by 40, which is 271.15 weeks; R6 adds 4,530 divided by 40, which is 113.25; the chain's last finish is 31,870 divided by 40, which is 796.75 and is reported as 796.8.
 - 705 cross-package edges over 49 directed pairs: the rows of the dependency register carrying an IFCAP caller and an IFCAP callee in two different packages. 34 of those rows carry a mutual call and 15 do not, so 17 pairs are mutual.
-- 652 of 705 edges: 369 plus 170 plus 80 plus 33, the four foundation families' incoming edges.
+- 652 of 705 edges: 369 plus 170 plus 80 plus 33, the four packages with the largest in-degree.
 - 968 closure routines package-local: the 18 package closure cells summed, against the population's 787 distinct routines.
 - 47 of 108 branches: the exercised and implemented branch count against the branch inventory, both recorded.
-- 213 of 213: the in-scope matched cases against the in-scope case count, where the in-scope line counts the common-path and invalid-input classes only.
+- 213 of 213: the in-scope matched cases against the in-scope case count, where the in-scope line counts the common-path and invalid-input classes only. The corpus is 231 cases = 213 in scope + 13 boundary + 5 crash recovery.
 
 **Assumptions and open questions**
 
@@ -753,6 +780,9 @@ Scope: `blueprint/tools/plan/scope.csv:2-11` for the export's and the slice's ro
 - Tier 2 and Tier 3 ports are not demonstrated: no FileMan template, date prompt, queue or write path has been ported, so those tiers' estimates rest on contingency alone. Confidence: Low.
 - Four options carry no measurable closure, because their entry routines are files in no package directory; their zero effort is by construction rather than measurement, and a later run needs a routine the source does not offer. Confidence: Low.
 - Effort for ingesting a facility's version, classifying the differences it shows and proving parity per facility is not sized, and the estimate sizes porting on one VistA version only. Confidence: Low.
+- Increment 1's gate is closed and nothing was built: its three designed cases, DO-01 to DO-03, are not compared. It adds zero routines and zero lines of M, and its outcome values are not measured. Confidence: High that it is not built.
+- The corpus was specified as 16 invalid-input and 10 boundary cases, and recorded as 13 and 13. CE-04, CE-06 and CE-08 moved from invalid input to boundary, and the recorded figures are the ones reported. Confidence: High, because the counts are recorded.
+- The thin-slice evidence covers one recorded corpus of 231 cases of one VistA option, on one pinned VistA image, recorded on one host. Process sign-off items remain open, and it makes no claim about other VistA instances. That recording was made by the team on one Apple Silicon host, with the amd64 image under emulation. The specification's open items record it. Confidence: High, because the records exist.
 - The increments beyond the first are not built: they are plan rows that name work and write no code. Confidence: High that they are not built.
 - 61 of the 108 branches are not exercised by the corpus, so a branch no case reaches is outside the equivalence claim. Confidence: High, because the count is recorded.
 - No staffing level is fixed, so the milestone set is reached when evidence exists rather than at a date. Confidence: Low for any elapsed reading.
@@ -765,6 +795,6 @@ One statement comes from stakeholder input rather than from a measurement, and i
 
 **Data files**
 
-- `data/4-backlog.csv`: the 623 stories, with epic, option, tier, wave and acceptance criterion.
-- `data/4-dependency-matrix.csv`: the 49 directed cross-package pairs, with edge counts and the mutual flag.
-- `charts/4-effort-by-tier.vl.json`: the chart data and specification for the effort chart, which prints from its rendered sibling `charts/4-effort-by-tier.svg`.
+- [data/4-backlog.csv](data/4-backlog.csv): the 623 stories, with epic, option, tier, wave and acceptance criterion.
+- [data/4-dependency-matrix.csv](data/4-dependency-matrix.csv): the 49 directed cross-package pairs, with edge counts and the mutual flag.
+- [charts/4-effort-by-tier.vl.json](charts/4-effort-by-tier.vl.json): the chart data and specification for the effort chart, which prints from its rendered sibling `charts/4-effort-by-tier.svg`.
