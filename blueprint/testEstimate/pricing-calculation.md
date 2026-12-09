@@ -128,7 +128,7 @@ The three formulas, in words and symbols:
 - Path 2 price = round to the nearest $1,000 of (projected lines of Rust × (1 − 0.05) × $1.00 per line).
 - Duration = the critical-path hours for the case ÷ 40, shown to one decimal.
 
-Three things are applied exactly once. The contingency is applied once, to the base hours. The 5 per cent deduction is applied once, on each path. The plan's own deduction of the delivered 572 lines is never applied as well, because the 5 per cent deduction replaces it; applying both would deduct the same work twice. Intermediate values stay unrounded, and only final prices are rounded, to the nearest $1,000. Hours and lines are shown as whole units, and weeks to one decimal.
+Three things are each applied no more than once. The contingency is applied once, to the base hours. The 5 per cent deduction is applied once, on each path. The plan's own deduction of the delivered 572 lines is never applied as well, because the 5 per cent deduction replaces it; applying both would deduct the same work twice. Intermediate values stay unrounded, and only final prices are rounded, to the nearest $1,000. Hours and lines are shown as whole units, and weeks to one decimal.
 
 ## Evidence
 
