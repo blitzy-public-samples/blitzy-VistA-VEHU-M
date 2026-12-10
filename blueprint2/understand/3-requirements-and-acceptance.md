@@ -265,6 +265,7 @@ config:
 stateDiagram-v2
     [*] --> Defined
     Defined --> EvidenceRecorded: the command runs and its output is recorded
+    EvidenceRecorded: Evidence recorded
     EvidenceRecorded --> Reviewed: a named reviewer applies the pass bar
     Reviewed --> Accepted: a recorded, deliberate act
     Reviewed --> Failed: a clause is not met

@@ -354,7 +354,7 @@ gantt
     section Duration groups
     Purchasing family, wave 1 :g1, 0, 271200
     Remaining IFCAP families :g2, 271200, 771900
-    Cross-package waves :g3, 0, 796800
+    Cross-package waves (critical) :crit, g3, 0, 796800
     section Milestones
     M-01 :milestone, m1, 0, 0d
     M-02 :milestone, m2, 0, 0d
@@ -371,7 +371,7 @@ gantt
 |---|---|---|---|
 | Purchasing family, wave 1 | 0 | 271.2 | 3,479 / 10,846 / 18,213 |
 | Remaining IFCAP families | 271.2 | 500.7 | 5,523 / 17,220 / 28,917 |
-| Cross-package waves | 0 | 796.8 | 3,385 / 10,551 / 17,719 |
+| Cross-package waves (critical) | 0 | 796.8 | 3,385 / 10,551 / 17,719 |
 | M-01 | 0 | 0 | blocked: no porting hour is separable |
 | M-02 | 0 | 0 | 0 / 0 / 0 |
 | M-03 | blocked | blocked | blocked |

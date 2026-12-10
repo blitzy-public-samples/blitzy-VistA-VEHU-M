@@ -125,6 +125,7 @@ config:
   theme: base
   themeVariables: { fontFamily: "Liberation Sans", primaryColor: "#FFFFFF", primaryBorderColor: "#0072B2", lineColor: "#333333", xyChart: { plotColorPalette: "#0072B2" } }
   xyChart: { showDataLabel: true }
+  themeCSS: ".plot text { font-size: 14px; }"
 ---
 xychart-beta
     title "Future-state rules by delivery scope"
@@ -170,6 +171,7 @@ config:
   theme: base
   themeVariables: { fontFamily: "Liberation Sans", primaryColor: "#FFFFFF", primaryBorderColor: "#0072B2", lineColor: "#333333", xyChart: { plotColorPalette: "#0072B2" } }
   xyChart: { showDataLabel: true }
+  themeCSS: ".plot text { font-size: 14px; }"
 ---
 xychart-beta
     title "Findings by severity band"
