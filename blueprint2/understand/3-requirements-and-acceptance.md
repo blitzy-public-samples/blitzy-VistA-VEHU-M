@@ -223,7 +223,7 @@ flowchart TD
 
 | Node | What it holds |
 |---|---|
-| FR-1901-01 to FR-1901-10 | Ten requirements, one per input class: five fixed by the golden captures and five by the corpus classes |
+| FR-1901-01 to FR-1901-10 | Ten requirements, one per input class: five fixed by the golden captures, one by the exit input, and four by the corpus classes |
 | WP-IFCAP-PRCH | The work package holding both options, 193 options of which one is ported |
 | ST-PRCH-1901 | The backlog story recording what the delivered port took, and the template for the stories that follow |
 | Equivalence tests and GC-01 to GC-05 | The twelve equivalence tests that print the per-case verdicts and write the report, and the five golden captures, each reading PASS |
@@ -248,7 +248,7 @@ Increment 1's chain ends at a gate criterion rather than at a test result, and e
 
 The orphan check settles what sits on the other side of the join. One test target and one criterion are assigned to requirements that already exist, being the end-to-end capture test and the crate-level suite command. The remaining items are infrastructure, resource limits or document gates, and each is named with the record that owns it. On the requirement side the orphan list is empty.
 
-The fourteen future-state requirements trace to their rules, their enforcing components and a verification method. Each of the fourteen carries "no backlog item yet" and "no acceptance criterion yet" in the matrix, and those missing links carry Low confidence. That absence is carried openly rather than filled with an invented identifier. The risk it creates is stated in the appendix. Every cell either resolves to an identifier another record owns or states that no such record exists yet. No cell carries a plausible-looking invented string.
+The fourteen future-state requirements trace to their rules, their enforcing components and a verification method. Each of the fourteen carries "no backlog item yet" and "no acceptance criterion yet" in the matrix, and those missing links carry Low confidence. That absence is carried openly rather than filled with an invented identifier. Until those links exist, the fourteen requirements can be neither scheduled nor signed off. Every cell either resolves to an identifier another record owns or states that no such record exists yet. No cell carries a plausible-looking invented string.
 
 
 ## Acceptance criteria you sign off on

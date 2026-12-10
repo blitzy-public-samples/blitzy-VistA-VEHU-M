@@ -9,7 +9,7 @@ Five findings carry the decision.
 - **The backlog is fixed and countable.** 623 stories cover 619 options plus 4 security findings in migrated code. 18 epics cover the whole population, and no option sits in two packages. Most work is in the first two waves: 193 and 229 options.
 - **Effort is 38,436 hours at base by tier, and 31,133 hours is the programme figure.** The tier sum counts a shared routine once per tier, so it overstates the work by 15,691 lines. The population union of 66,894 lines, counted once, is the figure to price. The range is 9,986 to 52,279 hours.
 - **The critical path is 796.8 effort-weeks at base, and it is effort and not elapsed time.** No staffing level is fixed anywhere in the plan, so the duration is 40 hours a week on the longest chain of dependent steps. Fixing the engineer count is what turns it into elapsed time.
-- **Authority moves option by option on evidence.** Five waves move 289 of the 619 options; the 330 write-path options stay in M permanently. A wave rolls back by reverting one Rust commit, never by changing a routine under the VistA packages.
+- **Authority moves option by option on evidence.** Five waves put 289 of the 619 options on a route to Rust authority; the 330 write-path options stay in M permanently. A wave rolls back by reverting one Rust commit, never by changing a routine under the VistA packages.
 - **The proof standard already exists.** The one ported option passes 209 tests and matches 213 of 213 in-scope cases, with the 13 boundary and 5 crash-recovery cases counted apart. Every later option is held to that standard. This evidence covers one recorded corpus of 231 cases of one VistA option, on one pinned VistA image, recorded on one host. Process sign-off items remain open, and it makes no claim about other VistA instances.
 
 **Next step: fix the staffing level.** A team size turns the effort-weeks into elapsed time. Nothing else in the plan waits on a decision the customer has not already been asked for.
@@ -118,7 +118,7 @@ The rounded high-case cells sum to 64,542 hours; the unrounded products sum to 6
 | T3 | 4,934.8 / 15,384.6 / 25,834.3 | 50 per cent | 7,402 / 23,077 / 38,751 |
 | Tier-local sum | 8,853.1 / 27,599.9 / 46,346.7 | 1.3926 blended | 12,329 / 38,436 / 64,543 |
 
-**The three sums, and why they differ.** The tier rows sum to 82,585 lines of M and the 18 package rows to 83,244, against a union of 66,894 lines. The gaps are measurable. The tier rows sit 15,691 lines above the union, the package rows 16,350. In both cases a shared utility is counted once per tier or per package. The tier sum of 64,543 hours and the package-local sum of 38,617 are sums, not totals. The union figure of 31,133 hours at base is the programme figure.
+**The three sums, and why they differ.** The tier rows sum to 82,585 lines of M and the 18 package rows to 83,244, against a union of 66,894 lines. The tier rows sit 15,691 lines above the union, the package rows 16,350. In both cases a shared utility is counted once per tier or per package. The tier sum of 38,436 base hours and the package-local sum of 38,617 base hours are sums, not totals. The union figure of 31,133 hours at base is the programme figure.
 
 | View | Lines of M counted | Low, hours | Base, hours | High, hours |
 | --- | ---: | ---: | ---: | ---: |
@@ -277,7 +277,7 @@ The entry routine decides the family, not the head of the sorted closure list. R
 
 **The partition check.** The 18 package counts sum to 619 options, and the tier cells to 71, 218 and 330. The 619 option rows carry 619 distinct identifiers. Twelve of the 18 packages hold options of more than one tier. So a tier cannot itself be a work package. The 18 package closure cells sum to 968 against a population figure of 787. Their line cells sum to 83,244 against 66,894. The difference is routine sharing. A package counts the routines its options exercise, and the population counts each routine once.
 
-**Out of the partition.** The build's work is the 619 report options, not the wider 774 of report or action type. 155 action options are inventoried rather than planned, and 261 options of six other types are counted and not planned. A plan built on the wider census would carry 155 options nobody ported.
+**Out of the partition.** The build's work is the 619 report options, not the wider 774 of report or action type. 155 action options are inventoried rather than planned, and 261 options of six other types are counted and not planned.
 
 ## Work dependency matrix
 
@@ -354,7 +354,7 @@ flowchart TB
 | `WP-IFCAP-PRCV` | 14 | 4 | 1 | 1 |
 | `WP-IFCAP-PRCD` | 1 | 1 | 0 | 0 |
 
-Six packages appear in no line above and carry no cross-package call in either direction: `WP-IFCAP-PRC1`, `WP-IFCAP-PRC2`, `WP-IFCAP-PRCA`, `WP-IFCAP-PRCM`, `WP-IFCAP-PRCN` and `WP-IFCAP-PRCR`. Three of them call nothing and are called by nothing. The other three hold options whose entry routines are files of another package or of no package directory. So no call of theirs is incident to the 18.
+Six packages appear in no line above and carry no cross-package call in either direction: `WP-IFCAP-PRC1`, `WP-IFCAP-PRC2`, `WP-IFCAP-PRCA`, `WP-IFCAP-PRCM`, `WP-IFCAP-PRCN` and `WP-IFCAP-PRCR`. Three of them call nothing and are called by nothing. The other three hold options whose entry routines are files of another package or of no package directory.
 
 **Where the weight sits.** The 705 edges concentrate on shared utilities. Nine packages reach a site-context wrapper, six a yes/no reader, six a queue-printouts helper and eight the control-point activity utilities. The four packages with the largest in-degree carry 652 of the 705 edges, 92.5 per cent of the cross-package weight. The interlock is narrow rather than diffuse.
 
@@ -635,7 +635,7 @@ The first five exist for one option today; the last three have never run.
 | 5 | `WP-IFCAP-PRCA`, `WP-IFCAP-PRCM`, `WP-IFCAP-PRCN` | 89 | 49 | 14 |
 | Total | 18 families | 619 | 289 | 14 steps |
 
-Switchable means the Tier 1 and Tier 2 options, the classes with a route to authority in Rust. Wave 1 exits with nothing switched, and its exit condition is unmet. Its state is recorded, which is what makes that exit legitimate; its gate is closed, so M stays authoritative for the family.
+Switchable means the Tier 1 and Tier 2 options, the classes with a route to authority in Rust. A Tier 2 option's route opens only once the FileMan facility it needs exists, so 289 counts routes, not switches. Wave 1 exits with nothing switched, and its exit condition is unmet. Its state is recorded, which is what makes that exit legitimate; its gate is closed, so M stays authoritative for the family.
 
 **What does not migrate.** Five things stay where they are.
 
@@ -785,7 +785,7 @@ The effort figures are recorded in `blueprint/plan/10-effort-estimation.md`. Its
 
 The partition figures are recorded in `blueprint/plan/11-work-breakdown-structure.md:98-130` for the partition rule and its alternatives. Its `:138-158` holds the 18 package identifiers, `:186` and `:190` the partition check and the routine-sharing difference, and `:196-203` the out-of-partition items. `blueprint/tools/plan/work.csv:621-639` holds the cells behind them.
 
-The dependency figures are recorded in `blueprint/plan/12-work-dependency-matrix.md:131-190` for the 49 directed pairs and their 705 edges. Its `:195-210` holds the degrees and the six packages carrying none, and `:212-230` the heaviest callees. `:331-352` holds the per-package prerequisites, `:354-363` the blockers that are not code, and `:402-424` the 17 mutual pairs. `blueprint2/understand/data/4-dependency-matrix.csv` holds the 49 rows and their mutual flags.
+The dependency figures are recorded in `blueprint/plan/12-work-dependency-matrix.md:131-190` for the 49 directed pairs and their 705 edges. Its `:195-210` holds the degrees and the six packages carrying none, and `:212-230` the heaviest callees. `:319` holds the 345 edges into namespaces no package owns. `:331-352` holds the per-package prerequisites, `:354-363` the blockers that are not code, and `:402-424` the 17 mutual pairs. `blueprint2/understand/data/4-dependency-matrix.csv` holds the 49 rows and their mutual flags.
 
 The sequencing figures are recorded in `blueprint/plan/13-implementation-sequencing.md:96-115` for the 14 steps, their packages, prerequisites and base effort. Its `:191-201` holds the streams and the resource limiting each, `:203-224` the nine-step critical path and its length, and `:249-268` the prerequisite audit.
 
