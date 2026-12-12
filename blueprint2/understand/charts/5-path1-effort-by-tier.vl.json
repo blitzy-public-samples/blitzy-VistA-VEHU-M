@@ -1,0 +1,43 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Hours on the 95 per cent basis rise from 3,793 at Tier 1 to 21,923 at Tier 3, in a range that widens with the tier. Grouped bar, Vega-Lite.",
+  "data": {
+    "values": [
+      {"tier": "T1", "case_name": "Low", "hours": 1217},
+      {"tier": "T1", "case_name": "Base", "hours": 3793},
+      {"tier": "T1", "case_name": "High", "hours": 6369},
+      {"tier": "T2", "case_name": "Low", "hours": 3464},
+      {"tier": "T2", "case_name": "Base", "hours": 10798},
+      {"tier": "T2", "case_name": "High", "hours": 18133},
+      {"tier": "T3", "case_name": "Low", "hours": 7032},
+      {"tier": "T3", "case_name": "Base", "hours": 21923},
+      {"tier": "T3", "case_name": "High", "hours": 36814}
+    ]
+  },
+  "width": 480,
+  "height": 320,
+  "layer": [
+    {
+      "mark": "bar",
+      "encoding": {
+        "x": {"field": "tier", "type": "nominal", "title": "Tier", "sort": ["T1", "T2", "T3"], "axis": {"labelAngle": 0}},
+        "xOffset": {"field": "case_name", "type": "nominal", "sort": ["Low", "Base", "High"], "title": "Case"},
+        "y": {"field": "hours", "type": "quantitative", "title": "Hours on the 95 per cent basis", "scale": {"domain": [0, 40000]}},
+        "color": {"field": "case_name", "type": "nominal", "title": "Case", "scale": {"domain": ["Low", "Base", "High"], "range": ["#56B4E9", "#0072B2", "#D55E00"]}, "legend": {"orient": "bottom"}}
+      }
+    },
+    {
+      "mark": {"type": "text", "baseline": "bottom", "dy": -4, "fontSize": 10},
+      "encoding": {
+        "x": {"field": "tier", "type": "nominal", "title": "Tier", "sort": ["T1", "T2", "T3"], "axis": {"labelAngle": 0}},
+        "xOffset": {"field": "case_name", "type": "nominal", "sort": ["Low", "Base", "High"], "title": "Case"},
+        "y": {"field": "hours", "type": "quantitative", "scale": {"domain": [0, 40000]}},
+        "text": {"field": "hours", "type": "quantitative", "format": ","}
+      }
+    }
+  ],
+  "config": {
+    "font": "Liberation Sans",
+    "view": {"stroke": null}
+  }
+}

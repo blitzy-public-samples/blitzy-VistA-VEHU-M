@@ -1,0 +1,91 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Only IFCAP changes among the 206 packages: 205 are retained and one is modified, and nothing is added or retired. Packages are grouped by role class because a chart of 206 packages would break the readability limit. The per-package verdicts are in data/2-package-verdicts.csv. Stacked bar, Vega-Lite.",
+  "data": {
+    "values": [
+      {"role_class": "unchanged", "verdict": "retain", "packages": 153},
+      {"role_class": "unchanged", "verdict": "modify", "packages": 0},
+      {"role_class": "unchanged", "verdict": "add", "packages": 0},
+      {"role_class": "unchanged", "verdict": "retire", "packages": 0},
+      {"role_class": "service", "verdict": "retain", "packages": 20},
+      {"role_class": "service", "verdict": "modify", "packages": 0},
+      {"role_class": "service", "verdict": "add", "packages": 0},
+      {"role_class": "service", "verdict": "retire", "packages": 0},
+      {"role_class": "registry-only", "verdict": "retain", "packages": 29},
+      {"role_class": "registry-only", "verdict": "modify", "packages": 0},
+      {"role_class": "registry-only", "verdict": "add", "packages": 0},
+      {"role_class": "registry-only", "verdict": "retire", "packages": 0},
+      {"role_class": "globals-only", "verdict": "retain", "packages": 2},
+      {"role_class": "globals-only", "verdict": "modify", "packages": 0},
+      {"role_class": "globals-only", "verdict": "add", "packages": 0},
+      {"role_class": "globals-only", "verdict": "retire", "packages": 0},
+      {"role_class": "unregistered", "verdict": "retain", "packages": 1},
+      {"role_class": "unregistered", "verdict": "modify", "packages": 0},
+      {"role_class": "unregistered", "verdict": "add", "packages": 0},
+      {"role_class": "unregistered", "verdict": "retire", "packages": 0},
+      {"role_class": "under-port", "verdict": "retain", "packages": 0},
+      {"role_class": "under-port", "verdict": "modify", "packages": 1},
+      {"role_class": "under-port", "verdict": "add", "packages": 0},
+      {"role_class": "under-port", "verdict": "retire", "packages": 0}
+    ]
+  },
+  "width": 480,
+  "height": 300,
+  "layer": [
+    {
+      "mark": "bar",
+      "encoding": {
+        "x": {
+          "field": "role_class",
+          "type": "nominal",
+          "title": "Role class",
+          "sort": ["unchanged", "service", "registry-only", "globals-only", "unregistered", "under-port"],
+          "axis": {"labelAngle": 0}
+        },
+        "y": {
+          "field": "packages",
+          "type": "quantitative",
+          "title": "Packages",
+          "stack": "zero"
+        },
+        "order": {"field": "verdict", "sort": "descending"},
+        "color": {
+          "field": "verdict",
+          "type": "nominal",
+          "title": "Verdict",
+          "scale": {
+            "domain": ["retain", "modify", "add", "retire"],
+            "range": ["#0072B2", "#E69F00", "#009E73", "#D55E00"]
+          },
+          "legend": {"orient": "bottom"}
+        }
+      }
+    },
+    {
+      "mark": {"type": "text", "baseline": "middle", "fontSize": 10, "color": "#333333"},
+      "transform": [
+        {"filter": "datum.packages > 0"},
+        {
+          "stack": "packages",
+          "groupby": ["role_class"],
+          "sort": [{"field": "verdict", "order": "descending"}],
+          "as": ["seg_start", "seg_end"]
+        },
+        {"calculate": "(datum.seg_start + datum.seg_end) / 2", "as": "seg_mid"},
+        {"calculate": "datum.packages < 8 ? datum.seg_end + 5 : datum.seg_mid", "as": "label_y"}
+      ],
+      "encoding": {
+        "x": {
+          "field": "role_class",
+          "type": "nominal",
+          "title": "Role class",
+          "sort": ["unchanged", "service", "registry-only", "globals-only", "unregistered", "under-port"],
+          "axis": {"labelAngle": 0}
+        },
+        "y": {"field": "label_y", "type": "quantitative"},
+        "text": {"field": "packages", "type": "quantitative", "format": ","}
+      }
+    }
+  ],
+  "config": {"font": "Liberation Sans", "view": {"stroke": null}}
+}

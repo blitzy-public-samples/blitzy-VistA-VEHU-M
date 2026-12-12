@@ -1,0 +1,208 @@
+package,role_class,verdict,what_changes
+A1BF RESPONSE TIME,unchanged,retain,none
+A4AR REGISTRATION,unchanged,retain,none
+ACCOUNTS RECEIVABLE,service,retain,none
+ADVANCED MEDICATION PLATFORM,unchanged,retain,none
+ADVERSE REACTION TRACKING,unchanged,retain,none
+ALBANY OIFO,unchanged,retain,none
+ALTOONA VA,globals-only,retain,none
+ASISTS,unchanged,retain,none
+AUTHORIZATION/SUBSCRIPTION,unchanged,retain,none
+AUTO REPLENISHMENT/WARD STOCK,unchanged,retain,none
+AUTOMATED INFO COLLECTION SYS,unchanged,retain,none
+AUTOMATED LAB INSTRUMENTS,unchanged,retain,none
+AUTOMATED MED INFO EXCHANGE,unchanged,retain,none
+BAR CODE MED ADMIN,unchanged,retain,none
+BED MANAGEMENT SOLUTIONS,registry-only,retain,none
+BENEFICIARY TRAVEL,unchanged,retain,none
+BIRMINGHAM CIOFO,unchanged,retain,none
+CAPACITY MANAGEMENT,unchanged,retain,none
+CARE MANAGEMENT,unchanged,retain,none
+CLINICAL CASE REGISTRIES,unchanged,retain,none
+CLINICAL INFO RESOURCE NETWORK,unchanged,retain,none
+CLINICAL MONITORING SYSTEM,unchanged,retain,none
+CLINICAL PROCEDURES,unchanged,retain,none
+CLINICAL REMINDERS,unchanged,retain,none
+CLINICAL WORKSTATION,registry-only,retain,none
+CMOP,unchanged,retain,none
+COMMUNICATIONS SERVICE LIBRARY,registry-only,retain,none
+COMMUNITY VIEWER,registry-only,retain,none
+CONSULT/REQUEST TRACKING,unchanged,retain,none
+CONTROLLED SUBSTANCES,service,retain,none
+CORBA SERVICES,unchanged,retain,none
+CPRS PLUGINS,registry-only,retain,none
+CPT/HCPCS CODES,service,retain,none
+CREDENTIALS TRACKING,unchanged,retain,none
+CW GUIMAIL,unchanged,retain,none
+DENTAL,unchanged,retain,none
+DIETETICS,unchanged,retain,none
+DIRECT SECURE MESSAGING,registry-only,retain,none
+DRG GROUPER,unchanged,retain,none
+DRUG ACCOUNTABILITY,service,retain,none
+DSS EXTRACTS,unchanged,retain,none
+DSS VXVISTA ENHANCEMENT,registry-only,retain,none
+E CLAIMS MGMT ENGINE,unchanged,retain,none
+EEO COMPLAINT TRACKING,unchanged,retain,none
+ELECTRONIC HEALTH MODERNIZATION,unchanged,retain,none
+ELECTRONIC SIGNATURE,unchanged,retain,none
+EMERGENCY DEPARTMENT INTEGRATION SOFTWARE,unchanged,retain,none
+ENGINEERING,service,retain,none
+ENROLLMENT APPLICATION SYSTEM,unchanged,retain,none
+ENTERPRISE HEALTH MANAGEMENT PLATFORM,unchanged,retain,none
+ENTERPRISE SUPPORT SOLUTION,unchanged,retain,none
+ENTERPRISE TERMINOLOGY SERVICES,unchanged,retain,none
+EQUIPMENT/TURN-IN REQUIEST,service,retain,none
+EVENT CAPTURE,unchanged,retain,none
+EVENT DRIVEN REPORTING,unchanged,retain,none
+EXT REV TRACK,unchanged,retain,none
+FEE BASIS,service,retain,none
+FEE BASIS CLAIMS SYSTEM,registry-only,retain,none
+FILEMAN DELPHI COMPONENTS,registry-only,retain,none
+FOUNDATIONS,unchanged,retain,none
+FUNCTIONAL INDEPENDENCE,unchanged,retain,none
+GEN. MED. REC. - GENERATOR,unchanged,retain,none
+GEN. MED. REC. - I/O,unchanged,retain,none
+GEN. MED. REC. - VITALS,unchanged,retain,none
+GENERIC CODE SHEET,service,retain,none
+GRAPHICS,unchanged,retain,none
+HEALTH DATA & INFORMATICS,unchanged,retain,none
+HEALTH DATA REPOSITORY,registry-only,retain,none
+HEALTH LEVEL SEVEN,service,retain,none
+HEALTH SUMMARY,unchanged,retain,none
+HEALTHEVET DESKTOP,unchanged,retain,none
+HINES OIFO,unchanged,retain,none
+HINQ,unchanged,retain,none
+HOSPITAL BASED HOME CARE,unchanged,retain,none
+HOUSTON VAMC,unchanged,retain,none
+IFCAP,under-port,modify,"The display option 1901 PRCH DISPLAY PO is ported to Rust and 10270 PRCH DISPLAY DELIVERY ORDER is planned, while the family's other 617 classified options keep their M behaviour."
+IMAGING,unchanged,retain,none
+INCIDENT REPORTING,unchanged,retain,none
+INCOME VERIFICATION MATCH,unchanged,retain,none
+INCOMPLETE RECORDS TRACKING,unchanged,retain,none
+INPATIENT MEDICATIONS,unchanged,retain,none
+INSURANCE CAPTURE BUFFER,unchanged,retain,none
+INTEGRATED BILLING,unchanged,retain,none
+INTEGRATED HOME TELEHEALTH,registry-only,retain,none
+INTEGRATED PATIENT FUNDS,unchanged,retain,none
+INTERIM MANAGEMENT SUPPORT,unchanged,retain,none
+JOINT LEGACY VIEWER,unchanged,retain,none
+KERNEL,service,retain,none
+LAB SERVICE,unchanged,retain,none
+LEXICON UTILITY,unchanged,retain,none
+LIBRARY,unchanged,retain,none
+LIGHTHOUSE,unchanged,retain,none
+LIST MANAGER,service,retain,none
+M XML PARSER,unchanged,retain,none
+MAILMAN,service,retain,none
+MASH UTILITIES,unchanged,retain,none
+MASTER PATIENT INDEX VISTA,unchanged,retain,none
+MCCR BACKBILLING,unchanged,retain,none
+MCCR NATIONAL DATABASE - FIELD,registry-only,retain,none
+MEDICAL HEALTH ESCREENING,unchanged,retain,none
+MEDICATION ORDER CHECK HEALTHCARE APPLICATION,registry-only,retain,none
+MEDICINE,unchanged,retain,none
+MENTAL HEALTH,unchanged,retain,none
+MRSA INITIATIVE REPORTS,unchanged,retain,none
+MICOM,unchanged,retain,none
+MOBILE MENTAL HEALTH PROGRAM,unchanged,retain,none
+MOBILE SCHEDULING APPLICATIONS SUITE,unchanged,retain,none
+MY HEALTHEVET,unchanged,retain,none
+NATIONAL DRUG FILE,unchanged,retain,none
+NATIONAL HEALTH INFORMATION NETWORK,unchanged,retain,none
+NATIONAL LABORATORY TEST,unchanged,retain,none
+NATIONAL ONLINE INFORMATION SHARING,unchanged,retain,none
+NATIONAL UTILIZATION MANAGEMENT INTEGRATION,registry-only,retain,none
+NATIONAL VISTA SUPPORT,unchanged,retain,none
+NDBI,unchanged,retain,none
+NETWORK HEALTH EXCHANGE,unchanged,retain,none
+NEW MEXICO HCS,unchanged,retain,none
+NURSING SERVICE,unchanged,retain,none
+OCCUPATIONAL HEALTH RECORD-KEEPING SYSTEM,registry-only,retain,none
+OCCURRENCE SCREEN,unchanged,retain,none
+ODS,unchanged,retain,none
+ODS-MAS,registry-only,retain,none
+OLD DMMS,unchanged,retain,none
+ONCOLOGY,unchanged,retain,none
+ORDER ENTRY/RESULTS REPORTING,service,retain,none
+OUTPATIENT PHARMACY,unchanged,retain,none
+PAID,unchanged,retain,none
+PALO ALTO HCS,unchanged,retain,none
+PATCH MODULE,registry-only,retain,none
+PATIENT ASSESSMENT DOCUMENTATION,unchanged,retain,none
+PATIENT DATA EXCHANGE,unchanged,retain,none
+PATIENT REPRESENTATIVE,unchanged,retain,none
+PATIENT-CENTERED MANAGEMENT MODULE,registry-only,retain,none
+PCE PATIENT CARE ENCOUNTER,unchanged,retain,none
+PHARMACY BENEFITS MANAGEMENT,unchanged,retain,none
+PHARMACY DATA MANAGEMENT,service,retain,none
+PHARMACY ENTERPRISE CUSTOMIZATION SYSTEM,registry-only,retain,none
+PHARMACY PRESCRIPTION PRACTICE,unchanged,retain,none
+PHARMACY PRODUCT SYSTEM-NATIONAL,registry-only,retain,none
+PHOENIX VAMC,unchanged,retain,none
+POLICE & SECURITY,unchanged,retain,none
+PROBLEM LIST,unchanged,retain,none
+PROGRESS NOTES,unchanged,retain,none
+PROSTHETICS,service,retain,none
+PROSTHETICS VISION 4 SIGHT II,unchanged,retain,none
+PROVIDENCE VAMC,unchanged,retain,none
+QUALITY ASSURANCE INTEGRATION,unchanged,retain,none
+QUASAR,unchanged,retain,none
+RADIOLOGY/NUCLEAR MEDICINE,unchanged,retain,none
+REAL TIME LOCATION SYSTEM,service,retain,none
+RECORD TRACKING,unchanged,retain,none
+REGISTRATION,service,retain,none
+RELEASE OF INFORMATION,unchanged,retain,none
+REMOTE ORDER/ENTRY SYSTEM,unchanged,retain,none
+RICHMOND VAMC,unchanged,retain,none
+RPC BROKER,unchanged,retain,none
+RUN TIME LIBRARY,unchanged,retain,none
+SALT LAKE OIFO,unchanged,retain,none
+SCHEDULING,unchanged,retain,none
+SCREEN HANDLER FOR FILEMAN,unchanged,retain,none
+SEA ISLAND SYSTEM REGISTRATION,registry-only,retain,none
+SHIFT HANDOFF TOOL,unchanged,retain,none
+SILVER SPRING OIFO,unchanged,retain,none
+SOCIAL WORK,unchanged,retain,none
+SPINAL CORD DYSFUNCTION,unchanged,retain,none
+SUICIDE HOTLINE,unchanged,retain,none
+SURGERY,service,retain,none
+SURVEY GENERATOR,unchanged,retain,none
+TBI - TRAUMATIC BRAIN INJURY,registry-only,retain,none
+TEMPORARY GLOBALS,registry-only,retain,none
+TEXT INTEGRATION UTILITIES,unchanged,retain,none
+TOOLKIT,service,retain,none
+— (no registry name),unregistered,retain,none
+UTILIZATION MANAGEMENT ROLLUP,unchanged,retain,none
+UTILIZATION REVIEW,unchanged,retain,none
+VA CERTIFIED COMPONENTS - DSSI,unchanged,retain,none
+VA FILEMAN,service,retain,none
+VA POINT OF SERVICE,unchanged,retain,none
+VA-DOD SHARING,globals-only,retain,none
+VBECS,unchanged,retain,none
+VDEF,unchanged,retain,none
+VENDOR - AUDIOFAX INC.,unchanged,retain,none
+VENDOR - DOCUMENT STORAGE SYS,unchanged,retain,none
+VENDOR - ISI,unchanged,retain,none
+VENDOR - PIONEER,unchanged,retain,none
+VETERANS AUTHORIZATION AND PREFERENCES,registry-only,retain,none
+VETERANS DATA INTEGRATION AND FEDERATION,unchanged,retain,none
+VETERANS HEALTH IDENTIFICATION CARD,registry-only,retain,none
+VIRTUAL PATIENT RECORD,unchanged,retain,none
+VISN 20,registry-only,retain,none
+VISTA INTEGRATION ADAPTER,unchanged,retain,none
+VISTA PACKAGE SIZING UTILITY,registry-only,retain,none
+VISTA WEB,unchanged,retain,none
+VISTALINK,unchanged,retain,none
+VISTALINK SECURITY,unchanged,retain,none
+VISUAL IMPAIRMENT SERVICE TEAM,unchanged,retain,none
+VOLUNTARY SERVICE SYSTEM,registry-only,retain,none
+VOLUNTARY TIMEKEEPING,unchanged,retain,none
+VPE SHELL,unchanged,retain,none
+WASHINGTON VAMC,unchanged,retain,none
+WEB SERVICES CLIENT,unchanged,retain,none
+WEBVRAM,unchanged,retain,none
+WEST PALM BEACH VAMC,unchanged,retain,none
+WIRELESS MEDICATION ADMIN,registry-only,retain,none
+WOMEN'S HEALTH,unchanged,retain,none
+WOUNDED INJURED & ILL WARRIORS,unchanged,retain,none
+rust/ifcap-po-inquiry,component,modify,"It gains one module group per ported work-package family and one entry point per ported option, and its public surface changes additively only."

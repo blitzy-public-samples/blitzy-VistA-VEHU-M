@@ -1,0 +1,88 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Write-path options carry most of the effort, 23,077 base hours at Tier 3, in the widest range of 7,402 to 38,751 hours. Grouped bar, Vega-Lite.",
+  "data": {
+    "values": [
+      {"tier": "T1", "case_name": "Low", "hours": 1281},
+      {"tier": "T1", "case_name": "Base", "hours": 3992},
+      {"tier": "T1", "case_name": "High", "hours": 6704},
+      {"tier": "T2", "case_name": "Low", "hours": 3646},
+      {"tier": "T2", "case_name": "Base", "hours": 11367},
+      {"tier": "T2", "case_name": "High", "hours": 19087},
+      {"tier": "T3", "case_name": "Low", "hours": 7402},
+      {"tier": "T3", "case_name": "Base", "hours": 23077},
+      {"tier": "T3", "case_name": "High", "hours": 38751}
+    ]
+  },
+  "width": 480,
+  "height": 320,
+  "layer": [
+    {
+      "mark": "bar",
+      "encoding": {
+        "x": {
+          "field": "tier",
+          "type": "nominal",
+          "title": "Tier",
+          "sort": ["T1", "T2", "T3"],
+          "axis": {"labelAngle": 0}
+        },
+        "xOffset": {
+          "field": "case_name",
+          "type": "nominal",
+          "sort": ["Low", "Base", "High"],
+          "title": "Case"
+        },
+        "y": {
+          "field": "hours",
+          "type": "quantitative",
+          "title": "Hours after contingency",
+          "scale": {"domain": [0, 42000]}
+        },
+        "color": {
+          "field": "case_name",
+          "type": "nominal",
+          "title": "Case",
+          "scale": {
+            "domain": ["Low", "Base", "High"],
+            "range": ["#56B4E9", "#0072B2", "#D55E00"]
+          },
+          "legend": {"orient": "bottom"}
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "baseline": "bottom",
+        "dy": -4,
+        "fontSize": 11
+      },
+      "encoding": {
+        "x": {
+          "field": "tier",
+          "type": "nominal",
+          "title": "Tier",
+          "sort": ["T1", "T2", "T3"],
+          "axis": {"labelAngle": 0}
+        },
+        "xOffset": {
+          "field": "case_name",
+          "type": "nominal",
+          "sort": ["Low", "Base", "High"],
+          "title": "Case"
+        },
+        "y": {
+          "field": "hours",
+          "type": "quantitative",
+          "scale": {"domain": [0, 42000]}
+        },
+        "text": {"field": "hours", "type": "quantitative", "format": ","}
+      }
+    }
+  ],
+  "config": {
+    "font": "Liberation Sans",
+    "view": {"stroke": null}
+  }
+}
