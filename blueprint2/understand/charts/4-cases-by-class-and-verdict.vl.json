@@ -1,6 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-  "description": "Every in-scope case matches: 213 of 213, with 13 boundary cases outside the claim. Stacked bar, Vega-Lite.",
+  "description": "Figure 4.3-2: The 231 recorded cases by class and verdict",
   "data": {
     "values": [
       {"case_class": "CP", "verdict": "MATCH", "cases": 200},
@@ -25,11 +25,16 @@
       {"case_class": "CR", "verdict": "QUARANTINED", "cases": 0}
     ]
   },
-  "width": 480,
-  "height": 300,
+  "width": 570,
+  "height": 400,
+  "padding": {"top": 24, "left": 5, "right": 5, "bottom": 5},
   "layer": [
     {
-      "mark": "bar",
+      "mark": {"type": "bar", "stroke": "#333333", "strokeWidth": 1.5},
+      "transform": [
+        {"filter": "datum.cases > 0"},
+        {"calculate": "indexof(['MATCH','BOUNDARY','MISMATCH','NOT COMPARED','QUARANTINED'], datum.verdict)", "as": "verdict_rank"}
+      ],
       "encoding": {
         "x": {
           "field": "case_class",
@@ -44,7 +49,7 @@
           "title": "Corpus cases",
           "stack": "zero"
         },
-        "order": {"field": "verdict", "sort": "descending"},
+        "order": {"field": "verdict_rank", "type": "quantitative", "sort": "descending", "title": "Verdict"},
         "color": {
           "field": "verdict",
           "type": "nominal",
@@ -53,55 +58,50 @@
             "domain": ["MATCH", "BOUNDARY", "MISMATCH", "NOT COMPARED", "QUARANTINED"],
             "range": ["#009E73", "#E69F00", "#D55E00", "#CC79A7", "#56B4E9"]
           },
-          "legend": {"orient": "bottom"}
+          "legend": {"orient": "bottom", "symbolSize": 256, "symbolStrokeWidth": 2}
+        },
+        "strokeDash": {
+          "field": "verdict",
+          "type": "nominal",
+          "scale": {
+            "domain": ["MATCH", "BOUNDARY", "MISMATCH", "NOT COMPARED", "QUARANTINED"],
+            "range": [null, [4, 2], [1, 1], [4, 2, 1, 2], [12, 6]]
+          }
         }
       }
     },
     {
-      "mark": {"type": "text", "baseline": "middle", "fontSize": 10},
-      "transform": [
-        {"filter": "datum.cases >= 8"},
-        {
-          "stack": "cases",
-          "groupby": ["case_class"],
-          "sort": [{"field": "verdict", "order": "descending"}],
-          "as": ["seg_start", "seg_end"]
-        },
-        {"calculate": "(datum.seg_start + datum.seg_end) / 2", "as": "seg_mid"}
-      ],
-      "encoding": {
-        "x": {
-          "field": "case_class",
-          "type": "nominal",
-          "title": "Case class",
-          "sort": ["CP", "IN", "BOUNDARY", "CR"],
-          "axis": {"labelAngle": 0}
-        },
-        "y": {"field": "seg_mid", "type": "quantitative"},
-        "text": {"field": "cases", "type": "quantitative", "format": ","}
-      }
-    },
-    {
-      "mark": {"type": "text", "baseline": "bottom", "dy": -4, "fontSize": 10},
+      "mark": {"type": "text", "baseline": "bottom", "dy": -13, "fontSize": 11, "color": "#333333", "aria": false},
       "transform": [
         {"joinaggregate": [{"op": "sum", "field": "cases", "as": "class_total"}], "groupby": ["case_class"]},
-        {"filter": "datum.cases > 0 && datum.cases < 8"}
+        {"filter": "datum.cases > 0"},
+        {"calculate": "datum.verdict + ' ' + datum.cases", "as": "bar_label"}
       ],
       "encoding": {
         "x": {
           "field": "case_class",
           "type": "nominal",
-          "title": "Case class",
           "sort": ["CP", "IN", "BOUNDARY", "CR"],
           "axis": {"labelAngle": 0}
         },
         "y": {"field": "class_total", "type": "quantitative"},
-        "text": {"field": "cases", "type": "quantitative", "format": ","}
+        "text": {"field": "bar_label", "type": "nominal"}
       }
     }
   ],
   "config": {
     "font": "Liberation Sans",
-    "view": {"stroke": null}
+    "view": {"stroke": null},
+    "axis": {
+      "labelColor": "#333333",
+      "titleColor": "#333333",
+      "domainColor": "#333333",
+      "tickColor": "#333333",
+      "gridColor": "#333333",
+      "gridOpacity": 0.2,
+      "labelFontSize": 11,
+      "titleFontSize": 12
+    },
+    "legend": {"labelColor": "#333333", "titleColor": "#333333", "labelFontSize": 11, "titleFontSize": 12}
   }
 }

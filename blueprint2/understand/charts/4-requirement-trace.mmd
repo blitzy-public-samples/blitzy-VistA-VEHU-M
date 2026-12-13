@@ -1,0 +1,12 @@
+flowchart TB
+    subgraph row1[" "]
+      direction LR
+      R["FR-1901-01<br/>the requirement's own text"] -->|delivers| W["WP-IFCAP-PRCH<br/>the work package"] -->|records| S["ST-PRCH-1901<br/>the backlog story"]
+    end
+    subgraph row2[" "]
+      direction LR
+      T["GC-01<br/>the equivalence test"] -->|closes| A["AC-WP-IFCAP-PRCH<br/>the acceptance criterion"] -->|awaits| N["Not accepted"]
+    end
+    row1 -->|proves| row2
+    style row1 fill:#FFFFFF,stroke-width:0px,filter:none
+    style row2 fill:#FFFFFF,stroke-width:0px,filter:none

@@ -1,0 +1,16 @@
+---
+config:
+  xyChart:
+    showDataLabelOutsideBar: true
+  themeCSS: |
+    .bar-plot-0 {
+      clip-path: inset(0 0 8px 0);
+    }
+    .bar-plot-0 text {
+      font-size: 14px;
+    }
+---
+xychart-beta
+    x-axis ["AC-INC-1", "AC-WP", "SC", "LM"]
+    y-axis "Acceptance criteria" 0 --> 20
+    bar [6, 18, 14, 4]

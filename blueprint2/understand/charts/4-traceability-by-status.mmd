@@ -1,0 +1,19 @@
+---
+config:
+  xyChart:
+    showDataLabelOutsideBar: true
+    height: 480
+    xAxis:
+      labelRotation: -45
+  themeCSS: |
+    .bar-plot-0 {
+      clip-path: inset(0 0 8px 0);
+    }
+    .bar-plot-0 text {
+      font-size: 14px;
+    }
+---
+xychart-beta
+    x-axis ["No evidence yet", "Evidence recorded, acceptance not taken", "In force in the delivered port", "Planned, gate closed"]
+    y-axis "Traceability rows" 0 --> 16
+    bar [14, 10, 6, 5]

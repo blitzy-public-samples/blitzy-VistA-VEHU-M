@@ -1,0 +1,15 @@
+---
+config:
+  state:
+    wrappingWidth: 400
+    minNodeWidth: 500
+---
+stateDiagram-v2
+    state "Evidence recorded" as EvidenceRecorded
+    Defined --> EvidenceRecorded : the evidence is committed
+    EvidenceRecorded --> Reviewed : the pass bar is applied
+    Reviewed --> Accepted : the decision is recorded
+    Reviewed --> Failed : a clause is not met
+    Failed --> Remediation : the failure is scheduled
+    Remediation --> EvidenceRecorded : new evidence is recorded
+    Accepted --> EvidenceRecorded : a later change reopens it
