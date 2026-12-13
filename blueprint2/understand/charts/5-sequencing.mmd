@@ -1,0 +1,57 @@
+---
+config:
+  flowchart:
+    wrappingWidth: 600
+---
+flowchart TB
+    subgraph w1["Wave 1: 1-5"]
+        S1["1 The Increment 1 gate for OPTION 10270 - critical path"]
+        S2["2 The baseline for OPTION 1901"]
+        S3["3 The build if the gate reverses - critical path"]
+        S4["4 The increment's own recording"]
+        S5["5 The Tier 1 remainder of PRCH - critical path"]
+    end
+    subgraph w2["Wave 2: 6-8"]
+        S6["6 PRCF, the site-context utilities - critical path"]
+        S7["7 PRCS, the control-point utilities - critical path"]
+        S8["8 PRCP, the supply and inventory family - critical path"]
+    end
+    subgraph w3["Wave 3: 9-11"]
+        S9["9 PRCO, PRCB and PRCV - critical path"]
+        S10["10 PRCE - critical path"]
+        S11["11 PRCG, PRC5 and PRCD - critical path"]
+    end
+    subgraph w4["Wave 4: 12-13"]
+        S12["12 PRCT, the sink"]
+        S13["13 PRC1, PRC2 and PRCR, the self-contained families"]
+    end
+    subgraph w5["Wave 5: 14"]
+        S14["14 PRCA, PRCM and PRCN, the families off the IFCAP routine tree"]
+    end
+    S1 --> S2
+    S1 --> S3
+    S1 --> S4
+    S2 --> S3
+    S2 --> S5
+    S3 --> S5
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
+    S6 --> S8
+    S6 --> S9
+    S7 --> S8
+    S7 --> S9
+    S7 --> S11
+    S8 --> S9
+    S8 --> S11
+    S8 --> S12
+    S9 --> S10
+    S9 --> S11
+    S10 --> S11
+    S2 --> S13
+    S7 ~~~ S9
+    S12 ~~~ S13
+    S13 ~~~ S14
+    classDef printsize font-size:20px
+    class S1,S2,S3,S4,S5,S6,S7,S8,S9,S10,S11,S12,S13,S14 printsize
+    class w1,w2,w3,w4,w5 printsize

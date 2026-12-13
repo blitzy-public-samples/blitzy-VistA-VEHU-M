@@ -1,0 +1,16 @@
+---
+config:
+  xyChart:
+    showDataLabelOutsideBar: true
+  themeCSS: |
+    .bar-plot-0 {
+      clip-path: inset(0 0 8px 0);
+    }
+    .bar-plot-0 text {
+      font-size: 14px;
+    }
+---
+xychart-beta
+    x-axis ["S", "M", "L", "XL"]
+    y-axis "Work packages" 0 --> 7
+    bar [6, 6, 3, 3]

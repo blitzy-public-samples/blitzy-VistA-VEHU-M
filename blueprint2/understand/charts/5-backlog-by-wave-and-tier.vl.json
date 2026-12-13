@@ -1,0 +1,126 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Figure 5.3-1: Stories by wave and tier, with the four security stories, which carry no tier, set beside the waves",
+  "data": {
+    "values": [
+      {"wave": "Wave 1", "tier": "T1", "stories": 14},
+      {"wave": "Wave 1", "tier": "T2", "stories": 58},
+      {"wave": "Wave 1", "tier": "T3", "stories": 121},
+      {"wave": "Wave 1", "tier": "Security", "stories": 0},
+      {"wave": "Wave 2", "tier": "T1", "stories": 30},
+      {"wave": "Wave 2", "tier": "T2", "stories": 83},
+      {"wave": "Wave 2", "tier": "T3", "stories": 116},
+      {"wave": "Wave 2", "tier": "Security", "stories": 0},
+      {"wave": "Wave 3", "tier": "T1", "stories": 9},
+      {"wave": "Wave 3", "tier": "T2", "stories": 40},
+      {"wave": "Wave 3", "tier": "T3", "stories": 45},
+      {"wave": "Wave 3", "tier": "Security", "stories": 0},
+      {"wave": "Wave 4", "tier": "T1", "stories": 2},
+      {"wave": "Wave 4", "tier": "T2", "stories": 4},
+      {"wave": "Wave 4", "tier": "T3", "stories": 8},
+      {"wave": "Wave 4", "tier": "Security", "stories": 0},
+      {"wave": "Wave 5", "tier": "T1", "stories": 16},
+      {"wave": "Wave 5", "tier": "T2", "stories": 33},
+      {"wave": "Wave 5", "tier": "T3", "stories": 40},
+      {"wave": "Wave 5", "tier": "Security", "stories": 0},
+      {"wave": "Security stories", "tier": "T1", "stories": 0},
+      {"wave": "Security stories", "tier": "T2", "stories": 0},
+      {"wave": "Security stories", "tier": "T3", "stories": 0},
+      {"wave": "Security stories", "tier": "Security", "stories": 4}
+    ]
+  },
+  "width": 480,
+  "height": 300,
+  "padding": {"top": 26, "bottom": 10, "left": 5, "right": 5},
+  "layer": [
+    {
+      "mark": "bar",
+      "transform": [
+        {"calculate": "indexof(['T1','T2','T3','Security'], datum.tier)", "as": "tier_rank"}
+      ],
+      "encoding": {
+        "x": {
+          "field": "wave",
+          "type": "nominal",
+          "title": "Wave",
+          "sort": ["Wave 1", "Wave 2", "Wave 3", "Wave 4", "Wave 5", "Security stories"],
+          "axis": {"labelAngle": 0}
+        },
+        "y": {
+          "field": "stories",
+          "type": "quantitative",
+          "title": "Stories",
+          "stack": "zero",
+          "axis": {"labelPadding": 30, "titlePadding": 8, "domain": false, "ticks": false}
+        },
+        "order": {"field": "tier_rank", "type": "quantitative", "sort": "descending", "title": "Tier"},
+        "color": {
+          "field": "tier",
+          "type": "nominal",
+          "title": "Tier",
+          "scale": {
+            "domain": ["T1", "T2", "T3", "Security"],
+            "range": ["#0072B2", "#E69F00", "#D55E00", "#CC79A7"]
+          },
+          "legend": {"orient": "bottom"}
+        }
+      }
+    },
+    {
+      "mark": {"type": "text", "baseline": "bottom", "dy": -17, "fontSize": 11, "color": "#333333", "aria": false},
+      "transform": [
+        {"pivot": "tier", "value": "stories", "groupby": ["wave"]},
+        {"calculate": "datum.T1 + datum.T2 + datum.T3 + datum.Security", "as": "wave_total"},
+        {"calculate": "(datum.T1 > 0 ? 'T1 ' + datum.T1 : '') + (datum.T2 > 0 ? (datum.T1 > 0 ? ' · ' : '') + 'T2 ' + datum.T2 : '')", "as": "caption_l1"},
+        {"calculate": "(datum.T3 > 0 ? 'T3 ' + datum.T3 : '') + (datum.Security > 0 ? (datum.T3 > 0 ? ' · ' : '') + 'Security ' + datum.Security : '')", "as": "caption_l2"},
+        {"filter": "datum.caption_l1 != ''"}
+      ],
+      "encoding": {
+        "x": {
+          "field": "wave",
+          "type": "nominal",
+          "title": "Wave",
+          "sort": ["Wave 1", "Wave 2", "Wave 3", "Wave 4", "Wave 5", "Security stories"],
+          "axis": {"labelAngle": 0}
+        },
+        "y": {"field": "wave_total", "type": "quantitative"},
+        "text": {"field": "caption_l1", "type": "nominal"}
+      }
+    },
+    {
+      "mark": {"type": "text", "baseline": "bottom", "dy": -3, "fontSize": 11, "color": "#333333", "aria": false},
+      "transform": [
+        {"pivot": "tier", "value": "stories", "groupby": ["wave"]},
+        {"calculate": "datum.T1 + datum.T2 + datum.T3 + datum.Security", "as": "wave_total"},
+        {"calculate": "(datum.T3 > 0 ? 'T3 ' + datum.T3 : '') + (datum.Security > 0 ? (datum.T3 > 0 ? ' · ' : '') + 'Security ' + datum.Security : '')", "as": "caption_l2"},
+        {"filter": "datum.caption_l2 != ''"}
+      ],
+      "encoding": {
+        "x": {
+          "field": "wave",
+          "type": "nominal",
+          "title": "Wave",
+          "sort": ["Wave 1", "Wave 2", "Wave 3", "Wave 4", "Wave 5", "Security stories"],
+          "axis": {"labelAngle": 0}
+        },
+        "y": {"field": "wave_total", "type": "quantitative"},
+        "text": {"field": "caption_l2", "type": "nominal"}
+      }
+    }
+  ],
+  "config": {
+    "font": "Liberation Sans",
+    "view": {"stroke": null},
+    "axis": {
+      "labelColor": "#333333",
+      "titleColor": "#333333",
+      "domainColor": "#333333",
+      "tickColor": "#333333",
+      "gridColor": "#333333",
+      "gridOpacity": 0.2,
+      "labelFontSize": 10,
+      "titleFontSize": 12
+    },
+    "legend": {"labelColor": "#333333", "titleColor": "#333333", "labelFontSize": 11, "titleFontSize": 12}
+  }
+}

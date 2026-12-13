@@ -1,0 +1,120 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Figure 5.2-1: The 619 options by tier and scope status, from the single proven option to the 330 awaiting the Tier 3 gate",
+  "data": {
+    "values": [
+      {"tier": "T1", "scope_status": "Proven", "options": 1},
+      {"tier": "T1", "scope_status": "Served by M until cut-over", "options": 70},
+      {"tier": "T1", "scope_status": "Awaiting Tier 2 gate", "options": 0},
+      {"tier": "T1", "scope_status": "Awaiting Tier 3 gate", "options": 0},
+      {"tier": "T2", "scope_status": "Proven", "options": 0},
+      {"tier": "T2", "scope_status": "Served by M until cut-over", "options": 0},
+      {"tier": "T2", "scope_status": "Awaiting Tier 2 gate", "options": 218},
+      {"tier": "T2", "scope_status": "Awaiting Tier 3 gate", "options": 0},
+      {"tier": "T3", "scope_status": "Proven", "options": 0},
+      {"tier": "T3", "scope_status": "Served by M until cut-over", "options": 0},
+      {"tier": "T3", "scope_status": "Awaiting Tier 2 gate", "options": 0},
+      {"tier": "T3", "scope_status": "Awaiting Tier 3 gate", "options": 330}
+    ]
+  },
+  "width": 480,
+  "height": 240,
+  "layer": [
+    {
+      "mark": "bar",
+      "transform": [
+        {"calculate": "indexof(['Proven','Served by M until cut-over','Awaiting Tier 2 gate','Awaiting Tier 3 gate'], datum.scope_status)", "as": "status_rank"}
+      ],
+      "encoding": {
+        "x": {
+          "field": "tier",
+          "type": "nominal",
+          "title": "Tier",
+          "sort": ["T1", "T2", "T3"],
+          "axis": {"labelAngle": 0}
+        },
+        "y": {
+          "field": "options",
+          "type": "quantitative",
+          "title": "Options",
+          "stack": "zero"
+        },
+        "order": {"field": "status_rank", "type": "quantitative", "sort": "descending", "title": "Scope status"},
+        "color": {
+          "field": "scope_status",
+          "type": "nominal",
+          "title": "Scope status",
+          "scale": {
+            "domain": [
+              "Proven",
+              "Served by M until cut-over",
+              "Awaiting Tier 2 gate",
+              "Awaiting Tier 3 gate"
+            ],
+            "range": ["#009E73", "#0072B2", "#E69F00", "#D55E00"]
+          },
+          "legend": {"orient": "bottom"}
+        }
+      }
+    },
+    {
+      "mark": {"type": "text", "baseline": "bottom", "fontSize": 11, "color": "#333333", "aria": false},
+      "transform": [
+        {"filter": "datum.options > 0"},
+        {
+          "stack": "options",
+          "groupby": ["tier"],
+          "sort": [{"field": "scope_status", "order": "descending"}],
+          "as": ["seg_start", "seg_end"]
+        },
+        {"window": [{"op": "rank", "as": "label_rank"}], "groupby": ["tier"], "sort": [{"field": "seg_end", "order": "descending"}]},
+        {"calculate": "datum.seg_end + 8 + (datum.label_rank - 1) * 24", "as": "label_y"},
+        {"calculate": "datum.scope_status + ' ' + datum.options", "as": "seg_label"}
+      ],
+      "encoding": {
+        "x": {
+          "field": "tier",
+          "type": "nominal",
+          "title": "Tier",
+          "sort": ["T1", "T2", "T3"],
+          "axis": {"labelAngle": 0}
+        },
+        "y": {"field": "label_y", "type": "quantitative"},
+        "text": {"field": "seg_label", "type": "nominal"}
+      }
+    },
+    {
+      "mark": {"type": "rule", "color": "#333333", "strokeWidth": 0.75, "aria": false},
+      "transform": [
+        {"joinaggregate": [{"op": "sum", "field": "options", "as": "tier_total"}], "groupby": ["tier"]},
+        {"filter": "datum.options > 0 && datum.options < 10"},
+        {"calculate": "datum.tier_total + 6", "as": "leader_top"}
+      ],
+      "encoding": {
+        "x": {"field": "tier", "type": "nominal", "sort": ["T1", "T2", "T3"]},
+        "y": {"field": "tier_total", "type": "quantitative"},
+        "y2": {"field": "leader_top"}
+      }
+    }
+  ],
+  "config": {
+    "font": "Liberation Sans",
+    "view": {"stroke": null},
+    "axis": {
+      "labelColor": "#333333",
+      "titleColor": "#333333",
+      "domainColor": "#333333",
+      "tickColor": "#333333",
+      "gridColor": "#333333",
+      "gridOpacity": 0.2,
+      "labelFontSize": 10,
+      "titleFontSize": 12
+    },
+    "legend": {
+      "labelColor": "#333333",
+      "titleColor": "#333333",
+      "labelFontSize": 11,
+      "titleFontSize": 12
+    }
+  }
+}

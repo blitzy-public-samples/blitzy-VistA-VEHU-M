@@ -1,0 +1,50 @@
+---
+config:
+  flowchart:
+    wrappingWidth: 1000
+---
+flowchart TB
+    PRCF["WP-IFCAP-PRCF, in 369"]
+    PRCS["WP-IFCAP-PRCS, in 170"]
+    PRCH["WP-IFCAP-PRCH, in 80"]
+    PRCP["WP-IFCAP-PRCP, in 33"]
+    PRCE["WP-IFCAP-PRCE, in 17"]
+    PRCB["WP-IFCAP-PRCB, in 13"]
+    PRCG["WP-IFCAP-PRCG, in 1"]
+    PRCO["WP-IFCAP-PRCO, in 16"]
+    PRCV["WP-IFCAP-PRCV, in 1"]
+    PRC5["WP-IFCAP-PRC5, in 2"]
+    PRCD["WP-IFCAP-PRCD, in 0"]
+    PRCT["WP-IFCAP-PRCT, in 3"]
+    PRCH <--> PRCF
+    PRCE <--> PRCF
+    PRCB <--> PRCF
+    PRCH <--> PRCS
+    PRCE <--> PRCS
+    PRCB <--> PRCS
+    PRCF <--> PRCS
+    PRCF <--> PRCG
+    PRCE <--> PRCH
+    PRCP <--> PRCS
+    PRCH <--> PRCO
+    PRCO <--> PRCF
+    PRCF <--> PRCP
+    PRCS <--> PRCO
+    PRC5 <--> PRCB
+    PRC5 <--> PRCH
+    PRCH <--> PRCV
+    PRCH --> PRCP
+    PRCV --> PRCS
+    PRCV --> PRCP
+    PRC5 --> PRCF
+    PRCB --> PRCH
+    PRCP --> PRCT
+    PRC5 --> PRCO
+    PRC5 --> PRCP
+    PRC5 --> PRCS
+    PRCB --> PRCP
+    PRCD --> PRCS
+    PRCE --> PRCB
+    PRCG --> PRCE
+    PRCG --> PRCH
+    PRCV --> PRCF

@@ -1,0 +1,22 @@
+---
+config:
+  flowchart:
+    wrappingWidth: 600
+---
+flowchart TD
+    A["A facility on VistA, served by M until cut-over"]
+    B["Its version is ingested, compared and classified"]
+    C["Each in-scope option is recorded and ported beside the original"]
+    D["The option's cases match byte for byte, with no outstanding MISMATCH"]
+    T["The option's tier gate is open (Section 5.2.2)"]
+    E["An acceptance record is written for that option"]
+    F["Cut-over control enables the ported code for the facility"]
+    G["Coexisting: the port answers and the original is still there"]
+    H["Cut over: the port answers for the option at that facility"]
+    R1["Rollback: a criterion fails after the wave's commit"]
+    R2["Rollback: one Rust commit is reverted and no routine is changed"]
+    R3["Rollback: the crate returns to its baseline; M never stopped serving"]
+    A --> B --> C --> D --> T --> E --> F --> G --> H
+    H --> R1
+    R1 --> R2 --> R3
+    R3 --> A

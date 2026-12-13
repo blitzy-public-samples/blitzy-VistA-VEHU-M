@@ -1,0 +1,24 @@
+---
+config:
+  flowchart:
+    wrappingWidth: 194
+---
+flowchart TD
+    R["1 Record the original, twice per case"]
+    D["2 Publish the digest list last"]
+    P["3 Run the ported session on the same inputs"]
+    N["4 Apply the case's own documented normalisation rules, where the case declares them"]
+    B["A corpus case compares raw bytes, with no normalisation"]
+    C["5 Compare the transcript bytes and the return value"]
+    X["A case with no usable recording"]
+    NC["NOT COMPARED, never a pass"]
+    V["6 Decide the verdict"]
+    R --> D
+    D --> P
+    P --> N
+    N --> C
+    P --> B
+    B --> C
+    C --> V
+    X --> NC
+    NC --> V

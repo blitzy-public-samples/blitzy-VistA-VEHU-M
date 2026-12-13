@@ -1,0 +1,149 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Figure 5.8-1: The nine milestones on the five work waves and the fourteen sequence steps, with M-09 at the Readiness position after the last step",
+  "width": 480,
+  "height": 335,
+  "data": {
+    "values": [
+      {"id": "M-01", "position": 1, "lane": "Wave 1", "at": "Step 1", "series": "Milestones"},
+      {"id": "M-02", "position": 2, "lane": "Wave 1", "at": "Step 2", "series": "Milestones"},
+      {"id": "M-03", "position": 3, "lane": "Wave 1", "at": "Step 3", "series": "Milestones"},
+      {"id": "M-04", "position": 4, "lane": "Wave 1", "at": "Step 4", "series": "Milestones"},
+      {"id": "M-05", "position": 5, "lane": "Wave 1", "at": "Step 5", "series": "Milestones"},
+      {"id": "M-06", "position": 8, "lane": "Wave 2", "at": "Step 8", "series": "Milestones"},
+      {"id": "M-07", "position": 11, "lane": "Wave 3", "at": "Step 11", "series": "Milestones"},
+      {"id": "M-08", "position": 14, "lane": "Wave 5", "at": "Step 14", "series": "Milestones"},
+      {"id": "M-09", "position": 15, "lane": "Wave 5", "at": "Readiness", "series": "Milestones"}
+    ]
+  },
+  "layer": [
+    {
+      "data": {
+        "values": [
+          {"wave": "Wave 1", "start": 0.6, "end": 5.4, "from": 1, "to": 5, "series": "Waves"},
+          {"wave": "Wave 2", "start": 5.6, "end": 8.4, "from": 6, "to": 8, "series": "Waves"},
+          {"wave": "Wave 3", "start": 8.6, "end": 11.4, "from": 9, "to": 11, "series": "Waves"},
+          {"wave": "Wave 4", "start": 11.6, "end": 13.4, "from": 12, "to": 13, "series": "Waves"},
+          {"wave": "Wave 5", "start": 13.6, "end": 14.4, "from": 14, "to": 14, "series": "Waves"}
+        ]
+      },
+      "mark": {
+        "type": "bar",
+        "stroke": "#333333",
+        "strokeWidth": 0.5,
+        "description": {
+          "signal": "'Work wave: ' + datum.wave + '; ' + (datum.from === datum.to ? 'Sequence step: ' + datum.from : 'Sequence steps: ' + datum.from + ' to ' + datum.to) + '; Series: Waves'"
+        }
+      },
+      "encoding": {
+        "x": {
+          "field": "start",
+          "type": "quantitative",
+          "title": "Sequence step",
+          "scale": {"domain": [0.4, 15.6], "nice": false}
+        },
+        "x2": {"field": "end", "title": "Sequence step"},
+        "y": {
+          "field": "wave",
+          "type": "nominal",
+          "title": "Work wave",
+          "scale": {"domain": ["Wave 1", "Wave 2", "Wave 3", "Wave 4", "Wave 5"]},
+          "axis": {"grid": false, "labelPadding": 6}
+        },
+        "color": {
+          "field": "series",
+          "type": "nominal",
+          "title": "Series",
+          "scale": {"domain": ["Waves", "Milestones"], "range": ["#56B4E9", "#D55E00"]},
+          "legend": {"orient": "bottom", "title": null}
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 141,
+        "opacity": 1,
+        "description": {
+          "signal": "'Milestone: ' + datum.id + (datum.at === 'Readiness' ? '' : '; Work wave: ' + datum.lane) + '; Position: ' + datum.at + '; Series: Milestones'"
+        }
+      },
+      "encoding": {
+        "x": {
+          "field": "position",
+          "type": "quantitative",
+          "title": "Sequence step",
+          "scale": {"domain": [0.4, 15.6], "nice": false}
+        },
+        "y": {
+          "field": "lane",
+          "type": "nominal",
+          "title": "Work wave",
+          "scale": {"domain": ["Wave 1", "Wave 2", "Wave 3", "Wave 4", "Wave 5"]},
+          "axis": {"grid": false, "labelPadding": 6}
+        },
+        "color": {
+          "field": "series",
+          "type": "nominal",
+          "title": "Series",
+          "scale": {"domain": ["Waves", "Milestones"], "range": ["#56B4E9", "#D55E00"]},
+          "legend": {"orient": "bottom", "title": null}
+        },
+        "tooltip": [
+          {"field": "id", "type": "nominal", "title": "Milestone"},
+          {"field": "at", "type": "nominal", "title": "Position"}
+        ],
+        "shape": {
+          "field": "series",
+          "type": "nominal",
+          "title": "Series",
+          "scale": {"domain": ["Waves", "Milestones"], "range": ["square", "diamond"]},
+          "legend": null
+        }
+      }
+    },
+    {
+      "mark": {"type": "text", "dy": -18, "fontSize": 11, "color": "#333333", "aria": false},
+      "encoding": {
+        "x": {
+          "field": "position",
+          "type": "quantitative",
+          "scale": {"domain": [0.4, 15.6], "nice": false}
+        },
+        "y": {
+          "field": "lane",
+          "type": "nominal",
+          "scale": {"domain": ["Wave 1", "Wave 2", "Wave 3", "Wave 4", "Wave 5"]},
+          "axis": {"grid": false, "labelPadding": 6}
+        },
+        "text": {"field": "id", "type": "nominal"}
+      }
+    }
+  ],
+  "config": {
+    "font": "Liberation Sans",
+    "view": {"stroke": null},
+    "axis": {
+      "labelColor": "#333333",
+      "titleColor": "#333333",
+      "domainColor": "#333333",
+      "tickColor": "#333333",
+      "gridColor": "#333333",
+      "gridOpacity": 0.2,
+      "labelFontSize": 10,
+      "titleFontSize": 12
+    },
+    "legend": {"labelColor": "#333333", "titleColor": "#333333", "labelFontSize": 11, "titleFontSize": 12},
+    "axisX": {
+      "values": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "labelExpr": "datum.value === 15 ? 'Readiness' : datum.label",
+      "labelAngle": -90,
+      "labelAlign": "right",
+      "labelBaseline": "middle",
+      "labelOverlap": false,
+      "grid": false,
+      "titlePadding": 8
+    }
+  }
+}
