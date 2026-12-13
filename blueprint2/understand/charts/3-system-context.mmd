@@ -1,0 +1,33 @@
+---
+config:
+  flowchart:
+    wrappingWidth: 311
+    useMaxWidth: false
+    minNodeWidth: 53
+    nodeSpacing: 22
+    rankSpacing: 22
+    diagramPadding: 4
+    padding: 7
+---
+flowchart LR
+    subgraph users["Users"]
+        FU["Facility<br/>users at<br/>a VistA<br/>menu<br/>(external<br/>party)"]
+        BU["Browser<br/>users<br/>(external<br/>party)"]
+    end
+    subgraph common["Common application<br/>(Rust side)"]
+        CA["The<br/>common<br/>application:<br/>one code<br/>base for<br/>every<br/>facility"]
+    end
+    subgraph facility["Each facility<br/>(served by M<br/>until cut-over)"]
+        V["Each<br/>facility's<br/>VistA:<br/>routines<br/>and<br/>FileMan<br/>globals"]
+    end
+    subgraph outside["Outside the facility"]
+        HL7["HL7<br/>partners<br/>(external<br/>party)"]
+        RPC["RPC<br/>clients<br/>(external<br/>party)"]
+        VIEWS["Regional and<br/>national views<br/>(external<br/>party)"]
+    end
+    FU --> V
+    BU --> CA
+    V -->|"a<br/>read-only<br/>&nbsp;&nbsp;export&nbsp;&nbsp;<br/>&nbsp;&nbsp;through&nbsp;&nbsp;<br/>the<br/>store"| CA
+    HL7 <-->|"messages<br/>&nbsp;&nbsp;&nbsp;out and&nbsp;&nbsp;&nbsp;<br/>in"| V
+    RPC -->|"&nbsp;&nbsp;registered&nbsp;&nbsp;<br/>&nbsp;&nbsp;procedures&nbsp;&nbsp;"| V
+    CA -->|"the<br/>common<br/>&nbsp;&nbsp;&nbsp;inventory&nbsp;&nbsp;&nbsp;<br/>status<br/>record"| VIEWS

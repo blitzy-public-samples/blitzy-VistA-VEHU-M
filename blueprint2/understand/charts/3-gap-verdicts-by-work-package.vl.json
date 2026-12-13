@@ -1,0 +1,350 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Figure 3.5-1: Options by gap verdict for each of the eighteen work packages",
+  "data": {
+    "values": [
+      {"work_package": "WP-IFCAP-PRCH", "gap_verdict": "CLOSED", "options": 1},
+      {"work_package": "WP-IFCAP-PRCH", "gap_verdict": "DATA PRECONDITION", "options": 1},
+      {"work_package": "WP-IFCAP-PRCH", "gap_verdict": "PORT", "options": 12},
+      {"work_package": "WP-IFCAP-PRCH", "gap_verdict": "FACILITY LAYER", "options": 58},
+      {"work_package": "WP-IFCAP-PRCH", "gap_verdict": "EVIDENCE METHOD", "options": 121},
+      {"work_package": "WP-IFCAP-PRCF", "gap_verdict": "CLOSED", "options": 0},
+      {"work_package": "WP-IFCAP-PRCF", "gap_verdict": "DATA PRECONDITION", "options": 0},
+      {"work_package": "WP-IFCAP-PRCF", "gap_verdict": "PORT", "options": 18},
+      {"work_package": "WP-IFCAP-PRCF", "gap_verdict": "FACILITY LAYER", "options": 14},
+      {"work_package": "WP-IFCAP-PRCF", "gap_verdict": "EVIDENCE METHOD", "options": 39},
+      {"work_package": "WP-IFCAP-PRCP", "gap_verdict": "CLOSED", "options": 0},
+      {"work_package": "WP-IFCAP-PRCP", "gap_verdict": "DATA PRECONDITION", "options": 0},
+      {"work_package": "WP-IFCAP-PRCP", "gap_verdict": "PORT", "options": 5},
+      {"work_package": "WP-IFCAP-PRCP", "gap_verdict": "FACILITY LAYER", "options": 46},
+      {"work_package": "WP-IFCAP-PRCP", "gap_verdict": "EVIDENCE METHOD", "options": 49},
+      {"work_package": "WP-IFCAP-PRCS", "gap_verdict": "CLOSED", "options": 0},
+      {"work_package": "WP-IFCAP-PRCS", "gap_verdict": "DATA PRECONDITION", "options": 0},
+      {"work_package": "WP-IFCAP-PRCS", "gap_verdict": "PORT", "options": 7},
+      {"work_package": "WP-IFCAP-PRCS", "gap_verdict": "FACILITY LAYER", "options": 23},
+      {"work_package": "WP-IFCAP-PRCS", "gap_verdict": "EVIDENCE METHOD", "options": 28},
+      {"work_package": "WP-IFCAP-PRCO", "gap_verdict": "CLOSED", "options": 0},
+      {"work_package": "WP-IFCAP-PRCO", "gap_verdict": "DATA PRECONDITION", "options": 0},
+      {"work_package": "WP-IFCAP-PRCO", "gap_verdict": "PORT", "options": 0},
+      {"work_package": "WP-IFCAP-PRCO", "gap_verdict": "FACILITY LAYER", "options": 4},
+      {"work_package": "WP-IFCAP-PRCO", "gap_verdict": "EVIDENCE METHOD", "options": 1},
+      {"work_package": "WP-IFCAP-PRCB", "gap_verdict": "CLOSED", "options": 0},
+      {"work_package": "WP-IFCAP-PRCB", "gap_verdict": "DATA PRECONDITION", "options": 0},
+      {"work_package": "WP-IFCAP-PRCB", "gap_verdict": "PORT", "options": 5},
+      {"work_package": "WP-IFCAP-PRCB", "gap_verdict": "FACILITY LAYER", "options": 28},
+      {"work_package": "WP-IFCAP-PRCB", "gap_verdict": "EVIDENCE METHOD", "options": 19},
+      {"work_package": "WP-IFCAP-PRCV", "gap_verdict": "CLOSED", "options": 0},
+      {"work_package": "WP-IFCAP-PRCV", "gap_verdict": "DATA PRECONDITION", "options": 0},
+      {"work_package": "WP-IFCAP-PRCV", "gap_verdict": "PORT", "options": 0},
+      {"work_package": "WP-IFCAP-PRCV", "gap_verdict": "FACILITY LAYER", "options": 0},
+      {"work_package": "WP-IFCAP-PRCV", "gap_verdict": "EVIDENCE METHOD", "options": 2},
+      {"work_package": "WP-IFCAP-PRCE", "gap_verdict": "CLOSED", "options": 0},
+      {"work_package": "WP-IFCAP-PRCE", "gap_verdict": "DATA PRECONDITION", "options": 0},
+      {"work_package": "WP-IFCAP-PRCE", "gap_verdict": "PORT", "options": 1},
+      {"work_package": "WP-IFCAP-PRCE", "gap_verdict": "FACILITY LAYER", "options": 2},
+      {"work_package": "WP-IFCAP-PRCE", "gap_verdict": "EVIDENCE METHOD", "options": 11},
+      {"work_package": "WP-IFCAP-PRCG", "gap_verdict": "CLOSED", "options": 0},
+      {"work_package": "WP-IFCAP-PRCG", "gap_verdict": "DATA PRECONDITION", "options": 0},
+      {"work_package": "WP-IFCAP-PRCG", "gap_verdict": "PORT", "options": 1},
+      {"work_package": "WP-IFCAP-PRCG", "gap_verdict": "FACILITY LAYER", "options": 1},
+      {"work_package": "WP-IFCAP-PRCG", "gap_verdict": "EVIDENCE METHOD", "options": 6},
+      {"work_package": "WP-IFCAP-PRC5", "gap_verdict": "CLOSED", "options": 0},
+      {"work_package": "WP-IFCAP-PRC5", "gap_verdict": "DATA PRECONDITION", "options": 0},
+      {"work_package": "WP-IFCAP-PRC5", "gap_verdict": "PORT", "options": 1},
+      {"work_package": "WP-IFCAP-PRC5", "gap_verdict": "FACILITY LAYER", "options": 0},
+      {"work_package": "WP-IFCAP-PRC5", "gap_verdict": "EVIDENCE METHOD", "options": 0},
+      {"work_package": "WP-IFCAP-PRCD", "gap_verdict": "CLOSED", "options": 0},
+      {"work_package": "WP-IFCAP-PRCD", "gap_verdict": "DATA PRECONDITION", "options": 0},
+      {"work_package": "WP-IFCAP-PRCD", "gap_verdict": "PORT", "options": 1},
+      {"work_package": "WP-IFCAP-PRCD", "gap_verdict": "FACILITY LAYER", "options": 5},
+      {"work_package": "WP-IFCAP-PRCD", "gap_verdict": "EVIDENCE METHOD", "options": 6},
+      {"work_package": "WP-IFCAP-PRCT", "gap_verdict": "CLOSED", "options": 0},
+      {"work_package": "WP-IFCAP-PRCT", "gap_verdict": "DATA PRECONDITION", "options": 0},
+      {"work_package": "WP-IFCAP-PRCT", "gap_verdict": "PORT", "options": 2},
+      {"work_package": "WP-IFCAP-PRCT", "gap_verdict": "FACILITY LAYER", "options": 1},
+      {"work_package": "WP-IFCAP-PRCT", "gap_verdict": "EVIDENCE METHOD", "options": 7},
+      {"work_package": "WP-IFCAP-PRC1", "gap_verdict": "CLOSED", "options": 0},
+      {"work_package": "WP-IFCAP-PRC1", "gap_verdict": "DATA PRECONDITION", "options": 0},
+      {"work_package": "WP-IFCAP-PRC1", "gap_verdict": "PORT", "options": 0},
+      {"work_package": "WP-IFCAP-PRC1", "gap_verdict": "FACILITY LAYER", "options": 2},
+      {"work_package": "WP-IFCAP-PRC1", "gap_verdict": "EVIDENCE METHOD", "options": 0},
+      {"work_package": "WP-IFCAP-PRC2", "gap_verdict": "CLOSED", "options": 0},
+      {"work_package": "WP-IFCAP-PRC2", "gap_verdict": "DATA PRECONDITION", "options": 0},
+      {"work_package": "WP-IFCAP-PRC2", "gap_verdict": "PORT", "options": 0},
+      {"work_package": "WP-IFCAP-PRC2", "gap_verdict": "FACILITY LAYER", "options": 0},
+      {"work_package": "WP-IFCAP-PRC2", "gap_verdict": "EVIDENCE METHOD", "options": 1},
+      {"work_package": "WP-IFCAP-PRCR", "gap_verdict": "CLOSED", "options": 0},
+      {"work_package": "WP-IFCAP-PRCR", "gap_verdict": "DATA PRECONDITION", "options": 0},
+      {"work_package": "WP-IFCAP-PRCR", "gap_verdict": "PORT", "options": 0},
+      {"work_package": "WP-IFCAP-PRCR", "gap_verdict": "FACILITY LAYER", "options": 1},
+      {"work_package": "WP-IFCAP-PRCR", "gap_verdict": "EVIDENCE METHOD", "options": 0},
+      {"work_package": "WP-IFCAP-PRCA", "gap_verdict": "CLOSED", "options": 0},
+      {"work_package": "WP-IFCAP-PRCA", "gap_verdict": "DATA PRECONDITION", "options": 0},
+      {"work_package": "WP-IFCAP-PRCA", "gap_verdict": "PORT", "options": 11},
+      {"work_package": "WP-IFCAP-PRCA", "gap_verdict": "FACILITY LAYER", "options": 22},
+      {"work_package": "WP-IFCAP-PRCA", "gap_verdict": "EVIDENCE METHOD", "options": 17},
+      {"work_package": "WP-IFCAP-PRCM", "gap_verdict": "CLOSED", "options": 0},
+      {"work_package": "WP-IFCAP-PRCM", "gap_verdict": "DATA PRECONDITION", "options": 0},
+      {"work_package": "WP-IFCAP-PRCM", "gap_verdict": "PORT", "options": 4},
+      {"work_package": "WP-IFCAP-PRCM", "gap_verdict": "FACILITY LAYER", "options": 0},
+      {"work_package": "WP-IFCAP-PRCM", "gap_verdict": "EVIDENCE METHOD", "options": 0},
+      {"work_package": "WP-IFCAP-PRCN", "gap_verdict": "CLOSED", "options": 0},
+      {"work_package": "WP-IFCAP-PRCN", "gap_verdict": "DATA PRECONDITION", "options": 0},
+      {"work_package": "WP-IFCAP-PRCN", "gap_verdict": "PORT", "options": 1},
+      {"work_package": "WP-IFCAP-PRCN", "gap_verdict": "FACILITY LAYER", "options": 11},
+      {"work_package": "WP-IFCAP-PRCN", "gap_verdict": "EVIDENCE METHOD", "options": 23}
+    ]
+  },
+  "width": 571,
+  "height": 430,
+  "padding": {"top": 14, "bottom": 6, "left": 5, "right": 5},
+  "layer": [
+    {
+      "transform": [
+        {"filter": "datum.options > 0"},
+        {"calculate": "indexof(['CLOSED','DATA PRECONDITION','PORT','FACILITY LAYER','EVIDENCE METHOD'], datum.gap_verdict)", "as": "vr"}
+      ],
+      "mark": {"type": "bar", "width": {"band": 0.95}},
+      "encoding": {
+        "x": {
+          "field": "work_package",
+          "type": "nominal",
+          "title": "Work package",
+          "sort": ["WP-IFCAP-PRCH", "WP-IFCAP-PRCF", "WP-IFCAP-PRCP", "WP-IFCAP-PRCS", "WP-IFCAP-PRCO", "WP-IFCAP-PRCB", "WP-IFCAP-PRCV", "WP-IFCAP-PRCE", "WP-IFCAP-PRCG", "WP-IFCAP-PRC5", "WP-IFCAP-PRCD", "WP-IFCAP-PRCT", "WP-IFCAP-PRC1", "WP-IFCAP-PRC2", "WP-IFCAP-PRCR", "WP-IFCAP-PRCA", "WP-IFCAP-PRCM", "WP-IFCAP-PRCN"],
+          "axis": {"labelAngle": -90, "labelAlign": "right", "labelBaseline": "middle", "labelOverlap": false, "labelFontSize": 10, "titleFontSize": 12}
+        },
+        "y": {
+          "field": "options",
+          "type": "quantitative",
+          "title": "Options",
+          "stack": "zero",
+          "scale": {"domain": [0, 220]},
+          "axis": {"labelFontSize": 10, "titleFontSize": 12}
+        },
+        "order": {"field": "vr", "type": "quantitative", "sort": "descending", "title": "Gap verdict"},
+        "color": {
+          "field": "gap_verdict",
+          "type": "nominal",
+          "title": "Gap verdict",
+          "scale": {
+            "domain": ["CLOSED", "DATA PRECONDITION", "PORT", "FACILITY LAYER", "EVIDENCE METHOD"],
+            "range": ["#009E73", "#56B4E9", "#0072B2", "#E69F00", "#D55E00"]
+          },
+          "legend": {"orient": "bottom", "labelFontSize": 11, "titleFontSize": 12}
+        }
+      }
+    },
+    {
+      "transform": [
+        {"calculate": "indexof(['CLOSED','DATA PRECONDITION','PORT','FACILITY LAYER','EVIDENCE METHOD'], datum.gap_verdict)", "as": "vr"},
+        {"stack": "options", "groupby": ["work_package"], "sort": [{"field": "vr", "order": "descending"}], "as": ["seg_start", "seg_end"]},
+        {"filter": "datum.options >= 10"},
+        {"calculate": "(datum.seg_start + datum.seg_end) / 2", "as": "seg_mid"},
+        {"calculate": "substring(datum.gap_verdict,0,1) + datum.options", "as": "label"}
+      ],
+      "mark": {"type": "rect", "width": {"band": 1}, "height": 12.5, "dy": -6.25, "color": "#FFFFFF", "stroke": "#333333", "strokeWidth": 0.5, "aria": false},
+      "encoding": {
+        "x": {
+          "field": "work_package",
+          "type": "nominal",
+          "title": "Work package",
+          "sort": ["WP-IFCAP-PRCH", "WP-IFCAP-PRCF", "WP-IFCAP-PRCP", "WP-IFCAP-PRCS", "WP-IFCAP-PRCO", "WP-IFCAP-PRCB", "WP-IFCAP-PRCV", "WP-IFCAP-PRCE", "WP-IFCAP-PRCG", "WP-IFCAP-PRC5", "WP-IFCAP-PRCD", "WP-IFCAP-PRCT", "WP-IFCAP-PRC1", "WP-IFCAP-PRC2", "WP-IFCAP-PRCR", "WP-IFCAP-PRCA", "WP-IFCAP-PRCM", "WP-IFCAP-PRCN"],
+          "axis": {"labelAngle": -90, "labelAlign": "right", "labelBaseline": "middle", "labelOverlap": false, "labelFontSize": 10, "titleFontSize": 12}
+        },
+        "y": {"field": "seg_mid", "type": "quantitative"}
+      }
+    },
+    {
+      "transform": [
+        {"calculate": "indexof(['CLOSED','DATA PRECONDITION','PORT','FACILITY LAYER','EVIDENCE METHOD'], datum.gap_verdict)", "as": "vr"},
+        {"stack": "options", "groupby": ["work_package"], "sort": [{"field": "vr", "order": "descending"}], "as": ["seg_start", "seg_end"]},
+        {"filter": "datum.options >= 10"},
+        {"calculate": "(datum.seg_start + datum.seg_end) / 2", "as": "seg_mid"},
+        {"calculate": "substring(datum.gap_verdict,0,1) + datum.options", "as": "label"}
+      ],
+      "mark": {"type": "text", "baseline": "middle", "dy": 1, "fontSize": 11, "color": "#333333", "aria": false},
+      "encoding": {
+        "x": {
+          "field": "work_package",
+          "type": "nominal",
+          "title": "Work package",
+          "sort": ["WP-IFCAP-PRCH", "WP-IFCAP-PRCF", "WP-IFCAP-PRCP", "WP-IFCAP-PRCS", "WP-IFCAP-PRCO", "WP-IFCAP-PRCB", "WP-IFCAP-PRCV", "WP-IFCAP-PRCE", "WP-IFCAP-PRCG", "WP-IFCAP-PRC5", "WP-IFCAP-PRCD", "WP-IFCAP-PRCT", "WP-IFCAP-PRC1", "WP-IFCAP-PRC2", "WP-IFCAP-PRCR", "WP-IFCAP-PRCA", "WP-IFCAP-PRCM", "WP-IFCAP-PRCN"],
+          "axis": {"labelAngle": -90, "labelAlign": "right", "labelBaseline": "middle", "labelOverlap": false, "labelFontSize": 10, "titleFontSize": 12}
+        },
+        "y": {"field": "seg_mid", "type": "quantitative"},
+        "text": {"field": "label"}
+      }
+    },
+    {
+      "transform": [
+        {"joinaggregate": [{"op": "sum", "field": "options", "as": "bar_total"}], "groupby": ["work_package"]},
+        {"calculate": "indexof(['CLOSED','DATA PRECONDITION','PORT','FACILITY LAYER','EVIDENCE METHOD'], datum.gap_verdict)", "as": "vr"},
+        {"stack": "options", "groupby": ["work_package"], "sort": [{"field": "vr", "order": "descending"}], "as": ["seg_start", "seg_end"]},
+        {"filter": "datum.options > 0 && datum.options < 10"},
+        {"window": [{"op": "rank", "as": "small_rank"}], "groupby": ["work_package"], "sort": [{"field": "seg_end", "order": "descending"}]},
+        {"filter": "datum.small_rank == 1"},
+        {"calculate": "(datum.seg_start + datum.seg_end) / 2", "as": "seg_mid"},
+        {"calculate": "datum.bar_total + 2.2 + 7.5 * (datum.small_rank - 1)", "as": "label_y"},
+        {"calculate": "substring(datum.gap_verdict,0,1) + datum.options", "as": "label"}
+      ],
+      "mark": {"type": "rule", "stroke": "#333333", "strokeWidth": 1, "strokeOpacity": 0.55, "aria": false},
+      "encoding": {
+        "x": {
+          "field": "work_package",
+          "type": "nominal",
+          "title": "Work package",
+          "sort": ["WP-IFCAP-PRCH", "WP-IFCAP-PRCF", "WP-IFCAP-PRCP", "WP-IFCAP-PRCS", "WP-IFCAP-PRCO", "WP-IFCAP-PRCB", "WP-IFCAP-PRCV", "WP-IFCAP-PRCE", "WP-IFCAP-PRCG", "WP-IFCAP-PRC5", "WP-IFCAP-PRCD", "WP-IFCAP-PRCT", "WP-IFCAP-PRC1", "WP-IFCAP-PRC2", "WP-IFCAP-PRCR", "WP-IFCAP-PRCA", "WP-IFCAP-PRCM", "WP-IFCAP-PRCN"],
+          "axis": {"labelAngle": -90, "labelAlign": "right", "labelBaseline": "middle", "labelOverlap": false, "labelFontSize": 10, "titleFontSize": 12},
+          "bandPosition": 0.22
+        },
+        "y": {"field": "seg_mid", "type": "quantitative"},
+        "y2": {"field": "label_y", "type": "quantitative"}
+      }
+    },
+    {
+      "transform": [
+        {"joinaggregate": [{"op": "sum", "field": "options", "as": "bar_total"}], "groupby": ["work_package"]},
+        {"calculate": "indexof(['CLOSED','DATA PRECONDITION','PORT','FACILITY LAYER','EVIDENCE METHOD'], datum.gap_verdict)", "as": "vr"},
+        {"stack": "options", "groupby": ["work_package"], "sort": [{"field": "vr", "order": "descending"}], "as": ["seg_start", "seg_end"]},
+        {"filter": "datum.options > 0 && datum.options < 10"},
+        {"window": [{"op": "rank", "as": "small_rank"}], "groupby": ["work_package"], "sort": [{"field": "seg_end", "order": "descending"}]},
+        {"filter": "datum.small_rank == 1"},
+        {"calculate": "(datum.seg_start + datum.seg_end) / 2", "as": "seg_mid"},
+        {"calculate": "datum.bar_total + 2.2 + 7.5 * (datum.small_rank - 1)", "as": "label_y"},
+        {"calculate": "substring(datum.gap_verdict,0,1) + datum.options", "as": "label"}
+      ],
+      "mark": {"type": "text", "baseline": "bottom", "dy": -2, "fontSize": 11, "color": "#333333", "aria": false},
+      "encoding": {
+        "x": {
+          "field": "work_package",
+          "type": "nominal",
+          "title": "Work package",
+          "sort": ["WP-IFCAP-PRCH", "WP-IFCAP-PRCF", "WP-IFCAP-PRCP", "WP-IFCAP-PRCS", "WP-IFCAP-PRCO", "WP-IFCAP-PRCB", "WP-IFCAP-PRCV", "WP-IFCAP-PRCE", "WP-IFCAP-PRCG", "WP-IFCAP-PRC5", "WP-IFCAP-PRCD", "WP-IFCAP-PRCT", "WP-IFCAP-PRC1", "WP-IFCAP-PRC2", "WP-IFCAP-PRCR", "WP-IFCAP-PRCA", "WP-IFCAP-PRCM", "WP-IFCAP-PRCN"],
+          "axis": {"labelAngle": -90, "labelAlign": "right", "labelBaseline": "middle", "labelOverlap": false, "labelFontSize": 10, "titleFontSize": 12},
+          "bandPosition": 0.22
+        },
+        "y": {"field": "label_y", "type": "quantitative"},
+        "text": {"field": "label"}
+      }
+    },
+    {
+      "transform": [
+        {"joinaggregate": [{"op": "sum", "field": "options", "as": "bar_total"}], "groupby": ["work_package"]},
+        {"calculate": "indexof(['CLOSED','DATA PRECONDITION','PORT','FACILITY LAYER','EVIDENCE METHOD'], datum.gap_verdict)", "as": "vr"},
+        {"stack": "options", "groupby": ["work_package"], "sort": [{"field": "vr", "order": "descending"}], "as": ["seg_start", "seg_end"]},
+        {"filter": "datum.options > 0 && datum.options < 10"},
+        {"window": [{"op": "rank", "as": "small_rank"}], "groupby": ["work_package"], "sort": [{"field": "seg_end", "order": "descending"}]},
+        {"filter": "datum.small_rank == 2"},
+        {"calculate": "(datum.seg_start + datum.seg_end) / 2", "as": "seg_mid"},
+        {"calculate": "datum.bar_total + 2.2 + 7.5 * (datum.small_rank - 1)", "as": "label_y"},
+        {"calculate": "substring(datum.gap_verdict,0,1) + datum.options", "as": "label"}
+      ],
+      "mark": {"type": "rule", "stroke": "#333333", "strokeWidth": 1, "strokeOpacity": 0.55, "aria": false},
+      "encoding": {
+        "x": {
+          "field": "work_package",
+          "type": "nominal",
+          "title": "Work package",
+          "sort": ["WP-IFCAP-PRCH", "WP-IFCAP-PRCF", "WP-IFCAP-PRCP", "WP-IFCAP-PRCS", "WP-IFCAP-PRCO", "WP-IFCAP-PRCB", "WP-IFCAP-PRCV", "WP-IFCAP-PRCE", "WP-IFCAP-PRCG", "WP-IFCAP-PRC5", "WP-IFCAP-PRCD", "WP-IFCAP-PRCT", "WP-IFCAP-PRC1", "WP-IFCAP-PRC2", "WP-IFCAP-PRCR", "WP-IFCAP-PRCA", "WP-IFCAP-PRCM", "WP-IFCAP-PRCN"],
+          "axis": {"labelAngle": -90, "labelAlign": "right", "labelBaseline": "middle", "labelOverlap": false, "labelFontSize": 10, "titleFontSize": 12},
+          "bandPosition": 0.5
+        },
+        "y": {"field": "seg_mid", "type": "quantitative"},
+        "y2": {"field": "label_y", "type": "quantitative"}
+      }
+    },
+    {
+      "transform": [
+        {"joinaggregate": [{"op": "sum", "field": "options", "as": "bar_total"}], "groupby": ["work_package"]},
+        {"calculate": "indexof(['CLOSED','DATA PRECONDITION','PORT','FACILITY LAYER','EVIDENCE METHOD'], datum.gap_verdict)", "as": "vr"},
+        {"stack": "options", "groupby": ["work_package"], "sort": [{"field": "vr", "order": "descending"}], "as": ["seg_start", "seg_end"]},
+        {"filter": "datum.options > 0 && datum.options < 10"},
+        {"window": [{"op": "rank", "as": "small_rank"}], "groupby": ["work_package"], "sort": [{"field": "seg_end", "order": "descending"}]},
+        {"filter": "datum.small_rank == 2"},
+        {"calculate": "(datum.seg_start + datum.seg_end) / 2", "as": "seg_mid"},
+        {"calculate": "datum.bar_total + 2.2 + 7.5 * (datum.small_rank - 1)", "as": "label_y"},
+        {"calculate": "substring(datum.gap_verdict,0,1) + datum.options", "as": "label"}
+      ],
+      "mark": {"type": "text", "baseline": "bottom", "dy": -2, "fontSize": 11, "color": "#333333", "aria": false},
+      "encoding": {
+        "x": {
+          "field": "work_package",
+          "type": "nominal",
+          "title": "Work package",
+          "sort": ["WP-IFCAP-PRCH", "WP-IFCAP-PRCF", "WP-IFCAP-PRCP", "WP-IFCAP-PRCS", "WP-IFCAP-PRCO", "WP-IFCAP-PRCB", "WP-IFCAP-PRCV", "WP-IFCAP-PRCE", "WP-IFCAP-PRCG", "WP-IFCAP-PRC5", "WP-IFCAP-PRCD", "WP-IFCAP-PRCT", "WP-IFCAP-PRC1", "WP-IFCAP-PRC2", "WP-IFCAP-PRCR", "WP-IFCAP-PRCA", "WP-IFCAP-PRCM", "WP-IFCAP-PRCN"],
+          "axis": {"labelAngle": -90, "labelAlign": "right", "labelBaseline": "middle", "labelOverlap": false, "labelFontSize": 10, "titleFontSize": 12},
+          "bandPosition": 0.5
+        },
+        "y": {"field": "label_y", "type": "quantitative"},
+        "text": {"field": "label"}
+      }
+    },
+    {
+      "transform": [
+        {"joinaggregate": [{"op": "sum", "field": "options", "as": "bar_total"}], "groupby": ["work_package"]},
+        {"calculate": "indexof(['CLOSED','DATA PRECONDITION','PORT','FACILITY LAYER','EVIDENCE METHOD'], datum.gap_verdict)", "as": "vr"},
+        {"stack": "options", "groupby": ["work_package"], "sort": [{"field": "vr", "order": "descending"}], "as": ["seg_start", "seg_end"]},
+        {"filter": "datum.options > 0 && datum.options < 10"},
+        {"window": [{"op": "rank", "as": "small_rank"}], "groupby": ["work_package"], "sort": [{"field": "seg_end", "order": "descending"}]},
+        {"filter": "datum.small_rank == 3"},
+        {"calculate": "(datum.seg_start + datum.seg_end) / 2", "as": "seg_mid"},
+        {"calculate": "datum.bar_total + 2.2 + 7.5 * (datum.small_rank - 1)", "as": "label_y"},
+        {"calculate": "substring(datum.gap_verdict,0,1) + datum.options", "as": "label"}
+      ],
+      "mark": {"type": "rule", "stroke": "#333333", "strokeWidth": 1, "strokeOpacity": 0.55, "aria": false},
+      "encoding": {
+        "x": {
+          "field": "work_package",
+          "type": "nominal",
+          "title": "Work package",
+          "sort": ["WP-IFCAP-PRCH", "WP-IFCAP-PRCF", "WP-IFCAP-PRCP", "WP-IFCAP-PRCS", "WP-IFCAP-PRCO", "WP-IFCAP-PRCB", "WP-IFCAP-PRCV", "WP-IFCAP-PRCE", "WP-IFCAP-PRCG", "WP-IFCAP-PRC5", "WP-IFCAP-PRCD", "WP-IFCAP-PRCT", "WP-IFCAP-PRC1", "WP-IFCAP-PRC2", "WP-IFCAP-PRCR", "WP-IFCAP-PRCA", "WP-IFCAP-PRCM", "WP-IFCAP-PRCN"],
+          "axis": {"labelAngle": -90, "labelAlign": "right", "labelBaseline": "middle", "labelOverlap": false, "labelFontSize": 10, "titleFontSize": 12},
+          "bandPosition": 0.78
+        },
+        "y": {"field": "seg_mid", "type": "quantitative"},
+        "y2": {"field": "label_y", "type": "quantitative"}
+      }
+    },
+    {
+      "transform": [
+        {"joinaggregate": [{"op": "sum", "field": "options", "as": "bar_total"}], "groupby": ["work_package"]},
+        {"calculate": "indexof(['CLOSED','DATA PRECONDITION','PORT','FACILITY LAYER','EVIDENCE METHOD'], datum.gap_verdict)", "as": "vr"},
+        {"stack": "options", "groupby": ["work_package"], "sort": [{"field": "vr", "order": "descending"}], "as": ["seg_start", "seg_end"]},
+        {"filter": "datum.options > 0 && datum.options < 10"},
+        {"window": [{"op": "rank", "as": "small_rank"}], "groupby": ["work_package"], "sort": [{"field": "seg_end", "order": "descending"}]},
+        {"filter": "datum.small_rank == 3"},
+        {"calculate": "(datum.seg_start + datum.seg_end) / 2", "as": "seg_mid"},
+        {"calculate": "datum.bar_total + 2.2 + 7.5 * (datum.small_rank - 1)", "as": "label_y"},
+        {"calculate": "substring(datum.gap_verdict,0,1) + datum.options", "as": "label"}
+      ],
+      "mark": {"type": "text", "baseline": "bottom", "dy": -2, "fontSize": 11, "color": "#333333", "aria": false},
+      "encoding": {
+        "x": {
+          "field": "work_package",
+          "type": "nominal",
+          "title": "Work package",
+          "sort": ["WP-IFCAP-PRCH", "WP-IFCAP-PRCF", "WP-IFCAP-PRCP", "WP-IFCAP-PRCS", "WP-IFCAP-PRCO", "WP-IFCAP-PRCB", "WP-IFCAP-PRCV", "WP-IFCAP-PRCE", "WP-IFCAP-PRCG", "WP-IFCAP-PRC5", "WP-IFCAP-PRCD", "WP-IFCAP-PRCT", "WP-IFCAP-PRC1", "WP-IFCAP-PRC2", "WP-IFCAP-PRCR", "WP-IFCAP-PRCA", "WP-IFCAP-PRCM", "WP-IFCAP-PRCN"],
+          "axis": {"labelAngle": -90, "labelAlign": "right", "labelBaseline": "middle", "labelOverlap": false, "labelFontSize": 10, "titleFontSize": 12},
+          "bandPosition": 0.78
+        },
+        "y": {"field": "label_y", "type": "quantitative"},
+        "text": {"field": "label"}
+      }
+    }
+  ],
+  "config": {
+    "font": "Liberation Sans",
+    "view": {"stroke": null},
+    "axis": {
+      "labelColor": "#333333",
+      "titleColor": "#333333",
+      "domainColor": "#333333",
+      "tickColor": "#333333",
+      "gridColor": "#333333",
+      "gridOpacity": 0.2,
+      "labelFontSize": 10,
+      "titleFontSize": 12
+    },
+    "legend": {"labelColor": "#333333", "titleColor": "#333333"}
+  }
+}

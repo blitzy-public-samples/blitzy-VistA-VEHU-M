@@ -1,0 +1,88 @@
+---
+config:
+  themeVariables:
+    fontSize: 68px
+  flowchart:
+    wrappingWidth: 1768
+    diagramPadding: 32
+  themeCSS: |
+    .node rect,
+    .node circle,
+    .node ellipse,
+    .node polygon,
+    .node path,
+    .cluster rect {
+      stroke-width: 6px;
+    }
+    .edge-thickness-normal {
+      stroke-width: 6px;
+    }
+---
+flowchart TB
+    B["Browser users (external party)"]
+    U["Facility users at a VistA menu (external party)"]
+    subgraph brows["Browser (Rust side)"]
+        PAGE["The page that reaches the bridge"]
+    end
+    subgraph brg["Bridge (Rust side)"]
+        BRIDGE["Loopback bridge"]
+    end
+    subgraph rust["Rust side: the common application"]
+        APP["Crate root: the common application code base"]
+        MIC["New: module interface contracts"]
+        CUT["New: cut-over control"]
+        FAM["Ported workflow: the ported option groups"]
+        DIFF["New: difference register"]
+        CONF["New: facility configuration"]
+        CAT["New: common catalogue<br/>entry"]
+        GUARD["New: process step guards"]
+        SPLIT["New: split-purchase flag"]
+    end
+    subgraph runtime["Runtime (Rust side)"]
+        STORE["Store"]
+        SESS["Session model"]
+        EVID["Capture and corpus reader"]
+        CORP["Corpus model and gate"]
+        HARN["Harness and report writer"]
+    end
+    subgraph mside["M side"]
+        MREM["Menu options, routines and closures<br/>served by M until cut-over"]
+        GLOB["FileMan globals served by M until cut-over"]
+        RPC["RPC Broker served by M until cut-over"]
+        HL7["HL7 message path served by M until cut-over"]
+        VL["VistALink served by M until cut-over"]
+        WS["Web services served by M until cut-over"]
+        TASK["TaskMan entry points served by M until cut-over"]
+    end
+    U --> mside
+    B --> brows
+    PAGE --> brg
+    BRIDGE --> rust
+    BRIDGE --> CUT
+    APP --> FAM
+    FAM --> STORE
+    FAM --> SESS
+    FAM --> CONF
+    FAM --> CAT
+    FAM --> GUARD
+    FAM --> SPLIT
+    DIFF --> CONF
+    CUT --> FAM
+    STORE --> GLOB
+    MREM --> GLOB
+    MREM --> RPC
+    MREM --> HL7
+    MREM --> VL
+    MREM --> WS
+    MREM --> TASK
+    MIC --> FAM
+    EVID --> HARN
+    CORP --> HARN
+    U ~~~ MREM
+    GUARD ~~~ SESS
+    CAT ~~~ EVID
+    GLOB ~~~ VL
+    RPC ~~~ WS
+    HL7 ~~~ TASK
+    classDef newComp stroke-dasharray: 24 16
+    class CONF,DIFF,CUT,MIC,CAT,GUARD,SPLIT newComp

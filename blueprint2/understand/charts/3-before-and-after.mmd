@@ -1,0 +1,30 @@
+---
+config:
+  flowchart:
+    wrappingWidth: 170
+---
+flowchart LR
+    B1["Before: RPC<br/>procedure (I-01),<br/>outbound calls via<br/>the Broker,<br/>application registry"]
+    B2["Before: an HL7<br/>partner exchanges<br/>(I-02, I-03, I-04,<br/>I-05, I-06, I-07);<br/>inbound work"]
+    B3["Before: a VistALink<br/>name"]
+    B4["Before: a web<br/>service call"]
+    B5["Before: a TaskMan<br/>entry"]
+    B6["Before: a browser<br/>bridge (I-08, I-09)"]
+    B7["Before: module<br/>internals only; no<br/>FBR-11, no<br/>FBR-12 record"]
+    A1["After: the same RPC<br/>procedure, Broker<br/>calls and registry; M<br/>serves it until<br/>cut-over; the serving<br/>side of I-01 to I-07<br/>after the Tier 3 gate<br/>and a facility's<br/>cut-over is an open<br/>question (Section 3.6)"]
+    A2["After: the same<br/>messages and<br/>inbound work; M<br/>serves it until<br/>cut-over; which<br/>side serves I-01 to<br/>I-07 is open<br/>(Section 3.6)"]
+    A3["After: the same<br/>name, M serves it<br/>until cut-over"]
+    A4["After: the same<br/>call, M serves it<br/>until cut-over"]
+    A5["After: the same<br/>entry, M serves it<br/>until cut-over"]
+    A6["After: the port<br/>answers I-09; I-08<br/>unchanged"]
+    A7["After: FBR-11<br/>contract is called;<br/>the facility can<br/>publish the<br/>FBR-12 common<br/>inventory status<br/>record for regional<br/>and national views"]
+    B1 -.-> A1
+    B2 -.-> A2
+    B3 -.-> A3
+    B4 -.-> A4
+    B5 -.-> A5
+    B6 -.-> A6
+    B7 -.-> A7
+    A1 ~~~ B5
+    A2 ~~~ B6
+    A3 ~~~ B7

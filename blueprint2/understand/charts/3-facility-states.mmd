@@ -1,0 +1,17 @@
+---
+config:
+  state:
+    wrappingWidth: 350
+    minNodeWidth: 85
+    useMaxWidth: false
+---
+stateDiagram-v2
+    direction LR
+    state "On VistA<br/>M answers<br/>every option" as OnVistA
+    state "Coexisting" as Coexisting
+    state "Cut over" as CutOver
+    [*] --> OnVistA
+    OnVistA --> Coexisting : the ported<br/>option runs<br/>beside the<br/>original
+    Coexisting --> CutOver : every in-scope<br/>case matches, or<br/>its difference<br/>is signed off
+    CutOver --> Coexisting : rollback inside<br/>the review window<br/>reverts one Rust<br/>commit and no<br/>routine changes
+    CutOver --> [*]

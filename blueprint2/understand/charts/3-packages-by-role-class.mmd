@@ -1,0 +1,18 @@
+---
+config:
+  xyChart:
+    showDataLabelOutsideBar: true
+    width: 730
+    height: 386
+  themeCSS: |
+    .bar-plot-0 {
+      clip-path: inset(0 0 8px 0);
+    }
+    .left-axis .axisl-line {
+      clip-path: inset(8px 0 0 0);
+    }
+---
+xychart-beta
+    x-axis ["Unchanged", "Service", "Registry-only", "Globals-only", "Under port", "Unregistered"]
+    y-axis "Packages" 0 --> 165
+    bar [153, 20, 29, 2, 1, 1]

@@ -1,0 +1,15 @@
+---
+config:
+  flowchart:
+    wrappingWidth: 600
+---
+flowchart TD
+    S1["1 Ingest the facility's version: its routines and its settings"]
+    S2["2 Compare it with the common baseline"]
+    S3["3 Classify every difference into one of four classes"]
+    S4["4 Handle each difference by its class: map to the common behaviour, make it configuration, fix it in the common application, or<br/>retire it with the facility's sign-off"]
+    S5["5 Record the facility's own behaviour for the in-scope cases, then compare the configured common application against it"]
+    S6["6 Pilot at least one facility in the group"]
+    S7["7 Confirm the group's reference site"]
+    S8["8 Cut over on an acceptance record, once the common application matches the recorded cases<br/>or each intended difference is signed off"]
+    S1 --> S2 --> S3 --> S4 --> S5 --> S6 --> S7 --> S8

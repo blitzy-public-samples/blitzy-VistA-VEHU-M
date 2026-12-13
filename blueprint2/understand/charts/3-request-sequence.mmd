@@ -1,0 +1,37 @@
+---
+config:
+  themeVariables:
+    noteBkgColor: "#FFFFFF"
+    noteBorderColor: "#0072B2"
+  sequence:
+    diagramMarginX: 10
+    diagramMarginY: 8
+    actorMargin: 18
+    width: 101
+    noteMargin: 6
+---
+sequenceDiagram
+    participant U as Browser<br/>user
+    participant B as Loopback<br/>bridge
+    participant C as Cut-over<br/>control
+    participant S as Session<br/>model
+    participant P as Ported<br/>workflow
+    participant T as Store
+    participant G as Capture and<br/>corpus reader
+    participant H as Harness and<br/>report writer
+    U->>B: the session<br/>request
+    B->>C: is the ported<br/>option enabled<br/>for this facility?
+    C-->>B: enabled, or<br/>the request<br/>is refused
+    B->>P: run the<br/>ported option
+    P->>S: open a session<br/>under the fixed<br/>identity
+    P->>T: read the records<br/>the display needs
+    T-->>P: the immutable<br/>store, unchanged
+    S-->>P: the transcript<br/>and the return<br/>value
+    P-->>B: the transcript<br/>and the return<br/>value
+    B-->>U: the transcript
+    Note over U,H: the parity check: a replay
+    H->>G: load the recorded<br/>case and validate<br/>its context
+    G-->>H: the recorded case
+    H->>P: run the same<br/>option, same<br/>store
+    P-->>H: the transcript<br/>and the return<br/>value
+    Note over P,H: compare the recording<br/>and decide the verdict

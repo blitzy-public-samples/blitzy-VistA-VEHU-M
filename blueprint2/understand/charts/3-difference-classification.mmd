@@ -1,0 +1,25 @@
+---
+config:
+  flowchart:
+    wrappingWidth: 229
+    diagramPadding: 14
+    useMaxWidth: false
+---
+flowchart LR
+    D["A difference between a facility's version and the common baseline"]
+    C1["The same job done another way"]
+    C2["A legitimate local need"]
+    C3["A defect"]
+    C4["Obsolete"]
+    H1["Map it to the common behaviour"]
+    H2["Make it configuration"]
+    H3["Fix it in the common application"]
+    H4["Retire it with the facility's<br/>sign-off"]
+    D --> C1
+    D --> C2
+    D --> C3
+    D --> C4
+    C1 --> H1
+    C2 --> H2
+    C3 --> H3
+    C4 --> H4

@@ -1,0 +1,39 @@
+---
+config:
+  flowchart:
+    wrappingWidth: 300
+---
+flowchart LR
+    BROKER["RPC Broker<br/>(M side)"]
+    REG["Remote-<br/>application<br/>registry,<br/>file 8994.5<br/>(M side)"]
+    M["Each facility's<br/>VistA:<br/>routines and<br/>globals<br/>(M side)"]
+    HL7CFG["HL7 registries and<br/>message store (M side)"]
+    PARTNER["HL7 partners<br/>(external party)"]
+    VL["VistALink clients<br/>(external party)"]
+    WS["Web services outside VistA<br/>(external party)"]
+    TASK["TaskMan<br/>(M side)"]
+    RUST["The common application<br/>(Rust side)"]
+    BROWSER["Browser users<br/>(external party)"]
+    MIC["Module interface<br/>contracts<br/>(Rust side)"]
+    VIEWS["Regional and national views<br/>(external party)"]
+    PARTNER -->|"inbound message processing"| M
+    BROKER -->|"I-01 inbound RPC dispatch"| M
+    M -->|"I-02 HL7 message generation"| PARTNER
+    M -->|"I-03 HL7 message and segment assembly"| HL7CFG
+    PARTNER -->|"I-04 HL7 field extraction"| M
+    M -->|"I-05 HL7 application parameter"| HL7CFG
+    M -->|"I-06 HL7 logical link"| HL7CFG
+    M -->|"I-07 HL7 message text store"| HL7CFG
+    BROWSER -->|"I-08 page, stylesheet, script and status routes"| RUST
+    BROWSER -->|"I-09 session routes"| RUST
+    M -.->|"outbound RPC through the Broker, not migrated: no IFCAP caller"| BROKER
+    M -.->|"the remote-application registry, not migrated: no IFCAP reader"| REG
+    VL -->|"VistALink message surface"| M
+    M -->|"the web service registries"| WS
+    TASK -->|"TaskMan entry points"| M
+    RUST -->|"the FBR-11 module interfaces"| MIC
+    RUST -->|"the FBR-12 common inventory status record"| VIEWS
+    classDef rustSide stroke-dasharray:5 3
+    classDef external stroke-dasharray:2 3
+    class RUST,MIC rustSide
+    class PARTNER,VL,WS,BROWSER,VIEWS external

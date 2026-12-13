@@ -1,0 +1,48 @@
+---
+config:
+  flowchart:
+    wrappingWidth: 190
+    useMaxWidth: false
+    minNodeWidth: 91
+    nodeSpacing: 38
+    rankSpacing: 38
+    diagramPadding: 6
+    padding: 11
+---
+flowchart LR
+    LIB["Crate root"]
+    INQ["Ported<br/>workflow"]
+    SESS["Session model"]
+    STORE["Store"]
+    GOLD["Capture and corpus reader"]
+    CORP["Corpus model and gate"]
+    BRIDGE["Loopback bridge"]
+    HARN["Harness and report writer"]
+    CONF["New: facility configuration"]
+    DIFF["New: difference register"]
+    CUT["New: cut-over control"]
+    MIC["New: module interface contracts"]
+    CAT["New: common catalogue entry"]
+    GUARD["New: process step guards"]
+    SPLIT["New: split-purchase flag"]
+    LIB --> INQ
+    LIB --> SESS
+    LIB --> STORE
+    LIB --> BRIDGE
+    INQ --> SESS
+    INQ --> STORE
+    INQ --> CONF
+    INQ --> CAT
+    INQ --> GUARD
+    INQ --> SPLIT
+    HARN --> GOLD
+    HARN --> INQ
+    CORP --> INQ
+    BRIDGE --> INQ
+    BRIDGE --> CUT
+    DIFF --> CONF
+    CUT --> INQ
+    MIC --> INQ
+    MIC ~~~ STORE
+    classDef newComp stroke-dasharray: 6 4
+    class CONF,DIFF,CUT,MIC,CAT,GUARD,SPLIT newComp

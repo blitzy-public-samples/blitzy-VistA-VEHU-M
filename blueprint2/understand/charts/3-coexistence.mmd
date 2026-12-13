@@ -1,0 +1,31 @@
+---
+config:
+  flowchart:
+    wrappingWidth: 320
+    useMaxWidth: false
+    minNodeWidth: 107
+    nodeSpacing: 44
+    rankSpacing: 44
+    diagramPadding: 7
+    padding: 13
+---
+flowchart TB
+    I03["I-03 HL7 message and segment assembly<br/>(served by M)"]
+    I05["I-05 HL7 application<br/>parameter (served by M)"]
+    I08["I-08 page, stylesheet,<br/>script and status routes<br/>(served by the crate)"]
+    I02["I-02 HL7 message<br/>generation (served by M)"]
+    I09["I-09 session routes<br/>(both during the transition)"]
+    I01["I-01 inbound RPC dispatch<br/>(served by M)"]
+    I04["I-04 HL7 field extraction<br/>(served by M)"]
+    I06["I-06 HL7 logical link<br/>(served by M)"]
+    I07["I-07 HL7 message text<br/>store (served by M)"]
+    I03 -.->|"builds the body before generation"| I02
+    I05 -.->|"read by the message builder"| I02
+    I08 -.->|"the page's script makes the session calls"| I09
+    I02 ~~~ I04
+    I02 ~~~ I06
+    I02 ~~~ I07
+    classDef crateSide stroke-dasharray:5 3
+    classDef bothSides stroke-dasharray:2 3
+    class I08 crateSide
+    class I09 bothSides
