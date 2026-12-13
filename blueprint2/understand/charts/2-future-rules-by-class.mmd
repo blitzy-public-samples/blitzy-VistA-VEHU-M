@@ -1,0 +1,20 @@
+---
+config:
+  xyChart:
+    showDataLabelOutsideBar: true
+    width: 900
+    height: 600
+    xAxis:
+      labelRotation: -45
+  themeCSS: |
+    .bar-plot-0 {
+      clip-path: inset(0 0 8px 0);
+    }
+    .bar-plot-0 text {
+      font-size: 14px;
+    }
+---
+xychart-beta
+    x-axis ["In delivery scope", "Designed but not delivered (rollout)", "New behavior, customer to confirm"]
+    y-axis "Future-state rules" 0 --> 8
+    bar [6, 3, 3]

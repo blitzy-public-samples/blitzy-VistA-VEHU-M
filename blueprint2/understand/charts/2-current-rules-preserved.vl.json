@@ -1,6 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-  "description": "The port already reproduces 26 of the 52 IFCAP business rules, and each of the five routines leaves some unported. Stacked bar, Vega-Lite.",
+  "description": "Figure 2.2-1: Current-state business rules by routine, with the rules the port reproduces stacked above those it leaves unported",
   "data": {
     "values": [
       {"routine": "PRCHRPT", "preserved": "yes", "rules": 6},
@@ -20,6 +20,10 @@
   "layer": [
     {
       "mark": "bar",
+      "transform": [
+        {"calculate": "indexof(['yes','no'], datum.preserved)", "as": "preserved_rank"},
+        {"calculate": "datum.preserved === 'yes' ? 'Preserved' : 'Not preserved'", "as": "series"}
+      ],
       "encoding": {
         "x": {
           "field": "routine",
@@ -34,13 +38,13 @@
           "title": "Business rules",
           "stack": "zero"
         },
-        "order": {"field": "preserved", "sort": "descending"},
+        "order": {"field": "preserved_rank", "type": "quantitative", "sort": "descending", "title": "Preserved by the port"},
         "color": {
-          "field": "preserved",
+          "field": "series",
           "type": "nominal",
           "title": "Preserved by the port",
           "scale": {
-            "domain": ["yes", "no"],
+            "domain": ["Preserved", "Not preserved"],
             "range": ["#009E73", "#E69F00"]
           },
           "legend": {"orient": "bottom"}
@@ -48,16 +52,19 @@
       }
     },
     {
-      "mark": {"type": "text", "baseline": "middle", "fontSize": 10},
+      "mark": {"type": "text", "baseline": "middle", "fontSize": 11, "color": "#333333", "aria": false},
       "transform": [
         {"filter": "datum.rules > 0"},
+        {"calculate": "indexof(['yes','no'], datum.preserved)", "as": "preserved_rank"},
+        {"calculate": "datum.preserved === 'yes' ? 'Preserved' : 'Not preserved'", "as": "series"},
         {
           "stack": "rules",
           "groupby": ["routine"],
-          "sort": [{"field": "preserved", "order": "descending"}],
+          "sort": [{"field": "preserved_rank", "order": "descending"}],
           "as": ["seg_start", "seg_end"]
         },
-        {"calculate": "(datum.seg_start + datum.seg_end) / 2", "as": "seg_mid"}
+        {"calculate": "(datum.seg_start + datum.seg_end) / 2", "as": "seg_mid"},
+        {"calculate": "datum.series + ' ' + datum.rules", "as": "seg_label"}
       ],
       "encoding": {
         "x": {
@@ -68,9 +75,14 @@
           "axis": {"labelAngle": 0}
         },
         "y": {"field": "seg_mid", "type": "quantitative"},
-        "text": {"field": "rules", "type": "quantitative", "format": ","}
+        "text": {"field": "seg_label", "type": "nominal"}
       }
     }
   ],
-  "config": {"font": "Liberation Sans", "view": {"stroke": null}}
+  "config": {
+    "font": "Liberation Sans",
+    "view": {"stroke": null},
+    "axis": {"labelColor": "#333333", "titleColor": "#333333", "domainColor": "#333333", "tickColor": "#333333", "gridColor": "#333333", "gridOpacity": 0.2, "labelFontSize": 10, "titleFontSize": 12},
+    "legend": {"labelColor": "#333333", "titleColor": "#333333", "labelFontSize": 11, "titleFontSize": 12}
+  }
 }

@@ -1,0 +1,16 @@
+---
+config:
+  xyChart:
+    showDataLabelOutsideBar: true
+  themeCSS: |
+    .bar-plot-0 {
+      clip-path: inset(0 0 8px 0);
+    }
+    .bar-plot-0 text {
+      font-size: 14px;
+    }
+---
+xychart-beta
+    x-axis ["State", "Lookup screen", "Validation", "Formatting", "Control flow", "Authorisation/keys"]
+    y-axis "Business rules" 0 --> 18
+    bar [10, 7, 16, 9, 7, 3]
