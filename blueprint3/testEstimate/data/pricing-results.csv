@@ -1,0 +1,7 @@
+path,case,accelerated_hours,labour_price_usd,platform_price_usd,total_price_usd,duration_weeks_4_engineers,hours_saved
+path_1,low,1980.2,297030,250000,547000,20.4,7920.8
+path_1,base,6173.4,926010,250000,1176000,63.6,24693.6
+path_1,high,10366.4,1554960,250000,1805000,106.7,41465.6
+path_2,low,1980.2,0,250000,250000,,7920.8
+path_2,base,6173.4,0,250000,250000,,24693.6
+path_2,high,10366.4,0,250000,250000,,41465.6

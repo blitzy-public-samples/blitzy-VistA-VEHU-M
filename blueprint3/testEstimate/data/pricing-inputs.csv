@@ -1,0 +1,40 @@
+name,value,unit,source
+traditional_hours_low,9986,hours,From the plan; blueprint/plan/10-effort-estimation.md:281
+traditional_hours_base,31133,hours,From the plan; blueprint/plan/10-effort-estimation.md:282
+traditional_hours_high,52279,hours,From the plan; blueprint/plan/10-effort-estimation.md:283
+proven_increment_hours_low,85,hours,From the plan; blueprint/plan/24-pricing.md:127
+proven_increment_hours_base,266,hours,From the plan; blueprint/plan/24-pricing.md:127
+proven_increment_hours_high,447,hours,From the plan; blueprint/plan/24-pricing.md:127
+pricing_basis_hours_low,9901,hours,Pricing basis rule; blueprint/plan/24-pricing.md:127
+pricing_basis_hours_base,30867,hours,Pricing basis rule; blueprint/plan/24-pricing.md:127
+pricing_basis_hours_high,51832,hours,Pricing basis rule; blueprint/plan/24-pricing.md:127
+tier_local_hours_t1_low,1281,hours,From the plan; blueprint/plan/10-effort-estimation.md:228
+tier_local_hours_t1_base,3992,hours,From the plan; blueprint/plan/10-effort-estimation.md:228
+tier_local_hours_t1_high,6704,hours,From the plan; blueprint/plan/10-effort-estimation.md:228
+tier_local_hours_t2_low,3646,hours,From the plan; blueprint/plan/10-effort-estimation.md:229
+tier_local_hours_t2_base,11367,hours,From the plan; blueprint/plan/10-effort-estimation.md:229
+tier_local_hours_t2_high,19087,hours,From the plan; blueprint/plan/10-effort-estimation.md:229
+tier_local_hours_t3_low,7402,hours,From the plan; blueprint/plan/10-effort-estimation.md:230
+tier_local_hours_t3_base,23077,hours,From the plan; blueprint/plan/10-effort-estimation.md:230
+tier_local_hours_t3_high,38751,hours,From the plan; blueprint/plan/10-effort-estimation.md:230
+tier_local_hours_sum_low,12329,hours,From the plan; blueprint/plan/10-effort-estimation.md:231
+tier_local_hours_sum_base,38436,hours,From the plan; blueprint/plan/10-effort-estimation.md:231
+tier_local_hours_sum_high,64542,hours,From the plan; blueprint/plan/10-effort-estimation.md:231
+rust_lines_per_m_line,7.4091,lines of Rust per line of M,From the plan; blueprint/plan/10-effort-estimation.md:218
+m_lines_basis,66322,lines of M,From the plan; blueprint/plan/24-pricing.md:145
+rust_lines_generated_basis,491386,lines of Rust,From the plan; blueprint/plan/24-pricing.md:145
+rust_lines_generated_whole_population,495624,lines of Rust,Reference figure; blueprint/plan/10-effort-estimation.md:218
+platform_price_baseline,250000,USD,From the ROI analyses; to be confirmed by the commercial owner; Request
+platform_included_lines,1250000,lines of Rust,From the ROI analyses; to be confirmed by the commercial owner; Request
+platform_rate_per_line_above_baseline,0.20,USD per line of Rust,From the ROI analyses; to be confirmed by the commercial owner; Request
+delivery_rate,150,USD per hour,"Commercial assumption, to be confirmed by the commercial owner; Request"
+engineers_2,2,engineers,"Commercial assumption, to be confirmed by the commercial owner; Request"
+engineers_4,4,engineers (base count),"Commercial assumption, to be confirmed by the commercial owner; Request"
+engineers_8,8,engineers,"Commercial assumption, to be confirmed by the commercial owner; Request"
+engineers_12,12,engineers,"Commercial assumption, to be confirmed by the commercial owner; Request"
+engineers_per_work_package_at_once,2,engineers,"Commercial assumption, to be confirmed by the commercial owner; Request"
+acceleration_factor,5,traditional hours per accelerated hour,From the ROI analyses; to be confirmed by the commercial owner; Request
+hours_per_week,40,hours per week,From the ROI analyses; Request
+duration_weeks_4_engineers_low,20.4,weeks,the Duration section of timeline-calculation.md:121
+duration_weeks_4_engineers_base,63.6,weeks,the Duration section of timeline-calculation.md:121
+duration_weeks_4_engineers_high,106.7,weeks,the Duration section of timeline-calculation.md:121

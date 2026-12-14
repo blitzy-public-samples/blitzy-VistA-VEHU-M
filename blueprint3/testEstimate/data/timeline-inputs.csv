@@ -1,0 +1,89 @@
+name,value,unit,source
+traditional_hours_low,9986,hours,From the plan; blueprint/plan/10-effort-estimation.md:281
+traditional_hours_base,31133,hours,From the plan; blueprint/plan/10-effort-estimation.md:282
+traditional_hours_high,52279,hours,From the plan; blueprint/plan/10-effort-estimation.md:283
+proven_increment_hours_low,85,hours,From the plan; blueprint/plan/24-pricing.md:127
+proven_increment_hours_base,266,hours,From the plan; blueprint/plan/24-pricing.md:127
+proven_increment_hours_high,447,hours,From the plan; blueprint/plan/24-pricing.md:127
+pricing_basis_hours_low,9901,hours,Pricing basis rule; blueprint/plan/24-pricing.md:127
+pricing_basis_hours_base,30867,hours,Pricing basis rule; blueprint/plan/24-pricing.md:127
+pricing_basis_hours_high,51832,hours,Pricing basis rule; blueprint/plan/24-pricing.md:127
+package_local_hours_wp-ifcap-prc1_low,4,hours,From the plan; blueprint/plan/10-effort-estimation.md:245
+package_local_hours_wp-ifcap-prc1_base,11,hours,From the plan; blueprint/plan/10-effort-estimation.md:245
+package_local_hours_wp-ifcap-prc1_high,19,hours,From the plan; blueprint/plan/10-effort-estimation.md:245
+package_local_hours_wp-ifcap-prc2_low,19,hours,From the plan; blueprint/plan/10-effort-estimation.md:246
+package_local_hours_wp-ifcap-prc2_base,59,hours,From the plan; blueprint/plan/10-effort-estimation.md:246
+package_local_hours_wp-ifcap-prc2_high,99,hours,From the plan; blueprint/plan/10-effort-estimation.md:246
+package_local_hours_wp-ifcap-prc5_low,26,hours,From the plan; blueprint/plan/10-effort-estimation.md:247
+package_local_hours_wp-ifcap-prc5_base,81,hours,From the plan; blueprint/plan/10-effort-estimation.md:247
+package_local_hours_wp-ifcap-prc5_high,136,hours,From the plan; blueprint/plan/10-effort-estimation.md:247
+package_local_hours_wp-ifcap-prca_low,1800,hours,From the plan; blueprint/plan/10-effort-estimation.md:248
+package_local_hours_wp-ifcap-prca_base,5612,hours,From the plan; blueprint/plan/10-effort-estimation.md:248
+package_local_hours_wp-ifcap-prca_high,9423,hours,From the plan; blueprint/plan/10-effort-estimation.md:248
+package_local_hours_wp-ifcap-prcb_low,580,hours,From the plan; blueprint/plan/10-effort-estimation.md:249
+package_local_hours_wp-ifcap-prcb_base,1809,hours,From the plan; blueprint/plan/10-effort-estimation.md:249
+package_local_hours_wp-ifcap-prcb_high,3039,hours,From the plan; blueprint/plan/10-effort-estimation.md:249
+package_local_hours_wp-ifcap-prcd_low,133,hours,From the plan; blueprint/plan/10-effort-estimation.md:250
+package_local_hours_wp-ifcap-prcd_base,415,hours,From the plan; blueprint/plan/10-effort-estimation.md:250
+package_local_hours_wp-ifcap-prcd_high,697,hours,From the plan; blueprint/plan/10-effort-estimation.md:250
+package_local_hours_wp-ifcap-prce_low,792,hours,From the plan; blueprint/plan/10-effort-estimation.md:251
+package_local_hours_wp-ifcap-prce_base,2470,hours,From the plan; blueprint/plan/10-effort-estimation.md:251
+package_local_hours_wp-ifcap-prce_high,4147,hours,From the plan; blueprint/plan/10-effort-estimation.md:251
+package_local_hours_wp-ifcap-prcf_low,1453,hours,From the plan; blueprint/plan/10-effort-estimation.md:252
+package_local_hours_wp-ifcap-prcf_base,4530,hours,From the plan; blueprint/plan/10-effort-estimation.md:252
+package_local_hours_wp-ifcap-prcf_high,7608,hours,From the plan; blueprint/plan/10-effort-estimation.md:252
+package_local_hours_wp-ifcap-prcg_low,160,hours,From the plan; blueprint/plan/10-effort-estimation.md:253
+package_local_hours_wp-ifcap-prcg_base,498,hours,From the plan; blueprint/plan/10-effort-estimation.md:253
+package_local_hours_wp-ifcap-prcg_high,837,hours,From the plan; blueprint/plan/10-effort-estimation.md:253
+package_local_hours_wp-ifcap-prch_low,3479,hours,From the plan; blueprint/plan/10-effort-estimation.md:254
+package_local_hours_wp-ifcap-prch_base,10846,hours,From the plan; blueprint/plan/10-effort-estimation.md:254
+package_local_hours_wp-ifcap-prch_high,18213,hours,From the plan; blueprint/plan/10-effort-estimation.md:254
+package_local_hours_wp-ifcap-prcm_low,0,hours,From the plan; blueprint/plan/10-effort-estimation.md:255
+package_local_hours_wp-ifcap-prcm_base,0,hours,From the plan; blueprint/plan/10-effort-estimation.md:255
+package_local_hours_wp-ifcap-prcm_high,0,hours,From the plan; blueprint/plan/10-effort-estimation.md:255
+package_local_hours_wp-ifcap-prcn_low,263,hours,From the plan; blueprint/plan/10-effort-estimation.md:256
+package_local_hours_wp-ifcap-prcn_base,821,hours,From the plan; blueprint/plan/10-effort-estimation.md:256
+package_local_hours_wp-ifcap-prcn_high,1379,hours,From the plan; blueprint/plan/10-effort-estimation.md:256
+package_local_hours_wp-ifcap-prco_low,238,hours,From the plan; blueprint/plan/10-effort-estimation.md:257
+package_local_hours_wp-ifcap-prco_base,741,hours,From the plan; blueprint/plan/10-effort-estimation.md:257
+package_local_hours_wp-ifcap-prco_high,1244,hours,From the plan; blueprint/plan/10-effort-estimation.md:257
+package_local_hours_wp-ifcap-prcp_low,2205,hours,From the plan; blueprint/plan/10-effort-estimation.md:258
+package_local_hours_wp-ifcap-prcp_base,6874,hours,From the plan; blueprint/plan/10-effort-estimation.md:258
+package_local_hours_wp-ifcap-prcp_high,11543,hours,From the plan; blueprint/plan/10-effort-estimation.md:258
+package_local_hours_wp-ifcap-prcr_low,27,hours,From the plan; blueprint/plan/10-effort-estimation.md:259
+package_local_hours_wp-ifcap-prcr_base,84,hours,From the plan; blueprint/plan/10-effort-estimation.md:259
+package_local_hours_wp-ifcap-prcr_high,141,hours,From the plan; blueprint/plan/10-effort-estimation.md:259
+package_local_hours_wp-ifcap-prcs_low,1022,hours,From the plan; blueprint/plan/10-effort-estimation.md:260
+package_local_hours_wp-ifcap-prcs_base,3186,hours,From the plan; blueprint/plan/10-effort-estimation.md:260
+package_local_hours_wp-ifcap-prcs_high,5350,hours,From the plan; blueprint/plan/10-effort-estimation.md:260
+package_local_hours_wp-ifcap-prct_low,51,hours,From the plan; blueprint/plan/10-effort-estimation.md:261
+package_local_hours_wp-ifcap-prct_base,160,hours,From the plan; blueprint/plan/10-effort-estimation.md:261
+package_local_hours_wp-ifcap-prct_high,269,hours,From the plan; blueprint/plan/10-effort-estimation.md:261
+package_local_hours_wp-ifcap-prcv_low,135,hours,From the plan; blueprint/plan/10-effort-estimation.md:262
+package_local_hours_wp-ifcap-prcv_base,420,hours,From the plan; blueprint/plan/10-effort-estimation.md:262
+package_local_hours_wp-ifcap-prcv_high,705,hours,From the plan; blueprint/plan/10-effort-estimation.md:262
+package_local_hours_sum_low,12387,hours,From the plan; blueprint/plan/10-effort-estimation.md:263
+package_local_hours_sum_base,38617,hours,From the plan; blueprint/plan/10-effort-estimation.md:263
+package_local_hours_sum_high,64849,hours,From the plan; blueprint/plan/10-effort-estimation.md:263
+tier_local_hours_t1_low,1281,hours,From the plan; blueprint/plan/10-effort-estimation.md:228
+tier_local_hours_t1_base,3992,hours,From the plan; blueprint/plan/10-effort-estimation.md:228
+tier_local_hours_t1_high,6704,hours,From the plan; blueprint/plan/10-effort-estimation.md:228
+tier_local_hours_t2_low,3646,hours,From the plan; blueprint/plan/10-effort-estimation.md:229
+tier_local_hours_t2_base,11367,hours,From the plan; blueprint/plan/10-effort-estimation.md:229
+tier_local_hours_t2_high,19087,hours,From the plan; blueprint/plan/10-effort-estimation.md:229
+tier_local_hours_t3_low,7402,hours,From the plan; blueprint/plan/10-effort-estimation.md:230
+tier_local_hours_t3_base,23077,hours,From the plan; blueprint/plan/10-effort-estimation.md:230
+tier_local_hours_t3_high,38751,hours,From the plan; blueprint/plan/10-effort-estimation.md:230
+tier_local_hours_sum_low,12329,hours,From the plan; blueprint/plan/10-effort-estimation.md:231
+tier_local_hours_sum_base,38436,hours,From the plan; blueprint/plan/10-effort-estimation.md:231
+tier_local_hours_sum_high,64542,hours,From the plan; blueprint/plan/10-effort-estimation.md:231
+critical_path_package_local_hours_low,10223,hours,Reference figure; blueprint/plan/13-implementation-sequencing.md:221
+critical_path_package_local_hours_base,31870,hours,Reference figure; blueprint/plan/13-implementation-sequencing.md:221
+critical_path_package_local_hours_high,53519,hours,Reference figure; blueprint/plan/13-implementation-sequencing.md:221
+acceleration_factor,5,traditional hours per accelerated hour,From the ROI analyses; to be confirmed by the commercial owner; Request
+hours_per_week,40,hours per week,From the ROI analyses; Request
+engineers_2,2,engineers,"Commercial assumption, to be confirmed by the commercial owner; Request"
+engineers_4,4,engineers (base count),"Commercial assumption, to be confirmed by the commercial owner; Request"
+engineers_8,8,engineers,"Commercial assumption, to be confirmed by the commercial owner; Request"
+engineers_12,12,engineers,"Commercial assumption, to be confirmed by the commercial owner; Request"
+engineers_per_work_package_at_once,2,engineers,"Commercial assumption, to be confirmed by the commercial owner; Request"
