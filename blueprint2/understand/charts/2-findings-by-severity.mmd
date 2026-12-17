@@ -1,5 +1,25 @@
-xychart-beta
-    title "Security findings by severity"
-    x-axis "Severity" ["High", "Medium", "Low"]
-    y-axis "Findings" 0 --> 8
-    bar [3, 6, 4]
+block
+    columns 25
+    space:9 heading["Security findings by severity"]:16
+    category["Severity"]:25
+    high["High"]:25
+    medium["Medium"]:25
+    low["Low"]:25
+    space:13 axis["Findings"]:10 space:2
+    space:14 zero["0"] one["1"] two["2"] three["3"] four["4"] five["5"] six["6"] seven["7"] eight["8"] space:2
+    classDef title fill:none,stroke:none,width:0px,height:0px,font-weight:bold,font-size:20px
+    classDef column fill:none,stroke:none,width:0px,height:0px,font-weight:bold
+    classDef tick fill:#333333,stroke:none,x:-0.5px,y:-19px,width:1px,height:7px,font-size:15px
+    classDef axisLine fill:#333333,stroke:none,x:-140px,y:19px,width:320px,height:1px
+    classDef mark fill:#0072B2,stroke:none,x:80px,y:-8px,height:16px,width:calc(var(--count) * 40px)
+    classDef highCount --count:3
+    classDef mediumCount --count:6
+    classDef lowCount --count:4
+    class heading title
+    class category column
+    class axis axisLine
+    class zero,one,two,three,four,five,six,seven,eight tick
+    class high,medium,low mark
+    class high highCount
+    class medium mediumCount
+    class low lowCount

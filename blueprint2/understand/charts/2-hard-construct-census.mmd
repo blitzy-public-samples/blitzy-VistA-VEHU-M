@@ -1,5 +1,43 @@
-xychart-beta horizontal
-    title "Hard constructs in the whole export"
-    x-axis "Construct" ["Name indirection", "XECUTE or X", "Global KILL", "Global SET", "Proxy prefix reference", "Device OPEN", "Global MERGE", "XECUTE keyword", "OS and special functions"]
-    y-axis "routines with a match" 0 --> 32000
-    bar [24079, 15495, 12985, 12062, 3226, 2657, 1105, 199, 65]
+block
+    columns 25
+    space:8 heading["Hard constructs in the whole export"]:17
+    category["Construct"]:25
+    indirection["Name indirection"]:25
+    execute["XECUTE or X"]:25
+    kill["Global KILL"]:25
+    set["Global SET"]:25
+    proxy["Proxy prefix reference"]:25
+    open["Device OPEN"]:25
+    merge["Global M or MMERGE"]:25
+    executeKeyword["XECUTE keyword"]:25
+    special["OS and special functions"]:25
+    space:15 axis["routines with a match"]:7 space:3
+    space:15 zero["0"] space:2 midpoint["12,500"] space:2 maximum["25,000"] space:3
+    classDef title fill:none,stroke:none,width:0px,height:0px,font-weight:bold,font-size:20px
+    classDef column fill:none,stroke:none,width:0px,height:0px,font-weight:bold
+    classDef axisLine fill:#333333,stroke:none,x:-168px,y:19px,width:336px,height:1px
+    classDef tick fill:#333333,stroke:none,x:-0.5px,y:-19px,width:1px,height:7px,font-size:15px
+    classDef mark fill:#0072B2,stroke:none,x:168px,y:-8px,height:16px,width:calc(var(--count) * 0.01344px)
+    classDef indirectionCount --count:24079
+    classDef executeCount --count:15495
+    classDef killCount --count:12985
+    classDef setCount --count:12062
+    classDef proxyCount --count:3226
+    classDef openCount --count:2657
+    classDef mergeCount --count:1105
+    classDef keywordCount --count:199
+    classDef specialCount --count:65
+    class heading title
+    class category column
+    class axis axisLine
+    class zero,midpoint,maximum tick
+    class indirection,execute,kill,set,proxy,open,merge,executeKeyword,special mark
+    class indirection indirectionCount
+    class execute executeCount
+    class kill killCount
+    class set setCount
+    class proxy proxyCount
+    class open openCount
+    class merge mergeCount
+    class executeKeyword keywordCount
+    class special specialCount
