@@ -8,10 +8,10 @@ stateDiagram-v2
     state "<b>M retired</b><br/><nobr>Users, entry points and writer (Rust)</nobr><br/><nobr>Residual M scope is empty</nobr>" as MRetired
 
     OnVistA --> Coexisting: <nobr>Facility version ingested and compared</nobr>
-    Coexisting --> PackageCutOver: <nobr>Residual scope approved</nobr><br/><nobr>Facility proof accepted</nobr>
-    PackageCutOver --> InterfacesSwitched: <nobr>Facility authorises entry-point switch</nobr>
-    InterfacesSwitched --> DataMoved: <nobr>Data-phase gate and writer switch</nobr>
-    DataMoved --> MRetired: <nobr>Facility retirement decision</nobr>
+    Coexisting --> PackageCutOver: <nobr>Residual scope approved</nobr><br/><nobr>Facility proof accepted</nobr><br/><nobr>User routing switches to Rust</nobr>
+    PackageCutOver --> InterfacesSwitched: <nobr>Facility authorises entry-point switches</nobr><br/><nobr>Bridge switches serving sides to Rust</nobr>
+    InterfacesSwitched --> DataMoved: <nobr>Writer switches under data-phase gate</nobr>
+    DataMoved --> MRetired: <nobr>Residual M scope empty</nobr><br/><nobr>Facility records retirement decision</nobr>
 
     PackageCutOver --> Coexisting: Rollback path
     InterfacesSwitched --> PackageCutOver: Rollback path

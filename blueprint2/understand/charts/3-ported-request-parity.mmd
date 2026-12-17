@@ -6,11 +6,18 @@ sequenceDiagram
         participant BR as Loopback bridge<br/>(Rust)
         participant WF as Ported workflow<br/>(Rust)
         participant HA as Harness and<br/>report writer (Rust)
+        participant CR as Capture reader<br/>(Rust)
     end
 
     BR->>WF: Inquiry session<br/>request
     WF-->>BR: Transcript and<br/>return value
-    Note over HA: Read the recording
-    HA->>WF: Replay using<br/>the same store
+
+    HA->>CR: Load golden capture
+    CR-->>HA: Inputs, outputs, rules,<br/>context and readiness
+    Note over HA: Check readiness and compare<br/>recorded and fixed contexts
+    Note over HA: Clone the fixture store
+    HA->>WF: Replay recorded inputs<br/>over the fixture store
     WF-->>HA: Transcript and<br/>return value
-    Note over HA: Compare transcripts<br/>byte for byte, then<br/>write the verdict
+    Note over HA: Compare read-only transcripts<br/>under the capture's listed rules
+    Note over HA: Compare return values<br/>and check the store is unchanged
+    Note over HA: Record the verdict

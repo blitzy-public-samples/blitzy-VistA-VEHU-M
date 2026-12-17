@@ -10,9 +10,9 @@ The design uses one configurable Rust application for all VistA functions. It mo
 
 - **One code base, proof at each facility.** Legitimate local needs become configuration, not forks. Each facility's own proof governs adoption (Target design, Target-state architecture; FBR-01 and FBR-05).
 - **Coexistence preserves service.** The proposed bridge serves each package on the authorised side, while packages awaiting their phase remain available through M (Target design, Target-state architecture).
-- **Interface authority is separate.** Each entry point switches behind its accepted Rust provider or migrating caller. IFCAP has a catalogue; the wider export has an inventory (Target design, Target integration architecture).
-- **Recorded read-only proof.** The IFCAP purchase-order inquiry (OPTION 1901, EN3^PRCHRPT) is ported to Rust and matches 213 of 213 in-scope recorded cases (see Requirements and acceptance, Functional parity matrix).
-- **The target needs shared capabilities.** The gaps are a Rust facility layer, the coexistence bridge and its adapters, write-path parity proof and a Rust-owned store (Target design, Current-to-future-state gap analysis).
+- **Interface authority is separate.** Each entry point switches in the interface switch order. Inbound switches require an accepted Rust provider; outbound switches require an accepted migrating caller. IFCAP has an interface catalogue; the wider export has an inventory (Target design, Target integration architecture).
+- **Recorded read-only proof.** The IFCAP purchase-order inquiry (OPTION 1901, EN3^PRCHRPT) is ported to Rust and matches 213 of 213 in-scope recorded cases on its read-only engineering path. The result appears in Requirements and acceptance, Functional parity matrix.
+- **The target needs shared capabilities.** The gaps are a Rust facility layer, the coexistence bridge and its adapters, the write-path parity method and a Rust-owned store. Target design, Current-to-future-state gap analysis, details the work still needed.
 
 **Evidence limits.** The evidence covers one recorded corpus of one option, on one pinned image, recorded on one host; process sign-off items remain open, and it makes no claim about other VistA instances.
 
@@ -29,10 +29,10 @@ VistA functions remain available as their packages move into the common applicat
 | Name | What it is | What it does | M or Rust side | Phase |
 |---|---|---|---|---|
 | Facility users | People using VistA functions | Reach the side authorised to serve their option | M and Rust | All phases |
-| External systems | GUI clients via RPC Broker, VistALink clients, HL7 partners, remote MailMan domains and web-service servers | GUI and VistALink clients call in; HL7 and MailMan exchange in both directions; web-service servers receive outbound requests | Outside VistA | Existing and target |
-| Coexistence bridge | Proposed boundary between implementations | Sends each request to its authorised side | M and Rust, new | From package coexistence |
-| VistA packages | Existing modules in Revenue, Billing & Supply; Clinical Care & Orders; Infrastructure & Integration; Pharmacy & Diagnostics | Serve paths that have not moved | M | Until their paths move or retire |
-| Common application | Shared Rust modules for Revenue, Billing & Supply; Clinical Care & Orders; Infrastructure & Integration; Pharmacy & Diagnostics | Serves paths authorised for Rust at the facility | Rust, new | Package cut-over onward |
+| External systems | GUI clients via RPC Broker, VistALink clients, HL7 partners, remote MailMan domains and web-service servers | GUI and VistALink clients call in; HL7 and MailMan exchange in both directions; web-service servers receive outbound requests | Outside VistA | Cross-phase: before and after applicable interface switches |
+| Coexistence bridge | Proposed boundary between implementations | Sends each request to its authorised side | M and Rust, new | Cross-phase: during facility coexistence |
+| VistA packages | Existing modules in Revenue, Billing & Supply; Clinical Care & Orders; Infrastructure & Integration; Pharmacy & Diagnostics | Serve paths that have not moved | M | Retained paths: until they switch or retire |
+| Common application | Shared Rust modules for Revenue, Billing & Supply; Clinical Care & Orders; Infrastructure & Integration; Pharmacy & Diagnostics | Serves paths authorised for Rust at the facility | Rust, new | Cross-phase: after a path switches to Rust |
 | Rust-owned store | Proposed data store | Becomes the writer of record for files whose writer has switched | Rust, new | Data off M |
 | M retired, per facility | Terminal facility state | Leaves Rust serving the functions that remain in use | Rust | M retirement |
 
@@ -46,15 +46,15 @@ A domain groups packages for delivery; it is not a service boundary. The custome
 
 | Name | What it is | What it does | M or Rust side | Phase |
 |---|---|---|---|---|
-| Facility version ingest | Intake of a facility's routines and settings | Records the inputs to its baseline comparison | Rust, new | Onboarding |
-| Common application baseline | Reference behaviour and settings | Gives the comparison a common basis | Rust | Onboarding |
-| Compare the facility version with the baseline | Comparison of routines and settings | Identifies what the facility does differently | Rust, new | Onboarding |
-| Difference register | Record of differences and decisions | Assigns each difference the handling in Current-to-future-state gap analysis | Rust, new | Onboarding |
-| Facility configuration | Settings for one facility | Expresses approved local needs without changing shared code | Rust, new | Onboarding onward |
-| Facility parity proof | Evidence for the configured facility | Applies FR-CLASS-01 or FR-CLASS-07 under FBR-05 | Rust, new | Coexisting |
-| Match or sign-off? | Proof decision | Sends a non-passing proof back to the difference register. A passing proof needs the named reviewer's acceptance | Rust, new | Before package cut-over |
-| Cut-over control | Authority record for the facility and package | Enables the authorised change in user routing; the other authorities have separate gates | Rust, new | Package cut-over |
-| Common application code base | One implementation shared by facilities | Serves the authorised user paths under the facility's configuration | Rust | Package cut-over onward |
+| Facility version ingest | Intake of a facility's routines and settings | Records the inputs to its baseline comparison | Rust, new | Cross-phase: facility onboarding |
+| Common application baseline | Reference behaviour and settings | Gives the comparison a common basis | Rust | Cross-phase: facility onboarding |
+| Compare the facility version with the baseline | Comparison of routines and settings | Identifies what the facility does differently | Rust, new | Cross-phase: facility onboarding |
+| Difference register | Record of differences and decisions | Records the handling defined in [Target design, Current-to-future-state gap analysis](#current-to-future-state-gap-analysis) | Rust, new | Cross-phase: facility onboarding |
+| Facility configuration | Settings for one facility | Expresses approved local needs without changing shared code | Rust, new | Cross-phase: facility onboarding and operation |
+| Facility parity proof | Evidence for the configured facility | Applies FR-CLASS-01 or FR-CLASS-07 under FBR-05 | Rust, new | Cross-phase: facility parity proof |
+| Match or sign-off? | Proof decision | Sends a non-passing proof back to the difference register. A passing proof needs the named reviewer's acceptance | Rust, new | Cross-phase: before user routing switches |
+| Cut-over control | Authority record for the facility and package | Enables the authorised change in user routing; the other authorities have separate gates | Rust, new | Cross-phase: authorised package cut-over |
+| Common application code base | One implementation shared by facilities | Serves the authorised user paths under the facility's configuration | Rust | Cross-phase: after user routing switches |
 
 **Facility authorities.** User routing decides which side answers the user. Interface authority decides which side serves an entry point. Writer authority decides which store may take changes to a file.
 
@@ -65,13 +65,13 @@ A domain groups packages for delivery; it is not a service boundary. The custome
 | State | Meaning | Entered when | Left when |
 |---|---|---|---|
 | On VistA | M holds all three authorities | The facility serves its current VistA | Its routines and settings are ingested and compared |
-| Coexisting | Rust is compared beside M; M still holds all three authorities | The facility comparison starts without switching service | The facility proof is accepted and its residual M scope approved |
-| Package cut over | Rust answers users for accepted options. Residual paths, interfaces and the writer stay with M | Approved user paths switch to Rust | Authorised entry points switch, or the package rolls back |
-| Interfaces switched | Rust serves switched entry points and accepted user paths. M still serves unswitched paths and is the writer | The facility authorises and makes the entry-point switches | The data-phase entry conditions are met and the writer switches, or the package rolls back |
-| Data moved | Rust is the writer for switched files. M remains the writer for other files; routing and entry-point authorities are unchanged | The applicable files satisfy the data-phase gate and switch writer | The facility meets its retirement gate, or a reconciled rollback returns authority |
-| M retired | The residual M scope is empty; Rust holds the authorities for functions still in use | The facility records its retirement decision | Terminal state |
+| Coexisting | Rust is compared beside M; M still holds all three authorities | The facility version is ingested and compared without a switch | User routing switches to Rust after residual M scope approval and facility proof acceptance |
+| Package cut over | Rust answers users for accepted options. Residual paths, interfaces and the writer stay with M | User routing switches for accepted options | The bridge performs authorised entry-point switches, or the package rolls back |
+| Interfaces switched | Rust serves switched entry points and accepted user paths. M still serves unswitched paths and is the writer | The bridge switches the entry points to Rust after facility authorisation | The writer switches under the data-phase gate, or the package rolls back |
+| Data moved | Rust is the writer for switched files. M remains the writer for other files; routing and entry-point authorities are unchanged | The writer switches for the applicable files under the data-phase gate | The facility records retirement after meeting its gate, or makes a reconciled rollback |
+| M retired | The residual M scope is empty; Rust holds the authorities for functions still in use | The facility records its retirement decision with no residual M scope | Terminal state |
 
-Each reverse arrow identifies the state before a switch. It does not permit a partial rollback; Implementation plan, Migration strategy, governs which authorities return together and how data is reconciled. Implementation plan, Implementation sequencing, defines residual M scope and the gates that close it.
+Each reverse arrow identifies the state before a switch. It does not permit partial rollback. Implementation plan, Migration strategy, owns the rollback conditions and scope. Implementation plan, Implementation sequencing, defines residual M scope and the applicable gates.
 
 **Coexistence by option class.** An option stays on M until its applicable gate is met. This is design intent for unported options; the tier populations are in Implementation plan, Defined scope of delivery.
 
@@ -83,7 +83,7 @@ Each reverse arrow identifies the state before a switch. It does not permit a pa
 
 Other packages follow the applicable gates in their own waves. The design does not assign them IFCAP tiers. Hosting remains with the customer; for context see Business rules and security, Evidence appendix, and for exclusions see Implementation plan, Defined scope of delivery.
 
-**One owner per shared behaviour.** IFCAP family modules call the shared owner rather than reproduce it. The same ownership rule guides later packages, without claiming their ports exist.
+**One owner per shared behaviour.** IFCAP family modules call the shared owner directly rather than wrap it or reproduce its behaviour. Missing shared behaviour goes into the designated owner, or the family that needs it waits. The same ownership rule guides later packages, without claiming their ports exist.
 
 | Behaviour | Single owner | What stays out of family modules |
 |---|---|---|
@@ -105,24 +105,28 @@ The proposed common application separates domain behaviour from facilities share
 
 | Name | What it is | What it does | M or Rust side | Phase |
 |---|---|---|---|---|
-| Users | People at a facility | Use approved M or Rust paths | M and Rust | All phases |
-| Coexistence bridge | Production routing boundary | Routes by facility, package and entry point | M and Rust, new | Coexistence onward |
-| Interface adapters | RPC Broker, HL7, VistALink, web services, MailMan and TaskMan adapters | Bind a moving package to each interface it needs | M and Rust, new | Interfaces |
-| Domain module groups | Revenue, Billing & Supply; Clinical Care & Orders; Infrastructure & Integration; Pharmacy & Diagnostics | Hold the packages' workflows; IFCAP and Generic Inventory Package (GIP) inventory functions sit in Revenue, Billing & Supply | Rust, new | IFCAP sample and domain waves |
-| Facility layer and onboarding | FileMan print and sort templates, Kernel date prompts, TaskMan queueing, List Manager, ScreenMan and device open | Provides shared facilities. Facility version ingest, difference register, facility configuration, facility parity proof, facility rollout plan and cut-over control support adoption | Rust, new | Onboarding and package phases |
-| Module contracts and inventory record | Module interface contracts and inventory status record | Define exchange between modules and the shape of read-only inventory publication | Rust, new | Package phases |
-| Purchasing write rules | Common catalog entry, process step guards and split-purchase flag | Apply customer-confirmed rules to authorised write paths | Rust, new | Write paths |
-| Remaining routines and interfaces | M workflows and RPC Broker, HL7, VistALink, web services, MailMan and TaskMan surfaces | Continue to serve paths that have not switched | M | Until relevant gates close |
-| FileMan globals | The existing M data store | Holds data for files whose writer has not switched | M | Before the file's writer switch |
-| Writable globals adapter: M holds authority | Data access boundary within the coexistence bridge | Sends approved Rust writes through the M writer while that writer owns the file | M and Rust, new | Before the file's writer switch |
-| Rust-owned store: Rust holds authority | Target store for accepted files | Takes writes after each file's writer switch | Rust, new | Data off M |
-| Loopback bridge | Existing local engineering server | Serves read-only inquiry requests without production routing or write authority | Rust | Existing engineering path |
+| Users | People at a facility | Use approved M or Rust paths | M and Rust | Cross-phase: authorised paths |
+| Coexistence bridge | Proposed production routing boundary | Routes by facility, package and entry point | M and Rust, new | Cross-phase: facility coexistence |
+| Interface adapters | RPC Broker adapter; HL7 adapter; VistALink adapter; web-services adapter; MailMan adapter; TaskMan adapter | Each adapter is built only when a moving package needs it. Construction neither establishes contract readiness nor grants facility authorisation or serving authority. See Implementation plan, Implementation sequencing, for the interface switch order | M and Rust, new | Interfaces |
+| Domain module groups | Revenue, Billing & Supply; Clinical Care & Orders; Infrastructure & Integration; Pharmacy & Diagnostics | Hold package workflows. IFCAP, including Generic Inventory Package (GIP) functions, sits in Revenue, Billing & Supply | Rust, new | IFCAP sample, read paths; IFCAP sample, remaining tiers; Domain waves |
+| Shared facility layer | FileMan print templates; FileMan sort templates; Kernel date prompts; TaskMan queueing; List Manager; ScreenMan; device open | Supplies common runtime capabilities to moving packages | Rust, new | IFCAP sample, remaining tiers; Domain waves |
+| Facility onboarding | Facility version ingest; difference register; facility configuration; facility parity proof; facility rollout plan; cut-over control | Prepares each facility to adopt the common application | Rust, new | Cross-phase: facility onboarding |
+| Process rule components | Common catalog entry; process step guards; split-purchase flag | Apply customer-confirmed rules to authorised write paths | Rust, new | Cross-phase: package write-path gate |
+| Module interface contracts | Shared definitions for module exchanges | Specify the inputs, outputs and applicable side effects. Publication does not switch an entry point | Rust, new | Cross-phase: contract readiness |
+| Inventory status record | Common read-only record of facility inventory | Supports publication without building the regional or national views | Rust, new | Not phase-assigned |
+| Remaining routines | Existing M workflows | Serve paths that have not switched or retired | M | Cross-phase: paths still served by M |
+| Shared interface families | RPC Broker; HL7; VistALink; Web Services Client; MailMan; Kernel TaskMan | Carry exchanges or hold shared registries independently of package entry-point switches | M | Cross-phase: until the owning package moves |
+| Writable globals adapter | Data access boundary within the coexistence bridge | Passes authorised Rust writes to the FileMan writer for files still held by M | M and Rust, new | Cross-phase: before each file's writer switch |
+| FileMan writer | M writer of record for unswitched files | Writes to FileMan globals. See Implementation plan, Migration strategy, for the writer switch and fallback | M | Cross-phase: before each file's writer switch |
+| FileMan globals | Existing M data store | Holds the records written by FileMan | M | Cross-phase: before each file's writer switch |
+| Rust-owned store | Proposed writer of record for switched files | Takes writes directly from Rust after each file's authorised writer switch | Rust, new | Data off M |
+| Loopback bridge | Existing local engineering server | Serves read-only inquiry requests without production routing or write authority | Rust | Thin slice |
 | IFCAP purchase-order inquiry | Ported read-only option | Executes the display workflow over the read-only runtime | Rust | Thin slice |
-| Read-only runtime | Session model, read-only store, capture and corpus reader, and harness and report writer | Supplies shared dialogue, data access and comparison evidence | Rust | Existing engineering path |
+| Shared read-only runtime | Session model; read-only store; capture and corpus reader; harness and report writer | Supplies shared dialogue, data access and comparison evidence | Rust | Thin slice |
 
 **Component boundaries.** Domain modules implement workflows and do not duplicate shared facilities. The facility layer implements common capabilities and does not decide what a package's business rules require. Interface adapters transport approved exchanges; they do not implement the rules or authorise a switch.
 
-The writable globals adapter is not an interface transport. It provides controlled write access before the data phase while keeping M as the sole writer. The Rust-owned store cannot accept production writes for a file whose writer authority remains with M.
+The writable globals adapter sends approved Rust writes through the M writer to FileMan globals; it does not carry interface traffic. The Rust-owned store takes production writes only for files it owns. See Implementation plan, Migration strategy, for writer-switch conditions.
 
 **Engineering interface.** The loopback bridge binds to `127.0.0.1:8080` and refuses non-loopback hosts. It offers no authentication or TLS. It has MUMPS, Rust and compare session modes, a status route and four static paths backed by three files. The root and `/index.html` serve the same file. Optional live mode reaches a test container. This surface carries no production RPC, HL7 or TaskMan traffic, holds no facility authority and cannot write FileMan data.
 
@@ -137,13 +141,15 @@ The writable globals adapter is not an interface transport. It provides controll
 | FBR-05 | Facility parity proof; cut-over control | Produces evidence for the configured facility and enables user routing only after acceptance | Substitute another facility's proof |
 | FBR-06 | Facility rollout plan | Groups facilities and records the pilot decision for each type | Extend rollout before the required pilots are accepted |
 | FBR-07 | Facility rollout plan | Records the customer-confirmed reference facility and its behaviour as the group baseline | Choose a reference without confirmation |
-| FBR-08 | Common catalog entry | Constrains entry of new item, vendor and order values | Rewrite existing free-text records ahead of the data phase |
-| FBR-09 | Process step guards | Require the confirmed funds check, approval by value threshold and receipt reconciliation | Set the facility's thresholds or waive a required step |
-| FBR-10 | Split-purchase flag | Identifies repeated purchases under the configured card limit for review | Treat a flag as a finding against a buyer |
+| FBR-08 | Common catalog entry | Accepts only valid coded or selected values from the common catalog for new item, vendor and order entries | Rewrite existing free-text records ahead of the data phase |
+| FBR-09 | Process step guards | Require a confirmed funds check before an order and route approval by value threshold using facility settings. Compare receipts against expected deliveries and flag over-deliveries | Set the facility's thresholds or waive a required step |
+| FBR-10 | Split-purchase flag | Flags repeated purchases of the same item below the configured card limit for review | Treat a flag as a finding against a buyer |
 | FBR-11 | Module interface contracts | Define the inputs, outputs and applicable side effects at module boundaries | Let a module exchange data through another module's private implementation |
 | FBR-12 | Inventory status record | Publishes a common read-only description of facility inventory | Build regional or national views |
 
-**Deliberate exclusions.** The inquiry crate shares one runtime and exposes one public surface. Its read-only engineering path has no M interpreter, foreign bindings, async runtime or network service beyond the loopback bridge. It does not trust a caller-supplied identity or invent behaviour for unexercised branches. A production write path waits for its write-path gate; a data move waits for its package's data phase.
+**Deliberate exclusions.** The thin slice uses a shared runtime and one public surface. It excludes a second crate or workspace, external dependencies, unsafe Rust, foreign bindings and an asynchronous runtime. It uses neither an M interpreter nor an M parser. Hard features flagged for a runtime shim remain unconverted. If execution reaches an unexercised branch, the session ends at the last written prompt.
+
+Captures cannot override the fixed context. The local service and identity restrictions are set out in Target design, Target integration architecture. The inquiry stays read-only. A production write path waits for its package's write-path gate. A data move waits for its package's data phase.
 
 **IFCAP component example.** The inquiry crate and the proposed controls serve different paths. The dotted connection from the reader denotes recorded inputs, not a direct import by the inquiry.
 
@@ -161,13 +167,13 @@ The writable globals adapter is not an interface transport. It provides controll
 | Corpus model and gate | Deterministic case model | Gives the harness consistent case definitions without deciding equivalence | Rust | Thin slice |
 | Loopback bridge | Engineering caller | Invokes the workflow through its public contract | Rust | Thin slice |
 | Harness and report writer | Comparison caller and evidence owner | Records comparison outcomes without changing the expected output | Rust | Thin slice |
-| Difference register | Facility decision record | Passes approved local needs to configuration | Rust, new | Facility onboarding |
-| Facility configuration | Facility settings | Applies the selected local values | Rust, new | Facility onboarding |
-| Cut-over control | Facility switching control | Applies approved routing decisions without taking writer authority | Rust, new | Pilot cut-over |
-| Module interface contracts | Published exchange definitions | Set the boundary for future IFCAP module exchanges | Rust, new | IFCAP interfaces |
-| Common catalog entry | Proposed write-path entry control | Applies coded entry only to the future write-path option group | Rust, new | IFCAP write paths |
-| Process step guards | Proposed purchasing workflow guards | Apply FBR-09 in the future write-path option group | Rust, new | IFCAP write paths |
-| Split-purchase flag | Proposed purchasing review signal | Applies FBR-10 in the future write-path option group | Rust, new | IFCAP write paths |
+| Difference register | Facility decision record | Passes approved local needs to configuration | Rust, new | Cross-phase: facility onboarding |
+| Facility configuration | Facility settings | Applies the selected local values | Rust, new | Cross-phase: facility onboarding and operation |
+| Cut-over control | Facility switching control | Applies approved routing decisions without taking writer authority | Rust, new | IFCAP sample, remaining tiers |
+| Module interface contracts | Proposed exchange definitions | Set the boundary for future IFCAP module exchanges | Rust, new | IFCAP sample, remaining tiers; Interfaces |
+| Common catalog entry | Proposed write-path entry control | Applies coded entry only to the future write-path option group | Rust, new | IFCAP sample, remaining tiers |
+| Process step guards | Proposed purchasing workflow guards | Apply FBR-09 in the future write-path option group | Rust, new | IFCAP sample, remaining tiers |
+| Split-purchase flag | Proposed purchasing review signal | Applies FBR-10 in the future write-path option group | Rust, new | IFCAP sample, remaining tiers |
 
 The inquiry uses the session model and read-only store. The reader supplies recorded inputs, and the harness and loopback bridge invoke the inquiry independently. None of the proposed components is on that path.
 
@@ -194,20 +200,21 @@ The inquiry uses the session model and read-only store. The reader supplies reco
 | `WP-IFCAP-PRC2` | `prc2` |
 | `WP-IFCAP-PRCR` | `prcr` |
 
-**Inquiry request and replay.** The option record supplies the contract but does not dispatch the Rust session into M. Serving and replay use the same inquiry operation through the crate's public surface.
+**Inquiry request and replay.** The option record supplies the entry contract but makes no runtime call. The loopback bridge and harness invoke the same public inquiry operation independently. The replay shown uses a usable golden capture.
 
-![The loopback bridge serves the read-only inquiry; a separate replay checks parity against the recording.](charts/3-ported-request-parity.png)
+![The loopback bridge serves the read-only inquiry; the harness separately replays one golden capture and checks parity.](charts/3-ported-request-parity.png)
 
-*The loopback bridge serves the read-only inquiry; a separate replay checks parity against the recording.*
+*The loopback bridge serves the read-only inquiry; the harness separately replays one golden capture and checks parity.*
 
 | Name | What it is | What it does | M or Rust side | Phase |
 |---|---|---|---|---|
-| Menu option | M option record | Establishes the entry contract. It makes no runtime call in this sequence | M | Thin slice |
+| Menu option | M option record | Establishes the entry contract | M | Thin slice |
 | Loopback bridge | Request handler | Invokes the workflow and returns its transcript and return value to the caller | Rust | Thin slice |
-| Ported workflow | Inquiry operation | Runs the supplied inputs over the borrowed read-only store | Rust | Thin slice |
-| Harness and report writer | Independent replay and comparison | Replays the inputs over the same store, receives the two outputs and writes comparison evidence | Rust | Thin slice |
+| Ported workflow | Inquiry operation | Runs the supplied inputs over a borrowed read-only store | Rust | Thin slice |
+| Harness and report writer | Independent replay and comparison | Checks readiness and validates the recorded context against the fixed context before replay. Compares transcripts byte for byte after applying the capture's listed normalisation rules. Compares the return value and checks the store against its pre-replay clone before recording the verdict | Rust | Thin slice |
+| Capture reader | Shared evidence reader for this replay | Supplies capture inputs, outputs, normalisation rules, context and the readiness result | Rust | Thin slice |
 
-Implementation plan, Master test strategy, defines the compared elements and verdict vocabulary. Requirements and acceptance, Functional parity matrix, records the results.
+Implementation plan, Master test strategy, defines the compared elements and verdict rules. Requirements and acceptance, Functional parity matrix, records the results.
 
 ## Target integration architecture
 
@@ -219,18 +226,19 @@ VistA's shared transports carry exchanges; package entry points implement them. 
 
 | Name | What it is | What it does | M or Rust side | Phase |
 |---|---|---|---|---|
-| External parties | GUI clients, remote RPC providers, HL7 partners, VistALink clients, web-service servers and MailMan domains | Send or receive exchanges through VistA's transports | Outside VistA | Existing and target |
-| Shared transports and registries | RPC Broker, HL7, VistALink, Web Services Client, MailMan and Kernel TaskMan | Carry exchanges and hold the shared definitions that routing depends on | M | Until each owner's phase |
-| RPC Broker | Remote procedure transport and registry | Dispatches inbound procedures and carries outbound requests | M | Existing transport |
-| HL7 | Health Level Seven links and protocol registries | Carries health messages in both directions | M | Existing transport |
-| VistALink | Message listener and registry | Dispatches inbound requests | M | Existing transport |
-| Web Services Client | Client and service registries | Makes outbound requests to configured servers | M | Existing transport |
-| MailMan | Domain messaging service and registry | Exchanges submissions with remote domains | M | Existing transport |
-| Kernel TaskMan | Local task scheduler | Queues local work; it is not an external network transport | M | Existing service |
-| Coexistence bridge adapters | Proposed transport boundaries | Route each eligible exchange to its authorised serving side | M and Rust, new | Interfaces |
-| Package entry points | Unswitched service entry points | Continue to serve requests through M | M | Before entry-point switch |
-| Module interface contracts | FBR-11 boundary definitions | Describe the exchanges for facility-authorised Rust entry points | Rust, new | Interfaces |
-| Common application | Accepted Rust code | Implements the inbound provider or constitutes the migrating outbound caller | Rust | After relevant acceptance |
+| External parties | GUI clients, remote RPC providers, HL7 partners, VistALink clients, web-service servers and MailMan domains | Send or receive exchanges through VistA's transports | Outside VistA | Cross-phase: existing and target exchanges |
+| Shared transports and registries | RPC Broker, HL7, VistALink, Web Services Client, MailMan and Kernel TaskMan | Carry exchanges and hold the shared definitions that routing depends on | M | Awaiting each owning package's phase |
+| RPC Broker | Remote procedure transport and registry | Dispatches inbound procedures and carries outbound requests | M | Existing baseline: awaiting owner's phase |
+| HL7 | Health Level Seven links and protocol registries | Carries health messages in both directions | M | Existing baseline: awaiting owner's phase |
+| VistALink | Message listener and registry | Dispatches inbound requests | M | Existing baseline: awaiting owner's phase |
+| Web Services Client | Client and service registries | Makes outbound requests to configured servers | M | Existing baseline: awaiting owner's phase |
+| MailMan | Domain messaging service and registry | Exchanges submissions with remote domains | M | Existing baseline: awaiting owner's phase |
+| Kernel TaskMan | Local task scheduler | Queues local work; it is not an external network transport | M | Existing baseline: awaiting owner's phase |
+| Coexistence bridge adapters | Proposed transport boundaries | Route each exchange to the serving side for that entry point at that facility | M and Rust, new | Interfaces |
+| M runtime entry points | Unswitched callable operations | Serve exchanges on M until the entry point switches at the facility | M | Interfaces (before switch) |
+| Rust runtime entry points | Proposed callable operations | Carry exchanges for the accepted provider or caller after the facility-authorised switch | Rust, new | Interfaces (after switch) |
+| Module interface contracts | FBR-11 boundary definitions | Publication and passing tests establish readiness. Contracts carry no traffic and switch nothing | Rust, new | Interfaces (before switch) |
+| Common application | Accepted Rust code | Implements the inbound provider or runs the migrating outbound caller | Rust | Interfaces |
 
 **Whole-export inventory.** The counts describe registry entries or static references, not calls in service. They do not establish which package uses each entry or whether a route is active. Each transport owner is outside the ranking (Implementation plan, Defined scope of delivery).
 
@@ -259,38 +267,50 @@ VistA's shared transports carry exchanges; package entry points implement them. 
 | HL7 logical link, file 870 | Registry | Supports both directions | Health Level Seven | M | HL7 adapter uses registry in place; data moves with its owner | Health Level Seven data gate |
 | HL7 message text and administration, files 772 and 773 | Data | Supports both directions | Health Level Seven | M | Data stays with its writer until the owner's switch; not a callable surface | Health Level Seven data gate |
 | IFCAP TaskMan entry points | Callable interface | Outbound from the package to a local service | IFCAP caller; Kernel scheduler | M | TaskMan adapter connects accepted Rust callers to the authorised scheduler | Caller accepted; side-effect proof and interface switch order |
-| Loopback bridge routes | Engineering interface | Inbound local requests | Rust engineering crate | Rust | No coexistence adapter; the routes are already Rust-only | No production switch |
-| Module interface contracts | Callable boundaries under FBR-11 | Depends on the exchange | Providing and consuming modules | Existing M paths until switched | Rust at authorised module boundaries | Contract evidence and applicable provider or caller gate |
+| Loopback bridge page, stylesheet, script and status routes | Engineering interface | Inbound local requests | Rust engineering crate | Rust | Rust-only; no coexistence adapter | No production switch |
+| Loopback bridge session routes | Engineering interface | Inbound local requests | Rust engineering crate | Rust | Rust-only; no coexistence adapter | No production switch |
+| FBR-11 module interfaces | Callable interface | Depends on the exchange | Providing and consuming modules | M for unswitched paths | Rust through the coexistence bridge after the facility-authorised switch | Interface switch order |
 
 The RPC rows are the inbound IFCAP catalogue; their registry entries do not move with the provider. The export shows no IFCAP outbound Broker, VistALink or web-service route and no inbound HL7 processing driver. The generating HL7 application is recorded inactive; the catalogue establishes no link for it. A separate IFCAP MailMan interface is not stated in the plan (Low confidence).
 
-The TaskMan interface governs calls from IFCAP into Kernel and the effects of the tasks they queue. See Implementation plan, Master test strategy, for write-path parity. Rust facility-layer queueing is a separate Tier 2 capability for queued report options. Current-to-future-state gap analysis records its IFCAP reach.
+The TaskMan interface governs calls from IFCAP into Kernel and the effects of the tasks they queue. See Implementation plan, Master test strategy, for write-path parity. Rust facility-layer queueing is a separate Tier 2 capability for queued report options. Target design, Current-to-future-state gap analysis, records IFCAP's TaskMan reach.
 
-![The six interface families follow separate switches for user routing, entry point service and the writer of record at each facility.](charts/3-coexistence-by-phase.png)
+![At each facility, user routing, entry-point service and writer authority can move separately.](charts/3-coexistence-by-phase.png)
 
-*The six interface families follow separate switches for user routing, entry point service and the writer of record at each facility.*
+*At each facility, user routing, entry-point service and writer authority can move separately.*
 
 | Name | What it is | What it does | M or Rust side | Phase |
 |---|---|---|---|---|
-| Interface families | RPC Broker, HL7, VistALink, web services, MailMan and TaskMan | Supply the exchanges whose entry points follow the interface switch order | M and Rust | Across package phases |
-| Shared transports and registries | Infrastructure owned apart from the moving provider or caller | Move with the owning package. Registry data follows that package's data gate | M and Rust | Owning package's phase |
-| Loopback bridge | Existing engineering route set | Remains Rust-served in each mode. It has no production serving-side switch | Rust | Thin slice |
-| Compare beside VistA | Evidence gathering without authority changes | Keeps user routing, interface service and the writer with M | M | Coexisting |
-| Contract evidence | Published and tested contract under FBR-11 | Establishes technical readiness without switching any authority | M | Before package cut-over |
-| Package cut-over | User-routing switch for accepted options | Serves approved paths in Rust. Residual user paths, entry points and the writer remain with M | M and Rust, new | Package cut-over |
-| Interface switch | Facility-authorised change through the coexistence bridge | Switches eligible entry points after package cut-over. Inbound requires an accepted Rust provider; outbound requires an accepted migrating caller | M and Rust, new | Interfaces |
-| Data off M | File-by-file change of writer | Keeps M as the single writer through the writable globals adapter before the gate. Rust writes only the switched files afterwards | M and Rust, new | Data off M |
-| M retirement | Final authority state for the facility | Applies the facility retirement gate, including an empty residual scope | Rust | M retirement |
+| Authority key | R: user routing; I: entry-point service; W: writer of record | For every family, routing and package writes follow the phase view. Shared owners have no assigned phase | M before each switch; Rust afterwards | All seven phases |
+| Thin slice | Inquiry comparison | Runs the Rust inquiry without switching production authority | R, I and W: M | Thin slice |
+| IFCAP sample, read paths | Tier 1 comparison | Compares read paths without switching production authority | R, I and W: M | IFCAP sample, read paths |
+| IFCAP sample, remaining tiers | IFCAP contract evidence and pilot switches | M-05 leaves service unchanged. At M-06, user routing switches first, then the authorised IFCAP entry points switch at each pilot | R and I: Rust for switched paths of accepted options, M otherwise; W: M | IFCAP sample, remaining tiers |
+| Domain waves | Package cut-over by ranked wave | Later waves depend on the customer's later ranking. A package's routing switch does not move its entry points or writer | R: Rust for switched user paths, M otherwise; I and W: separate switches | Domain waves |
+| Interfaces | Per-entry-point authority | Inbound follows the accepted Rust provider; outbound follows the accepted migrating caller. This phase overlaps IFCAP pilots and domain waves | I: Rust for switched entry points, M otherwise; R and W: unchanged | Interfaces |
+| Data off M | Package file authority | Moves writer authority file by file, IFCAP first. Shared data follows its owner's gate | W: Rust-owned store for switched files, M otherwise; R and I: unchanged | Data off M |
+| M retirement | Facility decision | Ends M service for that facility | R, I and W: Rust for retained paths | M retirement |
+| RPC Broker | Inbound IFCAP RPCs and shared Broker | IFCAP's Rust provider serves switched RPCs at M-06. The Broker transport follows RPC Broker's phase gate; its registry follows RPC Broker's data gate | IFCAP entry points and shared authorities move from M separately | Interfaces; shared owner unassigned |
+| HL7 | Outbound IFCAP routes and shared Health Level Seven transport | IFCAP switches as caller at M-06. The shared transport follows Health Level Seven's phase gate; its M-owned registry and message data follow its data gate | IFCAP routes and shared authorities move from M separately | Interfaces; shared owner unassigned |
+| VistALink | Inbound listener and registry; not applicable to IFCAP | Other packages' inbound entry points follow their providers. The listener follows VistALink's phase gate; the registry follows VistALink's data gate | M to Rust for applicable VistA paths only | Interfaces; shared owner unassigned |
+| Web services | Outbound client and registry; not applicable to IFCAP | Other packages' outbound routes follow their callers. The client follows Web Services Client's phase gate; the registry follows its data gate | M to Rust for applicable VistA paths only | Interfaces; shared owner unassigned |
+| MailMan | Domain exchanges; a separate IFCAP interface is not stated | Other packages' exchanges follow their entry-point gates. The service follows MailMan's phase gate; the registry follows MailMan's data gate | M to Rust for applicable VistA paths only | Interfaces; shared owner unassigned |
+| TaskMan | Outbound calls to Kernel's local scheduler | IFCAP switches as caller at M-06. The scheduler follows Kernel's phase gate; any shared data follows Kernel's data gate. Rust facility-layer queueing is separate | IFCAP routes and shared authorities move from M separately | Interfaces; shared owner unassigned |
 
-**Switch order.** Publish the contract and pass its tests, cut over user routing, obtain the facility's authorisation, then switch the eligible entry point through the bridge. Inbound does not wait for an external caller to migrate. For IFCAP, M-05 accepts contract evidence without making a switch. M-06 is the IFCAP pilot cut-over of accepted options, not whole-package acceptance. Implementation plan, Implementation sequencing, owns those gates and the residual-write check. A residual M writer blocks its file's writer switch.
+**IFCAP pilot authority.** M-05 accepts IFCAP's interface contract evidence; no authority switches. At M-06 each pilot switches user routing for accepted options. The facility then authorises the eligible IFCAP entry-point switches, and the coexistence bridge performs them. This is not whole-package acceptance. See Implementation plan, Implementation sequencing, for the interface switch order. Implementation plan, Transformation roadmap, owns the milestone evidence.
 
-**Engineering obligations.** The read-only port uses an immutable store and a fixed recorded context. The loopback bridge is the only network service for that engineering path. Its Rust routes need no move, even when they display recorded M output.
+**Engineering obligations.** These obligations bind the read-only port and the loopback bridge. Sessions use a fixed stub context, not a caller-supplied identity. The engineering contract rejects missing, unverified or wrong-context captures as unusable for parity. A diagnostic replay cannot qualify rejected evidence for parity comparison. The port writes nothing and uses an immutable store. Only the store's export and fixture loaders may read exported FileMan global data directly.
 
-**Production obligations.** The engineering restrictions do not define the proposed coexistence adapters. Those adapters require the facility's switch authorisation, FBR-11 contract evidence and controlled data access. No interface gains a write path before its package's write-path gate. Implementation plan, Migration strategy, owns the mechanics of the switches and rollback.
+One shared evidence reader handles captures and corpus entries. It fails closed on missing files or inconsistent recordings. For the corpus, it also requires a digest list and matching digests.
+
+The loopback bridge remains the only network service on this path. Its loopback-only binding and lack of authentication or transport security are described in Target design, High-level design. Its Rust routes need no move, even when they display recorded M output.
+
+The bridge owns the limits on the request head, body and JSON nesting depth. The session model owns the transcript output limit (Requirements and acceptance, Functional parity matrix). These bounds are part of the engineering contract; changing them changes what the caller can expect.
+
+**Production obligations.** Each coexistence adapter requires FBR-11 contract evidence and the facility's switch authorisation. The package uses the writable globals adapter for controlled FileMan data access until its writer switches in the package's data phase. M remains the writer of record for unswitched files. No interface gains a write path before its package's write-path gate. Implementation plan, Migration strategy, owns the switches and rollback.
 
 ## Current-to-future-state gap analysis
 
-The inventory locates the work by domain. A phase assignment expresses the customer's order, not evidence that a package can switch. That evidence exists only where Requirements and acceptance, Functional parity matrix, records it.
+The inventory locates the work by domain. A phase assignment reflects the customer's order, not readiness to switch. The recorded inquiry comparisons are evidence, not acceptance or permission to switch (Requirements and acceptance, Functional parity matrix). The customer's named reviewer decides acceptance (Requirements and acceptance, Acceptance criteria you sign off on). Residual M scope approval and facility authorisation to switch are separate gates (Implementation plan, Implementation sequencing).
 
 ![The ranked population comprises the IFCAP sample and domain-wave packages; packages waiting for ranking have no assigned phase.](charts/3-packages-by-domain-and-phase.svg)
 
@@ -298,10 +318,18 @@ The inventory locates the work by domain. A phase assignment expresses the custo
 
 | Bar | Value | Unit | What it means |
 |---|---|---|---|
-| Revenue, Billing & Supply | IFCAP sample: 1; Ranked, in the domain’s wave: 4; Waiting for ranking: 16 | Packages | The sample precedes the domain wave |
-| Clinical Care & Orders | IFCAP sample: 0; Ranked, in the domain’s wave: 6; Waiting for ranking: 50 | Packages | Ranked packages await their domain wave |
-| Infrastructure & Integration | IFCAP sample: 0; Ranked, in the domain’s wave: 3; Waiting for ranking: 105 | Packages | Shared owners outside the ranking await placement |
-| Pharmacy & Diagnostics | IFCAP sample: 0; Ranked, in the domain’s wave: 2; Waiting for ranking: 19 | Packages | Ranked packages await their domain wave |
+| Revenue, Billing & Supply — IFCAP sample | 1 | Packages | IFCAP is the sample |
+| Revenue, Billing & Supply — Ranked, in the domain’s wave | 4 | Packages | Ranked for Wave 1 |
+| Revenue, Billing & Supply — Waiting for ranking | 16 | Packages | No phase assigned |
+| Clinical Care & Orders — IFCAP sample | 0 | Packages | No sample package in this domain |
+| Clinical Care & Orders — Ranked, in the domain’s wave | 6 | Packages | Ranked for Wave 2 |
+| Clinical Care & Orders — Waiting for ranking | 51 | Packages | No phase assigned |
+| Infrastructure & Integration — IFCAP sample | 0 | Packages | No sample package in this domain |
+| Infrastructure & Integration — Ranked, in the domain’s wave | 3 | Packages | Ranked for Wave 3 |
+| Infrastructure & Integration — Waiting for ranking | 104 | Packages | No phase assigned |
+| Pharmacy & Diagnostics — IFCAP sample | 0 | Packages | No sample package in this domain |
+| Pharmacy & Diagnostics — Ranked, in the domain’s wave | 2 | Packages | Ranked for Wave 4 |
+| Pharmacy & Diagnostics — Waiting for ranking | 19 | Packages | No phase assigned |
 
 The domain counts are derived from the export's package rows and the customer's ranking (Medium confidence). Implementation plan, Defined scope of delivery, owns package sizes and placement. No waiting package acquires a phase through this grouping.
 
@@ -311,7 +339,7 @@ The domain counts are derived from the export's package rows and the customer's 
 | Clinical Care & Orders | No package port evidenced | Package behaviour and facility proof, including interface contracts before any authorised switch | Package inventory and whole-export interface inventory, not a per-package interface catalogue |
 | Infrastructure & Integration | The inquiry's engineering runtime, not the shared VistA infrastructure | The Rust facility layer, coexistence bridge and adapters, contracts and withdrawal of M serving paths | Package and transport inventory; an inventory does not establish reach for each package |
 | Pharmacy & Diagnostics | No package port evidenced | Package workflows with accepted read and write evidence, including diagnostic and pharmacy exchanges | Package and whole-export interface inventory, not parity evidence |
-| IFCAP, including GIP | The ported read-only inquiry and its runtime | Inventory and purchasing paths, shared facilities, write-path proof, interface moves, facility version ingest and a Rust-owned store | IFCAP facility reach below and Target integration architecture; inquiry evidence in Requirements and acceptance, Functional parity matrix |
+| IFCAP, including GIP | The ported read-only inquiry and its runtime | Inventory and purchasing paths, shared facilities, the write-path parity method (Implementation plan, Master test strategy), interface moves, facility version ingest and a Rust-owned store | IFCAP facility reach below; interface evidence in Target design, Target integration architecture; inquiry evidence in Requirements and acceptance, Functional parity matrix |
 
 **IFCAP facility reach.** The recorded counts refer to static routine files and occurrences; they do not count options or activity in service. The proposed facilities must reproduce the behaviour each moving path uses. An option waits for that capability and its evidence rather than substituting case-specific behaviour for a shared facility.
 
@@ -325,7 +353,7 @@ The domain counts are derived from the export's package rows and the customer's 
 | ScreenMan | Forms over purchasing records | 7 routine files; 56 occurrences | Form state, validation and acceptance of any resulting write |
 | Device open | Queued output and the inquiry's device selection | 227 routine files; 604 occurrences | General device behaviour; the inquiry uses a fixed response for its recorded context |
 
-**Packages without routines in the export.** The 29 registered packages with no folder on disk have neither routines nor global exports in this export. Their disposition is not stated in the plan; no port or data move is inferred. Altoona VA and VA-DOD Sharing are globals-only folders with one global export each. That data moves under its owning package's data gate or is retired under FBR-04 with facility sign-off (design intent, Low confidence).
+**Packages without routines in the export.** The 29 registered packages with no folder on disk have neither routines nor global exports in this export. Their disposition is not stated in the plan; no port or data move is inferred. Altoona VA and VA-DOD Sharing are globals-only folders with one global export each. Each global export moves under its owning package's data gate. Alternatively, the owning package is retired as obsolete under FBR-04 only with explicit facility sign-off. Both dispositions are design intent (Low confidence).
 
 **Facility differences.** The common application treats each difference as a decision about behaviour, configuration, correction or retirement. The following proposed handling applies to every domain as a facility is onboarded.
 
@@ -335,18 +363,18 @@ The domain counts are derived from the export's package rows and the customer's 
 
 | Name | What it is | What it does | M or Rust side | Phase |
 |---|---|---|---|---|
-| A facility difference is found | A difference in the facility comparison | Enters the difference register under FBR-04 | M and Rust | Onboarding |
-| Difference register | Record of differences and decisions | Requires one class per difference | Rust, new | Onboarding |
-| The same job done another way | A difference with the same purpose | Selects common behaviour as the handling | Rust, new | Onboarding |
-| A legitimate local need | An approved reason for different behaviour | Selects configuration as the handling | Rust, new | Onboarding |
-| A defect | Behaviour that should be corrected | Selects a common fix as the handling | Rust, new | Onboarding |
-| Obsolete | Behaviour the facility does not need to retain | Selects retirement subject to sign-off | M and Rust, new | Onboarding |
-| Map it to the common behaviour | Handling for the same job done another way | Uses the shared behaviour without a new local variant | Rust, new | Before facility parity proof |
-| Make it a configuration option | Handling for a legitimate local need | Expresses the need through facility settings | Rust, new | Before facility parity proof |
-| Fix it in the common application | Handling for a defect | Corrects shared behaviour without a code fork | Rust, new | Before facility parity proof |
-| Retire it with the facility's sign-off | Handling for obsolete behaviour | Records the facility's decision before withdrawal | M and Rust, new | Before the affected path is withdrawn |
+| A facility difference is found | A difference in the facility comparison | Enters the difference register under FBR-04 | M and Rust | Cross-phase: facility onboarding |
+| Difference register | Record of differences and decisions | Requires one class per difference | Rust, new | Cross-phase: facility onboarding |
+| The same job done another way | A difference with the same purpose | Selects common behaviour as the handling | Rust, new | Cross-phase: facility onboarding |
+| A legitimate local need | An approved reason for different behaviour | Selects configuration as the handling | Rust, new | Cross-phase: facility onboarding |
+| A defect | Behaviour that should be corrected | Selects a common fix as the handling | Rust, new | Cross-phase: facility onboarding |
+| Obsolete | Behaviour the facility does not need to retain | Selects retirement subject to sign-off | M and Rust, new | Cross-phase: facility onboarding |
+| Map it to the common behaviour | Handling for the same job done another way | Uses the shared behaviour without a new local variant | Rust, new | Cross-phase: before facility parity proof |
+| Make it a configuration option | Handling for a legitimate local need | Expresses the need through facility settings | Rust, new | Cross-phase: before facility parity proof |
+| Fix it in the common application | Handling for a defect | Corrects shared behaviour without a code fork | Rust, new | Cross-phase: before facility parity proof |
+| Retire it with the facility's sign-off | Handling for obsolete behaviour | Records the facility's decision before withdrawal | M and Rust, new | Cross-phase: facility sign-off before path withdrawal |
 
-Hand counting is part of the context in Business rules and security, Evidence appendix. New scanning capability is not part of this design (Implementation plan, Defined scope of delivery). The FileMan data dictionary describes the existing file structures, not the target data model.
+The unverified account of hand counting without barcode or RFID scanning comes from VA supply chain stakeholder input (Business rules and security, Evidence appendix). The design excludes new scanning capability (Implementation plan, Defined scope of delivery, Explicitly out of scope). The FileMan data dictionary describes the existing file structures, not the target data model.
 
 ## Evidence appendix
 
@@ -384,9 +412,9 @@ Hand counting is part of the context in Business rules and security, Evidence ap
 | Current-to-future-state gap analysis | Existing FileMan file definitions | `Packages/VA FileMan/Globals/DD.zwr:514968,690258` | VERIFIED |
 | High-level design; Target integration architecture | Engineering-only session, status and static routes, host check and served Rust session | `rust/ifcap-po-inquiry/src/bridge.rs:7–22,1007–1015,1205–1226,1933–1939` | VERIFIED |
 | Executive summary | Recorded inquiry result and evidence boundary | Requirements and acceptance, Functional parity matrix | VERIFIED |
-| Target-state architecture; Current-to-future-state gap analysis | Customer ordering and domain assignment method | Implementation plan, Defined scope of delivery and Evidence appendix | INFERRED |
+| Target-state architecture; Current-to-future-state gap analysis | Customer ordering and domain assignment method | Implementation plan, Evidence appendix; Implementation plan, Project and representative sample | INFERRED |
 | Current-to-future-state gap analysis | Facility practice and differences between instances | VA supply chain stakeholder input, Business rules and security, Evidence appendix | NOT VERIFIED |
-| Target-state architecture; High-level design; Target integration architecture | Planned authority switches, proposed adapters and writer gates | Implementation plan, Implementation sequencing and Migration strategy | NOT VERIFIED |
+| Target-state architecture; High-level design; Target integration architecture | Planned authority switches, proposed adapters and writer gates | Implementation plan, Implementation sequencing; Implementation plan, Migration strategy | NOT VERIFIED |
 
 **How each figure was measured**
 

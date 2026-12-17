@@ -76,7 +76,7 @@ HINES OIFO,Hines OIFO,!A4AR;A4,Infrastructure & Integration,not stated,measured,
 MOBILE SCHEDULING APPLICATIONS SUITE,Mobile Scheduling Applications Suite,MBAA,Clinical Care & Orders,Provides mobile scheduling applications.,measured,29,4192
 ALBANY OIFO,Albany OIFO,!A1AE;!A1AX;!A1B2;!A1BF;!A1BM;!A1VS;A1,Infrastructure & Integration,not stated,measured,85,3711
 AUTO REPLENISHMENT/WARD STOCK,Auto Replenishment Ward Stock,PSGW,Pharmacy & Diagnostics,Supports automatic replenishment of ward stock.,measured,105,3560
-MRSA INITIATIVE REPORTS,Methicillin Resistant Staph Aurerus Initiative Reports,MMRS,Infrastructure & Integration,Produces reports for the MRSA initiative.,measured,16,3397
+MRSA INITIATIVE REPORTS,Methicillin Resistant Staph Aurerus Initiative Reports,MMRS,Clinical Care & Orders,Produces reports for the MRSA initiative.,measured,16,3397
 WEB SERVICES CLIENT,Web Services Client,XOBW,Infrastructure & Integration,Provides outbound web service access.,measured,19,3317
 CLINICAL MONITORING SYSTEM,Clinical Monitoring System,QAM,Clinical Care & Orders,Supports clinical monitoring.,measured,79,3264
 EQUIPMENT/TURN-IN REQUIEST,Equipment Turn-In Request,PRCN,"Revenue, Billing & Supply",Handles requests to turn in equipment.,measured,61,3260
@@ -121,7 +121,7 @@ M XML PARSER,M XML Parser,MXML,Infrastructure & Integration,Parses XML in M.,mea
 CORBA SERVICES,CORBA Services,OMG,Infrastructure & Integration,Provides services through CORBA.,measured,2,805
 OLD DMMS,Old DMMS,PRM,Infrastructure & Integration,not stated,measured,21,765
 SCREEN HANDLER FOR FILEMAN,Screen Handler for Fileman,DJ,Infrastructure & Integration,Handles screens for FileMan.,measured,20,741
-FUNCTIONAL INDEPENDENCE,Functional Independence,RMIM,Clinical Care & Orders,Supports documentation of functional independence.,measured,7,709
+FUNCTIONAL INDEPENDENCE,Functional Independence,RMIM,Clinical Care & Orders,not stated,measured,7,709
 WOUNDED INJURED & ILL WARRIORS,Wounded Injured and Ill Warriors,WII,Clinical Care & Orders,"Supports services for wounded, injured and ill service members.",measured,10,708
 BIRMINGHAM CIOFO,Birmingham CIOFO,A3,Infrastructure & Integration,not stated,measured,20,624
 WEBVRAM,WEBVRAM,WEBG,Infrastructure & Integration,not stated,measured,7,575

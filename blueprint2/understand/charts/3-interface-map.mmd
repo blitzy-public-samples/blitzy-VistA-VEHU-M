@@ -11,15 +11,17 @@ flowchart LR
         RPC ~~~ HL7 ~~~ LINK ~~~ WEB ~~~ MAIL ~~~ TASK
     end
     ADAPTERS["Coexistence bridge adapters (new)"]
-    LEGACY["Package entry points (M)<br/>Not switched"]
-    CONTRACTS["Module interface contracts (Rust, new)<br/>Facility-authorised entry points"]
-    APP["Common application (Rust)<br/>Accepted inbound provider<br/>Accepted outbound caller"]
+    LEGACY["M runtime entry points (M)<br/>Unswitched at the facility"]
+    RUST_ENTRY["Rust runtime entry points (Rust, new)<br/>Serve after the facility switch"]
+    CONTRACTS["Module interface contracts (Rust, new)<br/>FBR-11 published and tested<br/>Readiness only; no switch"]
+    APP["Common application (Rust)<br/>Accepted inbound provider<br/>Accepted migrating outbound caller"]
 
     PARTIES <--> SHARED
     SHARED --- ADAPTERS
     ADAPTERS <--> LEGACY
-    ADAPTERS <--> CONTRACTS
-    CONTRACTS <--> APP
+    ADAPTERS <-->|"After facility-authorised switch"| RUST_ENTRY
+    RUST_ENTRY <--> APP
+    RUST_ENTRY -. Requires contract evidence .-> CONTRACTS
 
     classDef common fill:#FFFFFF,stroke:#333333,color:#333333
     classDef legacy fill:#FFFFFF,stroke:#E69F00,color:#333333
@@ -29,5 +31,5 @@ flowchart LR
     class PARTIES common
     class SHARED,RPC,HL7,LINK,WEB,MAIL,TASK,LEGACY legacy
     class ADAPTERS proposedBridge
-    class CONTRACTS proposedRust
+    class RUST_ENTRY,CONTRACTS proposedRust
     class APP rust

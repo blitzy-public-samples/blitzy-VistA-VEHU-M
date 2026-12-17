@@ -1,34 +1,26 @@
-flowchart LR
-    subgraph SCOPE["Interface scope"]
-        direction TB
-        FAMILIES["Interface families (M and Rust)<br/>RPC Broker, HL7, VistALink<br/>Web services, MailMan, TaskMan"]
-        SHARED["Shared transports and registries<br/>(M and Rust)<br/>Move in their owner's phase"]
-        LOOPBACK["Loopback bridge (Rust)<br/>Engineering only"]
-        FAMILIES -.- SHARED
-        SHARED ~~~ LOOPBACK
-    end
-    subgraph USERS["Package user routing"]
-        direction TB
-        BASE["Compare beside VistA (M)<br/>M holds all three authorities"]
-        CONTRACT["Contract evidence (M)<br/>Published contract<br/>Tests pass<br/>No authority switches"]
-        ROUTING["Package cut-over (new)<br/>Accepted options: Rust<br/>Residual paths: M<br/>Entry points and writer: M"]
-        BASE --> CONTRACT --> ROUTING
-    end
-    subgraph SWITCHES["Entry points and writer"]
-        direction TB
-        INTERFACE["Interface switch (new)<br/>Facility authorises<br/>Coexistence bridge switches to Rust<br/>Inbound: accepted Rust provider<br/>Outbound: accepted migrating caller<br/>Unswitched points and writer: M"]
-        DATA["Data off M (new)<br/>M is the sole writer before the data gate<br/>Rust uses writable globals adapter<br/>After the gate: Rust writes switched files<br/>Other files: M"]
-        RETIRE["M retirement (Rust)<br/>Residual M scope empty"]
-        INTERFACE --> DATA --> RETIRE
-    end
-    SCOPE ~~~ USERS
-    USERS --> SWITCHES
+block-beta
+    columns 2
+    KEY["<b>Authority key</b><br/>Read down each column: programme phases (left), interface families (right)<br/>R: user routing · I: entry-point service · W: writer of record<br/>M until each switch, then Rust · R and W follow phases for all families<br/>Shared owners: no assigned phase"]:2
+    THIN["<b>Thin slice</b><br/>R, I, W: M · Rust inquiry comparison only"]
+    RPC["<b>RPC Broker</b><br/>I: IFCAP inbound provider at M-06<br/>Transport: RPC Broker phase gate<br/>Registry writer: RPC Broker data gate"]
+    READ["<b>IFCAP sample, read paths</b><br/>R, I, W: M · Rust read-path comparison only"]
+    HL7["<b>HL7</b><br/>I: IFCAP outbound caller at M-06<br/>Transport: Health Level Seven phase gate<br/>M registry and data: its data gate"]
+    PILOT["<b>IFCAP sample, remaining tiers</b><br/>M-05: contracts only, R, I, W: M<br/>M-06: R then I to Rust at each pilot<br/>Accepted options only · W: M"]
+    VLINK["<b>VistALink</b><br/>IFCAP: N/A · Other inbound: I at switch<br/>Listener: VistALink phase gate<br/>Registry writer: VistALink data gate"]
+    WAVES["<b>Domain waves</b><br/>R: Rust for cut-over user paths<br/>I and W: separate switches<br/>Further waves if the customer ranks them"]
+    WEB["<b>Web services</b><br/>IFCAP: N/A · Other outbound: I at switch<br/>Client: Web Services Client phase gate<br/>Registry writer: its data gate"]
+    INTERFACES["<b>Interfaces</b><br/>I: Rust at each entry-point switch<br/>R and W: unchanged<br/>Inbound: accepted Rust provider<br/>Outbound: accepted migrating caller"]
+    MAIL["<b>MailMan</b><br/>IFCAP: not stated · Other exchanges: I at switch<br/>Service: MailMan phase gate<br/>Registry writer: MailMan data gate"]
+    DATA["<b>Data off M</b><br/>W: Rust for switched files · R and I: unchanged<br/>IFCAP first; other data by owner"]
+    TASK["<b>TaskMan</b><br/>I: IFCAP outbound caller at M-06<br/>Local scheduler: Kernel phase gate<br/>Shared data writer: Kernel data gate<br/>Rust Tier 2 queueing is separate"]
+    RETIRE["<b>M retirement</b><br/>R, I, W: Rust for retained paths · Decision per facility"]
+    space
 
     classDef mSide fill:#FFFFFF,stroke:#E69F00,color:#333333
     classDef rustSide fill:#FFFFFF,stroke:#0072B2,color:#333333
     classDef sharedSide fill:#FFFFFF,stroke:#333333,color:#333333
     classDef sharedNew fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:6 4
-    class BASE,CONTRACT mSide
-    class LOOPBACK,RETIRE rustSide
-    class FAMILIES,SHARED sharedSide
-    class ROUTING,INTERFACE,DATA sharedNew
+    class THIN,READ mSide
+    class RETIRE rustSide
+    class KEY,RPC,HL7,VLINK,WEB,MAIL,TASK sharedSide
+    class PILOT,WAVES,INTERFACES,DATA sharedNew

@@ -18,11 +18,11 @@
       {"domain": "Clinical Care & Orders", "segment": "Dental", "routines": 147, "position": 4},
       {"domain": "Clinical Care & Orders", "segment": "Occurrence Screen", "routines": 90, "position": 5},
       {"domain": "Clinical Care & Orders", "segment": "Problem List", "routines": 95, "position": 6},
-      {"domain": "Clinical Care & Orders", "segment": "Outside the ranking", "routines": 9748, "position": 7},
+      {"domain": "Clinical Care & Orders", "segment": "Outside the ranking", "routines": 9764, "position": 7},
       {"domain": "Infrastructure & Integration", "segment": "Patient Data Exchange", "routines": 188, "position": 1},
       {"domain": "Infrastructure & Integration", "segment": "Clinical Info Resource Network", "routines": 125, "position": 2},
       {"domain": "Infrastructure & Integration", "segment": "List Manager", "routines": 48, "position": 3},
-      {"domain": "Infrastructure & Integration", "segment": "Outside the ranking", "routines": 8700, "position": 4},
+      {"domain": "Infrastructure & Integration", "segment": "Outside the ranking", "routines": 8684, "position": 4},
       {"domain": "Pharmacy & Diagnostics", "segment": "CMOP", "routines": 143, "position": 1},
       {"domain": "Pharmacy & Diagnostics", "segment": "Pharmacy Benefits Management", "routines": 121, "position": 2},
       {"domain": "Pharmacy & Diagnostics", "segment": "Outside the ranking", "routines": 5616, "position": 3}
@@ -72,56 +72,168 @@
     },
     {
       "title": {"text": "Segments in each bar, from left to right", "anchor": "start", "fontSize": 13, "offset": 9},
-      "facet": {
-        "field": "domain",
-        "type": "nominal",
-        "title": null,
-        "sort": ["Revenue, Billing & Supply", "Clinical Care & Orders", "Infrastructure & Integration", "Pharmacy & Diagnostics"],
-        "header": {"labelAnchor": "start", "labelFontSize": 12, "labelFontWeight": "bold", "labelPadding": 5}
-      },
-      "columns": 2,
-      "spacing": {"row": 10, "column": 25},
-      "resolve": {"scale": {"y": "independent"}},
-      "spec": {
-        "width": 265,
-        "height": {"step": 16},
-        "encoding": {
-          "y": {
-            "field": "segment",
-            "type": "nominal",
-            "sort": {"field": "position", "op": "min", "order": "ascending"},
-            "axis": null
-          }
-        },
-        "layer": [
-          {
-            "mark": {"type": "square", "size": 84, "opacity": 1, "aria": false},
-            "encoding": {
-              "x": {"value": 5},
-              "color": {
-                "field": "swatch",
-                "type": "nominal",
-                "scale": {"domain": ["Blue", "Amber", "Outside the ranking"], "range": ["#0072B2", "#E69F00", "#333333"]},
-                "legend": null
-              }
+      "spacing": 10,
+      "vconcat": [
+        {
+          "spacing": 25,
+          "hconcat": [
+            {
+              "title": {"text": "Revenue, Billing & Supply", "anchor": "start", "fontSize": 12, "offset": 5},
+              "transform": [{"filter": {"field": "domain", "equal": "Revenue, Billing & Supply"}}],
+              "width": 265,
+              "height": {"step": 16},
+              "encoding": {
+                "y": {
+                  "field": "segment",
+                  "type": "nominal",
+                  "scale": {"domain": ["IFCAP", "Accounts Receivable", "E Claims Management Engine", "Remote Order Entry System", "Generic Code Sheet", "Outside the ranking"]},
+                  "axis": null
+                }
+              },
+              "layer": [
+                {
+                  "mark": {"type": "square", "size": 84, "opacity": 1, "aria": false},
+                  "encoding": {
+                    "x": {"value": 5},
+                    "color": {
+                      "field": "swatch",
+                      "type": "nominal",
+                      "scale": {"domain": ["Blue", "Amber", "Outside the ranking"], "range": ["#0072B2", "#E69F00", "#333333"]},
+                      "legend": null
+                    }
+                  }
+                },
+                {
+                  "mark": {"type": "text", "align": "left", "baseline": "middle", "fontSize": 11},
+                  "encoding": {"x": {"value": 15}, "text": {"field": "segment", "type": "nominal"}}
+                },
+                {
+                  "mark": {"type": "text", "align": "right", "baseline": "middle", "fontSize": 11},
+                  "encoding": {"x": {"value": 265}, "text": {"field": "routines", "type": "quantitative", "format": ",d"}}
+                }
+              ]
+            },
+            {
+              "title": {"text": "Clinical Care & Orders", "anchor": "start", "fontSize": 12, "offset": 5},
+              "transform": [{"filter": {"field": "domain", "equal": "Clinical Care & Orders"}}],
+              "width": 265,
+              "height": {"step": 16},
+              "encoding": {
+                "y": {
+                  "field": "segment",
+                  "type": "nominal",
+                  "scale": {"domain": ["Scheduling", "Order Entry / Results Reporting (CPRS)", "General Medical Record - Vitals", "Dental", "Occurrence Screen", "Problem List", "Outside the ranking"]},
+                  "axis": null
+                }
+              },
+              "layer": [
+                {
+                  "mark": {"type": "square", "size": 84, "opacity": 1, "aria": false},
+                  "encoding": {
+                    "x": {"value": 5},
+                    "color": {
+                      "field": "swatch",
+                      "type": "nominal",
+                      "scale": {"domain": ["Blue", "Amber", "Outside the ranking"], "range": ["#0072B2", "#E69F00", "#333333"]},
+                      "legend": null
+                    }
+                  }
+                },
+                {
+                  "mark": {"type": "text", "align": "left", "baseline": "middle", "fontSize": 11},
+                  "encoding": {"x": {"value": 15}, "text": {"field": "segment", "type": "nominal"}}
+                },
+                {
+                  "mark": {"type": "text", "align": "right", "baseline": "middle", "fontSize": 11},
+                  "encoding": {"x": {"value": 265}, "text": {"field": "routines", "type": "quantitative", "format": ",d"}}
+                }
+              ]
             }
-          },
-          {
-            "mark": {"type": "text", "align": "left", "baseline": "middle", "fontSize": 11},
-            "encoding": {"x": {"value": 15}, "text": {"field": "segment", "type": "nominal"}}
-          },
-          {
-            "mark": {"type": "text", "align": "right", "baseline": "middle", "fontSize": 11},
-            "encoding": {"x": {"value": 265}, "text": {"field": "routines", "type": "quantitative", "format": ",d"}}
-          }
-        ]
-      }
+          ]
+        },
+        {
+          "spacing": 25,
+          "hconcat": [
+            {
+              "title": {"text": "Infrastructure & Integration", "anchor": "start", "fontSize": 12, "offset": 5},
+              "transform": [{"filter": {"field": "domain", "equal": "Infrastructure & Integration"}}],
+              "width": 265,
+              "height": {"step": 16},
+              "encoding": {
+                "y": {
+                  "field": "segment",
+                  "type": "nominal",
+                  "scale": {"domain": ["Patient Data Exchange", "Clinical Info Resource Network", "List Manager", "Outside the ranking"]},
+                  "axis": null
+                }
+              },
+              "layer": [
+                {
+                  "mark": {"type": "square", "size": 84, "opacity": 1, "aria": false},
+                  "encoding": {
+                    "x": {"value": 5},
+                    "color": {
+                      "field": "swatch",
+                      "type": "nominal",
+                      "scale": {"domain": ["Blue", "Amber", "Outside the ranking"], "range": ["#0072B2", "#E69F00", "#333333"]},
+                      "legend": null
+                    }
+                  }
+                },
+                {
+                  "mark": {"type": "text", "align": "left", "baseline": "middle", "fontSize": 11},
+                  "encoding": {"x": {"value": 15}, "text": {"field": "segment", "type": "nominal"}}
+                },
+                {
+                  "mark": {"type": "text", "align": "right", "baseline": "middle", "fontSize": 11},
+                  "encoding": {"x": {"value": 265}, "text": {"field": "routines", "type": "quantitative", "format": ",d"}}
+                }
+              ]
+            },
+            {
+              "title": {"text": "Pharmacy & Diagnostics", "anchor": "start", "fontSize": 12, "offset": 5},
+              "transform": [{"filter": {"field": "domain", "equal": "Pharmacy & Diagnostics"}}],
+              "width": 265,
+              "height": {"step": 16},
+              "encoding": {
+                "y": {
+                  "field": "segment",
+                  "type": "nominal",
+                  "scale": {"domain": ["CMOP", "Pharmacy Benefits Management", "Outside the ranking"]},
+                  "axis": null
+                }
+              },
+              "layer": [
+                {
+                  "mark": {"type": "square", "size": 84, "opacity": 1, "aria": false},
+                  "encoding": {
+                    "x": {"value": 5},
+                    "color": {
+                      "field": "swatch",
+                      "type": "nominal",
+                      "scale": {"domain": ["Blue", "Amber", "Outside the ranking"], "range": ["#0072B2", "#E69F00", "#333333"]},
+                      "legend": null
+                    }
+                  }
+                },
+                {
+                  "mark": {"type": "text", "align": "left", "baseline": "middle", "fontSize": 11},
+                  "encoding": {"x": {"value": 15}, "text": {"field": "segment", "type": "nominal"}}
+                },
+                {
+                  "mark": {"type": "text", "align": "right", "baseline": "middle", "fontSize": 11},
+                  "encoding": {"x": {"value": 265}, "text": {"field": "routines", "type": "quantitative", "format": ",d"}}
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "config": {
     "font": "Liberation Sans",
     "axis": {"labelColor": "#333333", "titleColor": "#333333", "labelFontSize": 11, "titleFontSize": 11, "gridColor": "#E0E0E0"},
-    "header": {"labelColor": "#333333"},
     "text": {"color": "#333333"},
     "title": {"color": "#333333"},
     "view": {"stroke": null}

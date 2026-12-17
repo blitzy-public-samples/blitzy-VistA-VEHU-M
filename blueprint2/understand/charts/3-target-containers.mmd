@@ -2,48 +2,54 @@ flowchart TB
     subgraph Access["Facility access"]
         direction LR
         Users["Users (M and Rust)"]
-        Bridge["Coexistence bridge (new)"]
-        Adapters["Interface adapters (new)"]
+        Bridge["Coexistence bridge (proposed)"]
+        Adapters["Interface adapters (new)<br/>RPC Broker adapter · HL7 adapter<br/>VistALink adapter · web-services adapter<br/>MailMan adapter · TaskMan adapter"]
         Users --> Bridge
         Bridge --- Adapters
     end
 
     subgraph Application["Common application code base (Rust, new)"]
         direction TB
-        Domains["Domain module<br/>groups (new)"]
-        Facility["Facility layer and<br/>onboarding (new)"]
-        Contracts["Module contracts and<br/>inventory record (new)"]
-        Purchasing["Purchasing write rules (new)"]
-        Domains --- Purchasing
+        Domains["Domain module groups (new)<br/>Revenue, Billing & Supply<br/>Clinical Care & Orders<br/>Infrastructure & Integration<br/>Pharmacy & Diagnostics"]
+        Facility["Shared facility layer (new)<br/>FileMan print templates<br/>FileMan sort templates<br/>Kernel date prompts<br/>TaskMan queueing · List Manager<br/>ScreenMan · Device open"]
+        Onboarding["Facility onboarding (new)<br/>Facility version ingest<br/>Difference register<br/>Facility configuration<br/>Facility parity proof<br/>Facility rollout plan · Cut-over control"]
+        Purchasing["Process rule components (new)<br/>Common catalog entry<br/>Process step guards<br/>Split-purchase flag"]
+        Contracts["Module interface contracts (new)"]
+        Inventory["Inventory status record (new)"]
+        Domains ~~~ Purchasing
         Facility ~~~ Contracts
+        Onboarding ~~~ Inventory
     end
 
     subgraph Legacy["Remaining VistA (M)"]
         direction TB
-        Routines["Remaining routines<br/>and interfaces (M)"]
-        Globals["FileMan globals (M)"]
-        Routines --> Globals
+        Routines["Remaining routines (M)"]
+        Interfaces["Shared interface families (M)<br/>RPC Broker · HL7 · VistALink<br/>Web Services Client · MailMan<br/>Kernel TaskMan"]
+        Routines --- Interfaces
     end
 
-    subgraph Writers["Write paths by authority"]
-        direction LR
-        Writable["Writable globals<br/>adapter (new):<br/>M holds authority"]
-        Store["Rust-owned store (new):<br/>Rust holds authority"]
-        Writable ~~~ Store
+    subgraph Writers[" "]
+        direction TB
+        Writable["Writable globals adapter (new)"]
+        Writer["FileMan writer (M)"]
+        Globals["FileMan globals (M)"]
+        Store["Rust-owned store (new)"]
+        Writable --> Writer --> Globals
     end
 
     subgraph Engineering["Engineering comparison (Rust)"]
         direction LR
-        Loopback["Loopback bridge (Rust)"]
+        Loopback["Loopback bridge<br/>(Rust, engineering only)"]
         Inquiry["IFCAP purchase-order<br/>inquiry (Rust)"]
-        Runtime["Read-only runtime (Rust)"]
+        Runtime["Shared read-only runtime (Rust)<br/>Session model · Read-only store<br/>Capture and corpus reader<br/>Harness and report writer"]
         Loopback --> Inquiry --> Runtime
     end
 
-    Access -->|Accepted options| Application
+    Access -->|Rust-served paths| Application
     Access -->|M-served paths| Legacy
-    Application -->|Accepted write paths| Writers
-    Writers ~~~ Engineering
+    Application -->|"Before this file's authorised<br/>writer switch"| Writable
+    Application -->|"After this file's authorised<br/>writer switch"| Store
+    Routines -->|Writes to M-held files| Writer
 
     classDef sharedNode fill:#FFFFFF,stroke:#333333,color:#333333
     classDef mNode fill:#FFFFFF,stroke:#E69F00,color:#333333
@@ -51,7 +57,7 @@ flowchart TB
     classDef proposedRust fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:6 4
     classDef proposedShared fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:6 4
     class Users sharedNode
-    class Routines,Globals mNode
+    class Routines,Interfaces,Writer,Globals mNode
     class Loopback,Inquiry,Runtime rustNode
-    class Application,Domains,Facility,Contracts,Purchasing,Writable,Store proposedRust
-    class Bridge,Adapters proposedShared
+    class Domains,Facility,Onboarding,Purchasing,Contracts,Inventory,Store proposedRust
+    class Bridge,Adapters,Writable proposedShared
