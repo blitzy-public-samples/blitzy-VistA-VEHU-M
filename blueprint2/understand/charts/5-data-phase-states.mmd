@@ -13,11 +13,11 @@ stateDiagram-v2
     Rust --> RolledBack: <b>Authorised rollback while the window is open</b><br/>Quiesce writes, export Rust-written records and load into M<br/>Reconcile and validate paired checkpoint exports<br/>Return writer, interface and routing authority together
     RolledBack --> M: M service confirmed
 
-    classDef m fill:#FFFFFF,stroke:#E69F00,color:#333333
-    classDef shared fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:5 3
-    classDef rust fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:5 3
-    classDef fallback fill:#FFFFFF,stroke:#E69F00,color:#333333,stroke-dasharray:5 3
-    class M m
-    class Loaded,Compared shared
-    class Rust rust
-    class RolledBack fallback
+    classDef mSide fill:#FFFFFF,stroke:#E69F00,color:#333333
+    classDef proposedShared fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:6 4
+    classDef proposedRust fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:6 4
+    classDef proposedM fill:#FFFFFF,stroke:#E69F00,color:#333333,stroke-dasharray:6 4
+    class M mSide
+    class Loaded,Compared proposedShared
+    class Rust proposedRust
+    class RolledBack proposedM

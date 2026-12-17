@@ -13,11 +13,15 @@ block-beta
     RustServes -- "Review-window rollback<br/>authorised; if writer switched,<br/>data-phase fallback first" --> RolledBack
     RolledBack -- "M service confirmed" --> MServes
 
-    classDef mSide fill:#FFFFFF,stroke:#E69F00,color:#333333,line-height:1.1
-    classDef common fill:#FFFFFF,stroke:#333333,color:#333333,line-height:1.1
-    classDef plannedCommon fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:5 3,line-height:1.1
-    classDef plannedRust fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:5 3,line-height:1.1
+    classDef mSide fill:#FFFFFF,stroke:#E69F00,color:#333333
+    classDef sharedSide fill:#FFFFFF,stroke:#333333,color:#333333
+    classDef proposedShared fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:6 4
+    classDef proposedRust fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:6 4
+    classDef proposedM fill:#FFFFFF,stroke:#E69F00,color:#333333,stroke-dasharray:6 4
+    classDef labelSpacing line-height:1.1
     class MServes,Recorded mSide
-    class Coexisting common
-    class RustServes plannedRust
-    class Accepted,RolledBack plannedCommon
+    class Coexisting sharedSide
+    class RustServes proposedRust
+    class Accepted proposedShared
+    class RolledBack proposedM
+    class MServes,Recorded,Coexisting,Accepted,RustServes,RolledBack labelSpacing

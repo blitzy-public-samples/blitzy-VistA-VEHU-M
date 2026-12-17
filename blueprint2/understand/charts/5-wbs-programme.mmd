@@ -16,9 +16,13 @@ flowchart LR
     infrastructure --- infrastructurePackages["<nobr>Ranked integration packages (M→Rust)<br/>Patient Data Exchange<br/>Clinical Info Resource Network<br/>List Manager</nobr>"]
     pharmacy --- pharmacyPackages["<nobr>Ranked pharmacy packages (M→Rust)<br/>CMOP<br/>Pharmacy Benefits Management</nobr>"]
 
-    classDef scope fill:#FFFFFF,stroke:#333333,color:#333333
-    classDef rustWork fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:5 3
-    classDef mWork fill:#FFFFFF,stroke:#E69F00,color:#333333,stroke-dasharray:5 3
-    class programme,revenue,clinical,infrastructure,pharmacy,unranked,revenuePackages,clinicalPackages,infrastructurePackages,pharmacyPackages scope
-    class sample,interfaces,data,onboarding rustWork
-    class retirement mWork
+    classDef sharedSide fill:#FFFFFF,stroke:#333333,color:#333333
+    classDef mSide fill:#FFFFFF,stroke:#E69F00,color:#333333
+    classDef proposedShared fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:6 4
+    classDef proposedRust fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:6 4
+    classDef proposedM fill:#FFFFFF,stroke:#E69F00,color:#333333,stroke-dasharray:6 4
+    class programme,sample,revenue,clinical,infrastructure,pharmacy,revenuePackages,clinicalPackages,infrastructurePackages,pharmacyPackages sharedSide
+    class unranked mSide
+    class interfaces,data proposedShared
+    class onboarding proposedRust
+    class retirement proposedM
