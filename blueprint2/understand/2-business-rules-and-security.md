@@ -93,7 +93,7 @@ The rules below are ranked by reach: caller packages, then caller routines, then
 | BR-PRCH-013 | A new order requires a station, a signed-on user and a caller-supplied order type that exists. | PRCHPAT, EN | No |
 | BR-PRCH-014 | The routine converts the caller's supply status to a number for the new-order search. | PRCHPAT, EN | No |
 | BR-PRCH-015 | The cost-centre lookup offers only cost centres at the session's station whose supply status matches the caller's status. | PRCHPAT, ENPO | No |
-| BR-PRCH-016 | A six-character alphanumeric series is accepted only if it or its two-character stem exists. Otherwise, the prompt repeats. | PRCHPAT, EN2 | No |
+| BR-PRCH-016 | An answer of six alphanumeric characters triggers a common numbering series check. The routine looks up the answer's first three characters as the series key. It tries the key's first two characters (the two-character stem) only if the first lookup finds no match. If neither lookup finds a match, the prompt repeats. A match leads to the duplicate-order check in BR-PRCH-017. | PRCHPAT, EN2 | No |
 | BR-PRCH-017 | The routine refuses an order number built from a station and series if the number already exists. | PRCHPAT, EN2 | No |
 | BR-PRCH-018 | A new order records its processing method, creating user and creation moment. The routine indexes the order by method. | PRCHPAT, ENPO1 | No |
 | BR-PRCH-019 | The wait to acquire the numbering series counter lock uses `DILOCKTM` and defaults to three seconds. If the lock cannot be acquired, the routine returns to the prompt. | PRCHPAT, NUM | No |
@@ -287,7 +287,7 @@ Dynamic analysis, fuzzing, dependency auditing and hostile-input testing are out
 | Security and vulnerability assessment | Whole-export counts for directive notices and construct matches | `blueprint/understand/data/notices.csv:2–14` (N-01 to N-13) | VERIFIED |
 | Security and vulnerability assessment | Proposed treatment of migrated-code findings | `blueprint/plan/04-current-to-future-gap-analysis.md:379–386` | NOT VERIFIED |
 | Executive summary; Assumptions and open questions | Whole-export size, IFCAP package size and registered package count | `blueprint/tools/plan/scope.csv:2–9` (S-01, S-02, S-04, S-06, S-07) | VERIFIED |
-| Current-state business rules | BR-PRCH-023: lookup status field and blank handling | `Packages/IFCAP/Routines/PRCHPAT.m:83` | VERIFIED |
+| Current-state business rules | BR-PRCH-016: common numbering series key, stem fallback and repeat prompt; BR-PRCH-023: lookup status field and blank handling | `Packages/IFCAP/Routines/PRCHPAT.m:19–22,36–56,83` | VERIFIED |
 | Current-state business rules | BR-PRCH-029: page-one heading status field | `Packages/IFCAP/Routines/PRCHDP1.m:15` | VERIFIED |
 | Current-state business rules | BR-PRCF-009: person-context guard and diagnostic | `Packages/IFCAP/Routines/PRCFSITE.m:35–39` | VERIFIED |
 | Current-state business rules | BR-PRCH-012: queued mail sender selection | `Packages/IFCAP/Routines/PRCHRPT.m:127–130` | VERIFIED |
