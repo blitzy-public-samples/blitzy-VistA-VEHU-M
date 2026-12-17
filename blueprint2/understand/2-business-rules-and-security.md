@@ -120,10 +120,10 @@ The rules below are ranked by reach: caller packages, then caller routines, then
 | BR-PRCH-009 | The amendment reprint accepts only a recorded amendment number. A question mark lists the available numbers. | PRCHRPT, EN21 | No |
 | BR-PRCH-010 | A selected order with a supply-status order below 10 triggers a bell and notice before the full display. | PRCHRPT, EN30 | Yes |
 | BR-PRCH-011 | After displaying an order, the routine clears its variables and returns to the prompt for another order. | PRCHRPT, EN30 | Yes |
-| BR-PRCH-012 | Queued printing keeps a supplied nonzero mail sender. If the sender is unset, it takes the signed-on user when available. If the sender is still unset or zero, it defaults to POSTMASTER. | PRCHRPT, ZTSK | No |
+| BR-PRCH-012 | For queued printing, the routine copies the user ID to an undefined mail sender only if the ID is defined and tests true. If the sender tests false, including when it is zero, the routine sets it to POSTMASTER. The routine does not set the queued task's user. | PRCHRPT, ZTSK | No |
 | BR-PRCH-034 to BR-PRCH-042 | Item-page rules cover the halt prompt, line-item numbers, shipping and handling, certifications, 2237 references, paging, type-dependent columns, financial line numbers and wrapping. | PRCHDP2, V, PT, ASK, ITEM and PIPECK | Mixed; see the routine breakdown |
 
-For BR-PRCH-040, preservation covers full item rows only, not the type S display.
+For BR-PRCH-040, preservation covers full item rows only, not the type S display. For BR-PRCH-042, preservation covers only the exercised path with no match for the pipe sequence.
 
 **Coverage boundary.** Yes in the table and `yes` in the CSV mark preservation on the exercised path only. They do not imply that the port reproduces every branch of a rule. No identifies behaviour outside that path, not a defect in the inquiry. See Requirements and acceptance, Functional parity matrix, for branch coverage. Rules elsewhere in IFCAP or in other packages are unknown here, not absent.
 
@@ -290,8 +290,13 @@ Dynamic analysis, fuzzing, dependency auditing and hostile-input testing are out
 | Current-state business rules | BR-PRCH-023: lookup status field and blank handling | `Packages/IFCAP/Routines/PRCHPAT.m:83` | VERIFIED |
 | Current-state business rules | BR-PRCH-029: page-one heading status field | `Packages/IFCAP/Routines/PRCHDP1.m:15` | VERIFIED |
 | Current-state business rules | BR-PRCF-009: person-context guard and diagnostic | `Packages/IFCAP/Routines/PRCFSITE.m:35–39` | VERIFIED |
+| Current-state business rules | BR-PRCH-012: queued mail sender selection | `Packages/IFCAP/Routines/PRCHRPT.m:127–130` | VERIFIED |
+| Current-state business rules | BR-PRCH-042: order-wide description scan and wrap flag | `Packages/IFCAP/Routines/PRCHDP2.m:44–47,96–100` | VERIFIED |
+| Current-state business rules | BR-PRCH-042: FileMan pipe-window handling | `Packages/VA FileMan/Routines/DIWP.m:8–10` | VERIFIED |
 | Executive summary | Recorded inquiry comparison and open acceptance | `rust/ifcap-po-inquiry/REPORT.md:2139–2146,2685–2698` | VERIFIED |
 | Executive summary | Recording environment and outstanding process decisions | `rust/ifcap-po-inquiry/readMeToRun.md:74–76` | VERIFIED |
+| Current-state business rules | BR-PRCH-042: exercised and unimplemented branches | `rust/ifcap-po-inquiry/SPEC.md:1223–1225` | VERIFIED |
+| Current-state business rules | BR-PRCH-042: Rust match handling | `rust/ifcap-po-inquiry/src/inquiry.rs:2491–2495` | VERIFIED |
 | Security and vulnerability assessment | Capture consistency: required evidence and case-input handling | `rust/ifcap-po-inquiry/src/golden.rs:2145–2169,2697–2751` | VERIFIED |
 | Security and vulnerability assessment | Transcript output limit: write admission and refusal | `rust/ifcap-po-inquiry/src/mumps.rs:637–661` | VERIFIED |
 | Future-state business rules | Planned enforcement points | Target design, High-level design | NOT VERIFIED |
