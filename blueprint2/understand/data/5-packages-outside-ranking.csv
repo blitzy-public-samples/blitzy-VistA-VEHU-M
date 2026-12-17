@@ -1,0 +1,191 @@
+package_name,directory_name,namespaces,domain,function,routine_status,routines,lines_of_m
+AUTOMATED INFO COLLECTION SYS,Automated Information Collection System,IBD,"Revenue, Billing & Supply",Automates information collection.,measured,3147,410451
+INTEGRATED BILLING,Integrated Billing,!IBD;!IBQ;!PRQS;IB;PRQ,"Revenue, Billing & Supply",Supports integrated billing.,measured,2515,311431
+REGISTRATION,Registration,!DGBT;!DGJ;!DGYA;!VALM;DG;DGQE;DPT;VA;VIC,Clinical Care & Orders,Registers patients.,measured,2184,220202
+LAB SERVICE,Lab Service,LR;LS,Pharmacy & Diagnostics,Supports clinical laboratory services.,measured,1370,121593
+OUTPATIENT PHARMACY,Outpatient Pharmacy,APSP;PSIN;PSO;PSR,Pharmacy & Diagnostics,Supports prescription workflows for outpatients.,measured,907,119977
+VA FILEMAN,VA FileMan,DD;DI;DM,Infrastructure & Integration,Provides database management for VistA.,measured,861,95215
+AUTOMATED MED INFO EXCHANGE,Automated Medical Information Exchange,DVBA;DVBC,Infrastructure & Integration,Automates exchange of medical information.,measured,1011,92808
+KERNEL,Kernel,!XQAB;!XUCS;!XUR;!ZIN;!ZTED;%Z;A4A7;USC;XG;XIP;XLF;XNOA;XPD;XQ;XU;XVIR;ZI;ZOSF;ZOSV;ZT;ZU,Infrastructure & Integration,"Provides shared VistA platform services, including task queueing.",measured,940,91029
+IMAGING,Imaging,MAG;ZMAG,Pharmacy & Diagnostics,Supports clinical imaging.,measured,580,85908
+LEXICON UTILITY,Lexicon Utility,!GMPL;GMP;LEX,Infrastructure & Integration,Provides shared clinical terminology reference data.,measured,545,84493
+NURSING SERVICE,Nursing Service,NUR,Clinical Care & Orders,Supports nursing service workflows.,measured,922,76940
+CLINICAL REMINDERS,Clinical Reminders,PXRM,Clinical Care & Orders,Provides reminders for clinical care.,measured,523,75737
+DRG GROUPER,DRG Grouper,!ICPT;IC;ICD,Infrastructure & Integration,Assigns diagnosis-related groups.,measured,508,66375
+DIETETICS,Dietetics,FH,Clinical Care & Orders,Supports dietetics workflows.,measured,636,64678
+TEXT INTEGRATION UTILITIES,Text Integration Utility,GMRP;TIU,Clinical Care & Orders,Integrates text for clinical documentation.,measured,548,58842
+MENTAL HEALTH,Mental Health,RUCL;YI;YS;YT,Clinical Care & Orders,Supports mental health care workflows.,measured,646,56892
+ONCOLOGY,Oncology,ONC,Clinical Care & Orders,Supports oncology workflows.,measured,502,56426
+INPATIENT MEDICATIONS,Inpatient Medications,!PSGW;PSG;PSIV;PSJ,Pharmacy & Diagnostics,Supports medication workflows for inpatients.,measured,581,56410
+PCE PATIENT CARE ENCOUNTER,PCE Patient Care Encounter,!PXRM;AUPN;AUTN;AUTT;EFDP;PX;VSIT,Clinical Care & Orders,Records patient care encounters.,measured,477,56129
+RADIOLOGY/NUCLEAR MEDICINE,Radiology Nuclear Medicine,RA,Pharmacy & Diagnostics,Supports radiology and nuclear medicine workflows.,measured,516,55689
+PROSTHETICS,Prosthetics,RMPO;RMPR;RMPS,"Revenue, Billing & Supply",Supports prosthetics workflows.,measured,488,47943
+CLINICAL CASE REGISTRIES,Clinical Case Registries,IMR;ROR,Clinical Care & Orders,Maintains registries of clinical cases.,measured,247,46386
+PAID,PAID,PRS,"Revenue, Billing & Supply",not stated,measured,462,43339
+FEE BASIS,Fee Basis,FB,"Revenue, Billing & Supply",Supports fee-basis administration.,measured,469,42939
+PHARMACY DATA MANAGEMENT,Pharmacy Data Management,PSS,Pharmacy & Diagnostics,Manages pharmacy data.,measured,381,42260
+HEALTH LEVEL SEVEN,Health Level Seven,HL,Infrastructure & Integration,Supports Health Level Seven message exchange.,measured,268,42259
+Uncategorized,Uncategorized,,Infrastructure & Integration,not stated,measured,702,40926
+EVENT CAPTURE,Event Capture,!ECT;!ECX;EC,Infrastructure & Integration,Captures events.,measured,353,39018
+AUTOMATED LAB INSTRUMENTS,Automated Lab Instruments,LA,Pharmacy & Diagnostics,Supports automated laboratory instruments.,measured,396,38526
+SURGERY,Surgery,SR,Clinical Care & Orders,Supports surgical workflows.,measured,694,37682
+DSS EXTRACTS,DSS Extracts,ECX,"Revenue, Billing & Supply",Produces DSS data extracts.,measured,307,31301
+ENGINEERING,Engineering,EN,"Revenue, Billing & Supply",Supports facility engineering functions.,measured,419,29332
+TOOLKIT,Toolkit,AWCM;RD;XD;XIN;XPAR;XQAB;XT;XUCS;XUR;ZIN;ZTED,Infrastructure & Integration,Provides shared VistA utilities.,measured,288,29281
+VPE SHELL,VPE Shell,VEEM;XV;ZVEM,Infrastructure & Integration,not stated,measured,339,27782
+HEALTH SUMMARY,Health Summary,GMTS,Clinical Care & Orders,Compiles health summaries.,measured,294,27226
+MAILMAN,MailMan,XM,Infrastructure & Integration,Provides electronic mail and messaging for VistA.,measured,253,26955
+CONSULT/REQUEST TRACKING,Consult Request Tracking,GMRC;GMRS;GMRT,Clinical Care & Orders,Tracks consultation requests.,measured,227,26770
+MEDICINE,Medicine,MC,Clinical Care & Orders,Supports clinical medicine workflows.,measured,361,23652
+ENROLLMENT APPLICATION SYSTEM,Enrollment Application System,EAS,Clinical Care & Orders,Supports applications for patient enrolment.,measured,195,22863
+INCOME VERIFICATION MATCH,Income Verification Match,IVM,"Revenue, Billing & Supply",Matches information for income verification.,measured,197,22624
+BAR CODE MED ADMIN,Barcode Medication Administration,ALPB;PSB,Pharmacy & Diagnostics,Supports medication administration using barcodes.,measured,132,20593
+ENTERPRISE HEALTH MANAGEMENT PLATFORM,Enterprise Health Management Platform,HMP,Infrastructure & Integration,Supports integration for enterprise health management.,measured,128,18191
+CAPACITY MANAGEMENT,Capacity Management,A1B5;KMP,Infrastructure & Integration,Supports capacity management.,measured,111,16234
+WOMEN'S HEALTH,Womens Health,WV,Clinical Care & Orders,Supports women’s health workflows.,measured,128,15967
+CONTROLLED SUBSTANCES,Controlled Substances,PSD,Pharmacy & Diagnostics,Supports management of controlled medications.,measured,299,15553
+CLINICAL PROCEDURES,Clinical Procedures,MD,Clinical Care & Orders,Supports clinical procedure workflows.,measured,142,15216
+DRUG ACCOUNTABILITY,Drug Accountability,PSA,Pharmacy & Diagnostics,Supports tracking and accountability of drugs.,measured,202,14807
+QUASAR,Quasar,ACKQ,Infrastructure & Integration,not stated,measured,110,13937
+NATIONAL ONLINE INFORMATION SHARING,National Online Information Sharing,FSC,Infrastructure & Integration,Supports online information sharing.,measured,217,13616
+VIRTUAL PATIENT RECORD,Virtual Patient Record,VPR,Infrastructure & Integration,Provides a virtual patient record for integration.,measured,105,13554
+ADVERSE REACTION TRACKING,Adverse Reaction Tracking,GMA;GMRA,Clinical Care & Orders,Tracks adverse reactions.,measured,171,12366
+VENDOR - DOCUMENT STORAGE SYS,Vendor - Document Storage Systems,VEJD,Infrastructure & Integration,not stated,measured,128,12324
+MY HEALTHEVET,My HealtheVet,EVET;MHV,Infrastructure & Integration,not stated,measured,98,12001
+NATIONAL DRUG FILE,National Drug File,PSN,Pharmacy & Diagnostics,Provides reference data on medications.,measured,140,11795
+HINQ,HINQ,!DVBA;!DVBC;!DVBE;DVB,Infrastructure & Integration,not stated,measured,136,11532
+ASISTS,Asists,OOPS,Infrastructure & Integration,not stated,measured,89,10397
+CPT/HCPCS CODES,CPT HCPCS Codes,DGYA;ICPT,Infrastructure & Integration,Provides CPT and HCPCS code reference data.,measured,55,10243
+HEALTH DATA & INFORMATICS,Health Data and Informatics,HDI,Infrastructure & Integration,not stated,measured,71,9438
+EMERGENCY DEPARTMENT INTEGRATION SOFTWARE,Emergency Department Integration Software,EDP,Clinical Care & Orders,Supports integration of emergency department workflows.,measured,81,8533
+VA POINT OF SERVICE,VA Point of Service,VPS,Infrastructure & Integration,not stated,measured,48,8503
+VA CERTIFIED COMPONENTS - DSSI,VA Certified Components - DSSI,DSIC,Infrastructure & Integration,not stated,measured,66,8276
+RECORD TRACKING,Record Tracking,RT,Clinical Care & Orders,Tracks records.,measured,154,8189
+MASTER PATIENT INDEX VISTA,Master Patient Index VistA,MPIF;MPIP,Clinical Care & Orders,Maintains a master patient index.,measured,72,8133
+VBECS,VBECS,VBEC,Infrastructure & Integration,not stated,measured,63,7629
+VENDOR - ISI,Vendor - ISI,ISI,Infrastructure & Integration,not stated,measured,61,7615
+BENEFICIARY TRAVEL,Beneficiary Travel,DGBT,Clinical Care & Orders,Supports beneficiary travel administration.,measured,67,6920
+RELEASE OF INFORMATION,Release Of Information,DSIR,Infrastructure & Integration,Supports release of information.,measured,29,5761
+POLICE & SECURITY,Police and Security,ES,Infrastructure & Integration,Supports police and security services.,measured,106,5733
+HOSPITAL BASED HOME CARE,Hospital Based Home Care,HBH,Clinical Care & Orders,Supports hospital-based home care.,measured,81,5501
+INSURANCE CAPTURE BUFFER,Insurance Capture Buffer,DSIV,"Revenue, Billing & Supply",Holds captured insurance information.,measured,41,5467
+RPC BROKER,RPC Broker,XWB,Infrastructure & Integration,Brokers remote procedure calls.,measured,40,5230
+INCOMPLETE RECORDS TRACKING,Incomplete Records Tracking,DGJ,Clinical Care & Orders,Tracks incomplete records.,measured,78,5029
+ELECTRONIC HEALTH MODERNIZATION,Electronic Health Modernization,EHM,Infrastructure & Integration,not stated,measured,23,4526
+HINES OIFO,Hines OIFO,!A4AR;A4,Infrastructure & Integration,not stated,measured,38,4231
+MOBILE SCHEDULING APPLICATIONS SUITE,Mobile Scheduling Applications Suite,MBAA,Clinical Care & Orders,Provides mobile scheduling applications.,measured,29,4192
+ALBANY OIFO,Albany OIFO,!A1AE;!A1AX;!A1B2;!A1BF;!A1BM;!A1VS;A1,Infrastructure & Integration,not stated,measured,85,3711
+AUTO REPLENISHMENT/WARD STOCK,Auto Replenishment Ward Stock,PSGW,Pharmacy & Diagnostics,Supports automatic replenishment of ward stock.,measured,105,3560
+MRSA INITIATIVE REPORTS,Methicillin Resistant Staph Aurerus Initiative Reports,MMRS,Infrastructure & Integration,Produces reports for the MRSA initiative.,measured,16,3397
+WEB SERVICES CLIENT,Web Services Client,XOBW,Infrastructure & Integration,Provides outbound web service access.,measured,19,3317
+CLINICAL MONITORING SYSTEM,Clinical Monitoring System,QAM,Clinical Care & Orders,Supports clinical monitoring.,measured,79,3264
+EQUIPMENT/TURN-IN REQUIEST,Equipment Turn-In Request,PRCN,"Revenue, Billing & Supply",Handles requests to turn in equipment.,measured,61,3260
+VISTA INTEGRATION ADAPTER,VistA Integration Adapter,VIAB,Infrastructure & Integration,Adapts interfaces for integration with VistA.,measured,16,2778
+INTEGRATED PATIENT FUNDS,Integrated Patient Fund,!PRC;!PRCA;!PRQS;!PRX;!PRY;PFXI;PRPF,"Revenue, Billing & Supply",Supports administration of patient funds.,measured,46,2758
+NATIONAL HEALTH INFORMATION NETWORK,National Health Information Network,NHIN,Infrastructure & Integration,Supports health information exchange over a national network.,measured,20,2551
+MASH UTILITIES,MASH Utilities,%ut;ZZUT;ut,Infrastructure & Integration,Provides shared platform utilities.,measured,13,2540
+VISTALINK,VistALink,XOBV,Infrastructure & Integration,Provides a VistA messaging interface for client applications.,measured,18,2494
+EXT REV TRACK,Ext Rev Track,A1AX,Infrastructure & Integration,not stated,measured,64,2470
+RUN TIME LIBRARY,Run Time Library,RGUT,Infrastructure & Integration,Provides shared runtime routines.,measured,30,2462
+WEST PALM BEACH VAMC,West Palm Beach VAMC,AXA,Infrastructure & Integration,not stated,measured,21,2448
+PROSTHETICS VISION 4 SIGHT II,Prosthetics Vision 4 Sight II,RMPV,"Revenue, Billing & Supply",Supports prosthetics services.,measured,18,2267
+AUTHORIZATION/SUBSCRIPTION,Authorization Subscription,USR,Infrastructure & Integration,Manages authorisations and subscriptions.,measured,36,2199
+UTILIZATION MANAGEMENT ROLLUP,Utilization Management Rollup,IBQ,"Revenue, Billing & Supply",Consolidates utilisation management data.,measured,39,2169
+SHIFT HANDOFF TOOL,Shift Handoff Tool,CRHD,Clinical Care & Orders,Supports handoff between shifts.,measured,19,2102
+ENTERPRISE TERMINOLOGY SERVICES,Enterprise Terminology Services,ETS,Infrastructure & Integration,Provides shared terminology services.,measured,10,2070
+VISUAL IMPAIRMENT SERVICE TEAM,Visual Impairment Service Team,ANRV,Clinical Care & Orders,Supports services for people with visual impairment.,measured,32,1964
+GEN. MED. REC. - I/O,General Medical Record - IO,GMRD;GMRY,Clinical Care & Orders,Supports input and output for the general medical record.,measured,49,1956
+HOUSTON VAMC,Houston VAMC,AJJ;AJK,Infrastructure & Integration,not stated,measured,23,1947
+GEN. MED. REC. - GENERATOR,General Medical Record - Generator,GMRG,Clinical Care & Orders,Generates general medical record content.,measured,44,1847
+EEO COMPLAINT TRACKING,EEO Complaint Tracking,EEO,Infrastructure & Integration,Tracks equal employment opportunity complaints.,measured,29,1743
+UTILIZATION REVIEW,Utilization Review,PRMQ,Infrastructure & Integration,Supports utilisation review.,measured,38,1729
+SURVEY GENERATOR,Survey Generator,QAP,Infrastructure & Integration,Generates surveys.,measured,39,1611
+PATIENT ASSESSMENT DOCUMENTATION,Patient Assessment Documentation,NUPA,Clinical Care & Orders,Documents patient assessments.,measured,8,1607
+ODS,ODS,A1B2,Infrastructure & Integration,not stated,measured,30,1548
+PHOENIX VAMC,Phoenix VAMC,APG,Infrastructure & Integration,not stated,measured,12,1415
+GRAPHICS,Graphics,GR,Infrastructure & Integration,Supports graphics.,measured,29,1390
+CW GUIMAIL,CW GUIMAIL,CWMA,Infrastructure & Integration,Provides a graphical mail interface.,measured,16,1351
+INTERIM MANAGEMENT SUPPORT,Interim Management Support,ECT,Infrastructure & Integration,not stated,measured,49,1305
+VDEF,VDEF,VDEF,Infrastructure & Integration,not stated,measured,12,1300
+A1BF RESPONSE TIME,A1BF Response Time,A1BF,Infrastructure & Integration,Measures system response time.,measured,26,1235
+NETWORK HEALTH EXCHANGE,Network Health Exchange,AFJX,Infrastructure & Integration,Supports exchange of health information over a network.,measured,19,1200
+QUALITY ASSURANCE INTEGRATION,Quality Assurance Integration,QAQ,Infrastructure & Integration,Integrates quality assurance functions.,measured,22,1174
+REAL TIME LOCATION SYSTEM,Real Time Location System,VIAA,Infrastructure & Integration,Supports tracking of locations in real time.,measured,12,1172
+FOUNDATIONS,Foundations,XOBU,Infrastructure & Integration,not stated,measured,8,1155
+HEALTHEVET DESKTOP,HealtheVet Desktop,XHD,Infrastructure & Integration,not stated,measured,13,1150
+PALO ALTO HCS,Palo Alto HCS,AOV,Infrastructure & Integration,not stated,measured,10,1148
+VENDOR - PIONEER,Vendor - Pioneer,VEC;VEGK,Infrastructure & Integration,not stated,measured,30,1129
+VISTALINK SECURITY,VistALink Security,XOBS,Infrastructure & Integration,Provides security functions for VistALink.,measured,7,1118
+A4AR REGISTRATION,A4AR Registration,A4AR,Clinical Care & Orders,Supports registration.,measured,18,1076
+M XML PARSER,M XML Parser,MXML,Infrastructure & Integration,Parses XML in M.,measured,6,998
+CORBA SERVICES,CORBA Services,OMG,Infrastructure & Integration,Provides services through CORBA.,measured,2,805
+OLD DMMS,Old DMMS,PRM,Infrastructure & Integration,not stated,measured,21,765
+SCREEN HANDLER FOR FILEMAN,Screen Handler for Fileman,DJ,Infrastructure & Integration,Handles screens for FileMan.,measured,20,741
+FUNCTIONAL INDEPENDENCE,Functional Independence,RMIM,Clinical Care & Orders,Supports documentation of functional independence.,measured,7,709
+WOUNDED INJURED & ILL WARRIORS,Wounded Injured and Ill Warriors,WII,Clinical Care & Orders,"Supports services for wounded, injured and ill service members.",measured,10,708
+BIRMINGHAM CIOFO,Birmingham CIOFO,A3,Infrastructure & Integration,not stated,measured,20,624
+WEBVRAM,WEBVRAM,WEBG,Infrastructure & Integration,not stated,measured,7,575
+PROVIDENCE VAMC,Providence VAMC,AQA,Infrastructure & Integration,not stated,measured,5,507
+ENTERPRISE SUPPORT SOLUTION,Enterprise Support Solution,FSES,Infrastructure & Integration,not stated,measured,2,405
+SALT LAKE OIFO,Salt Lake OIFO,A5,Infrastructure & Integration,not stated,measured,5,375
+SILVER SPRING OIFO,Silver Sprint OIFO Applications,A2,Infrastructure & Integration,not stated,measured,6,337
+ADVANCED MEDICATION PLATFORM,Advanced Medication Platform,PREA,Pharmacy & Diagnostics,Supports medication workflows.,measured,2,302
+EVENT DRIVEN REPORTING,Event Driven Reporting,EDR,Infrastructure & Integration,Supports reporting driven by events.,measured,8,267
+NATIONAL VISTA SUPPORT,National VistA Support,NVS,Infrastructure & Integration,not stated,measured,2,266
+CARE MANAGEMENT,Care Management,ORRC,Clinical Care & Orders,Supports care management.,measured,3,254
+PROGRESS NOTES,Progress Notes,GMN,Clinical Care & Orders,Supports documentation in progress notes.,measured,8,248
+SUICIDE HOTLINE,Suicide Hotline,SH,Clinical Care & Orders,Supports the suicide hotline.,measured,4,235
+NDBI,NDBI,A7R,Infrastructure & Integration,not stated,measured,3,211
+ELECTRONIC SIGNATURE,Electronic Signature,XOBE,Infrastructure & Integration,Supports electronic signing.,measured,1,204
+VENDOR - AUDIOFAX INC.,Vendor - Audiofax Inc,VEX,Infrastructure & Integration,not stated,measured,1,177
+NATIONAL LABORATORY TEST,National Laboratory Test,NLT,Pharmacy & Diagnostics,Supports national laboratory test information.,measured,4,174
+SPINAL CORD DYSFUNCTION,Spinal Cord Dysfunction,SPN,Clinical Care & Orders,Supports care for spinal cord dysfunction.,measured,4,172
+MICOM,Micom,CUAA,Infrastructure & Integration,not stated,measured,11,143
+INCIDENT REPORTING,Incident Reporting,QAN,Infrastructure & Integration,Supports reporting of incidents.,measured,4,136
+PATIENT REPRESENTATIVE,Patient Representative,QAC,Clinical Care & Orders,Supports patient representative workflows.,measured,1,119
+WASHINGTON VAMC,Washington VAMC,ATS;ATT,Infrastructure & Integration,not stated,measured,2,118
+RICHMOND VAMC,Richmond VAMC,AQD,Infrastructure & Integration,not stated,measured,2,106
+VOLUNTARY TIMEKEEPING,Voluntary Timekeeping,ABSV,Infrastructure & Integration,Tracks time for voluntary service.,measured,1,105
+MCCR BACKBILLING,MCCR Backbilling,A1BM,"Revenue, Billing & Supply",Supports backbilling.,measured,2,92
+LIBRARY,Library,LBR;LBRS,Infrastructure & Integration,not stated,measured,1,84
+SOCIAL WORK,Social Work,SOW;SWBH;SWFG,Clinical Care & Orders,Supports social work services.,measured,1,84
+PHARMACY PRESCRIPTION PRACTICE,Pharmacy Prescription Practice,PPP,Pharmacy & Diagnostics,Supports pharmacy prescription practice.,measured,1,79
+VISTA WEB,VistA Web,WEBV,Infrastructure & Integration,not stated,measured,1,71
+VETERANS DATA INTEGRATION AND FEDERATION,Veterans Data Integration and Federation,VDI,Infrastructure & Integration,Integrates and federates veterans’ data.,measured,1,55
+MEDICAL HEALTH ESCREENING,Medical Health E-Screening,MHE,Clinical Care & Orders,Supports electronic health screening.,measured,1,48
+JOINT LEGACY VIEWER,Joint Legacy Viewer,JLV,Infrastructure & Integration,not stated,measured,2,43
+LIGHTHOUSE,Lighthouse,LHS,Infrastructure & Integration,not stated,measured,1,38
+MOBILE MENTAL HEALTH PROGRAM,Mobile Mental Health Program,MBAD,Clinical Care & Orders,Supports mobile mental health services.,measured,1,33
+CREDENTIALS TRACKING,Credentials Tracking,QAR,Infrastructure & Integration,Tracks credentials.,measured,2,25
+NEW MEXICO HCS,New Mexico HCS,ABM,Infrastructure & Integration,not stated,measured,1,23
+ALTOONA VA,Altoona VA,ABS,Infrastructure & Integration,not stated,globals only,,
+BED MANAGEMENT SOLUTIONS,Bed Management Solutions,WEBB,Clinical Care & Orders,Supports management of beds.,no folder on disk,,
+CLINICAL WORKSTATION,Clinical Workstation,!CWMA;CW,Clinical Care & Orders,Provides a workstation for clinical work.,no folder on disk,,
+COMMUNICATIONS SERVICE LIBRARY,Communications Service Library,CSL,Infrastructure & Integration,Provides reusable communications services.,no folder on disk,,
+COMMUNITY VIEWER,Community Viewer,WEBE,Infrastructure & Integration,not stated,no folder on disk,,
+CPRS PLUGINS,CPRS Plugins,ORRJ,Clinical Care & Orders,Provides extensions for CPRS.,no folder on disk,,
+DIRECT SECURE MESSAGING,Direct Secure Messaging,WEBD,Infrastructure & Integration,Provides secure direct messaging.,no folder on disk,,
+DSS VXVISTA ENHANCEMENT,DSS vxVistA Enhancement,VFD,Infrastructure & Integration,not stated,no folder on disk,,
+FEE BASIS CLAIMS SYSTEM,Fee Basis Claims System,DSIF,"Revenue, Billing & Supply",Processes fee-basis claims.,no folder on disk,,
+FILEMAN DELPHI COMPONENTS,FileMan Delphi Components,FMDC,Infrastructure & Integration,Provides Delphi components for FileMan.,no folder on disk,,
+HEALTH DATA REPOSITORY,Health Data Repository,HDS,Infrastructure & Integration,Provides a repository for health data.,no folder on disk,,
+INTEGRATED HOME TELEHEALTH,Integrated Home Telehealth,WEBI,Clinical Care & Orders,Supports integrated home telehealth.,no folder on disk,,
+MCCR NATIONAL DATABASE - FIELD,MCCR National Database - Field,PRQS,"Revenue, Billing & Supply",not stated,no folder on disk,,
+MEDICATION ORDER CHECK HEALTHCARE APPLICATION,Medication Order Check Healthcare Application,PREM,Pharmacy & Diagnostics,Supports checks on medication orders.,no folder on disk,,
+NATIONAL UTILIZATION MANAGEMENT INTEGRATION,National Utilization Management Integration,WEBN,Infrastructure & Integration,Supports national utilisation management integration.,no folder on disk,,
+OCCUPATIONAL HEALTH RECORD-KEEPING SYSTEM,Occupational Health Record-Keeping System,OHRS,Clinical Care & Orders,Maintains occupational health records.,no folder on disk,,
+ODS-MAS,ODS-MAS,A1B2,Infrastructure & Integration,not stated,no folder on disk,,
+PATCH MODULE,Patch Module,A1AE,Infrastructure & Integration,Supports patch administration.,no folder on disk,,
+PATIENT-CENTERED MANAGEMENT MODULE,Patient-Centered Management Module,WEBP,Clinical Care & Orders,Supports patient-centred management.,no folder on disk,,
+PHARMACY ENTERPRISE CUSTOMIZATION SYSTEM,Pharmacy Enterprise Customization System,PREC,Pharmacy & Diagnostics,Supports enterprise pharmacy configuration.,no folder on disk,,
+PHARMACY PRODUCT SYSTEM-NATIONAL,Pharmacy Product System - National,PREN,Pharmacy & Diagnostics,Supports national management of pharmacy product information.,no folder on disk,,
+SEA ISLAND SYSTEM REGISTRATION,Sea Island Systems Registration,SIS,Clinical Care & Orders,Supports registration.,no folder on disk,,
+TBI - TRAUMATIC BRAIN INJURY,TBI - Traumatic Brain Injury,TBI,Clinical Care & Orders,Supports care for traumatic brain injury.,no folder on disk,,
+TEMPORARY GLOBALS,Temporary Globals,,Infrastructure & Integration,not stated,no folder on disk,,
+VA-DOD SHARING,VA-DOD Sharing,ID,Infrastructure & Integration,not stated,globals only,,
+VETERANS AUTHORIZATION AND PREFERENCES,Veterans Authorization and Preferences,WEBA,Infrastructure & Integration,Supports management of veterans’ authorisations and preferences.,no folder on disk,,
+VETERANS HEALTH IDENTIFICATION CARD,Veterans Health Identification Card,WEBC,Clinical Care & Orders,Supports veterans’ health identification cards.,no folder on disk,,
+VISN 20,VISN 20,AXV,Infrastructure & Integration,not stated,no folder on disk,,
+VISTA PACKAGE SIZING UTILITY,VistA Package Sizing Utility,A1VS,Infrastructure & Integration,Supports sizing of VistA packages.,no folder on disk,,
+VOLUNTARY SERVICE SYSTEM,Voluntary Service System,VSS,Infrastructure & Integration,Supports administration of voluntary services.,no folder on disk,,
+WIRELESS MEDICATION ADMIN,Wireless Medication Administration,WMA,Pharmacy & Diagnostics,Supports medication administration through wireless access.,no folder on disk,,
