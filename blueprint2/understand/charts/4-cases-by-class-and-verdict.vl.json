@@ -1,9 +1,9 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-  "title": "Corpus cases by class and verdict",
+  "title": {"text": "Corpus cases by class and verdict", "frame": "bounds"},
   "description": "Purchase-order inquiry cases by verdict. Only CP and IN are in scope.",
-  "width": 480,
-  "height": 230,
+  "width": 222,
+  "height": 216,
   "data": {
     "values": [
       {"case_class": "CP", "verdict": "MATCH in scope", "cases": 200},
@@ -23,25 +23,28 @@
   ],
   "encoding": {
     "x": {
-      "field": "case_class",
-      "type": "nominal",
-      "title": "Case class",
-      "sort": ["CP", "IN", "BOUNDARY", "CR"],
-      "axis": {"labelAngle": 0}
-    },
-    "y": {
       "field": "segment_end",
       "type": "quantitative",
       "title": "Corpus cases",
       "scale": {"domain": [0, 240], "nice": false},
       "axis": {"values": [0, 50, 100, 150, 200], "format": "d"}
+    },
+    "y": {
+      "field": "case_class",
+      "type": "nominal",
+      "title": "Case class",
+      "sort": ["CP", "IN", "BOUNDARY", "CR"]
     }
   },
   "layer": [
     {
-      "mark": {"type": "bar", "size": 64, "stroke": "#333333", "strokeWidth": 0.75},
+      "transform": [
+        {"calculate": "datum.case_class + ': ' + format(datum.cases, 'd') + ' cases, ' + datum.verdict", "as": "bar_description"}
+      ],
+      "mark": {"type": "bar", "size": 16, "stroke": "#333333", "strokeWidth": 0.75},
       "encoding": {
-        "y2": {"field": "segment_start"},
+        "x2": {"field": "segment_start"},
+        "description": {"field": "bar_description", "type": "nominal"},
         "color": {
           "field": "verdict",
           "type": "nominal",
@@ -50,7 +53,7 @@
             "domain": ["MATCH in scope", "BOUNDARY", "MATCH counted apart"],
             "range": ["#0072B2", "#E69F00", "#333333"]
           },
-          "legend": {"orient": "bottom", "direction": "horizontal", "columns": 3}
+          "legend": {"orient": "bottom", "direction": "vertical", "offset": 10, "rowPadding": 6}
         },
         "tooltip": [
           {"field": "case_class", "type": "nominal", "title": "Case class"},
@@ -61,19 +64,20 @@
     },
     {
       "transform": [
-        {"calculate": "format(datum.cases, 'd') + '\\n' + datum.verdict", "as": "segment_label"}
+        {"calculate": "format(datum.cases, 'd') + ' — ' + datum.verdict", "as": "segment_label"}
       ],
       "mark": {
         "type": "text",
+        "align": "left",
         "baseline": "bottom",
-        "dy": -19,
-        "lineBreak": "\n",
-        "lineHeight": 13,
-        "fontSize": 11,
+        "dx": 3,
+        "dy": -13,
+        "fontSize": 15,
         "color": "#333333",
         "aria": false
       },
       "encoding": {
+        "x": {"field": "segment_start", "type": "quantitative", "title": "Corpus cases"},
         "text": {"field": "segment_label", "type": "nominal"}
       }
     }
@@ -81,9 +85,17 @@
   "config": {
     "background": "#ffffff",
     "font": "Liberation Sans",
-    "axis": {"labelColor": "#333333", "titleColor": "#333333"},
-    "legend": {"labelColor": "#333333", "titleColor": "#333333"},
-    "title": {"color": "#333333"},
+    "axis": {
+      "labelColor": "#333333",
+      "labelFontSize": 14,
+      "titleColor": "#333333",
+      "titleFontSize": 14,
+      "tickColor": "#333333",
+      "domainColor": "#333333",
+      "grid": false
+    },
+    "legend": {"labelColor": "#333333", "labelFontSize": 14, "titleColor": "#333333", "titleFontSize": 14},
+    "title": {"color": "#333333", "fontSize": 17},
     "view": {"stroke": null}
   }
 }

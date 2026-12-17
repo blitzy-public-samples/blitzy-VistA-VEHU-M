@@ -1,11 +1,15 @@
-flowchart LR
-    REQUIREMENT["FR-1901-01<br/>One-item order displayed in full"]
-    EVIDENCE["Golden capture GC-01<br/>Recorded evidence"]
-    STORY["ST-PRCH-1901<br/>Backlog story"]
-    CRITERION["AC-WP-IFCAP-PRCH<br/>NOT RUN for the package"]
-    ACCEPTANCE["Acceptance not taken"]
+flowchart TB
+    REQUIREMENT["FR-1901-01<br/><nobr>One-item order displayed in full</nobr>"]:::common
+    EVIDENCE["<nobr>Golden capture GC-01 (M)</nobr>"]:::mSide
+    STORY["<nobr>ST-PRCH-1901 (Rust)</nobr><br/>Backlog story"]:::rustSide
+    CRITERION["<nobr>AC-WP-IFCAP-PRCH (Rust)</nobr><br/><nobr>NOT RUN for the package</nobr>"]:::rustSide
+    ACCEPTANCE["<nobr>Acceptance not taken</nobr>"]:::common
 
     REQUIREMENT --> EVIDENCE
     EVIDENCE --> STORY
     STORY --> CRITERION
     CRITERION --> ACCEPTANCE
+
+    classDef common fill:#FFFFFF,stroke:#333333,color:#333333,line-height:1
+    classDef mSide fill:#FFFFFF,stroke:#E69F00,color:#333333,line-height:1
+    classDef rustSide fill:#FFFFFF,stroke:#0072B2,color:#333333,line-height:1

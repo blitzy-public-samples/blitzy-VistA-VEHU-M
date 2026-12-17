@@ -1,20 +1,19 @@
-stateDiagram-v2
-    direction TB
-    state "Defined" as Defined
-    state "<nobr>Evidence recorded</nobr>" as EvidenceRecorded
-    state "Reviewed" as Reviewed
-    state "Accepted" as Accepted
-    state "Failed" as Failed
-    state "Remediation" as Remediation
+block-beta
+    columns 3
+    Defined("Defined") space:2
+    space:3
+    EvidenceRecorded("Evidence<br/>recorded") space Remediation("Remediation")
+    space:3
+    Reviewed("Reviewed") space Failed("Failed")
+    space:3
+    Accepted("Accepted") space:2
 
-    Defined --> EvidenceRecorded: <nobr>Required evidence recorded</nobr>
-    EvidenceRecorded --> Reviewed: <nobr>Named reviewer checks evidence</nobr>
-    Reviewed --> Accepted: <nobr>Named reviewer records acceptance</nobr>
-    Reviewed --> Failed: <nobr>Reviewer finds a clause unmet</nobr>
-    Failed --> Remediation: <nobr>Remediation names the failed criterion</nobr>
-    Remediation --> EvidenceRecorded: <nobr>Fresh evidence recorded</nobr>
+    Defined -- "Required evidence<br/>recorded" --> EvidenceRecorded
+    EvidenceRecorded -- "Named reviewer<br/>checks evidence" --> Reviewed
+    Reviewed -- "Named reviewer<br/>records acceptance" --> Accepted
+    Reviewed -- "Clause<br/>unmet" --> Failed
+    Failed -- "Failed criterion<br/>named" --> Remediation
+    Remediation -- "New evidence<br/>recorded" --> EvidenceRecorded
 
-    classDef accepted fill:#FFFFFF,stroke:#0072B2,color:#333333
-    classDef needsRemediation fill:#FFFFFF,stroke:#E69F00,color:#333333
-    class Accepted accepted
-    class Failed,Remediation needsRemediation
+    classDef common fill:#FFFFFF,stroke:#333333,color:#333333,line-height:1.1
+    class Defined,EvidenceRecorded,Reviewed,Accepted,Failed,Remediation common

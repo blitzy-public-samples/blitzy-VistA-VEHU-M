@@ -93,12 +93,12 @@ Parity follows the behaviour being moved. Read paths use byte comparison under F
 
 *Purchase-order inquiry cases by verdict. Only CP and IN are in scope.*
 
-| Class | Verdict | Corpus cases |
-|---|---|---:|
-| CP | MATCH in scope | 200 |
-| IN | MATCH in scope | 13 |
-| BOUNDARY | BOUNDARY | 13 |
-| CR | MATCH counted apart | 5 |
+| Bar | Value | Unit | What it means |
+|---|---:|---|---|
+| CP | 200 | Corpus cases | MATCH in scope — common path |
+| IN | 13 | Corpus cases | MATCH in scope — invalid input |
+| BOUNDARY | 13 | Corpus cases | BOUNDARY — outside equivalence |
+| CR | 5 | Corpus cases | MATCH counted apart — crash recovery |
 
 No recorded comparison establishes parity across a VistA domain or a whole package. IFCAP supplies the worked evidence through its read-only purchase-order inquiry. A golden capture records the original's output for a fixed input and starting store. A corpus is the collection of cases used for comparison.
 
@@ -155,9 +155,9 @@ A trace links the source rule or option to a requirement, the work that implemen
 | Name | What it is | What it does | M or Rust side | Phase |
 |----------------------|----------------------|---------------------------------|-----------|------------|
 | FR-1901-01 | One-item order displayed in full | Specifies the displayed order class | Both | Thin slice |
-| Golden capture GC-01 | Recorded evidence | Supplies the expected output | M | Thin slice |
-| ST-PRCH-1901 | Backlog story | Assigns the inquiry to WP-IFCAP-PRCH | Rust | Thin slice |
-| AC-WP-IFCAP-PRCH | NOT RUN for the package | Sets the work-package acceptance criterion | Rust | IFCAP sample, read paths; IFCAP sample, remaining tiers |
+| Golden capture GC-01 (M) | Recorded evidence | Supplies the expected output | M | Thin slice |
+| ST-PRCH-1901 (Rust) | Backlog story | Assigns the inquiry to WP-IFCAP-PRCH | Rust | Thin slice |
+| AC-WP-IFCAP-PRCH (Rust) | NOT RUN for the package | Sets the work-package acceptance criterion | Rust | IFCAP sample, read paths; IFCAP sample, remaining tiers |
 | Acceptance not taken | Customer decision | Records no sign-off | Both | Thin slice |
 
 Across all packages, the programme trace identifies what the application enforces and what the named reviewer checks. Target design, High-level design owns the components. Implementation plan, Engineering backlog owns the epics, which group the engineering work. The new epics and criteria are design intent at Low confidence.
