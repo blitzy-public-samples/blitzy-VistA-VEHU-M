@@ -1,0 +1,11 @@
+flowchart LR
+    REQUIREMENT["FR-1901-01<br/>One-item order displayed in full"]
+    EVIDENCE["Golden capture GC-01<br/>Recorded evidence"]
+    STORY["ST-PRCH-1901<br/>Backlog story"]
+    CRITERION["AC-WP-IFCAP-PRCH<br/>NOT RUN for the package"]
+    ACCEPTANCE["Acceptance not taken"]
+
+    REQUIREMENT --> EVIDENCE
+    EVIDENCE --> STORY
+    STORY --> CRITERION
+    CRITERION --> ACCEPTANCE

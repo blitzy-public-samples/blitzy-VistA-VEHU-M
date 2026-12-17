@@ -1,0 +1,89 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": "Corpus cases by class and verdict",
+  "description": "Purchase-order inquiry cases by verdict. Only CP and IN are in scope.",
+  "width": 480,
+  "height": 230,
+  "data": {
+    "values": [
+      {"case_class": "CP", "verdict": "MATCH in scope", "cases": 200},
+      {"case_class": "IN", "verdict": "MATCH in scope", "cases": 13},
+      {"case_class": "BOUNDARY", "verdict": "BOUNDARY", "cases": 13},
+      {"case_class": "CR", "verdict": "MATCH counted apart", "cases": 5}
+    ]
+  },
+  "transform": [
+    {
+      "stack": "cases",
+      "groupby": ["case_class"],
+      "sort": [{"field": "verdict", "order": "ascending"}],
+      "offset": "zero",
+      "as": ["segment_start", "segment_end"]
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "case_class",
+      "type": "nominal",
+      "title": "Case class",
+      "sort": ["CP", "IN", "BOUNDARY", "CR"],
+      "axis": {"labelAngle": 0}
+    },
+    "y": {
+      "field": "segment_end",
+      "type": "quantitative",
+      "title": "Corpus cases",
+      "scale": {"domain": [0, 240], "nice": false},
+      "axis": {"values": [0, 50, 100, 150, 200], "format": "d"}
+    }
+  },
+  "layer": [
+    {
+      "mark": {"type": "bar", "size": 64, "stroke": "#333333", "strokeWidth": 0.75},
+      "encoding": {
+        "y2": {"field": "segment_start"},
+        "color": {
+          "field": "verdict",
+          "type": "nominal",
+          "title": "Verdict",
+          "scale": {
+            "domain": ["MATCH in scope", "BOUNDARY", "MATCH counted apart"],
+            "range": ["#0072B2", "#E69F00", "#333333"]
+          },
+          "legend": {"orient": "bottom", "direction": "horizontal", "columns": 3}
+        },
+        "tooltip": [
+          {"field": "case_class", "type": "nominal", "title": "Case class"},
+          {"field": "verdict", "type": "nominal", "title": "Verdict"},
+          {"field": "cases", "type": "quantitative", "title": "Corpus cases", "format": "d"}
+        ]
+      }
+    },
+    {
+      "transform": [
+        {"calculate": "format(datum.cases, 'd') + '\\n' + datum.verdict", "as": "segment_label"}
+      ],
+      "mark": {
+        "type": "text",
+        "baseline": "bottom",
+        "dy": -19,
+        "lineBreak": "\n",
+        "lineHeight": 13,
+        "fontSize": 11,
+        "color": "#333333",
+        "aria": false
+      },
+      "encoding": {
+        "text": {"field": "segment_label", "type": "nominal"}
+      }
+    }
+  ],
+  "config": {
+    "background": "#ffffff",
+    "font": "Liberation Sans",
+    "axis": {"labelColor": "#333333", "titleColor": "#333333"},
+    "legend": {"labelColor": "#333333", "titleColor": "#333333"},
+    "title": {"color": "#333333"},
+    "view": {"stroke": null}
+  }
+}
