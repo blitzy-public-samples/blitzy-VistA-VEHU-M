@@ -1,0 +1,37 @@
+flowchart LR
+    users["Facility users (M and Rust)"]
+    external["`External systems
+    GUI clients via RPC Broker (inbound)
+    VistALink clients (inbound)
+    HL7 partners (both directions)
+    Remote MailMan domains (both directions)
+    Web-service servers (outbound)`"]
+    bridge["Coexistence bridge (M and Rust, new)"]
+    vista["`VistA packages (M)
+    Revenue, Billing & Supply
+    Clinical Care & Orders
+    Infrastructure & Integration
+    Pharmacy & Diagnostics`"]
+    app["`Common application (Rust, new)
+    Revenue, Billing & Supply
+    Clinical Care & Orders
+    Infrastructure & Integration
+    Pharmacy & Diagnostics`"]
+    store[("Rust-owned store (Rust, new)")]
+    retired(["M retired, per facility"])
+
+    users --> bridge
+    external <--> bridge
+    bridge -->|M-served paths| vista
+    bridge -->|Authorised Rust paths| app
+    app -->|Writer switch| store
+    app -.->|M retirement entry gate| retired
+
+    classDef common fill:#FFFFFF,stroke:#333333,color:#333333
+    classDef proposedBridge fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:6 4
+    classDef mSide fill:#FFFFFF,stroke:#E69F00,color:#333333
+    classDef rustSide fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:6 4
+    class users,external,retired common
+    class bridge proposedBridge
+    class vista mSide
+    class app,store rustSide
