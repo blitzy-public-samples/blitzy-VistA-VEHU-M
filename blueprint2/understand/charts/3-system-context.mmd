@@ -27,11 +27,13 @@ flowchart LR
     app -->|Writer switch| store
     app -.->|M retirement entry gate| retired
 
-    classDef common fill:#FFFFFF,stroke:#333333,color:#333333
-    classDef proposedBridge fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:6 4
+    classDef sharedSide fill:#FFFFFF,stroke:#333333,color:#333333
+    classDef neutral fill:#FFFFFF,stroke:#333333,color:#333333
+    classDef proposedShared fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:6 4
     classDef mSide fill:#FFFFFF,stroke:#E69F00,color:#333333
-    classDef rustSide fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:6 4
-    class users,external,retired common
-    class bridge proposedBridge
+    classDef proposedRust fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:6 4
+    class users sharedSide
+    class external,retired neutral
+    class bridge proposedShared
     class vista mSide
-    class app,store rustSide
+    class app,store proposedRust

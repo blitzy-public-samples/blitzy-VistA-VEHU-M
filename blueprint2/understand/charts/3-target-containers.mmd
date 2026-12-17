@@ -2,18 +2,18 @@ flowchart TB
     subgraph Access["Facility access"]
         direction LR
         Users["Users (M and Rust)"]
-        Bridge["Coexistence bridge (proposed)"]
-        Adapters["Interface adapters (new)<br/>RPC Broker adapter · HL7 adapter<br/>VistALink adapter · web-services adapter<br/>MailMan adapter · TaskMan adapter"]
+        Bridge["Coexistence bridge (new)"]
+        Adapters["<nobr>Interface adapters (new)</nobr><br/><nobr>RPC Broker adapter · HL7 adapter</nobr><br/><nobr>VistALink adapter · web-services adapter</nobr><br/><nobr>MailMan adapter · TaskMan adapter</nobr>"]
         Users --> Bridge
         Bridge --- Adapters
     end
 
     subgraph Application["Common application code base (Rust, new)"]
         direction TB
-        Domains["Domain module groups (new)<br/>Revenue, Billing & Supply<br/>Clinical Care & Orders<br/>Infrastructure & Integration<br/>Pharmacy & Diagnostics"]
-        Facility["Shared facility layer (new)<br/>FileMan print templates<br/>FileMan sort templates<br/>Kernel date prompts<br/>TaskMan queueing · List Manager<br/>ScreenMan · Device open"]
-        Onboarding["Facility onboarding (new)<br/>Facility version ingest<br/>Difference register<br/>Facility configuration<br/>Facility parity proof<br/>Facility rollout plan · Cut-over control"]
-        Purchasing["Process rule components (new)<br/>Common catalog entry<br/>Process step guards<br/>Split-purchase flag"]
+        Domains["<nobr>Domain module groups (new)</nobr><br/><nobr>Revenue, Billing & Supply</nobr><br/><nobr>Clinical Care & Orders</nobr><br/><nobr>Infrastructure & Integration</nobr><br/><nobr>Pharmacy & Diagnostics</nobr>"]
+        Facility["<nobr>Shared facility layer (new)</nobr><br/><nobr>FileMan print templates</nobr><br/><nobr>FileMan sort templates</nobr><br/><nobr>Kernel date prompts</nobr><br/><nobr>TaskMan queueing · List Manager</nobr><br/><nobr>ScreenMan · Device open</nobr>"]
+        Onboarding["<nobr>Facility onboarding (new)</nobr><br/><nobr>Facility version ingest</nobr><br/><nobr>Difference register</nobr><br/><nobr>Facility configuration</nobr><br/><nobr>Facility parity proof</nobr><br/><nobr>Facility rollout plan · Cut-over control</nobr>"]
+        Purchasing["<nobr>Process rule components (new)</nobr><br/><nobr>Common catalog entry</nobr><br/><nobr>Process step guards</nobr><br/><nobr>Split-purchase flag</nobr>"]
         Contracts["Module interface contracts (new)"]
         Inventory["Inventory status record (new)"]
         Domains ~~~ Purchasing
@@ -24,7 +24,7 @@ flowchart TB
     subgraph Legacy["Remaining VistA (M)"]
         direction TB
         Routines["Remaining routines (M)"]
-        Interfaces["Shared interface families (M)<br/>RPC Broker · HL7 · VistALink<br/>Web Services Client · MailMan<br/>Kernel TaskMan"]
+        Interfaces["<nobr>Shared interface families (M)</nobr><br/><nobr>RPC Broker · HL7 · VistALink</nobr><br/><nobr>Web Services Client · MailMan</nobr><br/><nobr>Kernel TaskMan</nobr>"]
         Routines --- Interfaces
     end
 
@@ -33,15 +33,16 @@ flowchart TB
         Writable["Writable globals adapter (new)"]
         Writer["FileMan writer (M)"]
         Globals["FileMan globals (M)"]
-        Store["Rust-owned store (new)"]
         Writable --> Writer --> Globals
     end
 
+    Store["Rust-owned store (Rust, new)"]
+
     subgraph Engineering["Engineering comparison (Rust)"]
         direction LR
-        Loopback["Loopback bridge<br/>(Rust, engineering only)"]
-        Inquiry["IFCAP purchase-order<br/>inquiry (Rust)"]
-        Runtime["Shared read-only runtime (Rust)<br/>Session model · Read-only store<br/>Capture and corpus reader<br/>Harness and report writer"]
+        Loopback["Loopback bridge<br/><nobr>(Rust, engineering only)</nobr>"]
+        Inquiry["<nobr>IFCAP purchase-order</nobr><br/>inquiry (Rust)"]
+        Runtime["<nobr>Shared read-only runtime (Rust)</nobr><br/><nobr>Session model · Read-only store</nobr><br/><nobr>Capture and corpus reader</nobr><br/><nobr>Harness and report writer</nobr>"]
         Loopback --> Inquiry --> Runtime
     end
 
@@ -50,14 +51,20 @@ flowchart TB
     Application -->|"Before this file's authorised<br/>writer switch"| Writable
     Application -->|"After this file's authorised<br/>writer switch"| Store
     Routines -->|Writes to M-held files| Writer
+    Application ~~~ Engineering
 
-    classDef sharedNode fill:#FFFFFF,stroke:#333333,color:#333333
-    classDef mNode fill:#FFFFFF,stroke:#E69F00,color:#333333
+    classDef sharedSide fill:#FFFFFF,stroke:#333333,color:#333333
+    classDef mSide fill:#FFFFFF,stroke:#E69F00,color:#333333
     classDef rustNode fill:#FFFFFF,stroke:#0072B2,color:#333333
     classDef proposedRust fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:6 4
     classDef proposedShared fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:6 4
-    class Users sharedNode
-    class Routines,Interfaces,Writer,Globals mNode
+    class Access,Users sharedSide
+    class Legacy,Routines,Interfaces,Writer,Globals mSide
     class Loopback,Inquiry,Runtime rustNode
-    class Domains,Facility,Onboarding,Purchasing,Contracts,Inventory,Store proposedRust
+    class Application,Domains,Facility,Onboarding,Purchasing,Contracts,Inventory,Store proposedRust
     class Bridge,Adapters,Writable proposedShared
+    style Access stroke-width:3px,filter:none
+    style Engineering fill:#FFFFFF,stroke:#333333,color:#333333,stroke-width:3px,filter:none
+    style Application stroke-width:3px,filter:none
+    style Legacy stroke-width:3px,filter:none
+    style Writers fill:#FFFFFF,stroke:#333333,color:#333333,stroke-width:3px,filter:none

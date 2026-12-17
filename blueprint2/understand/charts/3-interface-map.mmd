@@ -1,35 +1,36 @@
-flowchart LR
-    PARTIES["External parties"]
+flowchart TB
+    PARTIES["<nobr>External parties</nobr>"]
     subgraph SHARED["Shared transports and registries (M)"]
         direction TB
-        RPC["RPC Broker (M)<br/>Inbound and outbound"]
-        HL7["HL7 (M)<br/>Inbound and outbound"]
-        LINK["VistALink (M)<br/>Inbound"]
-        WEB["Web Services Client (M)<br/>Outbound"]
-        MAIL["MailMan (M)<br/>Domain exchange"]
-        TASK["Kernel TaskMan (M)<br/>Local queue only"]
-        RPC ~~~ HL7 ~~~ LINK ~~~ WEB ~~~ MAIL ~~~ TASK
+        RPC["<nobr>RPC Broker (M)</nobr><br/><nobr>Both directions</nobr>"]
+        HL7["HL7 (M)<br/><nobr>Both directions</nobr>"]
+        LINK["<nobr>VistALink (M)</nobr><br/>Inbound"]
+        WEB["<nobr>Web Services</nobr><br/>Client (M)<br/>Outbound"]
+        MAIL["MailMan (M)<br/><nobr>Domain exchange</nobr>"]
+        TASK["<nobr>Kernel TaskMan (M)</nobr><br/><nobr>Local queue only</nobr>"]
+        RPC & HL7 & LINK ~~~ WEB & MAIL & TASK
     end
-    ADAPTERS["Coexistence bridge adapters (new)"]
-    LEGACY["M runtime entry points (M)<br/>Unswitched at the facility"]
-    RUST_ENTRY["Rust runtime entry points (Rust, new)<br/>Serve after the facility switch"]
-    CONTRACTS["Module interface contracts (Rust, new)<br/>FBR-11 published and tested<br/>Readiness only; no switch"]
-    APP["Common application (Rust)<br/>Accepted inbound provider<br/>Accepted migrating outbound caller"]
+    ADAPTERS["<nobr>Coexistence bridge</nobr><br/><nobr>adapters (M and Rust, new)</nobr>"]
+    LEGACY["<nobr>M runtime entry points (M)</nobr><br/><nobr>Unswitched at the facility</nobr>"]
+    RUST_ENTRY["<nobr>Rust runtime entry points</nobr><br/>(Rust, new)<br/><nobr>Serve after the facility-</nobr><br/><nobr>authorised switch</nobr>"]
+    CONTRACTS["<nobr>Module interface contracts</nobr><br/>(Rust, new)<br/><nobr>FBR-11 contract published</nobr><br/><nobr>Contract tests pass</nobr><br/><nobr>Readiness only; <b>no switch</b></nobr>"]
+    APP["<nobr>Common application (Rust)</nobr><br/><nobr>Accepted inbound provider</nobr><br/><nobr>Accepted migrating</nobr><br/><nobr>outbound caller</nobr>"]
 
     PARTIES <--> SHARED
     SHARED --- ADAPTERS
-    ADAPTERS <--> LEGACY
-    ADAPTERS <-->|"After facility-authorised switch"| RUST_ENTRY
-    RUST_ENTRY <--> APP
-    RUST_ENTRY -. Requires contract evidence .-> CONTRACTS
+    LEGACY <--> ADAPTERS
+    ADAPTERS <--> RUST_ENTRY
+    APP <--> RUST_ENTRY
+    RUST_ENTRY -. "<b>Requires contract evidence</b>" .-> CONTRACTS
 
-    classDef common fill:#FFFFFF,stroke:#333333,color:#333333
-    classDef legacy fill:#FFFFFF,stroke:#E69F00,color:#333333
-    classDef rust fill:#FFFFFF,stroke:#0072B2,color:#333333
-    classDef proposedBridge fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:6 4
-    classDef proposedRust fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:6 4
-    class PARTIES common
-    class SHARED,RPC,HL7,LINK,WEB,MAIL,TASK,LEGACY legacy
-    class ADAPTERS proposedBridge
+    classDef neutral fill:#FFFFFF,stroke:#333333,color:#333333,font-size:20px
+    classDef mSide fill:#FFFFFF,stroke:#E69F00,color:#333333,font-size:20px
+    classDef rustNode fill:#FFFFFF,stroke:#0072B2,color:#333333,font-size:20px
+    classDef proposedShared fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:6 4,font-size:20px
+    classDef proposedRust fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:6 4,font-size:20px
+    class PARTIES neutral
+    class SHARED,RPC,HL7,LINK,WEB,MAIL,TASK,LEGACY mSide
+    class ADAPTERS proposedShared
     class RUST_ENTRY,CONTRACTS proposedRust
-    class APP rust
+    class APP rustNode
+    style SHARED stroke-width:2px,filter:none

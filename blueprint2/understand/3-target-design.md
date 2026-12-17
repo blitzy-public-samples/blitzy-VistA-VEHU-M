@@ -165,7 +165,7 @@ Captures cannot override the fixed context. The local service and identity restr
 | Read-only store | Immutable view of export or fixture data | Answers lookups without opening a writer | Rust | Thin slice |
 | Capture and corpus reader | Evidence loader | Supplies validated recorded inputs without changing them | Rust | Thin slice |
 | Corpus model and gate | Deterministic case model | Gives the harness consistent case definitions without deciding equivalence | Rust | Thin slice |
-| Loopback bridge | Engineering caller | Invokes the workflow through its public contract | Rust | Thin slice |
+| Loopback bridge | Engineering-only caller | Invokes the workflow through its public contract | Rust | Thin slice |
 | Harness and report writer | Comparison caller and evidence owner | Records comparison outcomes without changing the expected output | Rust | Thin slice |
 | Difference register | Facility decision record | Passes approved local needs to configuration | Rust, new | Cross-phase: facility onboarding |
 | Facility configuration | Facility settings | Applies the selected local values | Rust, new | Cross-phase: facility onboarding and operation |
@@ -254,7 +254,7 @@ VistA's shared transports carry exchanges; package entry points implement them. 
 **IFCAP interface catalogue.** The callable surface and the registries it uses move under different gates. The proposed serving sides below apply only to the paths the facility authorises. They are not results for the read-only engineering path.
 
 | Interface or data | Kind | Direction | Owning package | Serving side before switch | Proposed adapter and serving side | Moving gate |
-|---|---|---|---|---|---|---|
+|-----|---|---|----|---|------|----|
 | `RMPR CHECK FUND CONTROL POINT` | Callable RPC | Inbound | IFCAP | M | RPC Broker adapter to Rust provider | IFCAP provider accepted; interface switch order |
 | `PRCHL LIST` | Callable RPC | Inbound | IFCAP | M | RPC Broker adapter to Rust provider | IFCAP provider accepted; interface switch order |
 | `PRCHL LIST X` | Callable RPC | Inbound | IFCAP | M | RPC Broker adapter to Rust provider | IFCAP provider accepted; interface switch order |

@@ -6,7 +6,7 @@ flowchart TB
         STORE["Read-only store<br/>(Rust)"]
         GOLD["Capture and<br/>corpus reader<br/>(Rust)"]
         CORP["Corpus model<br/>and gate (Rust)"]
-        BRIDGE["Loopback bridge<br/>(Rust)"]
+        BRIDGE["Loopback bridge<br/><nobr>(Rust, engineering only)</nobr>"]
         HARN["Harness and<br/>report writer<br/>(Rust)"]
 
         LIB -->|exposes store type| STORE
@@ -18,7 +18,7 @@ flowchart TB
         INQ --> STORE
     end
 
-    subgraph proposed["Proposed IFCAP components (Rust)"]
+    subgraph proposed["Proposed IFCAP components (Rust, new)"]
         DIFF["Difference<br/>register (new)"]
         CONF["Facility<br/>configuration (new)"]
         CUT["Cut-over<br/>control (new)"]
@@ -33,8 +33,12 @@ flowchart TB
     end
 
     existing ~~~ proposed
+    classDef sharedSide fill:#FFFFFF,stroke:#333333,color:#333333
     classDef rustNode fill:#FFFFFF,stroke:#0072B2,color:#333333
-    classDef newComp fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:6 4
+    classDef proposedRust fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:6 4
+    class existing sharedSide
     class LIB,INQ,SESS,STORE,GOLD,CORP,BRIDGE,HARN rustNode
-    class DIFF,CONF,CUT,MIC,CAT,GUARD,SPLIT newComp
-    style writePaths fill:#FFFFFF,stroke:#333333,stroke-dasharray:6 4
+    class proposed,DIFF,CONF,CUT,MIC,CAT,GUARD,SPLIT proposedRust
+    style existing stroke-width:2px,filter:none
+    style proposed stroke-width:2px,filter:none
+    style writePaths fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:6 4,stroke-width:2px,filter:none

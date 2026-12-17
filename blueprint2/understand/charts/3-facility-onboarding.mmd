@@ -1,25 +1,22 @@
-flowchart TD
-    ING["Facility&nbsp;version&nbsp;ingest<br/>(Rust, new)"]
-    BASE["Common&nbsp;application<br/>baseline (Rust)"]
-    CMP["Compare&nbsp;the&nbsp;facility&nbsp;version<br/>with&nbsp;the&nbsp;baseline (Rust, new)"]
-    REG["Difference&nbsp;register<br/>(Rust, new)"]
-    CFG["Facility&nbsp;configuration<br/>(Rust, new)"]
-    PROOF["Facility&nbsp;parity&nbsp;proof<br/>(Rust, new)"]
-    OK{{"Match or sign-off?<br/>(Rust, new)"}}
-    CUT["Cut-over&nbsp;control<br/>(Rust, new)"]
-    APP["Common&nbsp;application<br/>code base (Rust)"]
+block-beta
+    columns 5
+    ING["Facility version<br/>ingest (Rust, new)"] space CMP["Compare the facility<br/>version with the baseline<br/>(Rust, new)"] space BASE["Common application<br/>baseline (Rust)"]
+    space:5
+    CFG["Facility configuration<br/>(Rust, new)"] space REG["Difference register<br/>(Rust, new)"] space APP["Common application<br/>code base (Rust)"]
+    space:5
+    PROOF["Facility parity proof<br/>(Rust, new)"] space OK{{"Match or sign-off?<br/>(Rust, new)"}} space CUT["Cut-over control<br/>(Rust, new)"]
 
     ING --> CMP
     BASE --> CMP
     CMP --> REG
     REG --> CFG
     CFG --> PROOF
-    PROOF -->|"FBR-05: FR-CLASS-01<br/>or FR-CLASS-07"| OK
-    OK -->|"Proof&nbsp;passes;&nbsp;named&nbsp;reviewer&nbsp;accepts"| CUT
-    OK -->|"Proof does not pass"| REG
-    CUT -->|"Authorised user routing"| APP
+    PROOF -- "FBR-05: FR-CLASS-01<br/>or FR-CLASS-07" --> OK
+    OK -- "Proof passes;<br/>named reviewer accepts" --> CUT
+    OK -- "Proof does not pass" --> REG
+    CUT -- "Authorised user routing" --> APP
 
-    classDef rustNode stroke:#0072B2,fill:#FFFFFF
-    classDef newComp stroke:#0072B2,fill:#FFFFFF,stroke-dasharray:6 4
+    classDef rustNode fill:#FFFFFF,stroke:#0072B2,color:#333333
+    classDef proposedRust fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:6 4
     class BASE,APP rustNode
-    class ING,CMP,REG,CFG,PROOF,OK,CUT newComp
+    class ING,CMP,REG,CFG,PROOF,OK,CUT proposedRust

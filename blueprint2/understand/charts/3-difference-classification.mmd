@@ -1,4 +1,4 @@
-flowchart TD
+flowchart LR
     FOUND["A facility difference<br/>is found (both)"]
     REG{"Difference register<br/>(Rust, new)"}
     C1["The same job done<br/>another way (Rust, new)"]
@@ -20,9 +20,9 @@ flowchart TD
     C3 --> H3
     C4 --> H4
 
-    classDef bothNode stroke:#333333,fill:#FFFFFF
-    classDef bothNew stroke:#333333,fill:#FFFFFF,stroke-dasharray:6 4
-    classDef rustNew stroke:#0072B2,fill:#FFFFFF,stroke-dasharray:6 4
-    class FOUND bothNode
-    class C4,H4 bothNew
-    class REG,C1,C2,C3,H1,H2,H3 rustNew
+    classDef sharedSide fill:#FFFFFF,stroke:#333333,color:#333333
+    classDef proposedShared fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:6 4
+    classDef proposedRust fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:6 4
+    class FOUND sharedSide
+    class C4,H4 proposedShared
+    class REG,C1,C2,C3,H1,H2,H3 proposedRust
