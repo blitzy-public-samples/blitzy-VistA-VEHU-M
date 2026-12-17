@@ -30,7 +30,7 @@ The boundary is all VistA functions and their data, with migration or signed ret
 *Measured routines in the VistA export, by domain and ranked package, with packages outside the ranking grouped within each domain.*
 
 | Bar| Value| Unit| What it means|
-| -------------| -----| ------| --------------------|
+| -------------| ----:| ------| --------------------|
 | Revenue, Billing & Supply| 1,640| Routines| IFCAP|
 | Revenue, Billing & Supply| 789| Routines| Accounts Receivable|
 | Revenue, Billing & Supply| 220| Routines| E Claims Management Engine|
@@ -63,7 +63,7 @@ The boundary is all VistA functions and their data, with migration or signed ret
 The customer's ranking supplies the order and domains at Medium confidence. Package routines and lines are measured. Routine shares are derived from the export total at Medium confidence.
 
 | Rank| Package| Namespaces| Domain| Routines| Lines of M| Share of routines|
-| ---| ---| ---| ---| ---| ---| ---|
+| ------| ----------------------------| -------------| -------------------------| ----------| ---------| ---------|
 | 1| Scheduling| SD\|SC| Clinical Care & Orders| 1,830| 225,049| 4.62%|
 | 2| Order Entry / Results Reporting (CPRS)| OR\|OCX| Clinical Care & Orders| 1,433| 195,629| 3.62%|
 | 3| IFCAP| PRC\|PRX| Revenue, Billing & Supply| 1,640| 118,645| 4.14%|
@@ -95,7 +95,7 @@ The domain totals are derived from the package census at Medium confidence. Pack
 The largest packages appear below, largest lines of M first; the CSV holds 190 rows ([data/5-packages-outside-ranking.csv](data/5-packages-outside-ranking.csv)).
 
 | Package| Function| Domain| Routines| Lines of M|
-| ---| ---| ---| ---| ---|
+| ----------------------------------| ----------------------------| -------------------| ----------| ---------|
 | AUTOMATED INFO COLLECTION SYS| Automates information collection.| Revenue, Billing & Supply| 3,147| 410,451|
 | INTEGRATED BILLING| Supports integrated billing.| Revenue, Billing & Supply| 2,515| 311,431|
 | REGISTRATION| Registers patients.| Clinical Care & Orders| 2,184| 220,202|
@@ -202,7 +202,7 @@ An epic groups work with one delivery outcome. Package epics sit alongside the s
 *The programme backlog groups work into package delivery, cross-cutting work, interfaces and M retirement.*
 
 | Bar| Value| Unit| What it means|
-| ---| ---| ---| ---|
+| ---| --:| ---| ---|
 | Package epics| 16| epics| EP-PKG-01 to EP-PKG-16|
 | Cross-cutting epics| 14| epics| EP-X-01 to EP-X-14|
 | Interface epics| 6| epics| EP-IF-01 to EP-IF-06|
@@ -280,7 +280,7 @@ Only IFCAP work packages receive a relative size class. Other packages have inve
 *IFCAP work packages by size class.*
 
 | Bar| Value| Unit| What it means|
-| ---| ---| ---| ---|
+| ---| --:| ---| ---|
 | XL| 3| IFCAP work packages| Largest relative band|
 | L| 4| IFCAP work packages| Large relative band|
 | M| 5| IFCAP work packages| Medium relative band|
@@ -522,7 +522,7 @@ The IFCAP pilot precedes the domain waves. Interfaces and data move per package 
 *Package waves follow the IFCAP pilot, while each facility uses separate gates for interfaces, data and M retirement.*
 
 | Name| What it is| What it does| M or Rust side| Phase|
-| ---| ---| ---| ---| ---|
+| ----------------------| ------------| ------------------------------------| --------------| ----------------|
 | Thin slice (M / Rust)| Baseline| Acceptance at M-01| M serves; Rust compared| Thin slice|
 | IFCAP sample, read paths (M / Rust)| Tier 1| M-01 and IM-02 to M-02| M serves during proof| IFCAP sample, read paths|
 | IFCAP sample, remaining tiers (M / Rust)| Tiers 2 and 3| M-03/M-04 gate rollout; M-05 proves contracts; M-06 switches routing then authorised entry points| M to Rust| IFCAP sample, remaining tiers|
@@ -535,7 +535,7 @@ The IFCAP pilot precedes the domain waves. Interfaces and data move per package 
 No adjacent phases are merged. Gates without recorded evidence are design intent at Low confidence.
 
 | Phase| Covers| Entry gate| Exit gate| Evidence that closes it| Evidence status today|
-| -------------| ---------------| ---------------------| ----------------------| ---------------| --------------|
+| -----------| ----------------| -------------------| -------------------------| -------------| ----------------|
 | Thin slice| OPTION 1901 purchase-order inquiry| Pinned-image captures and corpus; two identical runs| Named reviewer records M-01 after signing the process points and file-listing rule| Capture and corpus verdicts, recorded suite, acceptance record| Comparison demonstrated; acceptance open|
 | IFCAP sample, read paths| Tier 1, including GIP inventory in `WP-IFCAP-PRCP`| M-01, IM-02 and each option's recording before comparison| Every Tier 1 option disposed; reviewer accepts Tier 1 clauses for accepted options only (M-02)| Option verdicts, `AC-WP-IFCAP-*` Tier 1 clauses, set-aside records| Method proven on the inquiry only|
 | IFCAP sample, remaining tiers| Tier 2, first Tier 3 write-path proof, Tier 3 rollout, IFCAP interface contracts and pilot cut-over| M-02 for Tier 2 and write-path proof; Tier 2 also needs Rust facility contract tests, including TaskMan queueing. Tier 3 rollout waits on M-03/M-04.| M-05 closes Tier 3 dispositions and accepts IFCAP contract evidence. At one pilot per facility type (M-06): approve residual M scope, prove facility parity, switch user routing, then authorise and switch entry points in interface switch order.| Write-path verdicts, contract tests, facility proofs, residual-scope approval| Not demonstrated; needs write-path parity|
@@ -559,7 +559,7 @@ No adjacent phases are merged. Gates without recorded evidence are design intent
 **Sequence steps.** IFCAP’s domain leads; other domains follow their highest-ranked package. Packages follow customer rank within each domain. See Defined scope of delivery for membership and Work dependency matrix for deferred links.
 
 | Step| Active phases|
-| ---| ---|
+| ------| ----------------------------------------------------------------------------------------------|
 | 1| Thin slice|
 | 2| IFCAP sample, read paths|
 | 3| IFCAP sample, remaining tiers: Tier 2 and first Tier 3 write-path proof|
@@ -627,7 +627,7 @@ Milestones mark the evidence and decisions that unlock work. The shared gates re
 **Programme milestones.** Evidence supports, but never replaces, the named reviewer’s decision.
 
 | ID| Milestone| Evidence that completes it| Waits on| Accepting review| Unlocks|
-| -------| ---------------------| ------------------------------------| ------------| -------------| -----------|
+| -------| ---------------------| -----------------------------------| -----------| --------------| ------------|
 | M-01| Thin slice accepted| OPTION 1901 acceptance record| Three process points and file-listing rule signed| Customer's named reviewer| IM-02 and IFCAP read paths|
 | M-02| IFCAP Tier 1 read paths closed, including GIP| The closure record covers every Tier 1 option and identifies accepted options and set-asides separately. The reviewer accepts Tier 1 `AC-WP-IFCAP-*` clauses only for accepted options; set-aside clauses stay NOT RUN.| M-01; IM-06| Customer's named reviewer for accepted options| Tier 2; write-path proof|
 | M-03| Write-path proof accepted on one IFCAP Tier 3 option| Per-case transcript, return-value and after-state comparisons pass FR-CLASS-07| M-02; EP-X-01| Customer's named reviewer, on technical findings| Tier 3 rollout with M-04; scope decision|
@@ -644,7 +644,7 @@ Milestones mark the evidence and decisions that unlock work. The shared gates re
 **IFCAP milestones.** See Requirements and acceptance, Acceptance criteria you sign off on, for criterion states.
 
 | ID| Milestone| Evidence that completes it| Waits on| Accepting review| Unlocks|
-| -------| ---------------------| ------------------------------------| ------------| -------------| -----------|
+| -------| ----------------------| --------------------------------| -------------| --------------| ------------|
 | IM-01| Delivery-order gate recorded: OPTION 10270 not started (reached)| Five gate checks and gate record| Nothing| Customer's named reviewer| IM-03|
 | IM-02| Baseline re-confirmed| Crate suite, five capture verdicts and corpus verdict line unchanged| M-01| Customer's named reviewer| IM-04|
 | IM-03| OPTION 10270 resolved| Usable recording after the file-442 cross-reference is supplied, a comparison passing the parity predicate and named acceptance; or an authorised set-aside naming the missing source. A set-aside leaves the clause NOT RUN and the option in residual M scope.| IM-01; cross-reference or set-aside decision| Customer's named reviewer| IM-04|
@@ -710,12 +710,16 @@ These Low-confidence configuration switches change authority per package and fac
 
 Read-only evidence does not prove writes or interface side effects.
 
+::: {style="break-inside: avoid"}
+
 ![The proposed write-path proof starts each case from equivalent state and compares outputs, store changes and outbound effects.](charts/5-write-path-capture.png)
 
 *The proposed write-path proof starts each case from equivalent state and compares outputs, store changes and outbound effects.*
 
+:::
+
 | Name| What it is| What it does| M or Rust side| Phase|
-| ---| ---| ---| ---| ---|
+|---|---|---|---|---|
 | Pin the VistA image (M)| Source baseline| Fixes the original for recording| M| Before comparison|
 | Isolate each case (new)| Snapshot boundary| Restores the same snapshot before each of the two M recordings| Both| Before comparison|
 | Record the case twice (M)| Original evidence| Records transcript, return value, before and after exports, and contracted outbound artefacts| M| Recording|
@@ -760,7 +764,7 @@ Likelihood describes evidence, not probability. High means evidence shows the co
 *Impact and likelihood bands for R-01 to R-08. Positions within a band do not rank risks.*
 
 | ID| Risk| Category| Severity| Likelihood| Impact| Mitigation| Owner type|
-| ---| ---| ---| ---| ---| ---| ---| ---|
+| ------| -----------------------| -----------| ---------| -----------| -------| ---------------------| ------------|
 | R-01| A data-accuracy defect cannot be repaired by this programme before its package's data phase; records remain in M globals.| Data| High| High| High| Apply the gate in Migration strategy and adjudicate any transformation separately.| Blitzy engineering; customer|
 | R-02| Recording capacity falls short and cases cannot be compared.| Customer| High| Medium| High| Assign a recording owner and use the committed scripts to load fixtures, capture cases and check the results.| Recording owner; customer|
 | R-03| Editing a routine breaches its line-3 directive notice.| Programme| Medium| Low| High| Preserve the source export; place the port in Rust. See Business rules and security, Security and vulnerability assessment.| Blitzy engineering|
@@ -775,7 +779,7 @@ Likelihood describes evidence, not probability. High means evidence shows the co
 *Impact and likelihood bands for the second group. The centre line marks Medium likelihood.*
 
 | ID| Risk| Category| Severity| Likelihood| Impact| Mitigation| Owner type|
-| ---| ---| ---| ---| ---| ---| ---| ---|
+| ------| ---------------------| ------------| ---------| -----------| --------| ---------------------| ------------|
 | R-09| A gate host lacks the pinned toolchain.| Technical| Medium| Low| High| Check the toolchain before the technical checks; record NOT RUN if it is absent.| Blitzy engineering; customer|
 | R-10| Security findings in migrated code are left unremediated.| Security| High| High| High| Require each target verdict and its proving test before the gated port moves.| Blitzy engineering|
 | R-11| The YottaDB release behind the recordings cannot be named.| Technical| Medium| High| Medium| Establish the release and record on it before making a claim that depends on it.| Customer; recording owner|
@@ -789,7 +793,7 @@ Likelihood describes evidence, not probability. High means evidence shows the co
 *Impact and likelihood bands for future-state and programme risks. Spacing within a band has no numerical meaning.*
 
 | ID| Risk| Category| Severity| Likelihood| Impact| Mitigation| Owner type|
-| ---| ---| ---| ---| ---| ---| ---| ---|
+| ---------| -------------------| -------------| ---------| -----------| --------| ------------------| -------------|
 | R-FS-01| Relative sizing covers one VistA version. Facility ingest, classification and per-facility proof have no size class.| Estimation| High| High| High| State where classes apply and identify the unsized facility work.| Blitzy engineering|
 | R-FS-02| The pinned version cannot show every facility difference, so the mix of legitimate local needs and defects is unknown.| Technical| High| Medium| High| Compare each facility with the common baseline under FBR-03 and classify differences under FBR-04.| Customer; Blitzy engineering|
 | R-FS-03| FBR-08 to FBR-10 change write behaviour that the delivered port does not reach.| Technical| High| High| High| Confirm the rules and sign intended parity differences individually under FBR-05.| Customer; Blitzy engineering|

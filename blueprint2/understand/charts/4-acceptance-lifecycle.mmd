@@ -15,5 +15,7 @@ block-beta
     Failed -- "Failed criterion<br/>named" --> Remediation
     Remediation -- "New evidence<br/>recorded" --> EvidenceRecorded
 
-    classDef common fill:#FFFFFF,stroke:#333333,color:#333333,line-height:1.1
-    class Defined,EvidenceRecorded,Reviewed,Accepted,Failed,Remediation common
+    classDef sharedSide fill:#FFFFFF,stroke:#333333,color:#333333
+    classDef compactLabels line-height:1.1
+    class Defined,EvidenceRecorded,Reviewed,Accepted,Failed,Remediation sharedSide
+    class Defined,EvidenceRecorded,Reviewed,Accepted,Failed,Remediation compactLabels

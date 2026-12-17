@@ -56,11 +56,15 @@ A domain groups packages for delivery; it is not a service boundary. The custome
 | Cut-over control | Authority record for the facility and package | Enables the authorised change in user routing; the other authorities have separate gates | Rust, new | Cross-phase: authorised package cut-over |
 | Common application code base | One implementation shared by facilities | Serves the authorised user paths under the facility's configuration | Rust | Cross-phase: after user routing switches |
 
+<div class="figure-opening facility-states">
+
 **Facility authorities.** User routing decides which side answers the user. Interface authority decides which side serves an entry point. Writer authority decides which store may take changes to a file.
 
 ![Facility states distinguish user routing, interface authority and writer authority. See Implementation plan, Migration strategy, for the conditions and scope of rollback.](charts/3-facility-states.png)
 
 *Facility states distinguish user routing, interface authority and writer authority. See Implementation plan, Migration strategy, for the conditions and scope of rollback.*
+
+</div>
 
 | State | Meaning | Entered when | Left when |
 |---|---|---|---|
@@ -97,11 +101,15 @@ Other packages follow the applicable gates in their own waves. The design does n
 
 ## High-level design
 
+<div class="figure-opening target-containers">
+
 The proposed common application separates domain behaviour from facilities shared by packages. The production routing and data components are design intent at Low confidence. The read-only engineering path is separate.
 
 ![The common Rust application serves accepted paths through the coexistence bridge, while the loopback bridge remains an engineering tool for the read-only IFCAP inquiry.](charts/3-target-containers.png)
 
 *The common Rust application serves accepted paths through the coexistence bridge, while the loopback bridge remains an engineering tool for the read-only IFCAP inquiry.*
+
+</div>
 
 | Name | What it is | What it does | M or Rust side | Phase |
 |---|---|---|---|---|
@@ -200,19 +208,27 @@ The inquiry uses the session model and read-only store. The reader supplies reco
 | `WP-IFCAP-PRC2` | `prc2` |
 | `WP-IFCAP-PRCR` | `prcr` |
 
+<div class="figure-opening">
+
 **Inquiry request and replay.** The option record supplies the entry contract but makes no runtime call. The loopback bridge and harness invoke the same public inquiry operation independently. The replay shown uses a usable golden capture.
 
 ![The loopback bridge serves the read-only inquiry; the harness separately replays one golden capture and checks parity.](charts/3-ported-request-parity.png)
 
 *The loopback bridge serves the read-only inquiry; the harness separately replays one golden capture and checks parity.*
 
+</div>
+
 | Name | What it is | What it does | M or Rust side | Phase |
 |---|---|---|---|---|
 | Menu option | M option record | Establishes the entry contract | M | Thin slice |
 | Loopback bridge | Request handler | Invokes the workflow and returns its transcript and return value to the caller | Rust | Thin slice |
 | Ported workflow | Inquiry operation | Runs the supplied inputs over a borrowed read-only store | Rust | Thin slice |
-| Harness and report writer | Independent replay and comparison | Checks readiness and validates the recorded context against the fixed context before replay. Compares the unchanged transcript bytes without normalisation. Compares the return value and checks the store against its pre-replay clone before recording the verdict | Rust | Thin slice |
+| Harness and report writer | Independent replay and comparison | Loads the golden capture and runs the parity check separately from the served request | Rust | Thin slice |
 | Capture reader | Shared evidence reader for this replay | Supplies capture inputs, outputs, context and the readiness result | Rust | Thin slice |
+| 3. Check readiness; compare recorded and fixed contexts | Replay precondition | Validates the recorded context against the fixed context, then clones the fixture store before replay | Rust | Thin slice |
+| 4. Replay recorded inputs | Recorded execution | Runs the same ported workflow over the fixture store and collects the transcript and return value | Rust | Thin slice |
+| 5. Compare transcript bytes | Evidence comparison | Compares transcript bytes without normalisation, checks the return value and confirms the store is unchanged from its clone | Rust | Thin slice |
+| 6. Record the case verdict | Comparison outcome | The harness records the outcome in the comparison report under FR-CLASS-01 | Rust | Thin slice |
 
 The harness can apply capture-specific normalisation rules, but none are used in this recorded replay. See Requirements and acceptance, Functional requirements (FR-CLASS-01), for the acceptance predicate.
 
@@ -220,11 +236,15 @@ Implementation plan, Master test strategy, defines the compared elements and ver
 
 ## Target integration architecture
 
+<div class="figure-opening interface-map">
+
 VistA's shared transports carry exchanges; package entry points implement them. An entry point can change serving side without moving the shared transport, registry or data it uses. The adapter design is Low confidence.
 
 ![VistA’s shared transports and registries are separate from the entry points that each facility authorises the coexistence bridge to switch.](charts/3-interface-map.png)
 
 *VistA’s shared transports and registries are separate from the entry points that each facility authorises the coexistence bridge to switch.*
+
+</div>
 
 | Name | What it is | What it does | M or Rust side | Phase |
 |---|---|---|---|---|
@@ -255,8 +275,10 @@ VistA's shared transports carry exchanges; package entry points implement them. 
 
 **IFCAP interface catalogue.** The callable surface and the registries it uses move under different gates. The proposed serving sides below apply only to the paths the facility authorises. They are not results for the read-only engineering path.
 
+<div class="interface-catalogue">
+
 | Interface or data | Kind | Direction | Owning package | Serving side before switch | Proposed adapter and serving side | Moving gate |
-|-----|---|---|----|---|------|----|
+|----------------|-----------|------------|------------|-----------|------------------|-------------|
 | `RMPR CHECK FUND CONTROL POINT` | Callable RPC | Inbound | IFCAP | M | RPC Broker adapter to Rust provider | IFCAP provider accepted; interface switch order |
 | `PRCHL LIST` | Callable RPC | Inbound | IFCAP | M | RPC Broker adapter to Rust provider | IFCAP provider accepted; interface switch order |
 | `PRCHL LIST X` | Callable RPC | Inbound | IFCAP | M | RPC Broker adapter to Rust provider | IFCAP provider accepted; interface switch order |
@@ -272,6 +294,8 @@ VistA's shared transports carry exchanges; package entry points implement them. 
 | Loopback bridge page, stylesheet, script and status routes | Engineering interface | Inbound local requests | Rust engineering crate | Rust | Rust-only; no coexistence adapter | No production switch |
 | Loopback bridge session routes | Engineering interface | Inbound local requests | Rust engineering crate | Rust | Rust-only; no coexistence adapter | No production switch |
 | FBR-11 module interfaces | Callable interface | Depends on the exchange | Providing and consuming modules | M for unswitched paths | Rust through the coexistence bridge after the facility-authorised switch | Interface switch order |
+
+</div>
 
 The RPC rows are the inbound IFCAP catalogue; their registry entries do not move with the provider. The export shows no IFCAP outbound Broker, VistALink or web-service route and no inbound HL7 processing driver. The generating HL7 application is recorded inactive; the catalogue establishes no link for it. A separate IFCAP MailMan interface is not stated in the plan (Low confidence).
 
@@ -312,11 +336,15 @@ The bridge owns the limits on the request head, body and JSON nesting depth. The
 
 ## Current-to-future-state gap analysis
 
+<div class="figure-opening">
+
 The inventory locates the work by domain. A phase assignment reflects the customer's order, not readiness to switch. The recorded inquiry comparisons are evidence, not acceptance or permission to switch (Requirements and acceptance, Functional parity matrix). The customer's named reviewer decides acceptance (Requirements and acceptance, Acceptance criteria you sign off on). Residual M scope approval and facility authorisation to switch are separate gates (Implementation plan, Implementation sequencing).
 
 ![The ranked population comprises the IFCAP sample and domain-wave packages; packages waiting for ranking have no assigned phase.](charts/3-packages-by-domain-and-phase.svg)
 
 *The ranked population comprises the IFCAP sample and domain-wave packages; packages waiting for ranking have no assigned phase.*
+
+</div>
 
 | Bar | Value | Unit | What it means |
 |---|---|---|---|
@@ -335,13 +363,17 @@ The inventory locates the work by domain. A phase assignment reflects the custom
 
 The domain counts are derived from the export's package rows and the customer's ranking (Medium confidence). Implementation plan, Defined scope of delivery, owns package sizes and placement. No waiting package acquires a phase through this grouping.
 
+<div class="domain-gaps">
+
 | Domain or example | What exists in Rust | What the target still needs | What the evidence measures |
-|---|---|---|---|
-| Revenue, Billing & Supply | The IFCAP engineering path below, not a domain service | Package workflows, shared purchasing controls and cut-over evidence per package | Package inventory; IFCAP-specific option and interface evidence |
-| Clinical Care & Orders | No package port evidenced | Package behaviour and facility proof, including interface contracts before any authorised switch | Package inventory and whole-export interface inventory, not a per-package interface catalogue |
+|---------|---------|--------------|---------------|
+| Revenue, Billing & Supply | The IFCAP engineering path below, not a domain service | Package workflows, shared purchasing controls and cut-over evidence per package | Package inventory; <span class="unbroken">IFCAP-specific</span> option and interface evidence |
+| Clinical Care & Orders | No package port evidenced | Package behaviour and facility proof, including interface contracts before any authorised switch | Package inventory and whole-export interface inventory, not a <span class="unbroken">per-package</span> interface catalogue |
 | Infrastructure & Integration | The inquiry's engineering runtime, not the shared VistA infrastructure | The Rust facility layer, coexistence bridge and adapters, contracts and withdrawal of M serving paths | Package and transport inventory; an inventory does not establish reach for each package |
 | Pharmacy & Diagnostics | No package port evidenced | Package workflows with accepted read and write evidence, including diagnostic and pharmacy exchanges | Package and whole-export interface inventory, not parity evidence |
 | IFCAP, including GIP | The ported read-only inquiry and its runtime | Inventory and purchasing paths, shared facilities, the write-path parity method (Implementation plan, Master test strategy), interface moves, facility version ingest and a Rust-owned store | IFCAP facility reach below; interface evidence in Target design, Target integration architecture; inquiry evidence in Requirements and acceptance, Functional parity matrix |
+
+</div>
 
 **IFCAP facility reach.** The recorded counts refer to static routine files and occurrences; they do not count options or activity in service. The proposed facilities must reproduce the behaviour each moving path uses. An option waits for that capability and its evidence rather than substituting case-specific behaviour for a shared facility.
 
@@ -400,23 +432,27 @@ The design excludes new scanning capability (Implementation plan, Defined scope 
 
 **Citations**
 
+<div class="evidence-citations">
+
 | Where it is used | What it backs | Citation | Tag |
-|---|---|---|---|
+|-----------------|---------------------|------------------------------------------------|----------|
 | Target-state architecture; High-level design; Target integration architecture | Current baseline, capability domains, engineering binding and mode, HL7 protocols, MailMan domains, TaskMan inventory and RPC Broker listener configuration | the Technical Specification §§1.2.1.2, 1.2.2.1, 6.3.1 and 6.3.3.2 | VERIFIED |
-| Target integration architecture | Inbound RPC registry and outbound Broker reach; HL7 logical links and IFCAP exchanges; web services; VistALink message types and listener configuration | `blueprint/understand/06-api-and-integration-catalog.md:113,117,146–179,194,440,679,710–718,719,720–722,775–793` | VERIFIED |
+| Target integration architecture | Inbound RPC registry and outbound Broker reach; HL7 logical links and IFCAP exchanges; web services; VistALink message types and listener configuration | `blueprint/understand/`<wbr>`06-api-and-integration-catalog.md:`<wbr>`113,117,146–179,194,440,679,710–718,719,720–722,775–793` | VERIFIED |
 | Current-to-future-state gap analysis; Target integration architecture | Package population, folder and routine-directory status, global export counts, transport and registry ownership | `blueprint/understand/data/packages.csv:2–207,238–247` | VERIFIED |
 | High-level design | Purchase-order option record and entry | `blueprint/understand/data/options.csv:95` | VERIFIED |
-| Target-state architecture; High-level design; Current-to-future-state gap analysis | Family placement and the seven shared owners; measured facility reach | `blueprint/plan/01-target-state-architecture.md:71–113,145–177` | VERIFIED |
-| High-level design | Component boundaries, inquiry call, replay and engineering exclusions | `blueprint/plan/02-high-level-design.md:68–115,160–198,204–218` | VERIFIED |
-| Target integration architecture | IFCAP entry contracts and obligations scoped to the read-only engineering path | `blueprint/plan/03-target-integration-architecture.md:87–127,159–190` | VERIFIED |
-| Current-to-future-state gap analysis | IFCAP dependencies on the M facilities; absence of a wider Rust port | `blueprint/plan/04-current-to-future-gap-analysis.md:335–368,410–418` | VERIFIED |
+| Target-state architecture; High-level design; Current-to-future-state gap analysis | Family placement and the seven shared owners; measured facility reach | `blueprint/plan/`<wbr>`01-target-state-architecture.md:71–113,145–177` | VERIFIED |
+| High-level design | Component boundaries, inquiry call, replay and engineering exclusions | `blueprint/plan/`<wbr>`02-high-level-design.md:68–115,160–198,204–218` | VERIFIED |
+| Target integration architecture | IFCAP entry contracts and obligations scoped to the read-only engineering path | `blueprint/plan/`<wbr>`03-target-integration-architecture.md:87–127,159–190` | VERIFIED |
+| Current-to-future-state gap analysis | IFCAP dependencies on the M facilities; absence of a wider Rust port | `blueprint/plan/`<wbr>`04-current-to-future-gap-analysis.md:335–368,410–418` | VERIFIED |
 | Target-state architecture; Target integration architecture | Recorded read and write classification and examples of queued IFCAP paths | `blueprint/tools/plan/tiers.csv:486–492,621–623,632` | VERIFIED |
 | Current-to-future-state gap analysis | Existing FileMan file definitions | `Packages/VA FileMan/Globals/DD.zwr:514968,690258` | VERIFIED |
-| High-level design; Target integration architecture | Engineering-only session, status and static routes, host check and served Rust session | `rust/ifcap-po-inquiry/src/bridge.rs:7–22,1007–1015,1205–1226,1933–1939` | VERIFIED |
+| High-level design; Target integration architecture | Engineering-only session, status and static routes, host check and served Rust session | `rust/ifcap-po-inquiry/src/`<wbr>`bridge.rs:7–22,1007–1015,1205–1226,1933–1939` | VERIFIED |
 | Executive summary | Recorded inquiry result and evidence boundary | Requirements and acceptance, Functional parity matrix | VERIFIED |
 | Target-state architecture; Current-to-future-state gap analysis | Customer ordering and domain assignment method | Implementation plan, Evidence appendix; Implementation plan, Project and representative sample | INFERRED |
-| Current-to-future-state gap analysis | Customer context | VA supply chain stakeholder input, Business rules and security, Evidence appendix | NOT VERIFIED |
+| Current-to-future-state gap analysis | Customer context | VA supply chain stakeholder input, <span class="unbroken">Business rules and security, Evidence appendix</span> | NOT VERIFIED |
 | Target-state architecture; High-level design; Target integration architecture | Planned authority switches, proposed adapters and writer gates | Implementation plan, Implementation sequencing; Implementation plan, Migration strategy | NOT VERIFIED |
+
+</div>
 
 **How each figure was measured**
 

@@ -62,7 +62,7 @@
           "type": "ordinal",
           "bandPosition": 0,
           "scale": {"type": "band", "domain": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "padding": 0},
-          "axis": {"title": "Sequence step", "labelAngle": 0, "grid": true, "gridColor": "#E4E4E4", "tickBand": "extent", "tickSize": 4}
+          "axis": {"title": "Sequence step", "labelAngle": 0, "grid": true, "gridColor": "#333333", "gridOpacity": 0.13, "tickBand": "extent", "tickSize": 4}
         },
         "x2": {"field": "last_step", "bandPosition": 1},
         "fill": {"condition": {"test": "datum.kind === 'Conditional phase span'", "value": "#E69F00"}, "value": "#0072B2"},
@@ -76,6 +76,7 @@
             "orient": "bottom",
             "direction": "horizontal",
             "symbolType": "stroke",
+            "symbolDash": {"expr": "datum.value === 'Conditional phase span' ? [4, 2] : null"},
             "labelLimit": 220,
             "labelExpr": "datum.label === 'Conditional phase span' ? datum.label + ' (dashed)' : datum.label"
           }
@@ -115,7 +116,7 @@
     "font": "Liberation Sans",
     "view": {"stroke": null},
     "title": {"color": "#333333", "fontSize": 14, "offset": 12},
-    "axis": {"labelColor": "#333333", "titleColor": "#333333", "labelFontSize": 11, "titleFontSize": 12, "titlePadding": 8},
+    "axis": {"labelColor": "#333333", "titleColor": "#333333", "tickColor": "#333333", "domainColor": "#333333", "labelFontSize": 11, "titleFontSize": 12, "titlePadding": 8},
     "legend": {"labelColor": "#333333", "labelFontSize": 11}
   }
 }

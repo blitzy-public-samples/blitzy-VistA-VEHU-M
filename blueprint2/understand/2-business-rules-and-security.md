@@ -42,7 +42,7 @@ The figure separates rules the inquiry preserves from rules on paths it does not
 | PRCHDP2 | 5 preserved; 4 not preserved | Business rules | 1 caller package, 1 caller routine. |
 | PRCFSITE | 4 preserved; 6 not preserved | Business rules | 6 caller packages, 161 caller routines. |
 
-[Open the full-size IFCAP rules by routine chart](charts/2-rules-preserved-by-routine.svg)
+[IFCAP business rules by routine (zoomable standalone chart)](charts/2-rules-preserved-by-routine.svg)
 
 **Caller reach.** PRCFSITE has the widest reach. Its callers include Accounts Receivable, Equipment Turn-In Request, Fee Basis and Prosthetics, as well as IFCAP and the unregistered Uncategorized group. Accounts Receivable also references PRCHPAT. PRCHRPT, PRCHDP1 and PRCHDP2 have only IFCAP callers. These counts are derived from the call graph and carry Medium confidence.
 
@@ -80,48 +80,48 @@ The rules below are ranked by reach: caller packages, then caller routines, then
 
 | ID | The rule in plain English | Where it is enforced | Preserved by the port |
 | --- | --- | --- | --- |
-| BR-PRCF-001 | Site context requires a signed-on user. A user identifier that is not positive ends the entry without selecting a station. | PRCFSITE, DIVFY | Yes |
-| BR-PRCF-002 | If the site parameter header is missing, the routine reports that parameters are not established and exits. | PRCFSITE, DIVFY | No |
-| BR-PRCF-003 | If the header lists no entries, the routine reports that none were found and exits. | PRCFSITE, DIVFY | No |
+| BR-PRCF-001 | The site context is built only for a signed-on user; a user identifier that is not a positive number quits without a station. | PRCFSITE, DIVFY | Yes |
+| BR-PRCF-002 | With no site parameter header the routine says site parameters are not established and quits. | PRCFSITE, DIVFY | No |
+| BR-PRCF-003 | A site parameter header with fewer than one entry says no entries were found and quits. | PRCFSITE, DIVFY | No |
 | BR-PRCF-004 | When a station is requested and none is set, the routine defaults to the primary station in the site parameter file. If none is flagged, it uses the station with the lowest FileMan internal entry number. The port uses the recorded station without searching the file. | PRCFSITE, DIVFY | Yes |
 | BR-PRCF-005 | If no two-digit fiscal year is set, the routine derives the fiscal year and quarter from the current date. The last three months of the year belong to the next fiscal year's first quarter. The port does not compute the fiscal year or quarter. | PRCFSITE, DIVFY | Yes |
 | BR-PRCF-006 | The station prompt offers only entries with a FileMan internal entry number below 1,000,000. The port accepts only a blank answer to select the displayed default. It does not apply the general station screen. | PRCFSITE, SI | Yes |
 | BR-PRCF-007 | The fiscal quarter prompt accepts 1 through 4. A blank answer keeps the current quarter. A caret in the answer or a timeout ends the entry. Other invalid input repeats the prompt with the allowed range. | PRCFSITE, QTR | No |
-| BR-PRCF-008 | Selecting a station copies its parameter record into the session. The print entries check that copy before running. | PRCFSITE, SE1 | No |
+| BR-PRCF-008 | The station's parameter record is copied into the session once the station is chosen, and the print entries test that copy before running. | PRCFSITE, SE1 | No |
 | BR-PRCF-009 | The routine requires a defined, positive user identifier to set person context. If the identifier fails that check, the message names the NEW PERSON file and directs the user to the site manager. | PRCFSITE, DUZ | No |
 | BR-PRCF-010 | The routine asks to replace the primary only if a different station is already primary. If approved, it asks whether to make the selected station primary. After both confirmations, it clears the previous primary flag before returning the new flag for FileMan to set on the selected station. | PRCFSITE, PRIMARY | No |
-| BR-PRCH-013 | A new order requires a station, a signed-on user and a caller-supplied order type that exists. | PRCHPAT, EN | No |
-| BR-PRCH-014 | The routine converts the caller's supply status to a number for the new-order search. | PRCHPAT, EN | No |
-| BR-PRCH-015 | The cost-centre lookup offers only cost centres at the session's station whose supply status matches the caller's status. | PRCHPAT, ENPO | No |
+| BR-PRCH-013 | A new order needs a defined station, a signed-on user, and a caller-supplied order type that exists. | PRCHPAT, EN | No |
+| BR-PRCH-014 | The caller's supply status is forced to a number, so only a numeric status narrows the new-order search. | PRCHPAT, EN | No |
+| BR-PRCH-015 | The cost-centre lookup offers only cost centres of the session's station whose supply status equals the caller's status. | PRCHPAT, ENPO | No |
 | BR-PRCH-016 | An answer of six alphanumeric characters triggers a common numbering series check. The routine looks up the answer's first three characters as the series key. It tries the key's first two characters (the two-character stem) only if the first lookup finds no match. If neither lookup finds a match, the prompt repeats. A match leads to the duplicate-order check in BR-PRCH-017. | PRCHPAT, EN2 | No |
-| BR-PRCH-017 | The routine refuses an order number built from a station and series if the number already exists. | PRCHPAT, EN2 | No |
-| BR-PRCH-018 | A new order records its processing method, creating user and creation moment. The routine indexes the order by method. | PRCHPAT, ENPO1 | No |
+| BR-PRCH-017 | An order number built from the station and the series is refused when it already exists. | PRCHPAT, EN2 | No |
+| BR-PRCH-018 | A new order records its method of processing, its creating user and the creation moment, and is filed under its method in that index. | PRCHPAT, ENPO1 | No |
 | BR-PRCH-019 | The wait to acquire the numbering series counter lock uses `DILOCKTM` and defaults to three seconds. If the lock cannot be acquired, the routine returns to the prompt. | PRCHPAT, NUM | No |
-| BR-PRCH-020 | The counter never advances beyond the series limit. If the limit is exceeded, the routine releases the lock and names the series. | PRCHPAT, Z | No |
+| BR-PRCH-020 | The counter advances only up to the series' upper bound; past it the lock is released and an upper-bound message names the series. | PRCHPAT, Z | No |
 | BR-PRCH-021 | The lookup uses the first match: purchase-card mode 1 selects `APCS`, mode 2 selects `APCP`, and the delivery-order switch selects `APCD`. Otherwise it uses `C`. The port preserves only the default `C` branch. | PRCHPAT, EN3 | Yes |
-| BR-PRCH-022 | The lookup offers only orders for the session's station and applies any further caller screen. | PRCHPAT, EN3 | Yes |
+| BR-PRCH-022 | The lookup offers only orders whose station part equals the session's station, with any further caller screen appended. | PRCHPAT, EN3 | Yes |
 | BR-PRCH-023 | Selection sets both order variables and reads the numeric supply-status order, not the name printed in the heading. It treats zero as blank. | PRCHPAT, EN3 | Yes |
-| BR-PRCH-024 | The display station is the part of the order number before its hyphen. | PRCHDP1, page-one entry | Yes |
-| BR-PRCH-025 | The ship-to facility uses the order's substation if set, otherwise the station from the order number. | PRCHDP1, page-one entry | Yes |
-| BR-PRCH-026 | The station's receiving location supplies the address unless the processing method is 4 or the order names a direct-delivery patient. | PRCHDP1, page-one entry | Yes |
-| BR-PRCH-027 | Direct delivery uses the patient address. Its first part shows the first 21 characters of the patient's name. | PRCHDP1, page-one entry | Yes |
+| BR-PRCH-024 | The station shown for a display is the part of the order number before its hyphen. | PRCHDP1, page-one entry | Yes |
+| BR-PRCH-025 | The facility supplying the ship-to rows is the order's substation when set, and the order number's station part otherwise. | PRCHDP1, page-one entry | Yes |
+| BR-PRCH-026 | The ship-to address is the site's receiving location for that station, unless the method of processing is 4 or a patient is named. | PRCHDP1, page-one entry | Yes |
+| BR-PRCH-027 | A direct-delivery order takes its ship-to address from the patient record, with the first part replaced by the patient name's first 21 characters. | PRCHDP1, page-one entry | Yes |
 | BR-PRCH-028 | Page one prints PC ORDER for order types P or S and DELIVER ORDER for type D. Otherwise it prints REQUISITION if the requisition flag is set, or PURCHASE ORDER if not. | PRCHDP1, page-one entry | Yes |
-| BR-PRCH-029 | The display prints the heading's status name only for a positive status entry and truncates it to 34 characters. | PRCHDP1, page-one entry | Yes |
-| BR-PRCH-030 | A vendor named SIMPLIFIED is shown under the order's free-text vendor name when one is present. | PRCHDP1, page-one entry | Yes |
-| BR-PRCH-031 | The EDI block prints for an EDI vendor only when the exclusion field is not `n`. It marks the order DO NOT MAIL and names any recorded emergency order type. | PRCHDP1, page-one entry | No |
-| BR-PRCH-032 | The prosthetics block prints only for interface prefix RMPR and uses the address from the prosthetics record for that order. | PRCHDP1, page-one entry | No |
-| BR-PRCH-033 | The label reads BUYER when the order records a type and AGENT otherwise. | PRCHDP1, FOB | Yes |
-| BR-PRCH-001 | The display requests station and print context without prompting for a fiscal year or quarter. | PRCHRPT, ST | Yes |
-| BR-PRCH-002 | The default order lookup admits processing methods below 10 or equal to 25. | PRCHRPT, PO | Yes |
-| BR-PRCH-003 | The purchase-card switch replaces the default screen with a filter for processing method 25. | PRCHRPT, PO | No |
-| BR-PRCH-004 | The delivery-order switch replaces the default screen with a filter for order type D. | PRCHRPT, PO | No |
+| BR-PRCH-029 | The status name beside the heading is cut to 34 characters and printed only when the order's status entry is above zero. | PRCHDP1, page-one entry | Yes |
+| BR-PRCH-030 | A vendor whose stored name is SIMPLIFIED is shown under the order's free-text vendor name when that field is set. | PRCHDP1, page-one entry | Yes |
+| BR-PRCH-031 | The EDI block prints only for an EDI vendor when the exclusion field is not `n`. It marks the order DO NOT MAIL and names any recorded emergency order type. | PRCHDP1, page-one entry | No |
+| BR-PRCH-032 | The prosthetics block is printed only when the interface package prefix is RMPR, using the address the prosthetics file holds for that order. | PRCHDP1, page-one entry | No |
+| BR-PRCH-033 | The label beside the order's type row reads BUYER when a type of order is recorded and AGENT when it is not. | PRCHDP1, FOB | Yes |
+| BR-PRCH-001 | The display option asks the site routine for station and print context only, and never prompts for a fiscal year or quarter. | PRCHRPT, ST | Yes |
+| BR-PRCH-002 | The order lookup offers only orders whose method of processing is below 10 or equal to 25. | PRCHRPT, PO | Yes |
+| BR-PRCH-003 | When the purchase-card switch is set, the lookup offers only orders whose method of processing is 25, replacing the default screen. | PRCHRPT, PO | No |
+| BR-PRCH-004 | When the delivery-order switch is set, the lookup offers only orders whose type of order is D, replacing the default screen. | PRCHRPT, PO | No |
 | BR-PRCH-005 | The order prompt reads `P.O./REQ.NO.:` with one literal space after the colon. | PRCHRPT, PO | Yes |
 | BR-PRCH-006 | Processing method 8 sets the requisition flag after selection. Purchase-card and delivery-order headings take precedence over the flag on page one. | PRCHRPT, PO | Yes |
 | BR-PRCH-007 | Unless the purchase-card switch is set, a supply-status order below 10 sends the reprint back to order lookup. | PRCHRPT, EN0 | No |
 | BR-PRCH-008 | A supply-status order below 10 returns the fiscal-year reprint to lookup without confirmation. Orders with status order 10, 28 or 33 skip confirmation. Otherwise, yes proceeds, no or a blank answer returns to lookup, and cancellation or timeout exits. | PRCHRPT, EN10 | No |
-| BR-PRCH-009 | The amendment reprint accepts only a recorded amendment number. A question mark lists the available numbers. | PRCHRPT, EN21 | No |
+| BR-PRCH-009 | The amendment reprint accepts only an amendment number that exists on the order, and answers a question mark with the numbers that do exist. | PRCHRPT, EN21 | No |
 | BR-PRCH-010 | A selected order with a supply-status order below 10 triggers a bell and notice before the full display. | PRCHRPT, EN30 | Yes |
-| BR-PRCH-011 | After displaying an order, the routine clears its variables and returns to the prompt for another order. | PRCHRPT, EN30 | Yes |
+| BR-PRCH-011 | After a display the routine clears its own variables and returns to the order prompt, so one session serves any number of orders. | PRCHRPT, EN30 | Yes |
 | BR-PRCH-012 | For queued printing, the routine copies the user ID to an undefined mail sender only if the ID is defined and tests true. If the sender tests false, including when it is zero, the routine sets it to POSTMASTER. The routine does not set the queued task's user. | PRCHRPT, ZTSK | No |
 | BR-PRCH-034 to BR-PRCH-042 | Item-page rules cover the halt prompt, line-item numbers, shipping and handling, certifications, 2237 references, paging, type-dependent columns, financial line numbers and wrapping. | PRCHDP2, V, PT, ASK, ITEM and PIPECK | Mixed; see the routine breakdown |
 
@@ -144,6 +144,8 @@ The classes separate common application obligations, rollout decisions and chang
 | Built in the programme | 6 | FBR-01, 03, 04, 05, 11 and the common record of FBR-12 only | The programme delivers the application behaviour and the common record. |
 | Rollout rules | 3 | FBR-02, 06, 07 | These rules govern how facilities are selected and adopted. |
 | New behaviour, customer to confirm | 3 | FBR-08, 09, 10 | These intended parity differences require customer confirmation. |
+
+[Future-state rules by class (zoomable standalone chart)](charts/2-future-rules-by-class.png)
 
 | ID | Future-state business rule | Why it exists | Where the target design enforces it |
 | --- | --- | --- | --- |
@@ -182,6 +184,8 @@ This is a code-level review, not a penetration test. It starts with static patte
 | XECUTE keyword | 199 | 357 | The exact XECUTE text, including within a longer name. |
 | OS and special functions | 65 | 295 | The pattern finds `ZSYSTEM`, `$ZF`, `$ZSYSTEM` or `ZSY`. `ZSY` must end the line or be followed by a character other than an alphanumeric character or underscore. |
 
+[Whole-export census of hard constructs (zoomable standalone chart)](charts/2-hard-construct-census.png)
+
 Each routine can contribute to several rows. Each row counts routines with at least one matching line, alongside matching lines. Both XECUTE patterns include comments. Name indirection is the most widespread signal. The proxy row counts prefix references, not entry points that a session can reach. The patterns indicate where later ports may encounter dynamic code, global writes or devices. Whether a particular port reaches or enables those constructs is a separate question at Low confidence.
 
 | Measure | Routine files | Lines or line positions |
@@ -207,13 +211,13 @@ The bands are review judgements, not numerical severity scores. Common Weakness 
 
 | Class of weakness | Findings | IDs and CWE | Area | Defensive action |
 | --- | --- | --- | --- | --- |
-| Dynamic code execution | 3 | SEC-01 (CWE-95), SEC-02 (CWE-94), SEC-03 (CWE-470) | IFCAP label printer | Dispatch only recognised operations and treat stored text as data. |
-| Device and file access | 2 | SEC-04 (CWE-78), SEC-05 (CWE-22) | IFCAP transfer and item import | Use a shell-free invocation and confine file access to an approved root. |
-| Privilege and authorisation | 2 | SEC-06 (CWE-862), SEC-07 (CWE-778) | IFCAP display and vendor editing | Verify authorisation at entry and record access denials. |
-| Credential handling | 3 | SEC-08 (CWE-257), SEC-09 (CWE-312), SEC-10 (CWE-522) | IFCAP transfer and parameter editing | Use a protected credential provider and prevent disclosure in generated files and transcripts. |
-| Data integrity | 2 | SEC-11 (CWE-345), SEC-12 (CWE-754) | Rust capture reader and store | Verify provenance independently and require complete store fixtures. |
-| Loopback bridge | 1 | SEC-13 (CWE-306) | Rust engineering access | Retain the engineering-only network restriction. |
-| All classes | 13 | SEC-01 to SEC-13 | IFCAP and the Rust port | The register gives the remediation for each finding. |
+| Dynamic code execution | 3 | SEC-01 (CWE-<wbr>95), SEC-02 (CWE-<wbr>94), SEC-03 (CWE-<wbr>470) | IFCAP label printer | Dispatch only recognised operations and treat stored text as data. |
+| Device and file access | 2 | SEC-04 (CWE-<wbr>78), SEC-05 (CWE-<wbr>22) | IFCAP transfer and item import | Use a shell-free invocation and confine file access to an approved root. |
+| Privilege and access control | 2 | SEC-06 (CWE-<wbr>862), SEC-07 (CWE-<wbr>778) | IFCAP display and vendor editing | The entry point must check access rights and log denials. |
+| Credential handling | 3 | SEC-08 (CWE-<wbr>257), SEC-09 (CWE-<wbr>312), SEC-10 (CWE-<wbr>522) | IFCAP transfer and editing settings | The flow must use a protected credential provider and keep secrets out of generated files and transcripts. |
+| Data integrity | 2 | SEC-11 (CWE-<wbr>345), SEC-12 (CWE-<wbr>754) | Rust capture reader and store | The port must verify provenance independently and require complete store fixtures. |
+| Loopback bridge | 1 | SEC-13 (CWE-<wbr>306) | Rust tool access | The bridge must stay on loopback for engineering use only. |
+| All classes | 13 | SEC-01 to SEC-13 | IFCAP and the Rust port | The register lists fixes by finding. |
 
 **High-severity gates.** None of these findings sits in migrated code. Each gates acceptance of the affected path when it moves, regardless of output parity. The High-severity and migrated-code gates are design intent at Low confidence.
 
@@ -279,30 +283,30 @@ Dynamic analysis, fuzzing, dependency auditing and hostile-input testing are out
 
 | Where it is used | What it backs | Citation | Tag |
 | --- | --- | --- | --- |
-| Security and vulnerability assessment; Assumptions and open questions | Export baseline and directive-notice comparison | the Technical Specification, 1.2.2.2–1.2.2.3 | VERIFIED |
-| Business rules catalog | Rule definition, inventory by routine, branch-level coverage method and limited IFCAP observations | `blueprint/understand/07-business-rules-catalog.md:7–9,62–74,198,267–277` | VERIFIED |
-| Security and vulnerability assessment | Directive-notice census, grading basis, finding IDs and bands, credential exposure in a generated file, selected controls and review limits | `blueprint/understand/08-security-and-vulnerability-assessment.md:59–64,83–89,133,157–164,166–167,169,175–179,186–201` | VERIFIED |
-| Current-state business rules | Static caller reach for the enforcing routines | `blueprint/understand/data/call-edges.csv`, rows with IFCAP as callee package and a catalogued callee routine | INFERRED |
-| How each figure was measured | Row semantics for the call graph and census | `blueprint/understand/data/README.md:14–20` | VERIFIED |
-| Security and vulnerability assessment | Whole-export counts for directive notices and construct matches | `blueprint/understand/data/notices.csv:2–14` (N-01 to N-13) | VERIFIED |
-| Security and vulnerability assessment | Proposed treatment of migrated-code findings | `blueprint/plan/04-current-to-future-gap-analysis.md:379–386` | NOT VERIFIED |
-| Executive summary; Assumptions and open questions | Whole-export size, IFCAP package size and registered package count | `blueprint/tools/plan/scope.csv:2–9` (S-01, S-02, S-04, S-06, S-07) | VERIFIED |
-| Current-state business rules | BR-PRCH-016: common numbering series key, stem fallback and repeat prompt; BR-PRCH-023: lookup status field and blank handling | `Packages/IFCAP/Routines/PRCHPAT.m:19–22,36–56,83` | VERIFIED |
-| Current-state business rules | BR-PRCH-029: page-one heading status field | `Packages/IFCAP/Routines/PRCHDP1.m:15` | VERIFIED |
-| Current-state business rules | BR-PRCF-009: person-context guard and diagnostic | `Packages/IFCAP/Routines/PRCFSITE.m:35–39` | VERIFIED |
-| Current-state business rules | BR-PRCH-012: queued mail sender selection | `Packages/IFCAP/Routines/PRCHRPT.m:127–130` | VERIFIED |
-| Current-state business rules | BR-PRCH-040: type S and full-row item columns; BR-PRCH-042: order-wide description scan and wrap flag | `Packages/IFCAP/Routines/PRCHDP2.m:44–53,96–100` | VERIFIED |
-| Current-state business rules | BR-PRCH-042: FileMan pipe-window handling | `Packages/VA FileMan/Routines/DIWP.m:8–10` | VERIFIED |
-| Executive summary | Recorded inquiry comparison and open acceptance | `rust/ifcap-po-inquiry/REPORT.md:2139–2146,2685–2698` | VERIFIED |
-| Executive summary | Recording environment and outstanding process decisions | `rust/ifcap-po-inquiry/readMeToRun.md:74–76` | VERIFIED |
-| Current-state business rules | BR-PRCH-042: exercised and unimplemented branches | `rust/ifcap-po-inquiry/SPEC.md:1223–1225` | VERIFIED |
-| Current-state business rules | BR-PRCH-040: Rust item-column handling; BR-PRCH-042: Rust match handling | `rust/ifcap-po-inquiry/src/inquiry.rs:2295–2299,2335–2374,2491–2495` | VERIFIED |
-| Current-state business rules | BR-PRCH-040: order types for the recorded item displays | `rust/ifcap-po-inquiry/tests/golden/ifcap/corpus/manifest.tsv:2–3` | VERIFIED |
-| Current-state business rules | BR-PRCH-040: recorded ordinary item row | `rust/ifcap-po-inquiry/tests/golden/ifcap/corpus/CP-001/transcript.txt:33–36` | VERIFIED |
-| Current-state business rules | BR-PRCH-040: recorded type S item row | `rust/ifcap-po-inquiry/tests/golden/ifcap/corpus/CP-002/transcript.txt:34–37` | VERIFIED |
-| Security and vulnerability assessment | Capture consistency: required evidence and case-input handling | `rust/ifcap-po-inquiry/src/golden.rs:2145–2169,2697–2751` | VERIFIED |
-| Security and vulnerability assessment | Transcript output limit: write admission and refusal | `rust/ifcap-po-inquiry/src/mumps.rs:637–661` | VERIFIED |
-| Future-state business rules | Planned enforcement points | Target design, High-level design | NOT VERIFIED |
+| Security and vulnerability assessment; Assumptions and open questions | Export baseline and differing directive notice counts | the Technical Specification, 1.2.2.2–<wbr>1.2.2.3 | VERIFIED |
+| Business rules catalog | Rule definition, rules by routine, branch coverage method and brief notes on further IFCAP routines | <code>blueprint/<wbr>understand<wbr>/07-<wbr>business-<wbr>rules-<wbr>catalog<wbr>.md:<wbr>7–9,<wbr>62–74,<wbr>198,<wbr>267–277</code> | VERIFIED |
+| Security and vulnerability assessment | Directive-<wbr>notice census, grading basis, finding IDs and bands, credential exposure in a generated file, selected controls and review limits | <code>blueprint/<wbr>understand<wbr>/08-<wbr>security-<wbr>and-<wbr>vulnera<wbr>bility-<wbr>assessment<wbr>.md:<wbr>59–64,<wbr>83–89,<wbr>133,<wbr>157–164,<wbr>166–167,<wbr>169,<wbr>175–179,<wbr>186–201</code> | VERIFIED |
+| Current-state business rules | Static caller reach for the enforcing routines | <code>blueprint/<wbr>understand<wbr>/data/<wbr>call-<wbr>edges<wbr>.csv</code>, rows with IFCAP as callee package and a catalogued callee routine | INFERRED |
+| How each figure was measured | Row semantics for the call graph and census | <code>blueprint/<wbr>understand<wbr>/data/<wbr>README<wbr>.md:<wbr>14–20</code> | VERIFIED |
+| Security and vulnerability assessment | Whole-<wbr>export counts for directive notices and construct matches | <code>blueprint/<wbr>understand<wbr>/data/<wbr>notices<wbr>.csv:<wbr>2–14</code> (N-01 to N-13) | VERIFIED |
+| Security and vulnerability assessment | Proposed treatment of migrated-<wbr>code findings | <code>blueprint/<wbr>plan/<wbr>04-<wbr>current-<wbr>to-<wbr>future-<wbr>gap-<wbr>analysis<wbr>.md:<wbr>379–386</code> | NOT VERIFIED |
+| Executive summary; Assumptions and open questions | Whole-<wbr>export size, IFCAP package size and registered package count | <code>blueprint/<wbr>tools/<wbr>plan/<wbr>scope<wbr>.csv:<wbr>2–9</code> (S-01, S-02, S-04, S-06, S-07) | VERIFIED |
+| Current-state business rules | BR-PRCH-<wbr>016: common numbering series key, stem fallback and repeat prompt; BR-PRCH-<wbr>023: lookup status field and blank handling | <code>Packages/<wbr>IFCAP/<wbr>Routines/<wbr>PRCHPAT<wbr>.m:<wbr>19–22,<wbr>36–56,<wbr>83</code> | VERIFIED |
+| Current-state business rules | BR-PRCH-<wbr>029: page-<wbr>one heading status field | <code>Packages/<wbr>IFCAP/<wbr>Routines/<wbr>PRCHDP1<wbr>.m:<wbr>15</code> | VERIFIED |
+| Current-state business rules | BR-PRCF-<wbr>009: person-<wbr>context guard and diagnostic | <code>Packages/<wbr>IFCAP/<wbr>Routines/<wbr>PRCFSITE<wbr>.m:<wbr>35–39</code> | VERIFIED |
+| Current-state business rules | BR-PRCH-<wbr>012: queued mail sender selection | <code>Packages/<wbr>IFCAP/<wbr>Routines/<wbr>PRCHRPT<wbr>.m:<wbr>127–130</code> | VERIFIED |
+| Current-state business rules | BR-PRCH-<wbr>040: type S and full-<wbr>row item columns; BR-PRCH-<wbr>042: order-<wbr>wide description scan and wrap flag | <code>Packages/<wbr>IFCAP/<wbr>Routines/<wbr>PRCHDP2<wbr>.m:<wbr>44–53,<wbr>96–100</code> | VERIFIED |
+| Current-state business rules | BR-PRCH-<wbr>042: FileMan pipe-<wbr>window handling | `Packages/`<wbr>`VA FileMan/`<wbr>`Routines/`<wbr>`DIWP.m:`<wbr>`8–10` | VERIFIED |
+| Executive summary | Inquiry parity record and open acceptance | <code>rust/<wbr>ifcap-<wbr>po-<wbr>inquiry/<wbr>REPORT<wbr>.md:<wbr>2139–2146,<wbr>2685–2698</code> | VERIFIED |
+| Executive summary | Recording setup and open process decisions | <code>rust/<wbr>ifcap-<wbr>po-<wbr>inquiry/<wbr>readMe<wbr>ToRun<wbr>.md:<wbr>74–76</code> | VERIFIED |
+| Current-state business rules | BR-PRCH-<wbr>042: branches exercised or not ported | <code>rust/<wbr>ifcap-<wbr>po-<wbr>inquiry/<wbr>SPEC<wbr>.md:<wbr>1223–1225</code> | VERIFIED |
+| Current-state business rules | BR-PRCH-<wbr>040: Rust item-<wbr>column handling; BR-PRCH-<wbr>042: Rust match handling | <code>rust/<wbr>ifcap-<wbr>po-<wbr>inquiry/<wbr>src/<wbr>inquiry<wbr>.rs:<wbr>2295–2299,<wbr>2335–2374,<wbr>2491–2495</code> | VERIFIED |
+| Current-state business rules | BR-PRCH-<wbr>040: order types for the recorded item displays | <code>rust/<wbr>ifcap-<wbr>po-<wbr>inquiry/<wbr>tests/<wbr>golden/<wbr>ifcap/<wbr>corpus/<wbr>manifest<wbr>.tsv:<wbr>2–3</code> | VERIFIED |
+| Current-state business rules | BR-PRCH-<wbr>040: recorded ordinary item row | <code>rust/<wbr>ifcap-<wbr>po-<wbr>inquiry/<wbr>tests/<wbr>golden/<wbr>ifcap/<wbr>corpus/<wbr>CP-001/<wbr>transcript<wbr>.txt:<wbr>33–36</code> | VERIFIED |
+| Current-state business rules | BR-PRCH-<wbr>040: recorded type S item row | <code>rust/<wbr>ifcap-<wbr>po-<wbr>inquiry/<wbr>tests/<wbr>golden/<wbr>ifcap/<wbr>corpus/<wbr>CP-002/<wbr>transcript<wbr>.txt:<wbr>34–37</code> | VERIFIED |
+| Security and vulnerability assessment | Capture checks: required evidence and handling of case inputs | <code>rust/<wbr>ifcap-<wbr>po-<wbr>inquiry/<wbr>src/<wbr>golden<wbr>.rs:<wbr>2145–2169,<wbr>2697–2751</code> | VERIFIED |
+| Security and vulnerability assessment | Transcript output limit: write admission and refusal | <code>rust/<wbr>ifcap-<wbr>po-<wbr>inquiry/<wbr>src/<wbr>mumps<wbr>.rs:<wbr>637–661</code> | VERIFIED |
+| Future-state business rules | Where the design enforces future rules | Target design, High-level design | NOT VERIFIED |
 
 **How each figure was measured**
 

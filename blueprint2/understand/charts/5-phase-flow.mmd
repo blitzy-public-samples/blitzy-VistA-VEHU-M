@@ -1,10 +1,10 @@
 block-beta
-    columns 3
-    THIN["<b>Thin slice (M / Rust)</b><br/>Accepted baseline: M-01"] READ["<b>IFCAP sample, read paths (M / Rust)</b><br/>Entry: M-01 and IM-02<br/>Exit: M-02, Tier 1 clauses<br/>for accepted options"] space
-    space:3
-    REMAIN["<b>IFCAP sample, remaining tiers (M / Rust)</b><br/>Tier 3 rollout: M-03 and M-04<br/>M-05: contract proof, no switch<br/>M-06: pilot routing, then<br/>authorised entry-point switches"] WAVES["<b>Domain waves (M / Rust)</b><br/>Wave 1 after M-05 and M-06<br/>Next wave after prior acceptance"] LATER["<b>Waves the later ranking sets (M)</b><br/>Conditional; same package gates"]
-    space INTERFACES["<b>Interfaces (M / Rust)</b><br/>As each later package qualifies,<br/>per entry point and facility,<br/>in interface switch order"] space
-    DATA["<b>Data off M (M / Rust)</b><br/>Per package and facility; IFCAP after M-06<br/>Data-phase entry gate:<br/>Code including writes and applicable<br/>interfaces accepted in Rust<br/>Follow-on data artefacts accepted<br/>No residual M writer for the file<br/>Prove residual M readers see<br/>authoritative data or defer the file"] RETIRE["<b>M retirement (Rust)</b><br/>Every package the facility runs is in Rust<br/>with data moved, or has signed FBR-04<br/>retirement and data disposition<br/>Residual M scope empty;<br/>then record facility decision"] space
+    columns 26
+    THIN["<b>Thin slice (M / Rust)</b><br/>Accepted baseline: M-01"]:8 space READ["<b>IFCAP sample, read paths (M / Rust)</b><br/>Entry: M-01 and IM-02<br/>Exit: M-02, Tier 1 clauses<br/>for accepted options"]:8 space:9
+    WAVES["<b>Domain waves (M / Rust)</b><br/>Wave 1 after M-05 and M-06<br/>Next wave after prior acceptance"]:8 space:10 REMAIN["<b>IFCAP sample, remaining tiers (M / Rust)</b><br/>Tier 3 rollout: M-03 and M-04<br/>M-05: contract proof, no switch<br/>M-06: pilot routing, then<br/>authorised entry-point switches"]:8
+    space:9 LATER["<b>Waves the later ranking sets (M)</b><br/>Conditional; same package gates"]:8 space:9
+    INTERFACES["<b>Interfaces (M / Rust)</b><br/>As each later package qualifies,<br/>per entry point and facility,<br/>in interface switch order"]:8 space:10 DATA["<b>Data off M (M / Rust)</b><br/>Per package and facility; IFCAP after M-06<br/>Data-phase entry gate:<br/>Code including writes and applicable<br/>interfaces accepted in Rust<br/>Follow-on data artefacts accepted<br/>No residual M writer for the file<br/>Prove residual M readers see<br/>authoritative data or defer the file"]:8
+    space:9 RETIRE["<b>M retirement (Rust)</b><br/>Every package the facility runs is in Rust<br/>with data moved, or has signed FBR-04<br/>retirement and data disposition<br/>Residual M scope empty;<br/>then record facility decision"]:8 space:9
 
     THIN --> READ
     READ --> REMAIN
@@ -16,11 +16,11 @@ block-beta
     INTERFACES --> DATA
     DATA --> RETIRE
 
-    classDef mSide fill:#FFFFFF,stroke:#E69F00,color:#333333
+    classDef sharedSide fill:#FFFFFF,stroke:#333333,color:#333333
+    classDef proposedShared fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:6 4
     classDef proposedM fill:#FFFFFF,stroke:#E69F00,color:#333333,stroke-dasharray:6 4
-    classDef proposedBoth fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:6 4
     classDef proposedRust fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:6 4
-    class THIN mSide
-    class READ proposedM
-    class REMAIN,WAVES,INTERFACES,LATER,DATA proposedBoth
+    class THIN sharedSide
+    class READ,REMAIN,WAVES,INTERFACES,DATA proposedShared
+    class LATER proposedM
     class RETIRE proposedRust

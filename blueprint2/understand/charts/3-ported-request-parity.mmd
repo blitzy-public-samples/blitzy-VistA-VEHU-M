@@ -1,23 +1,34 @@
-sequenceDiagram
-    box white Contract from<br/>the option record
-        participant MO as Menu option<br/>(M)
+flowchart LR
+    subgraph SERVED["Served inquiry (read-only)"]
+        direction TB
+        MO["Menu option (M)<br/><nobr>Supplies the entry contract;</nobr><br/><nobr>makes no runtime call</nobr>"]
+        BR["<nobr>Loopback bridge (Rust)</nobr><br/><nobr>Sends the inquiry session request</nobr>"]
+        WF["<nobr>Ported workflow (Rust)</nobr><br/><nobr>Runs the inquiry and returns</nobr><br/><nobr>the transcript and return value</nobr><br/><nobr>to the loopback bridge</nobr>"]
+        MO ~~~ BR
+        BR --> WF
     end
-    box white Read-only engineering path
-        participant BR as Loopback bridge<br/>(Rust)
-        participant WF as Ported workflow<br/>(Rust)
-        participant HA as Harness and<br/>report writer (Rust)
-        participant CR as Capture reader<br/>(Rust)
+    subgraph PREP["Recorded replay: preparation"]
+        direction TB
+        HA["<nobr>Harness and report writer (Rust)</nobr><br/><nobr>1. Load the golden capture</nobr>"]
+        CR["<nobr>Capture reader (Rust)</nobr><br/><nobr>2. Supply recorded inputs, outputs,</nobr><br/><nobr>context and readiness</nobr>"]
+        READY["<nobr>3. Check readiness; compare</nobr><br/><nobr>recorded and fixed contexts.</nobr><br/><nobr>Then clone the fixture store.</nobr>"]
+        HA --> CR --> READY
     end
+    subgraph CHECK["Recorded replay: execution and checks"]
+        direction TB
+        RUN["<nobr>4. Replay recorded inputs over</nobr><br/><nobr>the fixture store through the same</nobr><br/><nobr>ported workflow. Collect the</nobr><br/><nobr>transcript and return value.</nobr>"]
+        COMPARE["<nobr>5. Compare transcript bytes</nobr><br/><nobr>without normalisation. Check the</nobr><br/><nobr>return value and confirm the</nobr><br/><nobr>store is unchanged from its clone.</nobr>"]
+        VERDICT["<nobr>6. Record the case verdict.</nobr><br/><nobr>Write the outcome to</nobr><br/><nobr>the comparison report.</nobr><br/><nobr>See Requirements and acceptance,</nobr><br/><nobr>Functional requirements</nobr><br/><nobr>(FR-CLASS-01).</nobr>"]
+        RUN --> COMPARE --> VERDICT
+    end
+    SERVED ~~~ PREP
+    PREP --> CHECK
 
-    BR->>WF: Inquiry session<br/>request
-    WF-->>BR: Transcript and<br/>return value
-
-    HA->>CR: Load golden capture
-    CR-->>HA: Inputs, outputs,<br/>context and readiness
-    Note over HA: Check readiness and compare<br/>recorded and fixed contexts
-    Note over HA: Clone the fixture store
-    HA->>WF: Replay recorded inputs<br/>over the fixture store
-    WF-->>HA: Transcript and<br/>return value
-    Note over HA: Compare unchanged transcript<br/>bytes without normalisation.<br/>Corpus MATCH under FR-CLASS-01<br/>requires identical bytes for a<br/>usable in-scope recorded case.
-    Note over HA: Compare return values<br/>and check the store is unchanged
-    Note over HA: Record the verdict.<br/>Signed differences are not MATCH.
+    classDef mSide fill:#FFFFFF,stroke:#E69F00,color:#333333
+    classDef rustNode fill:#FFFFFF,stroke:#0072B2,color:#333333
+    classDef neutral fill:#FFFFFF,stroke:#333333,color:#333333
+    classDef flat filter:none
+    class MO mSide
+    class BR,WF,HA,CR rustNode
+    class READY,RUN,COMPARE,VERDICT,SERVED,PREP,CHECK neutral
+    class MO,BR,WF,HA,CR,READY,RUN,COMPARE,VERDICT,SERVED,PREP,CHECK flat

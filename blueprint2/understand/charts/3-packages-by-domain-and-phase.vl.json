@@ -12,6 +12,7 @@
   "background": "#FFFFFF",
   "width": 336,
   "height": {"step": 62},
+  "padding": {"top": 5, "right": 12, "bottom": 5, "left": 5},
   "data": {
     "values": [
       {"domain": "Revenue, Billing & Supply", "phase": "IFCAP sample", "packages": 1},
@@ -90,7 +91,7 @@
       "transform": [
         {"pivot": "phase", "value": "packages", "groupby": ["domain"]},
         {
-          "calculate": "datum['IFCAP sample'] + ' IFCAP sample  ·  ' + datum['Ranked, in the domain’s wave'] + ' ranked in wave  ·  ' + datum['Waiting for ranking'] + ' waiting for ranking'",
+          "calculate": "(datum['IFCAP sample'] > 0 ? datum['IFCAP sample'] + ' IFCAP sample  ·  ' : '') + datum['Ranked, in the domain’s wave'] + ' ranked in wave  ·  ' + datum['Waiting for ranking'] + ' waiting for ranking'",
           "as": "phase_counts"
         }
       ],
