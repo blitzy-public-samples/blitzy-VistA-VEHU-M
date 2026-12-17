@@ -1,0 +1,23 @@
+flowchart LR
+    ifcap["IFCAP"]
+    wave4["IFCAP wave 4"]
+    wave5["IFCAP wave 5"]
+    prct["WP-IFCAP-PRCT"]
+    prc1["WP-IFCAP-PRC1"]
+    prc2["WP-IFCAP-PRC2"]
+    prcr["WP-IFCAP-PRCR"]
+    prca["WP-IFCAP-PRCA"]
+    prcm["WP-IFCAP-PRCM"]
+    prcn["WP-IFCAP-PRCN"]
+
+    ifcap --- wave4
+    ifcap --- wave5
+    wave4 --- prct
+    wave4 --- prc1
+    wave4 --- prc2
+    wave4 --- prcr
+    wave5 --- prca
+    wave5 --- prcm
+    wave5 --- prcn
+
+    classDef default fill:#FFFFFF,stroke:#333333,color:#333333,font-size:14px

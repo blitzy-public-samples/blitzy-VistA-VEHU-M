@@ -1,0 +1,39 @@
+flowchart LR
+    scheduling["Scheduling (M)"]
+    orderEntry["Order Entry<br/>Results Reporting (M)"]
+    ifcap["IFCAP (M)"]
+    receivable["Accounts<br/>Receivable (M)"]
+    vitals["General Medical<br/>Record - Vitals (M)"]
+    claims["E Claims<br/>Management Engine (M)"]
+    cmop["CMOP (M)"]
+    problemList["Problem List (M)"]
+    codeSheet["Generic Code<br/>Sheet (M)"]
+    listManager["List Manager (M)"]
+    otherRanked["Other ranked<br/>packages (M)"]
+    outsideRanking["Packages outside<br/>the ranking (M)"]
+
+    scheduling -->|228| listManager
+    orderEntry -->|78| listManager
+    ifcap -->|44| listManager
+    ifcap -->|6| codeSheet
+    ifcap -->|2| orderEntry
+    receivable -->|159| listManager
+    claims -->|61| listManager
+    claims -->|1| cmop
+    claims -->|1| vitals
+    problemList -->|21| listManager
+
+    scheduling ==>|4,514| outsideRanking
+    orderEntry ==>|3,025| outsideRanking
+    ifcap ==>|4,164| outsideRanking
+    receivable ==>|2,230| outsideRanking
+    vitals ==>|424| outsideRanking
+    claims ==>|448| outsideRanking
+    cmop ==>|527| outsideRanking
+    problemList ==>|314| outsideRanking
+    codeSheet ==>|51| outsideRanking
+    listManager ==>|83| outsideRanking
+    otherRanked ==>|1,630| outsideRanking
+
+    classDef mSide fill:#FFFFFF,stroke:#E69F00,color:#333333
+    class scheduling,orderEntry,ifcap,receivable,vitals,claims,cmop,problemList,codeSheet,listManager,otherRanked,outsideRanking mSide

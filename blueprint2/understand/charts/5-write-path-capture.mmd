@@ -1,0 +1,27 @@
+block-beta
+    columns 11
+    IMAGE["Pin the VistA image (M)"]:3 space CASE["Isolate each case (new)<br/>One snapshot for<br/>equivalent starts"]:3 space CAPTURE["Record the case twice (M)<br/>Transcript, return value,<br/>before and after exports,<br/>contracted outbound artefacts"]:3
+    space:11
+    RUN["Run from the equivalent<br/>before-state (Rust)"]:3 space PUBLISH["Publish the digest list<br/>last (M)"]:3 space GATE{{"Usable in-scope recording?<br/>Runs and exports<br/>identical? (M)"}}:3
+    space:11
+    BYTES["Compare byte for byte (new)<br/>Transcript, return value<br/>and after-state<br/>No normalisation"]:3 space EFFECTS["Compare contracted<br/>outbound artefacts (new)<br/>Queued HL7 messages,<br/>TaskMan tasks, MailMan messages"]:3 space VERDICT["Assign one verdict (new)"]:3
+    space:11
+    space:8 REPORT["Write the report once (new)<br/>Record signed differences<br/>separately under FR-CLASS-01"]:3
+
+    IMAGE --> CASE
+    CASE --> CAPTURE
+    CAPTURE --> GATE
+    GATE -- "Yes" --> PUBLISH
+    GATE -- "No: not MATCH" --> VERDICT
+    PUBLISH --> RUN
+    RUN --> BYTES
+    BYTES --> EFFECTS
+    EFFECTS --> VERDICT
+    VERDICT --> REPORT
+
+    classDef proposedM fill:#FFFFFF,stroke:#E69F00,color:#333333,stroke-dasharray:6 4
+    classDef proposedRust fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:6 4
+    classDef proposedShared fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:6 4
+    class IMAGE,CAPTURE,GATE,PUBLISH proposedM
+    class RUN proposedRust
+    class CASE,BYTES,EFFECTS,VERDICT,REPORT proposedShared

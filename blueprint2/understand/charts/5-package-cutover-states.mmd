@@ -1,0 +1,23 @@
+block-beta
+    columns 3
+    MServes("M serves") space Recorded("Recorded")
+    space:3
+    RolledBack("Rolled back<br/>Configuration restores<br/>user routing and all switched<br/>entry points to M") space Coexisting("Coexisting")
+    space:3
+    RustServes("Rust serves<br/>Accepted options (Rust)<br/>Residual paths (M)<br/>until moved or retired") space Accepted("Accepted<br/>Routing unchanged<br/>Per facility and package")
+
+    MServes -- "Original behaviour<br/>recorded" --> Recorded
+    Recorded -- "Capture published;<br/>Rust compared beside M" --> Coexisting
+    Coexisting -- "Facility parity proof passes;<br/>named reviewer accepts<br/>the options" --> Accepted
+    Accepted -- "Residual M scope<br/>approved; cut-over<br/>authorised" --> RustServes
+    RustServes -- "Authorised rollback;<br/>if writer switched,<br/>data-phase fallback first" --> RolledBack
+    RolledBack -- "M service confirmed" --> MServes
+
+    classDef mSide fill:#FFFFFF,stroke:#E69F00,color:#333333,line-height:1.1
+    classDef common fill:#FFFFFF,stroke:#333333,color:#333333,line-height:1.1
+    classDef plannedCommon fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:5 3,line-height:1.1
+    classDef plannedRust fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:5 3,line-height:1.1
+    class MServes mSide
+    class Recorded,Coexisting,Accepted common
+    class RustServes plannedRust
+    class RolledBack plannedCommon

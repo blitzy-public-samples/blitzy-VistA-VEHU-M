@@ -1,0 +1,121 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {"text": "Programme milestones by sequence step", "anchor": "start"},
+  "description": "Bars show phase order and where phases overlap; diamonds mark programme milestones, and the dashed bar marks waves that depend on a later ranking.",
+  "width": 594,
+  "height": {"step": 30},
+  "background": "#FFFFFF",
+  "datasets": {
+    "spans": [
+      {"row": "Thin slice", "first_step": 1, "last_step": 1, "kind": "Phase span"},
+      {"row": "IFCAP read paths", "first_step": 2, "last_step": 2, "kind": "Phase span"},
+      {"row": "IFCAP remaining tiers", "first_step": 3, "last_step": 4, "kind": "Phase span"},
+      {"row": "Domain wave 1", "first_step": 5, "last_step": 5, "kind": "Phase span"},
+      {"row": "Domain wave 2", "first_step": 6, "last_step": 6, "kind": "Phase span"},
+      {"row": "Domain wave 3", "first_step": 7, "last_step": 7, "kind": "Phase span"},
+      {"row": "Domain wave 4", "first_step": 8, "last_step": 8, "kind": "Phase span"},
+      {"row": "Waves the later ranking sets", "first_step": 9, "last_step": 9, "kind": "Conditional phase span"},
+      {"row": "Interfaces", "first_step": 4, "last_step": 9, "kind": "Phase span"},
+      {"row": "Data off M", "first_step": 5, "last_step": 10, "kind": "Phase span"},
+      {"row": "M retirement", "first_step": 11, "last_step": 11, "kind": "Phase span"}
+    ],
+    "milestones": [
+      {"id": "M-01", "step": 1, "slot": 1, "row": "Thin slice"},
+      {"id": "M-02", "step": 2, "slot": 1, "row": "IFCAP read paths"},
+      {"id": "M-03", "step": 3, "slot": 1, "row": "IFCAP remaining tiers"},
+      {"id": "M-04", "step": 3, "slot": 2, "row": "IFCAP remaining tiers"},
+      {"id": "M-05", "step": 4, "slot": 1, "row": "IFCAP remaining tiers"},
+      {"id": "M-06", "step": 4, "slot": 2, "row": "IFCAP remaining tiers"},
+      {"id": "M-07", "step": 5, "slot": 1, "row": "Domain wave 1"},
+      {"id": "M-08", "step": 6, "slot": 1, "row": "Domain wave 2"},
+      {"id": "M-09", "step": 7, "slot": 1, "row": "Domain wave 3"},
+      {"id": "M-10", "step": 8, "slot": 1, "row": "Domain wave 4"},
+      {"id": "M-11", "step": 5, "slot": 1, "row": "Data off M"},
+      {"id": "M-12", "step": 11, "slot": 1, "row": "M retirement"}
+    ]
+  },
+  "encoding": {
+    "y": {
+      "field": "row",
+      "type": "ordinal",
+      "scale": {
+        "domain": [
+          "Thin slice", "IFCAP read paths", "IFCAP remaining tiers", "Domain wave 1", "Domain wave 2",
+          "Domain wave 3", "Domain wave 4", "Waves the later ranking sets", "Interfaces", "Data off M", "M retirement"
+        ]
+      },
+      "axis": {"title": "Phase", "labelLimit": 180, "labelPadding": 8, "grid": false, "domain": false, "ticks": false}
+    }
+  },
+  "layer": [
+    {
+      "data": {"name": "spans"},
+      "mark": {
+        "type": "rect",
+        "height": 11,
+        "strokeWidth": 1.5,
+        "strokeDash": {"expr": "datum.kind === 'Conditional phase span' ? [4, 2] : []"}
+      },
+      "encoding": {
+        "x": {
+          "field": "first_step",
+          "type": "ordinal",
+          "bandPosition": 0,
+          "scale": {"type": "band", "domain": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "padding": 0},
+          "axis": {"title": "Sequence step", "labelAngle": 0, "grid": true, "gridColor": "#E4E4E4", "tickBand": "extent", "tickSize": 4}
+        },
+        "x2": {"field": "last_step", "bandPosition": 1},
+        "fill": {"condition": {"test": "datum.kind === 'Conditional phase span'", "value": "#E69F00"}, "value": "#0072B2"},
+        "fillOpacity": {"condition": {"test": "datum.kind === 'Conditional phase span'", "value": 0.2}, "value": 1},
+        "stroke": {
+          "field": "kind",
+          "type": "nominal",
+          "scale": {"domain": ["Phase span", "Conditional phase span"], "range": ["#0072B2", "#333333"]},
+          "legend": {
+            "title": null,
+            "orient": "bottom",
+            "direction": "horizontal",
+            "symbolType": "stroke",
+            "labelLimit": 220,
+            "labelExpr": "datum.label === 'Conditional phase span' ? datum.label + ' (dashed)' : datum.label"
+          }
+        }
+      }
+    },
+    {
+      "data": {"name": "milestones"},
+      "encoding": {
+        "x": {"field": "step", "type": "ordinal", "scale": {"type": "band"}},
+        "xOffset": {
+          "field": "slot",
+          "type": "ordinal",
+          "scale": {"type": "point", "domain": [1, 2], "padding": 0.5}
+        }
+      },
+      "layer": [
+        {
+          "mark": {"type": "point", "filled": true, "size": 68, "opacity": 1, "color": "#333333", "stroke": "#FFFFFF", "strokeWidth": 1},
+          "encoding": {
+            "shape": {
+              "datum": "Programme milestone",
+              "type": "nominal",
+              "scale": {"domain": ["Programme milestone"], "range": ["diamond"]},
+              "legend": {"title": null, "orient": "bottom", "direction": "horizontal"}
+            }
+          }
+        },
+        {
+          "mark": {"type": "text", "align": "center", "baseline": "bottom", "dy": -7, "fontSize": 10, "fontWeight": "bold", "color": "#333333"},
+          "encoding": {"text": {"field": "id", "type": "nominal"}}
+        }
+      ]
+    }
+  ],
+  "config": {
+    "font": "Liberation Sans",
+    "view": {"stroke": null},
+    "title": {"color": "#333333", "fontSize": 14, "offset": 12},
+    "axis": {"labelColor": "#333333", "titleColor": "#333333", "labelFontSize": 11, "titleFontSize": 12, "titlePadding": 8},
+    "legend": {"labelColor": "#333333", "labelFontSize": 11}
+  }
+}

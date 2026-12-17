@@ -1,0 +1,28 @@
+block-beta
+    columns 3
+    THIN["<b>Thin slice</b><br/>M serves; Rust is compared"] space READ["<b>IFCAP sample, read paths</b><br/>M serves during Rust proof (new)<br/>Entry: M-01 acceptance and IM-02 baseline<br/>Exit: M-02 Tier 1 option disposition<br/>and acceptance of applicable clauses"]
+    space:3
+    REMAIN["<b>IFCAP sample, remaining tiers</b><br/>Tier 2 needs the Rust facility layer (new)<br/>Tier 3 rollout waits on M-03 write-path<br/>proof and M-04 Tier 2 acceptance<br/>M-05: contract evidence, no switch"] space WAVES["<b>Domain waves</b><br/>Ranked packages move from M to Rust<br/>Wave 1 waits on M-05 and M-06 pilot cut-over<br/>Later waves wait on prior wave acceptance"]
+    space:3
+    INTERFACES["<b>Interfaces</b><br/>M-06 pilot switches follow M-05 evidence<br/>M to Rust per facility, in interface switch order<br/>Inbound: accepted Rust provider<br/>Outbound: accepted migrating caller"] space LATER["<b>Waves the later ranking sets</b><br/>Conditional on the customer’s later ranking<br/>M serves packages while they wait<br/>Same interface gates apply"]
+    space:3
+    DATA["<b>Data off M</b><br/>M to Rust per package and facility; IFCAP first<br/>Package code and interfaces accepted<br/>Data-phase entry: residual M writer check"] space RETIRE["<b>M retirement</b><br/>Per facility (Rust)<br/>Facility retirement entry gate:<br/>empty residual M scope"]
+
+    THIN --> READ
+    READ --> REMAIN
+    REMAIN --> WAVES
+    REMAIN --> INTERFACES
+    WAVES -.-> LATER
+    WAVES --> INTERFACES
+    LATER -.-> INTERFACES
+    INTERFACES --> DATA
+    DATA --> RETIRE
+
+    classDef mSide fill:#FFFFFF,stroke:#E69F00,color:#333333
+    classDef proposedM fill:#FFFFFF,stroke:#E69F00,color:#333333,stroke-dasharray:6 4
+    classDef proposedBoth fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:6 4
+    classDef proposedRust fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:6 4
+    class THIN mSide
+    class READ proposedM
+    class REMAIN,WAVES,INTERFACES,LATER,DATA proposedBoth
+    class RETIRE proposedRust

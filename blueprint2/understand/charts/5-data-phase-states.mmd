@@ -1,0 +1,21 @@
+stateDiagram-v2
+    direction TB
+    state "<b>M globals authoritative</b> (M)" as M
+    state "<b>Exported and loaded</b> (new)" as Loaded
+    state "<b>Compared</b> (new)" as Compared
+    state "<b>Rust store authoritative</b> (Rust)<br/><b>Data-phase exit gate</b><br/><nobr>The named reviewer accepts the switch and closes the rollback window</nobr>" as Rust
+    state "<nobr><b>Reconciled and rolled back to M globals</b> (M, new)</nobr>" as RolledBack
+
+    M --> Loaded: <nobr><b>Data-phase entry gate</b>: accepted code, including write paths</nobr><br/><nobr>Accepted interfaces and follow-on data artifacts</nobr><br/><nobr>No residual M writer for any file in the switch</nobr><br/><nobr>Export from M and load into the Rust store</nobr>
+    Loaded --> Compared: <nobr>Paired exports match for in-scope records at the switch checkpoint</nobr>
+    Compared --> Rust: <nobr>Switch the sole writer of record from M to Rust</nobr>
+    Rust --> RolledBack: <nobr><b>Rollback before the window closes</b>: quiesce affected writes</nobr><br/><nobr>Export Rust-written records and load them into M</nobr><br/><nobr>Reconcile to a checkpoint and validate paired exports</nobr><br/><nobr>Only then return writer, interface and routing authority together</nobr>
+
+    classDef m fill:#FFFFFF,stroke:#E69F00,color:#333333
+    classDef shared fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:5 3
+    classDef rust fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:5 3
+    classDef fallback fill:#FFFFFF,stroke:#E69F00,color:#333333,stroke-dasharray:5 3
+    class M m
+    class Loaded,Compared shared
+    class Rust rust
+    class RolledBack fallback
