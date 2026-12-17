@@ -42,6 +42,8 @@ The figure separates rules the inquiry preserves from rules on paths it does not
 | PRCHDP2 | 5 | 4 | 1 | 1 |
 | PRCFSITE | 4 | 6 | 6 | 161 |
 
+[Open the full-size IFCAP rules by routine chart](charts/2-rules-preserved-by-routine.svg)
+
 **Caller reach.** PRCFSITE has the widest reach. Its callers include Accounts Receivable, Equipment Turn-In Request, Fee Basis and Prosthetics, as well as IFCAP and the unregistered Uncategorized group. Accounts Receivable also references PRCHPAT. PRCHRPT, PRCHDP1 and PRCHDP2 have only IFCAP callers. These counts are derived from the call graph and carry Medium confidence.
 
 **Rule kinds.** PRCH and PRCF are routine families within IFCAP. The split shows that the inquiry preserves the catalogued formatting rules but reproduces few validation decisions.
@@ -164,11 +166,9 @@ Facility versions other than the recorded VEHU image are design intent here. Dif
 
 This is a code-level review, not a penetration test. It starts with static patterns across VistA, then narrows to the recorded IFCAP and migrated-code findings. No exploit is reproduced.
 
-::: {style="break-inside: avoid"}
 ![Whole-export census of routines containing text that matches hard-to-port construct patterns.](charts/2-hard-construct-census.png)
 
 *Whole-export census of routines containing text that matches hard-to-port construct patterns.*
-:::
 
 | Construct | Routines with a match | Matching lines | What the pattern matches |
 | --- | --- | --- | --- |
@@ -328,11 +328,9 @@ Dynamic analysis, fuzzing, dependency auditing and hostile-input testing are out
 - **Facility types.** The five types are joint DoD–VA hospitals, polytrauma hospitals, standard medical centres, community hospitals (about 60) and multi-campus health systems.
 - **Named sites.** Augusta has its own warehouse. Huntington is a community hospital supplied from another centre's warehouse. The customer names Lebanon VA Medical Center in Pennsylvania as the top performer and Ann Arbor as an innovation hub.
 
-::: {style="break-inside: avoid"}
 **Data files**
 
 | File | Contents | Columns |
 | --- | --- | --- |
 | [data/2-current-business-rules.csv](data/2-current-business-rules.csv) | Current IFCAP rules, port preservation, caller reach and future-rule links. | `rule_id`, `package`, `kind`, `routine`, `label`, `rule`, `preserved_by_port`, `reach_caller_packages`, `changed_by_future_rule` |
 | [data/2-security-findings.csv](data/2-security-findings.csv) | Finding severities, weakness classes, affected code, recommended controls and target verdicts. | `id`, `severity`, `cwe`, `weakness`, `package`, `routine`, `in_migrated_code`, `recommended_fix`, `target_verdict` |
-:::
