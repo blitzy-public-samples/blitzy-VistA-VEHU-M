@@ -38,8 +38,12 @@
   },
   "layer": [
     {
+      "transform": [
+        {"calculate": "'Routine: ' + datum.routine + '; Preserved by the port: ' + datum.disposition + '; Business rules: ' + datum.rules", "as": "segment_description"}
+      ],
       "mark": {"type": "bar", "stroke": "#333333", "strokeWidth": 0.75},
       "encoding": {
+        "description": {"field": "segment_description", "type": "nominal"},
         "y": {
           "field": "segment_end",
           "type": "quantitative",
