@@ -1,0 +1,33 @@
+flowchart LR
+    PARTIES["External parties"]
+    subgraph SHARED["Shared transports and registries (M)"]
+        direction TB
+        RPC["RPC Broker (M)<br/>Inbound and outbound"]
+        HL7["HL7 (M)<br/>Inbound and outbound"]
+        LINK["VistALink (M)<br/>Inbound"]
+        WEB["Web Services Client (M)<br/>Outbound"]
+        MAIL["MailMan (M)<br/>Domain exchange"]
+        TASK["Kernel TaskMan (M)<br/>Local queue only"]
+        RPC ~~~ HL7 ~~~ LINK ~~~ WEB ~~~ MAIL ~~~ TASK
+    end
+    ADAPTERS["Coexistence bridge adapters (new)"]
+    LEGACY["Package entry points (M)<br/>Not switched"]
+    CONTRACTS["Module interface contracts (Rust, new)<br/>Facility-authorised entry points"]
+    APP["Common application (Rust)<br/>Accepted inbound provider<br/>Accepted outbound caller"]
+
+    PARTIES <--> SHARED
+    SHARED --- ADAPTERS
+    ADAPTERS <--> LEGACY
+    ADAPTERS <--> CONTRACTS
+    CONTRACTS <--> APP
+
+    classDef common fill:#FFFFFF,stroke:#333333,color:#333333
+    classDef legacy fill:#FFFFFF,stroke:#E69F00,color:#333333
+    classDef rust fill:#FFFFFF,stroke:#0072B2,color:#333333
+    classDef proposedBridge fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:6 4
+    classDef proposedRust fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:6 4
+    class PARTIES common
+    class SHARED,RPC,HL7,LINK,WEB,MAIL,TASK,LEGACY legacy
+    class ADAPTERS proposedBridge
+    class CONTRACTS proposedRust
+    class APP rust

@@ -1,0 +1,28 @@
+flowchart TD
+    FOUND["A facility difference<br/>is found (both)"]
+    REG{"Difference register<br/>(Rust, new)"}
+    C1["The same job done<br/>another way (Rust, new)"]
+    C2["A legitimate local<br/>need (Rust, new)"]
+    C3["A defect<br/>(Rust, new)"]
+    C4["Obsolete<br/>(both, new)"]
+    H1["Map it to the<br/>common behaviour<br/>(Rust, new)"]
+    H2["Make it a<br/>configuration option<br/>(Rust, new)"]
+    H3["Fix it in the<br/>common application<br/>(Rust, new)"]
+    H4["Retire it with<br/>the facility's sign-off<br/>(both, new)"]
+
+    FOUND -->|"Choose one class (FBR-04)"| REG
+    REG --> C1
+    REG --> C2
+    REG --> C3
+    REG --> C4
+    C1 --> H1
+    C2 --> H2
+    C3 --> H3
+    C4 --> H4
+
+    classDef bothNode stroke:#333333,fill:#FFFFFF
+    classDef bothNew stroke:#333333,fill:#FFFFFF,stroke-dasharray:6 4
+    classDef rustNew stroke:#0072B2,fill:#FFFFFF,stroke-dasharray:6 4
+    class FOUND bothNode
+    class C4,H4 bothNew
+    class REG,C1,C2,C3,H1,H2,H3 rustNew

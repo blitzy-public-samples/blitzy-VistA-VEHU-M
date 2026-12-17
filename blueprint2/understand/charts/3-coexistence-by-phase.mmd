@@ -1,0 +1,34 @@
+flowchart LR
+    subgraph SCOPE["Interface scope"]
+        direction TB
+        FAMILIES["Interface families (M and Rust)<br/>RPC Broker, HL7, VistALink<br/>Web services, MailMan, TaskMan"]
+        SHARED["Shared transports and registries<br/>(M and Rust)<br/>Move in their owner's phase"]
+        LOOPBACK["Loopback bridge (Rust)<br/>Engineering only"]
+        FAMILIES -.- SHARED
+        SHARED ~~~ LOOPBACK
+    end
+    subgraph USERS["Package user routing"]
+        direction TB
+        BASE["Compare beside VistA (M)<br/>M holds all three authorities"]
+        CONTRACT["Contract evidence (M)<br/>Published contract<br/>Tests pass<br/>No authority switches"]
+        ROUTING["Package cut-over (new)<br/>Accepted options: Rust<br/>Residual paths: M<br/>Entry points and writer: M"]
+        BASE --> CONTRACT --> ROUTING
+    end
+    subgraph SWITCHES["Entry points and writer"]
+        direction TB
+        INTERFACE["Interface switch (new)<br/>Facility authorises<br/>Coexistence bridge switches to Rust<br/>Inbound: accepted Rust provider<br/>Outbound: accepted migrating caller<br/>Unswitched points and writer: M"]
+        DATA["Data off M (new)<br/>M is the sole writer before the data gate<br/>Rust uses writable globals adapter<br/>After the gate: Rust writes switched files<br/>Other files: M"]
+        RETIRE["M retirement (Rust)<br/>Residual M scope empty"]
+        INTERFACE --> DATA --> RETIRE
+    end
+    SCOPE ~~~ USERS
+    USERS --> SWITCHES
+
+    classDef mSide fill:#FFFFFF,stroke:#E69F00,color:#333333
+    classDef rustSide fill:#FFFFFF,stroke:#0072B2,color:#333333
+    classDef sharedSide fill:#FFFFFF,stroke:#333333,color:#333333
+    classDef sharedNew fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:6 4
+    class BASE,CONTRACT mSide
+    class LOOPBACK,RETIRE rustSide
+    class FAMILIES,SHARED sharedSide
+    class ROUTING,INTERFACE,DATA sharedNew

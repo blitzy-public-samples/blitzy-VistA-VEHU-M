@@ -1,0 +1,57 @@
+flowchart TB
+    subgraph Access["Facility access"]
+        direction LR
+        Users["Users (M and Rust)"]
+        Bridge["Coexistence bridge (new)"]
+        Adapters["Interface adapters (new)"]
+        Users --> Bridge
+        Bridge --- Adapters
+    end
+
+    subgraph Application["Common application code base (Rust, new)"]
+        direction TB
+        Domains["Domain module<br/>groups (new)"]
+        Facility["Facility layer and<br/>onboarding (new)"]
+        Contracts["Module contracts and<br/>inventory record (new)"]
+        Purchasing["Purchasing write rules (new)"]
+        Domains --- Purchasing
+        Facility ~~~ Contracts
+    end
+
+    subgraph Legacy["Remaining VistA (M)"]
+        direction TB
+        Routines["Remaining routines<br/>and interfaces (M)"]
+        Globals["FileMan globals (M)"]
+        Routines --> Globals
+    end
+
+    subgraph Writers["Write paths by authority"]
+        direction LR
+        Writable["Writable globals<br/>adapter (new):<br/>M holds authority"]
+        Store["Rust-owned store (new):<br/>Rust holds authority"]
+        Writable ~~~ Store
+    end
+
+    subgraph Engineering["Engineering comparison (Rust)"]
+        direction LR
+        Loopback["Loopback bridge (Rust)"]
+        Inquiry["IFCAP purchase-order<br/>inquiry (Rust)"]
+        Runtime["Read-only runtime (Rust)"]
+        Loopback --> Inquiry --> Runtime
+    end
+
+    Access -->|Accepted options| Application
+    Access -->|M-served paths| Legacy
+    Application -->|Accepted write paths| Writers
+    Writers ~~~ Engineering
+
+    classDef sharedNode fill:#FFFFFF,stroke:#333333,color:#333333
+    classDef mNode fill:#FFFFFF,stroke:#E69F00,color:#333333
+    classDef rustNode fill:#FFFFFF,stroke:#0072B2,color:#333333
+    classDef proposedRust fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:6 4
+    classDef proposedShared fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:6 4
+    class Users sharedNode
+    class Routines,Globals mNode
+    class Loopback,Inquiry,Runtime rustNode
+    class Application,Domains,Facility,Contracts,Purchasing,Writable,Store proposedRust
+    class Bridge,Adapters proposedShared

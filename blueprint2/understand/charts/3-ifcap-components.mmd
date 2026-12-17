@@ -1,0 +1,40 @@
+flowchart TB
+    subgraph existing["IFCAP inquiry crate (Rust)"]
+        LIB["Crate root<br/>(Rust)"]
+        INQ["Ported inquiry<br/>(Rust)"]
+        SESS["Session model<br/>(Rust)"]
+        STORE["Read-only store<br/>(Rust)"]
+        GOLD["Capture and<br/>corpus reader<br/>(Rust)"]
+        CORP["Corpus model<br/>and gate (Rust)"]
+        BRIDGE["Loopback bridge<br/>(Rust)"]
+        HARN["Harness and<br/>report writer<br/>(Rust)"]
+
+        LIB -->|exposes store type| STORE
+        CORP -->|case model| HARN
+        BRIDGE --> INQ
+        HARN --> INQ
+        GOLD -.->|recorded inputs| INQ
+        INQ --> SESS
+        INQ --> STORE
+    end
+
+    subgraph proposed["Proposed IFCAP components (Rust)"]
+        DIFF["Difference<br/>register (new)"]
+        CONF["Facility<br/>configuration (new)"]
+        CUT["Cut-over<br/>control (new)"]
+        MIC["Module interface<br/>contracts (new)"]
+        DIFF -->|local needs| CONF
+
+        subgraph writePaths["Future write-path option group (new)"]
+            CAT["Common catalog<br/>entry (new)"]
+            GUARD["Process step<br/>guards (new)"]
+            SPLIT["Split-purchase<br/>flag (new)"]
+        end
+    end
+
+    existing ~~~ proposed
+    classDef rustNode fill:#FFFFFF,stroke:#0072B2,color:#333333
+    classDef newComp fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:6 4
+    class LIB,INQ,SESS,STORE,GOLD,CORP,BRIDGE,HARN rustNode
+    class DIFF,CONF,CUT,MIC,CAT,GUARD,SPLIT newComp
+    style writePaths fill:#FFFFFF,stroke:#333333,stroke-dasharray:6 4
