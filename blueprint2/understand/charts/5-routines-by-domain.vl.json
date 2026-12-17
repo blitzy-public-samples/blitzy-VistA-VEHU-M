@@ -18,11 +18,11 @@
       {"domain": "Clinical Care & Orders", "segment": "Dental", "routines": 147, "position": 4},
       {"domain": "Clinical Care & Orders", "segment": "Occurrence Screen", "routines": 90, "position": 5},
       {"domain": "Clinical Care & Orders", "segment": "Problem List", "routines": 95, "position": 6},
-      {"domain": "Clinical Care & Orders", "segment": "Outside the ranking", "routines": 9764, "position": 7},
+      {"domain": "Clinical Care & Orders", "segment": "Outside the ranking", "routines": 9591, "position": 7},
       {"domain": "Infrastructure & Integration", "segment": "Patient Data Exchange", "routines": 188, "position": 1},
       {"domain": "Infrastructure & Integration", "segment": "Clinical Info Resource Network", "routines": 125, "position": 2},
       {"domain": "Infrastructure & Integration", "segment": "List Manager", "routines": 48, "position": 3},
-      {"domain": "Infrastructure & Integration", "segment": "Outside the ranking", "routines": 8684, "position": 4},
+      {"domain": "Infrastructure & Integration", "segment": "Outside the ranking", "routines": 8857, "position": 4},
       {"domain": "Pharmacy & Diagnostics", "segment": "CMOP", "routines": 143, "position": 1},
       {"domain": "Pharmacy & Diagnostics", "segment": "Pharmacy Benefits Management", "routines": 121, "position": 2},
       {"domain": "Pharmacy & Diagnostics", "segment": "Outside the ranking", "routines": 5616, "position": 3}

@@ -19,10 +19,10 @@
       {"domain": "Revenue, Billing & Supply", "phase": "Waiting for ranking", "packages": 16},
       {"domain": "Clinical Care & Orders", "phase": "IFCAP sample", "packages": 0},
       {"domain": "Clinical Care & Orders", "phase": "Ranked, in the domain’s wave", "packages": 6},
-      {"domain": "Clinical Care & Orders", "phase": "Waiting for ranking", "packages": 51},
+      {"domain": "Clinical Care & Orders", "phase": "Waiting for ranking", "packages": 49},
       {"domain": "Infrastructure & Integration", "phase": "IFCAP sample", "packages": 0},
       {"domain": "Infrastructure & Integration", "phase": "Ranked, in the domain’s wave", "packages": 3},
-      {"domain": "Infrastructure & Integration", "phase": "Waiting for ranking", "packages": 104},
+      {"domain": "Infrastructure & Integration", "phase": "Waiting for ranking", "packages": 106},
       {"domain": "Pharmacy & Diagnostics", "phase": "IFCAP sample", "packages": 0},
       {"domain": "Pharmacy & Diagnostics", "phase": "Ranked, in the domain’s wave", "packages": 2},
       {"domain": "Pharmacy & Diagnostics", "phase": "Waiting for ranking", "packages": 19}

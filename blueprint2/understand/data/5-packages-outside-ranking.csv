@@ -60,7 +60,7 @@ HEALTH DATA & INFORMATICS,Health Data and Informatics,HDI,Infrastructure & Integ
 EMERGENCY DEPARTMENT INTEGRATION SOFTWARE,Emergency Department Integration Software,EDP,Clinical Care & Orders,Supports integration of emergency department workflows.,measured,81,8533
 VA POINT OF SERVICE,VA Point of Service,VPS,Infrastructure & Integration,not stated,measured,48,8503
 VA CERTIFIED COMPONENTS - DSSI,VA Certified Components - DSSI,DSIC,Infrastructure & Integration,not stated,measured,66,8276
-RECORD TRACKING,Record Tracking,RT,Clinical Care & Orders,Tracks records.,measured,154,8189
+RECORD TRACKING,Record Tracking,RT,Infrastructure & Integration,Tracks records.,measured,154,8189
 MASTER PATIENT INDEX VISTA,Master Patient Index VistA,MPIF;MPIP,Clinical Care & Orders,Maintains a master patient index.,measured,72,8133
 VBECS,VBECS,VBEC,Infrastructure & Integration,not stated,measured,63,7629
 VENDOR - ISI,Vendor - ISI,ISI,Infrastructure & Integration,not stated,measured,61,7615
@@ -91,7 +91,7 @@ WEST PALM BEACH VAMC,West Palm Beach VAMC,AXA,Infrastructure & Integration,not s
 PROSTHETICS VISION 4 SIGHT II,Prosthetics Vision 4 Sight II,RMPV,"Revenue, Billing & Supply",Supports prosthetics services.,measured,18,2267
 AUTHORIZATION/SUBSCRIPTION,Authorization Subscription,USR,Infrastructure & Integration,Manages authorisations and subscriptions.,measured,36,2199
 UTILIZATION MANAGEMENT ROLLUP,Utilization Management Rollup,IBQ,"Revenue, Billing & Supply",Consolidates utilisation management data.,measured,39,2169
-SHIFT HANDOFF TOOL,Shift Handoff Tool,CRHD,Clinical Care & Orders,Supports handoff between shifts.,measured,19,2102
+SHIFT HANDOFF TOOL,Shift Handoff Tool,CRHD,Infrastructure & Integration,Supports handoff between shifts.,measured,19,2102
 ENTERPRISE TERMINOLOGY SERVICES,Enterprise Terminology Services,ETS,Infrastructure & Integration,Provides shared terminology services.,measured,10,2070
 VISUAL IMPAIRMENT SERVICE TEAM,Visual Impairment Service Team,ANRV,Clinical Care & Orders,Supports services for people with visual impairment.,measured,32,1964
 GEN. MED. REC. - I/O,General Medical Record - IO,GMRD;GMRY,Clinical Care & Orders,Supports input and output for the general medical record.,measured,49,1956
@@ -122,7 +122,7 @@ CORBA SERVICES,CORBA Services,OMG,Infrastructure & Integration,Provides services
 OLD DMMS,Old DMMS,PRM,Infrastructure & Integration,not stated,measured,21,765
 SCREEN HANDLER FOR FILEMAN,Screen Handler for Fileman,DJ,Infrastructure & Integration,Handles screens for FileMan.,measured,20,741
 FUNCTIONAL INDEPENDENCE,Functional Independence,RMIM,Clinical Care & Orders,not stated,measured,7,709
-WOUNDED INJURED & ILL WARRIORS,Wounded Injured and Ill Warriors,WII,Clinical Care & Orders,"Supports services for wounded, injured and ill service members.",measured,10,708
+WOUNDED INJURED & ILL WARRIORS,Wounded Injured and Ill Warriors,WII,Clinical Care & Orders,not stated,measured,10,708
 BIRMINGHAM CIOFO,Birmingham CIOFO,A3,Infrastructure & Integration,not stated,measured,20,624
 WEBVRAM,WEBVRAM,WEBG,Infrastructure & Integration,not stated,measured,7,575
 PROVIDENCE VAMC,Providence VAMC,AQA,Infrastructure & Integration,not stated,measured,5,507
@@ -139,7 +139,7 @@ NDBI,NDBI,A7R,Infrastructure & Integration,not stated,measured,3,211
 ELECTRONIC SIGNATURE,Electronic Signature,XOBE,Infrastructure & Integration,Supports electronic signing.,measured,1,204
 VENDOR - AUDIOFAX INC.,Vendor - Audiofax Inc,VEX,Infrastructure & Integration,not stated,measured,1,177
 NATIONAL LABORATORY TEST,National Laboratory Test,NLT,Pharmacy & Diagnostics,Supports national laboratory test information.,measured,4,174
-SPINAL CORD DYSFUNCTION,Spinal Cord Dysfunction,SPN,Clinical Care & Orders,Supports care for spinal cord dysfunction.,measured,4,172
+SPINAL CORD DYSFUNCTION,Spinal Cord Dysfunction,SPN,Clinical Care & Orders,not stated,measured,4,172
 MICOM,Micom,CUAA,Infrastructure & Integration,not stated,measured,11,143
 INCIDENT REPORTING,Incident Reporting,QAN,Infrastructure & Integration,Supports reporting of incidents.,measured,4,136
 PATIENT REPRESENTATIVE,Patient Representative,QAC,Clinical Care & Orders,Supports patient representative workflows.,measured,1,119
@@ -177,10 +177,10 @@ OCCUPATIONAL HEALTH RECORD-KEEPING SYSTEM,Occupational Health Record-Keeping Sys
 ODS-MAS,ODS-MAS,A1B2,Infrastructure & Integration,not stated,no folder on disk,,
 PATCH MODULE,Patch Module,A1AE,Infrastructure & Integration,Supports patch administration.,no folder on disk,,
 PATIENT-CENTERED MANAGEMENT MODULE,Patient-Centered Management Module,WEBP,Clinical Care & Orders,Supports patient-centred management.,no folder on disk,,
-PHARMACY ENTERPRISE CUSTOMIZATION SYSTEM,Pharmacy Enterprise Customization System,PREC,Pharmacy & Diagnostics,Supports enterprise pharmacy configuration.,no folder on disk,,
+PHARMACY ENTERPRISE CUSTOMIZATION SYSTEM,Pharmacy Enterprise Customization System,PREC,Pharmacy & Diagnostics,Supports enterprise pharmacy customisation.,no folder on disk,,
 PHARMACY PRODUCT SYSTEM-NATIONAL,Pharmacy Product System - National,PREN,Pharmacy & Diagnostics,Supports national management of pharmacy product information.,no folder on disk,,
 SEA ISLAND SYSTEM REGISTRATION,Sea Island Systems Registration,SIS,Clinical Care & Orders,Supports registration.,no folder on disk,,
-TBI - TRAUMATIC BRAIN INJURY,TBI - Traumatic Brain Injury,TBI,Clinical Care & Orders,Supports care for traumatic brain injury.,no folder on disk,,
+TBI - TRAUMATIC BRAIN INJURY,TBI - Traumatic Brain Injury,TBI,Clinical Care & Orders,not stated,no folder on disk,,
 TEMPORARY GLOBALS,Temporary Globals,,Infrastructure & Integration,not stated,no folder on disk,,
 VA-DOD SHARING,VA-DOD Sharing,ID,Infrastructure & Integration,not stated,globals only,,
 VETERANS AUTHORIZATION AND PREFERENCES,Veterans Authorization and Preferences,WEBA,Infrastructure & Integration,Supports management of veterans’ authorisations and preferences.,no folder on disk,,

@@ -13,11 +13,11 @@ sequenceDiagram
     WF-->>BR: Transcript and<br/>return value
 
     HA->>CR: Load golden capture
-    CR-->>HA: Inputs, outputs, rules,<br/>context and readiness
+    CR-->>HA: Inputs, outputs,<br/>context and readiness
     Note over HA: Check readiness and compare<br/>recorded and fixed contexts
     Note over HA: Clone the fixture store
     HA->>WF: Replay recorded inputs<br/>over the fixture store
     WF-->>HA: Transcript and<br/>return value
-    Note over HA: Compare read-only transcripts<br/>under the capture's listed rules
+    Note over HA: Compare unchanged transcript<br/>bytes without normalisation.<br/>Corpus MATCH under FR-CLASS-01<br/>requires identical bytes for a<br/>usable in-scope recorded case.
     Note over HA: Compare return values<br/>and check the store is unchanged
-    Note over HA: Record the verdict
+    Note over HA: Record the verdict.<br/>Signed differences are not MATCH.

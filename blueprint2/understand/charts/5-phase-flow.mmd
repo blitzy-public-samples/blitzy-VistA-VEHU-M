@@ -1,17 +1,15 @@
 block-beta
     columns 3
-    THIN["<b>Thin slice</b><br/>M serves; Rust is compared"] space READ["<b>IFCAP sample, read paths</b><br/>M serves during Rust proof (new)<br/>Entry: M-01 acceptance and IM-02 baseline<br/>Exit: M-02 Tier 1 option disposition<br/>and acceptance of applicable clauses"]
+    THIN["<b>Thin slice (M / Rust)</b><br/>Accepted baseline: M-01"] READ["<b>IFCAP sample, read paths (M / Rust)</b><br/>Entry: M-01 and IM-02<br/>Exit: M-02, Tier 1 clauses<br/>for accepted options"] space
     space:3
-    REMAIN["<b>IFCAP sample, remaining tiers</b><br/>Tier 2 needs the Rust facility layer (new)<br/>Tier 3 rollout waits on M-03 write-path<br/>proof and M-04 Tier 2 acceptance<br/>M-05: contract evidence, no switch"] space WAVES["<b>Domain waves</b><br/>Ranked packages move from M to Rust<br/>Wave 1 waits on M-05 and M-06 pilot cut-over<br/>Later waves wait on prior wave acceptance"]
-    space:3
-    INTERFACES["<b>Interfaces</b><br/>M-06 pilot switches follow M-05 evidence<br/>M to Rust per facility, in interface switch order<br/>Inbound: accepted Rust provider<br/>Outbound: accepted migrating caller"] space LATER["<b>Waves the later ranking sets</b><br/>Conditional on the customer’s later ranking<br/>M serves packages while they wait<br/>Same interface gates apply"]
-    space:3
-    DATA["<b>Data off M</b><br/>M to Rust per package and facility; IFCAP first<br/>Package code and interfaces accepted<br/>Data-phase entry: residual M writer check"] space RETIRE["<b>M retirement</b><br/>Per facility (Rust)<br/>Facility retirement entry gate:<br/>empty residual M scope"]
+    REMAIN["<b>IFCAP sample, remaining tiers (M / Rust)</b><br/>Tier 3 rollout: M-03 and M-04<br/>M-05: contract proof, no switch<br/>M-06: pilot routing, then<br/>authorised entry-point switches"] WAVES["<b>Domain waves (M / Rust)</b><br/>Wave 1 after M-05 and M-06<br/>Next wave after prior acceptance"] LATER["<b>Waves the later ranking sets (M)</b><br/>Conditional; same package gates"]
+    space INTERFACES["<b>Interfaces (M / Rust)</b><br/>As each later package qualifies,<br/>per entry point and facility,<br/>in interface switch order"] space
+    DATA["<b>Data off M (M / Rust)</b><br/>Per package and facility; IFCAP after M-06<br/>Data-phase entry gate:<br/>Code including writes and applicable<br/>interfaces accepted in Rust<br/>Follow-on data artefacts accepted<br/>No residual M writer for the file<br/>Prove residual M readers see<br/>authoritative data or defer the file"] RETIRE["<b>M retirement (Rust)</b><br/>Every package the facility runs is in Rust<br/>with data moved, or has signed FBR-04<br/>retirement and data disposition<br/>Residual M scope empty;<br/>then record facility decision"] space
 
     THIN --> READ
     READ --> REMAIN
     REMAIN --> WAVES
-    REMAIN --> INTERFACES
+    REMAIN --> DATA
     WAVES -.-> LATER
     WAVES --> INTERFACES
     LATER -.-> INTERFACES

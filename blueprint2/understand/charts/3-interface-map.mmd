@@ -28,9 +28,10 @@ flowchart TB
     classDef rustNode fill:#FFFFFF,stroke:#0072B2,color:#333333,font-size:20px
     classDef proposedShared fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:6 4,font-size:20px
     classDef proposedRust fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:6 4,font-size:20px
+    classDef groupFrame stroke-width:2px,filter:none
     class PARTIES neutral
     class SHARED,RPC,HL7,LINK,WEB,MAIL,TASK,LEGACY mSide
     class ADAPTERS proposedShared
     class RUST_ENTRY,CONTRACTS proposedRust
     class APP rustNode
-    style SHARED stroke-width:2px,filter:none
+    class SHARED groupFrame

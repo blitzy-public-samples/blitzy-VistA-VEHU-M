@@ -1,10 +1,10 @@
 stateDiagram-v2
     direction TB
     state "<b>On VistA</b><br/><nobr>Users, entry points and writer (M)</nobr>" as OnVistA
-    state "<b>Coexisting</b><br/><nobr>Users, entry points and writer (M); common application compared (Rust)</nobr>" as Coexisting
+    state "<b>Coexisting</b><br/><nobr>Users, entry points and writer (M); common application compared (Rust)</nobr><br/><nobr>Rollback restores this state: all switched authorities return to M together</nobr>" as Coexisting
     state "<b>Package cut over</b><br/><nobr>User paths: accepted (Rust), residual (M) · Entry points and writer (M)</nobr>" as PackageCutOver
     state "<nobr><b>Interfaces switched</b></nobr><br/><nobr>User paths: accepted (Rust), residual (M) · Writer (M)</nobr><br/><nobr>Entry points: switched (Rust), others (M)</nobr>" as InterfacesSwitched
-    state "<b>Data moved</b><br/><nobr>Accepted user paths and switched entry points (Rust); residual paths and other entry points (M)</nobr><br/><nobr>Writer: Rust-owned store for switched files; M otherwise</nobr>" as DataMoved
+    state "<b>Data moved</b><br/><nobr>Accepted user paths and switched entry points (Rust); residual paths and other entry points (M)</nobr><br/><nobr>Writer: switched files in Rust-owned store (Rust); other files (M)</nobr>" as DataMoved
     state "<b>M retired</b><br/><nobr>Users, entry points and writer (Rust) · Residual M scope is empty</nobr>" as MRetired
 
     OnVistA --> Coexisting: <nobr>Facility version ingested and compared</nobr>
@@ -13,9 +13,9 @@ stateDiagram-v2
     InterfacesSwitched --> DataMoved: <nobr>Writer switches under data-phase gate</nobr>
     DataMoved --> MRetired: <nobr>Residual M scope is empty and the facility records retirement</nobr>
 
-    PackageCutOver --> Coexisting: Rollback path
-    InterfacesSwitched --> PackageCutOver: Rollback path
-    DataMoved --> InterfacesSwitched: <nobr>Reconciled rollback path</nobr>
+    PackageCutOver --> Coexisting: <nobr>Prior checkpoint · Restored on rollback</nobr>
+    InterfacesSwitched --> PackageCutOver: <nobr>Prior checkpoint only · Rollback restores Coexisting</nobr>
+    DataMoved --> InterfacesSwitched: <nobr>Prior checkpoint only · Reconcile before rollback to Coexisting</nobr>
 
     classDef mSide fill:#FFFFFF,stroke:#E69F00,color:#333333
     classDef sharedSide fill:#FFFFFF,stroke:#333333,color:#333333

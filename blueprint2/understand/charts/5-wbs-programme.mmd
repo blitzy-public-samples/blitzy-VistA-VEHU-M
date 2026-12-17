@@ -1,20 +1,20 @@
 flowchart LR
-    programme["<nobr>VistA modernisation<br/>programme (M to Rust)</nobr>"]
-    programme --- sample["<nobr>IFCAP sample (M to Rust)</nobr>"]
-    programme --- revenue["<nobr>Revenue, Billing & Supply</nobr>"]
-    programme --- clinical["<nobr>Clinical Care & Orders</nobr>"]
-    programme --- infrastructure["<nobr>Infrastructure & Integration</nobr>"]
-    programme --- pharmacy["<nobr>Pharmacy & Diagnostics</nobr>"]
-    programme --- unranked["<nobr>Packages outside the ranking</nobr>"]
-    programme --- interfaces["<nobr>Interfaces (M to Rust)</nobr>"]
-    programme --- data["Data (M to Rust)"]
+    programme["<nobr>VistA modernisation<br/>programme (M→Rust)</nobr>"]
+    programme --- sample["<nobr>IFCAP sample (M→Rust)</nobr>"]
+    programme --- revenue["<nobr>Revenue, Billing & Supply<br/>(M→Rust)</nobr>"]
+    programme --- clinical["<nobr>Clinical Care & Orders<br/>(M→Rust)</nobr>"]
+    programme --- infrastructure["<nobr>Infrastructure & Integration<br/>(M→Rust)</nobr>"]
+    programme --- pharmacy["<nobr>Pharmacy & Diagnostics<br/>(M→Rust)</nobr>"]
+    programme --- unranked["<nobr>Packages outside the ranking (M)</nobr>"]
+    programme --- interfaces["<nobr>Interfaces (M→Rust)</nobr>"]
+    programme --- data["Data (M→Rust)"]
     programme --- onboarding["<nobr>Facility onboarding (new)</nobr>"]
     programme --- retirement["M retirement (M)"]
 
-    revenue --- revenuePackages["<nobr>Ranked revenue packages<br/>IFCAP<br/>Accounts Receivable<br/>E Claims Management Engine<br/>Remote Order Entry System<br/>Generic Code Sheet</nobr>"]
-    clinical --- clinicalPackages["<nobr>Ranked clinical packages<br/>Scheduling<br/>Order Entry / Results Reporting (CPRS)<br/>General Medical Record - Vitals<br/>Dental<br/>Occurrence Screen<br/>Problem List</nobr>"]
-    infrastructure --- infrastructurePackages["<nobr>Ranked integration packages<br/>Patient Data Exchange<br/>Clinical Info Resource Network<br/>List Manager</nobr>"]
-    pharmacy --- pharmacyPackages["<nobr>Ranked pharmacy packages<br/>CMOP<br/>Pharmacy Benefits Management</nobr>"]
+    revenue --- revenuePackages["<nobr>Ranked revenue packages (M→Rust)<br/>IFCAP<br/>Accounts Receivable<br/>E Claims Management Engine<br/>Remote Order Entry System<br/>Generic Code Sheet</nobr>"]
+    clinical --- clinicalPackages["<nobr>Ranked clinical packages (M→Rust)<br/>Scheduling<br/>Order Entry / Results Reporting (CPRS)<br/>General Medical Record - Vitals<br/>Dental<br/>Occurrence Screen<br/>Problem List</nobr>"]
+    infrastructure --- infrastructurePackages["<nobr>Ranked integration packages (M→Rust)<br/>Patient Data Exchange<br/>Clinical Info Resource Network<br/>List Manager</nobr>"]
+    pharmacy --- pharmacyPackages["<nobr>Ranked pharmacy packages (M→Rust)<br/>CMOP<br/>Pharmacy Benefits Management</nobr>"]
 
     classDef scope fill:#FFFFFF,stroke:#333333,color:#333333
     classDef rustWork fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:5 3
@@ -22,4 +22,3 @@ flowchart LR
     class programme,revenue,clinical,infrastructure,pharmacy,unranked,revenuePackages,clinicalPackages,infrastructurePackages,pharmacyPackages scope
     class sample,interfaces,data,onboarding rustWork
     class retirement mWork
-    linkStyle default stroke:#333333
