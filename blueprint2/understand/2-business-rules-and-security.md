@@ -8,7 +8,7 @@ The project modernises all of VistA, about 4.2 million lines of M in 39,621 rout
 
 This document identifies which catalogued decisions Rust preserves, which future rules change behaviour, and which security findings gate migrated code.
 
-**Preserve the rules on each migrated path.** The enforcing routine with the widest reach has callers outside IFCAP. See [Current-state business rules](#current-state-business-rules).
+**The port reproduces the catalogued rules on the exercised paths of the routines it implements.** The enforcing routine with the widest reach has callers outside IFCAP. See [Current-state business rules](#current-state-business-rules).
 
 **Separate application rules from rollout and intended changes.** The classes distinguish what the programme builds from what governs adoption. FBR-08 to FBR-10 change behaviour only with customer confirmation. See [Future-state business rules](#future-state-business-rules).
 
@@ -34,13 +34,13 @@ The figure separates rules the inquiry preserves from rules on paths it does not
 
 *IFCAP business rules by routine, preserved and not preserved by the port.*
 
-| Routine | Preserved | Not preserved | Caller packages | Caller routines |
-| --- | --- | --- | --- | --- |
-| PRCHRPT | 6 | 6 | 1 | 1 |
-| PRCHPAT | 3 | 8 | 2 | 17 |
-| PRCHDP1 | 8 | 2 | 1 | 18 |
-| PRCHDP2 | 5 | 4 | 1 | 1 |
-| PRCFSITE | 4 | 6 | 6 | 161 |
+| Bar | Value | Unit | What it means |
+| --- | --- | --- | --- |
+| PRCHRPT | 6 preserved; 6 not preserved | Business rules | 1 caller package, 1 caller routine. |
+| PRCHPAT | 3 preserved; 8 not preserved | Business rules | 2 caller packages, 17 caller routines. |
+| PRCHDP1 | 8 preserved; 2 not preserved | Business rules | 1 caller package, 18 caller routines. |
+| PRCHDP2 | 5 preserved; 4 not preserved | Business rules | 1 caller package, 1 caller routine. |
+| PRCFSITE | 4 preserved; 6 not preserved | Business rules | 6 caller packages, 161 caller routines. |
 
 [Open the full-size IFCAP rules by routine chart](charts/2-rules-preserved-by-routine.svg)
 
@@ -62,7 +62,7 @@ The figure separates rules the inquiry preserves from rules on paths it does not
 | PRCF | Key check | 2 | 1 | 1 |
 | Both | All kinds | 52 | 26 | 26 |
 
-**Other IFCAP paths.** Seven observations draw on brief excerpts from nine additional routines. The excerpts establish these actions, not the full rules behind them.
+**Other IFCAP paths.** Seven observations draw on one or two lines in each of nine further IFCAP routines. These lines establish the actions below, not the full rules behind them.
 
 | Area | Routines | What the source establishes |
 | --- | --- | --- |
@@ -125,7 +125,7 @@ The rules below are ranked by reach: caller packages, then caller routines, then
 | BR-PRCH-012 | For queued printing, the routine copies the user ID to an undefined mail sender only if the ID is defined and tests true. If the sender tests false, including when it is zero, the routine sets it to POSTMASTER. The routine does not set the queued task's user. | PRCHRPT, ZTSK | No |
 | BR-PRCH-034 to BR-PRCH-042 | Item-page rules cover the halt prompt, line-item numbers, shipping and handling, certifications, 2237 references, paging, type-dependent columns, financial line numbers and wrapping. | PRCHDP2, V, PT, ASK, ITEM and PIPECK | Mixed; see the routine breakdown |
 
-For BR-PRCH-040, preservation covers full item rows only, not the type S display. For BR-PRCH-042, preservation covers only the exercised path with no match for the pipe sequence.
+For BR-PRCH-040, the port preserves both exercised displays. Type S omits the item number, quantity, unit and amount per unit, but retains the description and total. Ordinary orders show the full row. See Requirements and acceptance, Functional parity matrix, for the recorded comparison. For BR-PRCH-042, preservation covers only the exercised path with no match for the pipe sequence.
 
 **Coverage boundary.** Yes in the table and `yes` in the CSV mark preservation on the exercised path only. They do not imply that the port reproduces every branch of a rule. No identifies behaviour outside that path, not a defect in the inquiry. See Requirements and acceptance, Functional parity matrix, for branch coverage. Rules elsewhere in IFCAP or in other packages are unknown here, not absent.
 
@@ -177,7 +177,7 @@ This is a code-level review, not a penetration test. It starts with static patte
 | Global KILL | 12,985 | 32,970 | A KILL command or abbreviation followed by a global root, a name for stored M data. |
 | Global SET | 12,062 | 57,078 | An abbreviated SET command followed by a global root. |
 | Proxy prefix reference | 3,226 | 7,996 | A caret (`^`) must immediately precede `XWB`, `XOB`, `XUP`, `XUS` or `XQAL`, the remote procedure call (RPC), VistALink and security prefixes. The match includes any following alphanumeric characters, underscores or `%` signs. |
-| Device OPEN | 2,657 | 9,247 | OPEN or its abbreviation followed by whitespace or a device parameter separator. |
+| Device OPEN | 2,657 | 9,247 | `OPEN` or `O` matches only if no word character, `%` or `$` immediately precedes it. A colon or whitespace delimiter must follow, with optional intervening whitespace. |
 | Global M or MMERGE | 1,105 | 1,934 | `M` or `MMERGE` must be followed by whitespace and a caret (`^`). An alphanumeric character, underscore, `%` or `$` cannot immediately precede it. Plain `MERGE` does not match. |
 | XECUTE keyword | 199 | 357 | The exact XECUTE text, including within a longer name. |
 | OS and special functions | 65 | 295 | The pattern finds `ZSYSTEM`, `$ZF`, `$ZSYSTEM` or `ZSY`. `ZSY` must end the line or be followed by a character other than an alphanumeric character or underscore. |
@@ -197,11 +197,11 @@ The directive notice and hard-construct figures are export-wide, with no measure
 
 *Security findings by severity for the reviewed IFCAP code and the Rust port.*
 
-| Severity | Findings | Finding IDs | Severity criterion |
+| Bar | Value | Unit | What it means |
 | --- | --- | --- | --- |
-| High | 3 | SEC-01, SEC-04, SEC-09 | An uncontrolled value reaches an execution, credential-display or device operation on an exercised path, with no code control bounding the risk. |
-| Medium | 6 | SEC-02, SEC-05, SEC-06, SEC-08, SEC-10, SEC-11 | A comparable operation is reachable but a code control limits exposure, or the enclosing process bounds a gap in the port's authority model. |
-| Low | 4 | SEC-03, SEC-07, SEC-12, SEC-13 | The evidence shows a hardening gap without a demonstrated exposed asset, or a documented design trade-off. |
+| High | 3 | Findings | SEC-01, SEC-04, SEC-09. An uncontrolled value reaches an execution or device operation, or credentials are exposed, on an exercised path without a control to limit the risk. Credential exposure includes display and generated artefacts. |
+| Medium | 6 | Findings | SEC-02, SEC-05, SEC-06, SEC-08, SEC-10, SEC-11. A similar risk is reachable but a code control limits exposure, or the gap lies in the port's own authority model. |
+| Low | 4 | Findings | SEC-03, SEC-07, SEC-12, SEC-13. The evidence shows a hardening gap with no reachable asset in the reviewed code, or a documented design trade-off. |
 
 The bands are review judgements, not numerical severity scores. Common Weakness Enumeration (CWE) identifiers classify the weakness independently of its severity.
 
@@ -271,7 +271,7 @@ Dynamic analysis, fuzzing, dependency auditing and hostile-input testing are out
 | Cut-over | The authorised switch that makes the target application serve the accepted paths at a facility. |
 | Trust root | The independent source a check treats as authoritative. |
 | Fail closed | Refuse a request when a prerequisite cannot be established. |
-| High | Measured in the repository or recorded in an execution (VERIFIED). |
+| High | Measured in the repository or a recorded run (VERIFIED) |
 | Medium | Derived from measured data by a stated method, or stated by the customer (INFERRED). |
 | Low | Design intent, extrapolation or a missing input (NOT VERIFIED). |
 
@@ -281,7 +281,7 @@ Dynamic analysis, fuzzing, dependency auditing and hostile-input testing are out
 | --- | --- | --- | --- |
 | Security and vulnerability assessment; Assumptions and open questions | Export baseline and directive-notice comparison | the Technical Specification, 1.2.2.2–1.2.2.3 | VERIFIED |
 | Business rules catalog | Rule definition, inventory by routine, branch-level coverage method and limited IFCAP observations | `blueprint/understand/07-business-rules-catalog.md:7–9,62–74,198,267–277` | VERIFIED |
-| Security and vulnerability assessment | Directive-notice census, severity criteria, finding IDs and bands, selected controls and review limits | `blueprint/understand/08-security-and-vulnerability-assessment.md:59–64,83–89,157–164,166–167,169,175–179,186–201` | VERIFIED |
+| Security and vulnerability assessment | Directive-notice census, grading basis, finding IDs and bands, credential exposure in a generated file, selected controls and review limits | `blueprint/understand/08-security-and-vulnerability-assessment.md:59–64,83–89,133,157–164,166–167,169,175–179,186–201` | VERIFIED |
 | Current-state business rules | Static caller reach for the enforcing routines | `blueprint/understand/data/call-edges.csv`, rows with IFCAP as callee package and a catalogued callee routine | INFERRED |
 | How each figure was measured | Row semantics for the call graph and census | `blueprint/understand/data/README.md:14–20` | VERIFIED |
 | Security and vulnerability assessment | Whole-export counts for directive notices and construct matches | `blueprint/understand/data/notices.csv:2–14` (N-01 to N-13) | VERIFIED |
@@ -291,12 +291,15 @@ Dynamic analysis, fuzzing, dependency auditing and hostile-input testing are out
 | Current-state business rules | BR-PRCH-029: page-one heading status field | `Packages/IFCAP/Routines/PRCHDP1.m:15` | VERIFIED |
 | Current-state business rules | BR-PRCF-009: person-context guard and diagnostic | `Packages/IFCAP/Routines/PRCFSITE.m:35–39` | VERIFIED |
 | Current-state business rules | BR-PRCH-012: queued mail sender selection | `Packages/IFCAP/Routines/PRCHRPT.m:127–130` | VERIFIED |
-| Current-state business rules | BR-PRCH-042: order-wide description scan and wrap flag | `Packages/IFCAP/Routines/PRCHDP2.m:44–47,96–100` | VERIFIED |
+| Current-state business rules | BR-PRCH-040: type S and full-row item columns; BR-PRCH-042: order-wide description scan and wrap flag | `Packages/IFCAP/Routines/PRCHDP2.m:44–53,96–100` | VERIFIED |
 | Current-state business rules | BR-PRCH-042: FileMan pipe-window handling | `Packages/VA FileMan/Routines/DIWP.m:8–10` | VERIFIED |
 | Executive summary | Recorded inquiry comparison and open acceptance | `rust/ifcap-po-inquiry/REPORT.md:2139–2146,2685–2698` | VERIFIED |
 | Executive summary | Recording environment and outstanding process decisions | `rust/ifcap-po-inquiry/readMeToRun.md:74–76` | VERIFIED |
 | Current-state business rules | BR-PRCH-042: exercised and unimplemented branches | `rust/ifcap-po-inquiry/SPEC.md:1223–1225` | VERIFIED |
-| Current-state business rules | BR-PRCH-042: Rust match handling | `rust/ifcap-po-inquiry/src/inquiry.rs:2491–2495` | VERIFIED |
+| Current-state business rules | BR-PRCH-040: Rust item-column handling; BR-PRCH-042: Rust match handling | `rust/ifcap-po-inquiry/src/inquiry.rs:2295–2299,2335–2374,2491–2495` | VERIFIED |
+| Current-state business rules | BR-PRCH-040: order types for the recorded item displays | `rust/ifcap-po-inquiry/tests/golden/ifcap/corpus/manifest.tsv:2–3` | VERIFIED |
+| Current-state business rules | BR-PRCH-040: recorded ordinary item row | `rust/ifcap-po-inquiry/tests/golden/ifcap/corpus/CP-001/transcript.txt:33–36` | VERIFIED |
+| Current-state business rules | BR-PRCH-040: recorded type S item row | `rust/ifcap-po-inquiry/tests/golden/ifcap/corpus/CP-002/transcript.txt:34–37` | VERIFIED |
 | Security and vulnerability assessment | Capture consistency: required evidence and case-input handling | `rust/ifcap-po-inquiry/src/golden.rs:2145–2169,2697–2751` | VERIFIED |
 | Security and vulnerability assessment | Transcript output limit: write admission and refusal | `rust/ifcap-po-inquiry/src/mumps.rs:637–661` | VERIFIED |
 | Future-state business rules | Planned enforcement points | Target design, High-level design | NOT VERIFIED |
@@ -310,23 +313,27 @@ Dynamic analysis, fuzzing, dependency auditing and hostile-input testing are out
 
 **Assumptions and open questions**
 
-- **Rule coverage (Low).** The remaining IFCAP rules, including the full GIP rules, and rules in other packages are not stated in the catalogue. The sampled lines do not establish allowed status transitions, report template rules, card approvals or file-specific validation.
+- **Rule coverage (Low).** The remaining IFCAP rules, including the full GIP rules, and rules in other packages are not stated in the plan. The sampled lines do not establish allowed status transitions, report template rules, card approvals or file-specific validation.
 - **Census scope (Low).** A breakdown by domain and the reach of individual construct matches are not stated in the plan.
 - **Directive-notice discrepancy.** The Technical Specification states 5,860 routines with the third-line notice. The export census measures 8,084 for N-02 and controls the assessment.
-- **Finding reach (Low).** The option that enters the reviewed transfer path is not established. The effective access to stored transfer credentials and the access paths to item import are not established.
-- **Deployment and facility evidence (Low).** Production controls and differences beyond the recorded facility context are not established by the source review. See Requirements and acceptance, Functional parity matrix, for the recording boundary.
+- **Finding reach (Low).** The reviewed transfer path's entry option, effective access to stored transfer credentials and access paths to item import are not stated in the plan.
+- **Deployment and facility evidence (Low).** Production controls and differences beyond the recorded facility context are not stated in the plan. The source review does not assess deployment. See Requirements and acceptance, Functional parity matrix, for the recording boundary.
 
-**VA supply chain stakeholder input.** The customer states the following observations; they are not verified. The named sites are examples, not selections.
+**VA supply chain stakeholder input, not verified.** These statements carry Medium confidence.
 
-- **Scale.** About 138 VistA instances serve 174 hospitals and about 1,300 clinics. Some instances serve several hospitals. Each is customised, so both front ends and back ends differ.
-- **Hosting.** The instances moved to the VA's AWS cloud as a lift and shift, without standardisation.
-- **Scope.** The customer reports about 189 modules, a count not reconciled with the 205 registered packages. Beyond the health record, VistA supports supply chain, time and attendance, police, postal and fire services.
-- **Order flow.** A purchase request on form 2237 starts an order. The vendor sends a fulfilment and shipping notice. A discrepancy notice goes back for damaged, short or over deliveries. The facility reconciles over-deliveries because the VA cannot accept gifts.
-- **Data quality and practice.** Item and vendor descriptions are mostly free text, and the same product has many descriptions. Attempts to standardise these descriptions across instances did not succeed. Some facilities buy through the system of record; others use purchase cards outside it. Small repeated purchases stay below card limits. Many supply cabinets are counted by hand, without barcode or RFID scanning.
-- **Visibility.** Inventory is visible only locally, limiting emergency response under the VA's fourth mission.
-- **Patching and direction.** “Patching: each facility applies national patches on its own schedule. Direction: configure, do not customize. Modernize one functional area at a time, as separate applications connected by defined interfaces.”
-- **Facility types.** The five types are joint DoD–VA hospitals, polytrauma hospitals, standard medical centres, community hospitals (about 60) and multi-campus health systems.
-- **Named sites.** Augusta has its own warehouse. Huntington is a community hospital supplied from another centre's warehouse. The customer names Lebanon VA Medical Center in Pennsylvania as the top performer and Ann Arbor as an innovation hub.
+- “Scale: 174 hospitals and about 1,300 clinics run on about 138 VistA instances. Some instances serve several hospitals. Each instance is customized, so front ends and back ends differ.”
+- “Hosting: the instances were moved to the VA's AWS cloud as a lift and shift, without standardization.”
+- “Scope: VistA has about 189 modules. The rest include supply chain, time and attendance, police, postal and fire services.”
+- “IFCAP flow: a purchase request (form 2237) starts an order. The vendor sends a fulfilment and shipping notice. A discrepancy notice goes back for damaged, short or over deliveries. Over-deliveries must be reconciled because the VA cannot accept gifts.”
+- “Data quality: item and vendor descriptions are mostly free text, so the same product is described many ways. Past attempts to normalize the data across instances did not succeed.”
+- “Practice: some facilities buy through the system of record, others with purchase cards outside it. Small repeated purchases stay under card limits. Many supply cabinets are counted by hand, without barcode or RFID scanning.”
+- “Visibility: inventory is visible only locally, which limits emergency response under the VA's fourth mission.”
+- “Patching: each facility applies national patches on its own schedule.”
+- “Direction: configure, do not customize. Modernize one functional area at a time, as separate applications connected by defined interfaces.”
+- “Facility types: joint DoD-VA hospitals, polytrauma hospitals, standard medical centers, community hospitals (about 60) and multi-campus health systems.”
+- “Candidate pilot sites: Augusta, with its own warehouse; Huntington, a community hospital supplied from another center's warehouse. Lebanon VA Medical Center in Pennsylvania was named the top performer, and Ann Arbor an innovation hub.”
+
+The customer's module count is not reconciled with the registry's 205 packages. The named sites are examples, not selections.
 
 **Data files**
 
