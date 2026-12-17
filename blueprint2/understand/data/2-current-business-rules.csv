@@ -1,0 +1,53 @@
+rule_id,package,kind,routine,label,rule,preserved_by_port,reach_caller_packages,changed_by_future_rule
+BR-PRCH-001,IFCAP,state,PRCHRPT,ST,"The display option asks the site routine for station and print context only, and never prompts for a fiscal year or quarter.",yes,1,none
+BR-PRCH-002,IFCAP,lookup screen,PRCHRPT,PO,The order lookup offers only orders whose method of processing is below 10 or equal to 25.,yes,1,none
+BR-PRCH-003,IFCAP,lookup screen,PRCHRPT,PO,"When the purchase-card switch is set, the lookup offers only orders whose method of processing is 25, replacing the default screen.",no,1,none
+BR-PRCH-004,IFCAP,lookup screen,PRCHRPT,PO,"When the delivery-order switch is set, the lookup offers only orders whose type of order is D, replacing the default screen.",no,1,none
+BR-PRCH-005,IFCAP,formatting,PRCHRPT,PO,The order prompt reads P.O./REQ.NO.:,yes,1,none
+BR-PRCH-006,IFCAP,state,PRCHRPT,PO,A selected order whose method of processing is 8 is labelled a requisition on page one.,yes,1,none
+BR-PRCH-007,IFCAP,validation,PRCHRPT,EN0,"The reprint entry refuses an order whose supply status is below 10 and returns to its own prompt, unless the purchase-card switch is set.",no,1,none
+BR-PRCH-008,IFCAP,validation,PRCHRPT,EN10,"The fiscal-year reprint asks for confirmation unless the status is 10, 28 or 33, and abandons the attempt unless the answer is yes.",no,1,none
+BR-PRCH-009,IFCAP,validation,PRCHRPT,EN21,"The amendment reprint accepts only an amendment number that exists on the order, and answers a question mark with the numbers that do exist.",no,1,none
+BR-PRCH-010,IFCAP,validation,PRCHRPT,EN30,"A selected order whose supply status is below 10 is announced with a bell and a notice, then displayed in full.",yes,1,none
+BR-PRCH-011,IFCAP,control flow,PRCHRPT,EN30,"After a display the routine clears its own variables and returns to the order prompt, so one session serves any number of orders.",yes,1,none
+BR-PRCH-012,IFCAP,authorisation/keys,PRCHRPT,ZTSK,A queued print with no signed-on user runs as the POSTMASTER user before it prints.,no,1,none
+BR-PRCH-013,IFCAP,validation,PRCHPAT,EN,"A new order needs a defined station, a signed-on user, and a caller-supplied order type that exists.",no,2,FBR-08 and FBR-09
+BR-PRCH-014,IFCAP,validation,PRCHPAT,EN,"The caller's supply status is forced to a number, so only a numeric status narrows the new-order search.",no,2,FBR-08 and FBR-09
+BR-PRCH-015,IFCAP,lookup screen,PRCHPAT,ENPO,The cost-centre lookup offers only cost centres of the session's station whose supply status equals the caller's status.,no,2,FBR-08 and FBR-09
+BR-PRCH-016,IFCAP,validation,PRCHPAT,EN2,"A six-character alphanumeric answer is accepted as a numbering series only when the series or its two-character stem exists, or the prompt repeats.",no,2,FBR-08 and FBR-09
+BR-PRCH-017,IFCAP,validation,PRCHPAT,EN2,An order number built from the station and the series is refused when it already exists.,no,2,FBR-08 and FBR-09
+BR-PRCH-018,IFCAP,state,PRCHPAT,ENPO1,"A new order records its method of processing, its creating user and the creation moment, and is filed under its method in that index.",no,2,FBR-08 and FBR-09
+BR-PRCH-019,IFCAP,control flow,PRCHPAT,NUM,The next-number counter of a numbering series is locked for a few seconds; a caller who cannot take the lock returns to the prompt.,no,2,FBR-08 and FBR-09
+BR-PRCH-020,IFCAP,validation,PRCHPAT,Z,The counter advances only up to the series' upper bound; past it the lock is released and an upper-bound message names the series.,no,2,FBR-08 and FBR-09
+BR-PRCH-021,IFCAP,lookup screen,PRCHPAT,EN3,"The lookup's search index comes from the purchase-card and delivery-order switches in a fixed order, and defaults to the C index.",yes,2,none
+BR-PRCH-022,IFCAP,lookup screen,PRCHPAT,EN3,"The lookup offers only orders whose station part equals the session's station, with any further caller screen appended.",yes,2,none
+BR-PRCH-023,IFCAP,state,PRCHPAT,EN3,"A selection records the order in both order variables and sets the status name, with a status order of 0 shown as blank.",yes,2,none
+BR-PRCH-024,IFCAP,state,PRCHDP1,page-one entry,The station shown for a display is the part of the order number before its hyphen.,yes,1,none
+BR-PRCH-025,IFCAP,state,PRCHDP1,page-one entry,"The facility supplying the ship-to rows is the order's substation when set, and the order number's station part otherwise.",yes,1,none
+BR-PRCH-026,IFCAP,control flow,PRCHDP1,page-one entry,"The ship-to address is the site's receiving location for that station, unless the method of processing is 4 or a patient is named.",yes,1,none
+BR-PRCH-027,IFCAP,state,PRCHDP1,page-one entry,"A direct-delivery order takes its ship-to address from the patient record, with the first part replaced by the patient name's first 21 characters.",yes,1,none
+BR-PRCH-028,IFCAP,formatting,PRCHDP1,page-one entry,"The heading follows the order type: purchase card as PC ORDER, delivery as DELIVER ORDER, requisition as REQUISITION, anything else as PURCHASE ORDER.",yes,1,none
+BR-PRCH-029,IFCAP,formatting,PRCHDP1,page-one entry,The status name beside the heading is cut to 34 characters and printed only when the order's status entry is above zero.,yes,1,none
+BR-PRCH-030,IFCAP,formatting,PRCHDP1,page-one entry,A vendor whose stored name is SIMPLIFIED is shown under the order's free-text vendor name when that field is set.,yes,1,none
+BR-PRCH-031,IFCAP,control flow,PRCHDP1,page-one entry,The EDI block prints only for an EDI vendor when the exclusion field is not n. It marks the order DO NOT MAIL and names any recorded emergency order type.,no,1,none
+BR-PRCH-032,IFCAP,control flow,PRCHDP1,page-one entry,"The prosthetics block is printed only when the interface package prefix is RMPR, using the address the prosthetics file holds for that order.",no,1,none
+BR-PRCH-033,IFCAP,formatting,PRCHDP1,FOB,The label beside the order's type row reads BUYER when a type of order is recorded and AGENT when it is not.,yes,1,none
+BR-PRCH-034,IFCAP,validation,PRCHDP2,V,An answer containing a caret at the halt prompt abandons the rest of the display and passes to the delivery and receipt stage.,no,1,none
+BR-PRCH-035,IFCAP,formatting,PRCHDP2,V,"The number printed against an item is the line-item number, not the item's internal record number.",yes,1,none
+BR-PRCH-036,IFCAP,formatting,PRCHDP2,V,The estimated shipping and handling line is printed only when the order's shipping-and-handling amount is above zero.,yes,1,none
+BR-PRCH-037,IFCAP,control flow,PRCHDP2,V,"Administrative certifications are printed only when the order holds them, and the scratch storage used to print them is cleared afterwards.",no,1,none
+BR-PRCH-038,IFCAP,validation,PRCHDP2,PT,A 2237 reference number is printed only for references the 2237 file holds; an unknown reference prints nothing.,no,1,none
+BR-PRCH-039,IFCAP,control flow,PRCHDP2,ASK,"When five more lines would pass the page length, the item page asks for a halt key and reprints its column header.",no,1,none
+BR-PRCH-040,IFCAP,formatting,PRCHDP2,ITEM,"For an order of type S the item number, quantity, unit and cost columns are suppressed; every other type prints the full row.",yes,1,none
+BR-PRCH-041,IFCAP,formatting,PRCHDP2,ITEM,The FMS line number is printed only for an item whose subaccount has a line entry and whose order holds no FMS field value.,yes,1,none
+BR-PRCH-042,IFCAP,validation,PRCHDP2,PIPECK,"An item uses a different word-wrap separator if a description line contains a pipe immediately followed by space, IN and space.",yes,1,none
+BR-PRCF-001,IFCAP,authorisation/keys,PRCFSITE,DIVFY,The site context is built only for a signed-on user; a user identifier that is not a positive number quits without a station.,yes,6,none
+BR-PRCF-002,IFCAP,validation,PRCFSITE,DIVFY,With no site parameter header the routine says site parameters are not established and quits.,no,6,none
+BR-PRCF-003,IFCAP,validation,PRCFSITE,DIVFY,A site parameter header with fewer than one entry says no entries were found and quits.,no,6,none
+BR-PRCF-004,IFCAP,state,PRCFSITE,DIVFY,"The default station is the station flagged primary in the site parameter file, and the lowest station number when none is flagged.",yes,6,FBR-01
+BR-PRCF-005,IFCAP,state,PRCFSITE,DIVFY,"The fiscal year and quarter come from today's date, with the last three months of the year belonging to the next fiscal year's first quarter.",yes,6,none
+BR-PRCF-006,IFCAP,lookup screen,PRCFSITE,SI,"The station prompt offers only entries numbered below one million, so a larger substation number cannot be chosen as a station.",yes,6,none
+BR-PRCF-007,IFCAP,validation,PRCFSITE,QTR,A fiscal quarter answer is accepted only when it is 1 to 4; anything else prompts again with the allowed range.,no,6,none
+BR-PRCF-008,IFCAP,state,PRCFSITE,SE1,"The station's parameter record is copied into the session once the station is chosen, and the print entries test that copy before running.",no,6,none
+BR-PRCF-009,IFCAP,authorisation/keys,PRCFSITE,DUZ,A user with no entry in the new person file is refused with a message asking them to contact the site manager.,no,6,none
+BR-PRCF-010,IFCAP,validation,PRCFSITE,PRIMARY,"The primary-station input asks whether to replace the station already flagged, then whether to make this one primary.",no,6,none
