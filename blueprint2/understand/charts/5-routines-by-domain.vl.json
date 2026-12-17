@@ -28,17 +28,11 @@
       {"domain": "Pharmacy & Diagnostics", "segment": "Outside the ranking", "routines": 5616, "position": 3}
     ]
   },
-  "transform": [
-    {
-      "calculate": "datum.segment === 'Outside the ranking' ? 'Outside the ranking' : (datum.position % 2 === 1 ? 'Blue' : 'Amber')",
-      "as": "swatch"
-    }
-  ],
   "vconcat": [
     {
       "width": 417,
       "height": {"step": 32},
-      "mark": {"type": "bar", "size": 22, "stroke": "#FFFFFF", "strokeWidth": 0.5},
+      "mark": {"type": "bar", "size": 22, "style": "routine-segment"},
       "encoding": {
         "x": {
           "field": "routines",
@@ -46,7 +40,7 @@
           "title": "Routines",
           "stack": "zero",
           "scale": {"domain": [0, 14000], "nice": false},
-          "axis": {"format": ",d", "values": [0, 2000, 4000, 6000, 8000, 10000, 12000, 14000], "grid": true}
+          "axis": {"format": ",d", "values": [0, 2000, 4000, 6000, 8000, 10000, 12000, 14000], "grid": false}
         },
         "y": {
           "field": "domain",
@@ -57,12 +51,6 @@
         },
         "detail": {"field": "segment", "type": "nominal"},
         "order": {"field": "position", "type": "ordinal", "sort": "ascending"},
-        "color": {
-          "field": "swatch",
-          "type": "nominal",
-          "scale": {"domain": ["Blue", "Amber", "Outside the ranking"], "range": ["#0072B2", "#E69F00", "#333333"]},
-          "legend": null
-        },
         "tooltip": [
           {"field": "domain", "type": "nominal", "title": "Domain"},
           {"field": "segment", "type": "nominal", "title": "Package group"},
@@ -75,7 +63,7 @@
       "spacing": 10,
       "vconcat": [
         {
-          "spacing": 25,
+          "spacing": 24,
           "hconcat": [
             {
               "title": {"text": "Revenue, Billing & Supply", "anchor": "start", "fontSize": 12, "offset": 5},
@@ -92,16 +80,8 @@
               },
               "layer": [
                 {
-                  "mark": {"type": "square", "size": 84, "opacity": 1, "aria": false},
-                  "encoding": {
-                    "x": {"value": 5},
-                    "color": {
-                      "field": "swatch",
-                      "type": "nominal",
-                      "scale": {"domain": ["Blue", "Amber", "Outside the ranking"], "range": ["#0072B2", "#E69F00", "#333333"]},
-                      "legend": null
-                    }
-                  }
+                  "mark": {"type": "square", "size": 84, "opacity": 1, "aria": false, "style": "routine-segment"},
+                  "encoding": {"x": {"value": 5}}
                 },
                 {
                   "mark": {"type": "text", "align": "left", "baseline": "middle", "fontSize": 11},
@@ -128,16 +108,8 @@
               },
               "layer": [
                 {
-                  "mark": {"type": "square", "size": 84, "opacity": 1, "aria": false},
-                  "encoding": {
-                    "x": {"value": 5},
-                    "color": {
-                      "field": "swatch",
-                      "type": "nominal",
-                      "scale": {"domain": ["Blue", "Amber", "Outside the ranking"], "range": ["#0072B2", "#E69F00", "#333333"]},
-                      "legend": null
-                    }
-                  }
+                  "mark": {"type": "square", "size": 84, "opacity": 1, "aria": false, "style": "routine-segment"},
+                  "encoding": {"x": {"value": 5}}
                 },
                 {
                   "mark": {"type": "text", "align": "left", "baseline": "middle", "fontSize": 11},
@@ -152,7 +124,7 @@
           ]
         },
         {
-          "spacing": 25,
+          "spacing": 24,
           "hconcat": [
             {
               "title": {"text": "Infrastructure & Integration", "anchor": "start", "fontSize": 12, "offset": 5},
@@ -169,16 +141,8 @@
               },
               "layer": [
                 {
-                  "mark": {"type": "square", "size": 84, "opacity": 1, "aria": false},
-                  "encoding": {
-                    "x": {"value": 5},
-                    "color": {
-                      "field": "swatch",
-                      "type": "nominal",
-                      "scale": {"domain": ["Blue", "Amber", "Outside the ranking"], "range": ["#0072B2", "#E69F00", "#333333"]},
-                      "legend": null
-                    }
-                  }
+                  "mark": {"type": "square", "size": 84, "opacity": 1, "aria": false, "style": "routine-segment"},
+                  "encoding": {"x": {"value": 5}}
                 },
                 {
                   "mark": {"type": "text", "align": "left", "baseline": "middle", "fontSize": 11},
@@ -205,16 +169,8 @@
               },
               "layer": [
                 {
-                  "mark": {"type": "square", "size": 84, "opacity": 1, "aria": false},
-                  "encoding": {
-                    "x": {"value": 5},
-                    "color": {
-                      "field": "swatch",
-                      "type": "nominal",
-                      "scale": {"domain": ["Blue", "Amber", "Outside the ranking"], "range": ["#0072B2", "#E69F00", "#333333"]},
-                      "legend": null
-                    }
-                  }
+                  "mark": {"type": "square", "size": 84, "opacity": 1, "aria": false, "style": "routine-segment"},
+                  "encoding": {"x": {"value": 5}}
                 },
                 {
                   "mark": {"type": "text", "align": "left", "baseline": "middle", "fontSize": 11},
@@ -233,7 +189,15 @@
   ],
   "config": {
     "font": "Liberation Sans",
-    "axis": {"labelColor": "#333333", "titleColor": "#333333", "labelFontSize": 11, "titleFontSize": 11, "gridColor": "#E0E0E0"},
+    "axis": {"labelColor": "#333333", "titleColor": "#333333", "labelFontSize": 11, "titleFontSize": 11, "tickColor": "#333333", "domainColor": "#333333"},
+    "style": {
+      "routine-segment": {
+        "color": "#E69F00",
+        "stroke": "#333333",
+        "strokeWidth": 0.7,
+        "strokeDash": {"expr": "datum.segment === 'Outside the ranking' ? [2.5, 1.5] : null"}
+      }
+    },
     "text": {"color": "#333333"},
     "title": {"color": "#333333"},
     "view": {"stroke": null}
