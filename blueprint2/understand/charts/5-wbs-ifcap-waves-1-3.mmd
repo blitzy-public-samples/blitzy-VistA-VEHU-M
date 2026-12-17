@@ -1,0 +1,20 @@
+block
+    columns 3
+    space ifcap(["IFCAP"]) space
+    space:3
+
+    wave1(["IFCAP wave 1"]) wave2(["IFCAP wave 2"]) wave3(["IFCAP wave 3"])
+    prch["WP-IFCAP-PRCH"] prcf["WP-IFCAP-PRCF"] prco["WP-IFCAP-PRCO"]
+    space prcs["WP-IFCAP-PRCS"] prcb["WP-IFCAP-PRCB"]
+    space prcp["WP-IFCAP-PRCP (includes GIP)"] prcv["WP-IFCAP-PRCV"]
+    space:2 prce["WP-IFCAP-PRCE"]
+    space:2 prcg["WP-IFCAP-PRCG"]
+    space:2 prc5["WP-IFCAP-PRC5"]
+    space:2 prcd["WP-IFCAP-PRCD"]
+
+    ifcap --- wave1
+    ifcap --- wave2
+    ifcap --- wave3
+
+    classDef grouping fill:#FFFFFF,stroke:#333333,stroke-width:2px,color:#333333,font-weight:bold;
+    class ifcap,wave1,wave2,wave3 grouping;
