@@ -136,6 +136,7 @@ The classes separate common application obligations, rollout decisions and chang
 ```mermaid
 xychart-beta horizontal
     title "Future-state rules by class"
+    accTitle: Future-state rules by class
     x-axis "Class" ["Built in the programme", "Rollout rules", "New behaviour, customer to confirm"]
     y-axis "Rules" 0 --> 10
     bar [6, 3, 3]
@@ -173,6 +174,7 @@ This is a code-level review, not a penetration test. It starts with static patte
 ```mermaid
 xychart-beta horizontal
     title "Hard constructs in the whole M export"
+    accTitle: Hard constructs in the whole M export
     x-axis "Construct" ["Name indirection (24,079)", "XECUTE or X (15,495)", "Global KILL (12,985)", "Global SET (12,062)", "Proxy prefix reference (3,226)", "Device OPEN (2,657)", "Global M or MMERGE (1,105)", "XECUTE keyword (199)", "OS and special functions (65)"]
     y-axis "routines with a match" 0 --> 25000
     bar [24079, 15495, 12985, 12062, 3226, 2657, 1105, 199, 65]
@@ -206,6 +208,7 @@ The directive notice and hard-construct figures are export-wide, with no measure
 ```mermaid
 xychart-beta horizontal
     title "Security findings by severity"
+    accTitle: Security findings by severity
     x-axis "Severity" ["High", "Medium", "Low"]
     y-axis "Findings" 0 --> 8
     bar [3, 6, 4]

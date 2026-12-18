@@ -201,7 +201,7 @@ An epic groups work with one delivery outcome. Package epics sit alongside the s
 ```mermaid
 xychart-beta horizontal
     title "Programme backlog epics by area"
-    x-axis "Epic area" ["Package epics", "Cross-cutting epics", "Interface epics", "Retirement epic"]
+    x-axis "Epic area" ["Package epics (16)", "Cross-cutting epics (14)", "Interface epics (6)", "Retirement epic (1)"]
     y-axis "Epic count" 0 --> 16
     bar [16, 14, 6, 1]
 ```
@@ -285,7 +285,7 @@ Only IFCAP work packages receive a relative size class. Other packages have inve
 ```mermaid
 xychart-beta horizontal
     title "IFCAP work packages by size class"
-    x-axis "Size class" ["XL", "L", "M", "S"]
+    x-axis "Size class" ["XL (3)", "L (4)", "M (5)", "S (6)"]
     y-axis "IFCAP work packages" 0 --> 6
     bar [3, 4, 5, 6]
 ```
@@ -546,6 +546,8 @@ flowchart LR
     codeSheet ==>|51| outsideRanking
     listManager ==>|83| outsideRanking
     otherRanked ==>|1,630| outsideRanking
+
+    listManager ~~~ otherRanked
 
     classDef mSide fill:#FFFFFF,stroke:#E69F00,color:#333333
     class scheduling,orderEntry,ifcap,receivable,vitals,claims,cmop,problemList,codeSheet,listManager,otherRanked,outsideRanking mSide
