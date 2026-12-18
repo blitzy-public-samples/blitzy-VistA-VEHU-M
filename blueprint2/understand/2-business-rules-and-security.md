@@ -80,7 +80,7 @@ The rules below are ranked by reach: caller packages, then caller routines, then
 
 | ID | The rule in plain English | Where it is enforced | Preserved by the port |
 | --- | --- | --- | --- |
-| BR-PRCF-001 | The site context is built only for a signed-on user; a user identifier that is not a positive number quits without a station. | PRCFSITE, DIVFY | Yes |
+| BR-PRCF-001 | Site setup requires a defined scalar user ID (DUZ) with a positive numeric value. The routine exits without a station if the check fails. This check does not verify sign-in. | PRCFSITE, DIVFY | Yes |
 | BR-PRCF-002 | With no site parameter header the routine says site parameters are not established and quits. | PRCFSITE, DIVFY | No |
 | BR-PRCF-003 | A site parameter header with fewer than one entry says no entries were found and quits. | PRCFSITE, DIVFY | No |
 | BR-PRCF-004 | When a station is requested and none is set, the routine defaults to the primary station in the site parameter file. If none is flagged, it uses the station with the lowest FileMan internal entry number. The port uses the recorded station without searching the file. | PRCFSITE, DIVFY | Yes |
