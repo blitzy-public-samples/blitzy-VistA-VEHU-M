@@ -38,7 +38,7 @@ VistA functions remain available as their packages move into the common applicat
 
 A domain groups packages for delivery; it is not a service boundary. The customer's ranking governs the domain order (Implementation plan, Implementation sequencing). Package dependencies guide coexistence without changing that order (Implementation plan, Work dependency matrix).
 
-**Facility onboarding.** The common baseline describes the behaviour supported by the shared application. Ingest and comparison make local differences visible before the facility's proof is reviewed.
+**Facility onboarding.** The baseline defines the reference behaviour and settings for the proposed application. Ingest and comparison make local differences visible before the facility's proof is reviewed.
 
 ![Facility onboarding requires accepted parity proof before user routing changes.](charts/3-facility-onboarding.png)
 
@@ -47,14 +47,14 @@ A domain groups packages for delivery; it is not a service boundary. The custome
 | Name | What it is | What it does | M or Rust side | Phase |
 |---|---|---|---|---|
 | Facility version ingest | Intake of a facility's routines and settings | Records the inputs to its baseline comparison | Rust, new | Cross-phase: facility onboarding |
-| Common application baseline | Reference behaviour and settings | Gives the comparison a common basis | Rust | Cross-phase: facility onboarding |
+| Reference behaviour and settings | Baseline for the proposed application | Gives the comparison a common basis | Design reference, not code | Cross-phase: facility onboarding |
 | Compare the facility version with the baseline | Comparison of routines and settings | Identifies what the facility does differently | Rust, new | Cross-phase: facility onboarding |
 | Difference register | Record of differences and decisions | Records the handling defined in [Target design, Current-to-future-state gap analysis](#current-to-future-state-gap-analysis) | Rust, new | Cross-phase: facility onboarding |
 | Facility configuration | Settings for one facility | Expresses approved local needs without changing shared code | Rust, new | Cross-phase: facility onboarding and operation |
 | Facility parity proof | Evidence for the configured facility | Applies FR-CLASS-01 or FR-CLASS-07 under FBR-05 | Rust, new | Cross-phase: facility parity proof |
 | Match or sign-off? | Proof decision | Sends a non-passing proof back to the difference register. A passing proof needs the named reviewer's acceptance | Rust, new | Cross-phase: before user routing switches |
 | Cut-over control | Authority record for the facility and package | Enables the authorised change in user routing; the other authorities have separate gates | Rust, new | Cross-phase: authorised package cut-over |
-| Common application code base | One implementation shared by facilities | Serves the authorised user paths under the facility's configuration | Rust | Cross-phase: after user routing switches |
+| Common application code base | Proposed implementation shared by facilities | Serves the authorised user paths under the facility's configuration | Rust, new | Cross-phase: after user routing switches |
 
 <div class="figure-opening facility-states">
 
