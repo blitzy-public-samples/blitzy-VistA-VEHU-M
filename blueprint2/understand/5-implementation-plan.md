@@ -17,7 +17,7 @@ The IFCAP purchase-order inquiry (OPTION 1901, EN3^PRCHRPT) is ported to Rust an
 
 **Evidence limits.** The evidence covers one recorded corpus of one option, on one pinned image, recorded on one host; process sign-off items remain open, and it makes no claim about other VistA instances.
 
-**Next technical decision.** Choose the IFCAP Tier 3 option that supplies the first write-path proof (M-03).
+**Next technical decision.** Choose the IFCAP Tier 3 option that supplies the first write-path proof ([M-03]{style="white-space:nowrap"}).
 
 ## Defined scope of delivery
 
@@ -92,7 +92,7 @@ The domain totals are derived from the package census at Medium confidence. Pack
 | Infrastructure & Integration| 106| 90| 14| 2| 8,857| 908,467|
 | Pharmacy & Diagnostics| 19| 15| 4| 0| 5,616| 587,226|
 
-The largest packages appear below, largest lines of M first; the CSV holds 190 rows ([data/5-packages-outside-ranking.csv](data/5-packages-outside-ranking.csv)).
+The largest packages appear below, largest lines of M first; the CSV holds 190 rows ([[data/5-packages-outside-ranking.csv](data/5-packages-outside-ranking.csv)]{style="white-space:nowrap"}).
 
 | Package| Function| Domain| Routines| Lines of M|
 | ----------------------------------| ----------------------------| -------------------| ----------| ---------|
@@ -259,7 +259,7 @@ The epics are design intent at Low confidence. Further package epics await ranki
 | IFCAP wave 3| 9| 40| 45| 94|
 | IFCAP wave 4| 2| 4| 8| 14|
 | IFCAP wave 5| 16| 33| 40| 89|
-| Total| 71| 218| 330| 619|
+| Total| [Basis of scope](#basis-of-scope)| [Basis of scope](#basis-of-scope)| [Basis of scope](#basis-of-scope)| 619|
 
 Gate order; the CSV holds 623 stories ([data/5-backlog.csv](data/5-backlog.csv)).
 
@@ -432,7 +432,7 @@ A static reference joins a caller to a routine its source names. Where an earlie
 | E Claims Management Engine → CMOP| Named link| 1 static references| M export| Later callee|
 | E Claims Management Engine → General Medical Record - Vitals| Named link| 1 static references| M export| Later callee|
 
-The [package dependency extract](data/5-package-dependencies.csv) groups 85,284 distinct static references between named packages into 1,497 directed pairs. Grouped reference counts are derived at Medium confidence from recorded rows by canonical package and phase.
+`call-edges.csv` records 193,183 distinct static references across VistA, 84,570 within packages. The [package dependency extract](data/5-package-dependencies.csv) groups 85,284 cross-package references into 1,497 directed pairs. Grouped counts are derived at Medium confidence.
 
 | Caller phase| Callee phase| Static references|
 | ---| ---| ---|
@@ -511,11 +511,11 @@ By edge count; the CSV holds 49 rows.
 | WP-IFCAP-PRCG| WP-IFCAP-PRCF| 18|
 | WP-IFCAP-PRCF| WP-IFCAP-PRCS| 17|
 
-Six work packages have no pair: `WP-IFCAP-PRC1`, `WP-IFCAP-PRC2`, `WP-IFCAP-PRCA`, `WP-IFCAP-PRCM`, `WP-IFCAP-PRCN` and `WP-IFCAP-PRCR`. A further 345 references into unowned namespaces do not form work-package pairs. The first work package that needs a shared utility ports it.
+Six work packages have no pair: `WP-IFCAP-PRC1`, `WP-IFCAP-PRC2`, `WP-IFCAP-PRCA`, [`WP-IFCAP-PRCM`]{style="white-space:nowrap"}, `WP-IFCAP-PRCN` and `WP-IFCAP-PRCR`. A further 345 references into unowned namespaces do not form work-package pairs. The first work package that needs a shared utility ports it.
 
 ## Implementation sequencing
 
-The IFCAP pilot precedes the domain waves. Interfaces and data move per package and facility.
+The whole VistA export moves in phases to per-facility M retirement. Domain waves group packages; interfaces and data move per package and facility. The IFCAP pilot precedes those waves.
 
 ![Package waves follow the IFCAP pilot, while each facility uses separate gates for interfaces, data and M retirement.](charts/5-phase-flow.png)
 
@@ -536,10 +536,10 @@ No adjacent phases are merged. Gates without recorded evidence are design intent
 
 | Phase| Covers| Entry gate| Exit gate| Evidence that closes it| Evidence status today|
 | -----------| ----------------| -------------------| -------------------------| -------------| ----------------|
-| Thin slice| OPTION 1901 purchase-order inquiry| Pinned-image captures and corpus; two identical runs| Named reviewer records M-01 after signing the process points and file-listing rule| Capture and corpus verdicts, recorded suite, acceptance record| Comparison demonstrated; acceptance open|
-| IFCAP sample, read paths| Tier 1, including GIP inventory in `WP-IFCAP-PRCP`| M-01, IM-02 and each option's recording before comparison| Every Tier 1 option disposed; reviewer accepts Tier 1 clauses for accepted options only (M-02)| Option verdicts, `AC-WP-IFCAP-*` Tier 1 clauses, set-aside records| Method proven on the inquiry only|
-| IFCAP sample, remaining tiers| Tier 2, first Tier 3 write-path proof, Tier 3 rollout, IFCAP interface contracts and pilot cut-over| M-02 for Tier 2 and write-path proof; Tier 2 also needs Rust facility contract tests, including TaskMan queueing. Tier 3 rollout waits on M-03/M-04.| M-05 closes Tier 3 dispositions and accepts IFCAP contract evidence. At one pilot per facility type (M-06): approve residual M scope, prove facility parity, switch user routing, then authorise and switch entry points in interface switch order.| Write-path verdicts, contract tests, facility proofs, residual-scope approval| Not demonstrated; needs write-path parity|
-| Domain waves| Waves 1 to 4; later-ranked waves conditional and unassigned| Wave 1 needs M-05/M-06; each next wave needs prior acceptance. Each package needs recordings; M serves links into later waves through the coexistence bridge.| Each package accepted under the parity predicate at its pilots. Accept reads before writes, prove writes with FR-CLASS-07 and follow the interface switch order.| Package verdicts and acceptance records| Listed from packages.csv, not sized; customer order is design intent at Medium confidence. No tier assigned.|
+| Thin slice| OPTION 1901 purchase-order inquiry| Pinned-image captures and corpus; two identical runs| Named reviewer records [M-01]{style="white-space:nowrap"} after signing the process points and file-listing rule| Capture and corpus verdicts, recorded suite, acceptance record| Comparison demonstrated; acceptance open|
+| IFCAP sample, read paths| Tier 1, including GIP inventory in [`WP-IFCAP-PRCP`]{style="white-space:nowrap"}| M-01, IM-02 and each option's recording before comparison| Every Tier 1 option disposed; reviewer accepts Tier 1 clauses for accepted options only (M-02)| Option verdicts, [`AC-WP-IFCAP-*`]{style="white-space:nowrap"} Tier 1 clauses, set-aside records| Method proven on the inquiry only|
+| IFCAP sample, remaining tiers| Tier 2, first Tier 3 write-path proof, Tier 3 rollout, IFCAP interface contracts and pilot cut-over| M-02 for Tier 2 and write-path proof; Tier 2 also needs Rust facility contract tests, including TaskMan queueing. Tier 3 rollout waits on [M-03/M-04]{style="white-space:nowrap"}.| M-05 closes Tier 3 dispositions and accepts IFCAP contract evidence. M-06 covers one pilot per facility type: residual M scope approval, facility parity, routing, then authorised switches in the interface switch order.| Write-path verdicts, contract tests, facility proofs, residual-scope approval| Not demonstrated; needs write-path parity|
+| Domain waves| Waves 1 to 4; later-ranked waves conditional and unassigned| Wave 1 needs [M-05/M-06]{style="white-space:nowrap"}; each next wave needs prior acceptance. Each package needs recordings; M serves links into later waves through the coexistence bridge.| Each package accepted under the parity predicate at its pilots. Accept reads before writes, prove writes with FR-CLASS-07 and follow the interface switch order.| Package verdicts and acceptance records| Listed from packages.csv, not sized; customer order is design intent at Medium confidence. No tier assigned.|
 | Interfaces| RPC Broker, HL7, VistALink, web services, MailMan and TaskMan entry points as providers and callers move| FBR-11 contract published; accepted Rust provider for inbound, accepted migrating caller for outbound| Passing contract tests and an authorised switch per facility in the interface switch order| Contract tests and compared exchanges| IFCAP catalogued; others at inventory level|
 | Data off M| Package FileMan data to Rust-owned store, IFCAP first; shared registries under their owner’s gate; unranked packages after placement| Package code including writes and applicable interfaces accepted in Rust; follow-on data artefacts accepted; no residual M writer for the file. Apply the residual M reader check.| Writer authority switches under Migration strategy; named reviewer accepts and closes the rollback window| Paired checkpoint exports and acceptance record| Gates only; move not demonstrated|
 | M retirement| Each facility| Every package it runs is in Rust with data moved, or retired with FBR-04 sign-off and data disposition. Residual M scope is empty.| Facility records M-12 decision| Facility decision record| Design intent|
@@ -549,7 +549,7 @@ No adjacent phases are merged. Gates without recorded evidence are design intent
 | Gate| Decision|
 | ---| ---|
 | Parity predicate| See FR-CLASS-01 and FR-CLASS-07 in Requirements and acceptance, Functional requirements.|
-| Option disposition| Acceptance requires a usable recording, passing comparison under the parity predicate and named reviewer approval. For missing source, that reviewer may record a set-aside naming the source. It lifts only the recording prerequisite, never counts as MATCH, leaves the clause NOT RUN and retains the option in population and residual M scope.|
+| Option disposition| Acceptance requires a usable recording, passing comparison under the parity predicate and named reviewer approval. The named reviewer records a set-aside only for missing source and names it. This closes the disposition and discharges only a dependent milestone's recording prerequisite. The reviewer still decides milestone acceptance for accepted options. A set-aside is neither acceptance nor MATCH; its work-package criterion clause stays NOT RUN. The option stays in IFCAP's population and residual M scope.|
 | Residual M scope| The named reviewer approves paths remaining on M at each package’s pilot cut-over. List set-asides, unclassified options and unreached routines for IFCAP; apply the same method to later packages at their pilots. Only accepted options switch. Identify every residual write target. Block each file with a residual M writer until its path moves and is accepted or retires under FBR-04. Prove residual M readers see authoritative post-switch data or defer the file until they move or retire. Empty scope gates facility retirement.|
 | Interface switch order| Per facility and entry point: publish the FBR-11 contract and pass its tests; switch user routing; obtain facility authorisation; switch via the coexistence bridge. Readiness switches nothing. Inbound requires the accepted Rust provider, not external caller migration; outbound requires the accepted migrating caller. Shared transports and registries follow their owner’s phase independently.|
 | Writer authority| M is the sole writer until the package data phase; Rust writes through the writable globals adapter. Migration strategy owns the writer switch and fallback.|
@@ -629,11 +629,11 @@ Milestones mark the evidence and decisions that unlock work. The shared gates re
 | ID| Milestone| Evidence that completes it| Waits on| Accepting review| Unlocks|
 | -------| ---------------------| -----------------------------------| -----------| --------------| ------------|
 | M-01| Thin slice accepted| OPTION 1901 acceptance record| Three process points and file-listing rule signed| Customer's named reviewer| IM-02 and IFCAP read paths|
-| M-02| IFCAP Tier 1 read paths closed, including GIP| The closure record covers every Tier 1 option and identifies accepted options and set-asides separately. The reviewer accepts Tier 1 `AC-WP-IFCAP-*` clauses only for accepted options; set-aside clauses stay NOT RUN.| M-01; IM-06| Customer's named reviewer for accepted options| Tier 2; write-path proof|
-| M-03| Write-path proof accepted on one IFCAP Tier 3 option| Per-case transcript, return-value and after-state comparisons pass FR-CLASS-07| M-02; EP-X-01| Customer's named reviewer, on technical findings| Tier 3 rollout with M-04; scope decision|
-| M-04| IFCAP Tier 2 closed| Every Tier 2 option has an option disposition; accepted ones pass FR-CLASS-01 over the Rust facility layer| M-02; IM-07| Customer's named reviewer| Tier 3 rollout with M-03|
-| M-05| IFCAP Tier 3 closed and IFCAP’s interface contracts proven| Disposition for every Tier 3 option. Accepted options require a passing FR-CLASS-07 comparison and named acceptance; set-aside clauses stay NOT RUN. Accepted IFCAP entry-point contract evidence establishes readiness only; no serving-side switch.| M-03, M-04; IM-08| Customer's named reviewer| M-06|
-| M-06| IFCAP cut over at one pilot facility per facility type| Per pilot, approve residual M scope, verify the facility parity proof passes the parity predicate, switch user routing, then authorise and switch each entry point. Follow the interface switch order: IFCAP is the Rust inbound provider and migrating outbound caller. Only accepted options cut over; this is not whole-package acceptance.| M-05| Customer's named reviewer for residual scope; each pilot signs its cut-over and interface switches| Wave 1; IFCAP data phase; wider IFCAP rollout|
+| M-02| IFCAP Tier 1 read paths closed, including GIP| The closure record covers every Tier 1 option and identifies accepted options and set-asides separately. The reviewer accepts Tier 1 `AC-WP-IFCAP-*` clauses only for accepted options; set-aside clauses stay NOT RUN.| M-01; [IM-06]{style="white-space:nowrap"}| Customer's named reviewer for accepted options| Tier 2; write-path proof|
+| M-03| Write-path proof accepted on one IFCAP Tier 3 option| Per-case transcript, return-value and after-state comparisons pass [FR-CLASS-07]{style="white-space:nowrap"}| M-02; [EP-X-01]{style="white-space:nowrap"}| Customer's named reviewer, on technical findings| Tier 3 rollout with M-04; scope decision|
+| M-04| IFCAP Tier 2 closed| Every Tier 2 option has an option disposition; accepted ones pass [FR-CLASS-01]{style="white-space:nowrap"} over the Rust facility layer| M-02; [IM-07]{style="white-space:nowrap"}| Customer's named reviewer| Tier 3 rollout with M-03|
+| M-05| IFCAP Tier 3 closed and IFCAP’s interface contracts proven| Disposition for every Tier 3 option. Accepted options require a passing [FR-CLASS-07]{style="white-space:nowrap"} comparison and named acceptance; set-aside clauses stay NOT RUN. Accepted IFCAP entry-point contract evidence establishes readiness only; no serving-side switch.| M-03, [M-04]{style="white-space:nowrap"}; [IM-08]{style="white-space:nowrap"}| Customer's named reviewer| M-06|
+| M-06| IFCAP cut over at one pilot facility per facility type| Per pilot, the named reviewer approves residual M scope. Facility parity proof then passes the parity predicate. User routing switches next, then each authorised entry point switches in the interface switch order. IFCAP is the [Rust inbound provider]{style="white-space:nowrap"} and migrating outbound caller. Only accepted options move; package acceptance stays separate.| M-05| Customer's named reviewer for residual scope; each pilot signs its cut-over and interface switches| Wave 1; IFCAP data phase; wider IFCAP rollout|
 | M-07| Wave 1, Revenue, Billing & Supply, accepted| Each wave package passes the parity predicate and is accepted at its pilot facilities| M-06| Customer's named reviewer| Wave 2|
 | M-08| Wave 2, Clinical Care & Orders, accepted| Wave package acceptance under the parity predicate| M-07| Customer's named reviewer| Wave 3|
 | M-09| Wave 3, Infrastructure & Integration, accepted| Wave package acceptance under the parity predicate| M-08| Customer's named reviewer| Wave 4|
@@ -647,11 +647,11 @@ Milestones mark the evidence and decisions that unlock work. The shared gates re
 | -------| ----------------------| --------------------------------| -------------| --------------| ------------|
 | IM-01| Delivery-order gate recorded: OPTION 10270 not started (reached)| Five gate checks and gate record| Nothing| Customer's named reviewer| IM-03|
 | IM-02| Baseline re-confirmed| Crate suite, five capture verdicts and corpus verdict line unchanged| M-01| Customer's named reviewer| IM-04|
-| IM-03| OPTION 10270 resolved| Usable recording after the file-442 cross-reference is supplied, a comparison passing the parity predicate and named acceptance; or an authorised set-aside naming the missing source. A set-aside leaves the clause NOT RUN and the option in residual M scope.| IM-01; cross-reference or set-aside decision| Customer's named reviewer| IM-04|
+| IM-03| OPTION 10270 resolved| The file-442 cross-reference enables a usable original recording. Acceptance requires a passing comparison under the parity predicate. An authorised set-aside under the option disposition gate is the alternative.| IM-01; cross-reference or set-aside decision| Customer's named reviewer| IM-04|
 | IM-04| WP-IFCAP-PRCH Tier 1 disposed (family step 5)| Option disposition for each option| IM-02, IM-03| Customer's named reviewer| IM-05|
 | IM-05| Foundation families PRCF, PRCS and PRCP, including GIP, Tier 1 disposed (family steps 6 to 8)| Option disposition for each option| IM-04| Customer's named reviewer| IM-06|
 | IM-06| Every Tier 1 option disposed (family steps 9 to 14)| Disposition for every Tier 1 option. For PRCM, a later accepted comparison once the missing source is supplied, or an authorised set-aside, stays distinct from the register result.| IM-05| Customer's named reviewer| M-02|
-| IM-07| IFCAP Tier 2 disposed over Rust facility layer| Option dispositions and passing facility contracts, including TaskMan queueing| M-02; EP-X-13| Customer's named reviewer| M-04|
+| IM-07| IFCAP Tier 2 disposed over Rust facility layer| Option dispositions and passing facility contracts, including TaskMan queueing| M-02; [EP-X-13]{style="white-space:nowrap"}| Customer's named reviewer| M-04|
 | IM-08| IFCAP Tier 3 disposed and IFCAP interface evidence recorded| All Tier 3 dispositions follow the M-05 rule: FR-CLASS-07 for accepted options only; set-aside clauses stay NOT RUN. IFCAP entry-point contract tests pass.| M-03, M-04, IM-07| Customer's named reviewer| M-05|
 
 ## Migration strategy
@@ -683,11 +683,11 @@ These Low-confidence configuration switches change authority per package and fac
 | Rust store authoritative (Rust)| Rust is the sole writer| Writer switches; rollback window opens| Named reviewer accepts and closes the window (data-phase exit gate), keeping Rust authoritative; authorised rollback before closure takes the fallback|
 | Reconciled and rolled back to M globals (M, new)| All three authorities return to M together| Writes quiesced, Rust-written records loaded into M and checkpoint reconciliation validated by paired exports| M service confirmed|
 
-**Switches.** The coexistence bridge records routing, interface and writer switches separately. Separately authorised entry-point switches follow routing (Implementation sequencing, interface switch order). See Target design, Target-state architecture, for onboarding.
+**Switches.** The coexistence bridge records each authorised configuration change per facility and package (Target design, High-level design). Implementation sequencing sets the shared gates, including the interface switch order. Target design, Target-state architecture, covers onboarding.
 
 **Pre-writer review window.** Rust writes through the writable globals adapter to M, the sole writer. If a criterion fails, the named reviewer records the rollback decision on the engineering lead's recommendation. Restore routing and every switched entry point to M without data transfer. Recorded exit acceptance closes the window; later defects require remediation.
 
-**At the writer switch.** Pause and drain affected writes before the final export. Hold them through comparison and writer switch. Prove residual M readers will see authoritative data once Rust writes, or defer that file until the readers move or retire.
+**At the writer switch.** Affected writes are paused and drained before the final export. They stay paused through checkpoint export comparison and the writer switch. File eligibility follows Implementation sequencing's residual M scope gate.
 
 **After the writer switch.** On authorised rollback within the data-phase window, quiesce affected writes. Export Rust-written records, load them into M and validate reconciliation with paired checkpoint exports. Then return writer authority, all switched interfaces and user routing together, and confirm M service.
 
@@ -703,7 +703,7 @@ These Low-confidence configuration switches change authority per package and fac
 | Port| Rust transcript and return value produced from data taken by reference| Package engineering|
 | Comparison| Per-case verdicts and supporting evidence| Comparison harness|
 | Acceptance| Recorded decision on the option and applicable facility proof| Customer's named reviewer|
-| Switch-over| Authorised routing switch or recorded refusal; separate interface decisions. Write paths switch only after the package's write-path gate (FR-CLASS-07).| Facility|
+| Switch-over| Authorised routing switch or recorded refusal; separate interface decisions. Write paths switch only after the package's write-path gate ([FR-CLASS-07]{style="white-space:nowrap"}).| Facility|
 | Rollback| Configuration restoration record and paired checkpoint evidence when needed| Facility, on named reviewer's decision|
 
 ## Master test strategy
@@ -723,19 +723,19 @@ Read-only evidence does not prove writes or interface side effects.
 | Pin the VistA image (M)| Source baseline| Fixes the original for recording| M| Before comparison|
 | Isolate each case (new)| Snapshot boundary| Restores the same snapshot before each of the two M recordings| Both| Before comparison|
 | Record the case twice (M)| Original evidence| Records transcript, return value, before and after exports, and contracted outbound artefacts| M| Recording|
-| Usable in-scope recording? Runs and exports identical? (M)| Evidence check| Rejects excluded or inconsistent evidence before comparison| M| Recording|
+| Usable in-scope recording? Runs and exports identical? (M)| Evidence check| Checks recording eligibility under [FR-CLASS-01]{style="white-space:nowrap"} and verifies identical runs and exports| M| Recording|
 | Publish the digest list last (M)| Integrity record| Marks the capture complete| M| Recording|
 | Run from the equivalent before-state (Rust)| Replay| Uses the recorded inputs and equivalent starting data| Rust| Comparison|
 | Compare byte for byte (new)| Output and state proof| Compares transcript, return value and after-state without normalisation| Both| Comparison|
 | Compare contracted outbound artefacts (new)| Side-effect proof| Checks queued HL7 messages, TaskMan tasks and MailMan messages as required by the contract| Both| Comparison|
-| Assign one verdict (new)| Case disposition| The rejected branch bypasses comparison and cannot be MATCH| Both| Verdict|
-| Write the report once (new)| Evidence record| Keeps signed intended differences separate from MATCH under FR-CLASS-01| Both| Reporting|
+| Assign one verdict (new)| Case disposition| Sends rejected evidence directly to verdict handling without comparison| Both| Verdict|
+| Write the report once (new)| Evidence record| Records the verdict and applies [FR-CLASS-01]{style="white-space:nowrap"} for signed differences| Both| Reporting|
 
 **Recorded method.** Equal exports before and after the inquiry batch show no change to exported data, not parity for writes.
 
 **Proposed write-path method.** This is design intent at Low confidence. Each M run starts from the same restored snapshot. Both must produce identical evidence. The M-source contract governs the port; Rust output never sets expectations.
 
-**Compared elements.** Compare transcript and return value with fixed inputs and fixtures. Read-only tests check an unchanged store; write tests compare recorded after-state (FR-CLASS-01, FR-CLASS-07). The harness compares recorded and fixed execution contexts key by key, rejecting missing or extra keys or differing values. Future facilities reject unrecognised recorded contexts before comparison and never trust caller-supplied identity (FR-CLASS-04, FR-CLASS-05).
+**Compared elements.** Compare transcript and return value with fixed inputs and fixtures. Read-only tests check an unchanged store; write tests compare recorded after-state ([FR-CLASS-01]{style="white-space:nowrap"}, [FR-CLASS-07]{style="white-space:nowrap"}). The harness compares recorded and fixed execution contexts key by key, rejecting missing or extra keys or differing values. For future facilities, [FR-CLASS-04]{style="white-space:nowrap"} governs identity and context; [FR-CLASS-05]{style="white-space:nowrap"} governs capture rejection.
 
 **Coverage limit.** Unexercised branches are outside the claim. On an unimplemented branch, the delivered session stops after the last prompt without inventing output. See Requirements and acceptance, Functional parity matrix, for the recorded suite and coverage.
 
@@ -746,22 +746,26 @@ Read-only evidence does not prove writes or interface side effects.
 | Performance| Recorded case and its fixture world| Operating limits hold under their procedures (Requirements and acceptance, Acceptance criteria you sign off on)| Panic, breached limit or invalid procedure|
 | Security| Finding names the affected path| Finding-linked test proves remediation or a retained control| Required change or control lacks a passing test|
 
-**Verdict precedence.** Boundary class takes `BOUNDARY` first. Failed integrity or a missing transcript takes `NOT COMPARED`; quarantine then takes `QUARANTINED`. Otherwise the comparison gives `MATCH` or `MISMATCH`, with a signed difference reported apart. A golden capture's `PASS` is separate from the corpus verdicts. No excluded or unrecorded case counts as MATCH.
+**Verdict precedence.** Boundary class takes `BOUNDARY` first. Failed integrity or a missing transcript takes `NOT COMPARED`; quarantine then takes `QUARANTINED`. Cases that reach comparison take `MATCH` or `MISMATCH`. A golden capture's `PASS` is separate from the corpus verdicts. [FR-CLASS-01]{style="white-space:nowrap"} governs parity accounting; [FR-CLASS-07]{style="white-space:nowrap"} governs write-path comparisons.
 
 | Phase proof| Required evidence|
 | ---| ---|
 | Package code| Option evidence under FR-CLASS-01 or FR-CLASS-07, as applicable; first IFCAP write proof at M-03|
-| Facility pilot| Facility-specific cases replayed under its configuration, with signed differences recorded individually (FBR-05)|
+| Facility pilot| Facility-specific cases replayed under the facility's configuration (FBR-05); [FR-CLASS-01]{style="white-space:nowrap"} or [FR-CLASS-07]{style="white-space:nowrap"} as applicable|
 | Interfaces| Contract tests and recorded exchanges, including effects of queued work where the contract requires them|
 | Data off M| Paired scoped exports at each writer switch and at a reconciled fallback checkpoint|
 
 ## Risk register
 
-Likelihood describes evidence, not probability. High means evidence shows the condition. Medium means the condition is unobserved but not ruled out; confirmation needs evidence beyond the current repository record. Low means a committed check enforces the condition's absence.
+Likelihood describes evidence, not probability. High means evidence shows the condition. Medium means the condition is unobserved but not ruled out; confirmation needs further evidence. Low means a committed check enforces the condition's absence.
+
+::: {style="break-inside: avoid"}
 
 ![Impact and likelihood bands for R-01 to R-08. Positions within a band do not rank risks.](charts/5-risk-quadrant-1.png)
 
 *Impact and likelihood bands for R-01 to R-08. Positions within a band do not rank risks.*
+
+:::
 
 | ID| Risk| Category| Severity| Likelihood| Impact| Mitigation| Owner type|
 | ------| -----------------------| -----------| ---------| -----------| -------| ---------------------| ------------|
@@ -798,11 +802,11 @@ Likelihood describes evidence, not probability. High means evidence shows the co
 | R-FS-02| The pinned version cannot show every facility difference, so the mix of legitimate local needs and defects is unknown.| Technical| High| Medium| High| Compare each facility with the common baseline under FBR-03 and classify differences under FBR-04.| Customer; Blitzy engineering|
 | R-FS-03| FBR-08 to FBR-10 change write behaviour that the delivered port does not reach.| Technical| High| High| High| Confirm the rules and sign intended parity differences individually under FBR-05.| Customer; Blitzy engineering|
 | R-FS-04| The FBR-12 record alone does not deliver national visibility.| Programme| Medium| High| Medium| Validate the common record separately from the follow-on views.| VA programme|
-| R-FS-05| Pilot groups and reference sites need customer confirmation. The candidates come from VA supply chain stakeholder input, not verified.| Customer| Medium| High| Medium| Confirm group and reference decisions under FBR-06 and FBR-07.| Customer|
+| R-FS-05| Pilot groups and reference sites need customer confirmation. Candidates come from VA supply chain stakeholder input, not verified (Business rules and security, Evidence appendix).| Customer| Medium| High| Medium| Confirm group and reference decisions under FBR-06 and FBR-07.| Customer|
 | R-17| The unproven write-path method gates Tier 3 and interface acceptance.| Technical| High| High| High| Require the M-03 result under the method in Master test strategy.| Blitzy engineering; customer|
-| R-18| Earlier packages reference later-wave packages, chiefly List Manager.| Dependency| Medium| High| Medium| Serve those links from M through the coexistence bridge until the callee moves; see Work dependency matrix.| Package engineering|
-| R-19| Data off M depends on follow-on artefacts that do not yet exist and on each package's accepted code.| Data| High| Medium| High| Hold the writer switch at its entry gate; see Migration strategy.| Data engineering; customer|
-| R-20| Packages outside the ranking, including VA FileMan and Kernel, have no assigned phase. Every ranked package references this group; see Work dependency matrix. M keeps serving the unranked packages, so M retirement waits on the later ranking.| Dependency| High| High| High| Require approved disposition for each package under Implementation sequencing.| Customer; package engineering|
+| R-18| [Earlier packages reference later-wave packages, chiefly List Manager.]{style="display:block;padding-right:4pt;text-wrap:balance"}| Dependency| Medium| High| Medium| Serve those links from M through the coexistence bridge until the callee moves; see Work dependency matrix.| Package engineering|
+| R-19| [Data off M depends on follow-on artefacts that do not yet exist and on each package's accepted code.]{style="display:block;padding-right:4pt;text-wrap:balance"}| Data| High| Medium| High| Hold the writer switch at its entry gate; see Migration strategy.| Data engineering; customer|
+| R-20| [Packages outside the ranking, including VA FileMan and Kernel, have no assigned phase. Every ranked package references this group; see Work dependency matrix. M keeps serving the unranked packages, so M retirement waits on the later ranking.]{style="display:block;padding-right:4pt;text-wrap:balance"}| Dependency| High| High| High| Require approved disposition for each package under Implementation sequencing.| Customer; package engineering|
 | R-21| Interfaces beyond IFCAP are inventoried but lack per-package catalogues. Interface moves are therefore planned at inventory level.| Integration| Medium| High| Medium| Catalogue entry points and prove FBR-11 contracts before switching; see Target design, Target integration architecture.| Interface engineering|
 
 | Impact band| High likelihood| Medium likelihood| Low likelihood|
@@ -872,7 +876,7 @@ Counts are derived from the 25 register rows at Medium confidence. Severity tota
 | Package routines and lines| Use measured `PACKAGE` rows keyed by `directory_name`, joining the two ranking aliases shown below.|
 | Domain totals| Count package rows by assigned domain and routine status. Sum routines and lines only where measured.|
 | Ranked-package share| Divide recorded package routines by the export routine total and round to two decimal places. Supplied shares remain provenance only.|
-| Static references| `call-edges.csv` records 193,183 distinct static references. Exclude 84,570 within-package rows and 23,329 with no callee package. Group the remaining named cross-package rows by directed pair of canonical directories; see Work dependency matrix for the resulting pair count. Group coexistence links by caller and callee phase. IFCAP family counts group by work-package namespaces within IFCAP, not registry package.|
+| Static references| The package matrix excludes within-package rows and the 23,329 rows with no callee package. It groups the remaining `call-edges.csv` rows by directed pair of canonical package directories. Coexistence links are grouped by caller and callee phase. IFCAP family counts use work-package namespaces, not registry packages. The reference and pair totals appear in Implementation plan, Work dependency matrix.|
 | Options, tiers and work packages| Group PRC-prefixed options by type. Use plan `OPTION`, `TIER`, `PACKAGE` and `TOTAL` rows for the classified populations and the tier mix. Summing package closures gives 968 routines and 83,244 lines of M; tier closures total 952 routines and 82,585 lines. Both repeat routines across groups and neither is the population union.|
 | Relative sizes| Rank descending by the plan's base column. Ranks 1–3 are XL, 4–7 L, 8–12 M, 13–18 S. In band order, package-local line ranges are at least 12,578; 3,985–9,882; 837–1,722; and at most 340. These ranges corroborate, but do not assign, the classes.|
 | Backlog counts| Count named epics by area and IFCAP option stories by wave and tier.|
