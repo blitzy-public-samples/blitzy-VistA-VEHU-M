@@ -23,34 +23,51 @@ The design uses one configurable Rust application for all VistA functions. It mo
 VistA functions remain available as their packages move into the common application. The proposed production boundary is design intent at Low confidence. The Technical Specification describes the existing system.
 
 ```mermaid
-flowchart LR
-    users["Facility users (M and Rust)"]
+flowchart TB
+    users["Facility users<br/>(M and Rust)"]
     external["`External systems
-    GUI clients via RPC Broker (inbound)
-    VistALink clients (inbound)
-    HL7 partners (both directions)
-    Remote MailMan domains (both directions)
-    Web-service servers (outbound)`"]
+    GUI clients via
+    RPC Broker (inbound)
+    VistALink clients
+    (inbound)
+    HL7 partners
+    (both directions)
+    Remote MailMan
+    domains
+    (both directions)
+    Web-service servers
+    (outbound)`"]
     bridge["Coexistence bridge (M and Rust, new)"]
-    vista["`VistA packages (M)
-    Revenue, Billing & Supply
-    Clinical Care & Orders
-    Infrastructure & Integration
-    Pharmacy & Diagnostics`"]
-    app["`Common application (Rust, new)
-    Revenue, Billing & Supply
-    Clinical Care & Orders
-    Infrastructure & Integration
-    Pharmacy & Diagnostics`"]
-    store[("Rust-owned store (Rust, new)")]
-    retired(["M retired, per facility (Rust)"])
+    vista["`VistA packages
+    (M)
+    Revenue, Billing
+    & Supply
+    Clinical Care
+    & Orders
+    Infrastructure
+    & Integration
+    Pharmacy
+    & Diagnostics`"]
+    app["`Common
+    application
+    (Rust, new)
+    Revenue, Billing
+    & Supply
+    Clinical Care
+    & Orders
+    Infrastructure
+    & Integration
+    Pharmacy
+    & Diagnostics`"]
+    store[("Rust-owned<br/>store<br/>(Rust, new)")]
+    retired(["M retired,<br/>per facility<br/>(Rust)"])
 
     users --> bridge
     external <--> bridge
     bridge -->|M-served paths| vista
     bridge -->|Authorised Rust paths| app
     app -->|Writer switch| store
-    app -.->|M retirement entry gate| retired
+    app -.->|"M retirement<br/>entry gate"| retired
 
     classDef sharedSide fill:#FFFFFF,stroke:#333333,color:#333333
     classDef neutral fill:#FFFFFF,stroke:#333333,color:#333333
@@ -132,17 +149,17 @@ flowchart TB
 stateDiagram-v2
     direction TB
     state "<b>On VistA</b><br/><nobr>Users, entry points and writer (M)</nobr>" as OnVistA
-    state "<b>Coexisting</b><br/><nobr>Users, entry points and writer (M); common application compared (Rust)</nobr>" as Coexisting
-    state "<b>Package cut over</b><br/><nobr>User paths: accepted (Rust), residual (M) · Entry points and writer (M)</nobr>" as PackageCutOver
-    state "<nobr><b>Interfaces switched</b></nobr><br/><nobr>User paths: accepted (Rust), residual (M) · Writer (M)</nobr><br/><nobr>Entry points: switched (Rust), others (M)</nobr>" as InterfacesSwitched
-    state "<b>Data moved</b><br/><nobr>Accepted user paths and switched entry points (Rust); residual paths and other entry points (M)</nobr><br/><nobr>Writer: switched files in Rust-owned store (Rust); other files (M)</nobr>" as DataMoved
-    state "<b>M retired</b><br/><nobr>Users, entry points and writer (Rust) · Residual M scope is empty</nobr>" as MRetired
+    state "<b>Coexisting</b><br/><nobr>Users, entry points and writer (M);</nobr><br/><nobr>common application compared (Rust)</nobr>" as Coexisting
+    state "<b>Package cut over</b><br/><nobr>User paths: accepted (Rust), residual (M) ·</nobr><br/><nobr>Entry points and writer (M)</nobr>" as PackageCutOver
+    state "<nobr><b>Interfaces switched</b></nobr><br/><nobr>User paths: accepted (Rust), residual (M) ·</nobr><br/><nobr>Writer (M)</nobr><br/><nobr>Entry points: switched (Rust), others (M)</nobr>" as InterfacesSwitched
+    state "<b>Data moved</b><br/><nobr>Accepted user paths</nobr><br/><nobr>and switched entry points (Rust);</nobr><br/><nobr>residual paths and other entry points (M)</nobr><br/><nobr>Writer: switched files in</nobr><br/><nobr>Rust-owned store (Rust); other files (M)</nobr>" as DataMoved
+    state "<b>M retired</b><br/><nobr>Users, entry points and writer (Rust) ·</nobr><br/><nobr>Residual M scope is empty</nobr>" as MRetired
 
     OnVistA --> Coexisting: <nobr>Facility version ingested and compared</nobr>
-    Coexisting --> PackageCutOver: <nobr>Residual scope approved and facility proof accepted, then user routing switches to Rust</nobr>
-    PackageCutOver --> InterfacesSwitched: <nobr>After the facility authorises each entry-point switch, the bridge switches service to Rust</nobr>
+    Coexisting --> PackageCutOver: <nobr>Residual scope approved</nobr><br/><nobr>and facility proof accepted,</nobr><br/><nobr>then user routing switches to Rust</nobr>
+    PackageCutOver --> InterfacesSwitched: <nobr>After the facility authorises</nobr><br/><nobr>each entry-point switch,</nobr><br/><nobr>the bridge switches service to Rust</nobr>
     InterfacesSwitched --> DataMoved: <nobr>Writer switches under data-phase gate</nobr>
-    DataMoved --> MRetired: <nobr>Residual M scope is empty and the facility records retirement</nobr>
+    DataMoved --> MRetired: <nobr>Residual M scope is empty and</nobr><br/><nobr>the facility records retirement</nobr>
 
     PackageCutOver --> Coexisting: <nobr>Checkpoint only</nobr>
     InterfacesSwitched --> PackageCutOver: <nobr>Checkpoint only</nobr>
@@ -202,7 +219,7 @@ The proposed common application separates domain behaviour from facilities share
 ```mermaid
 flowchart TB
     subgraph Access["Facility access"]
-        direction LR
+        direction TB
         Users["Users (M and Rust)"]
         Bridge["Coexistence bridge (new)"]
         Adapters["<nobr>Interface adapters (new)</nobr><br/><nobr>RPC Broker adapter · HL7 adapter</nobr><br/><nobr>VistALink adapter · web-services adapter</nobr><br/><nobr>MailMan adapter · TaskMan adapter</nobr>"]
@@ -210,38 +227,36 @@ flowchart TB
         Bridge --- Adapters
     end
 
-    subgraph Application["Common application code base (Rust, new)"]
+    subgraph Application["<nobr>Common application code base (Rust, new)</nobr>"]
         direction TB
         Domains["<nobr>Domain module groups (new)</nobr><br/><nobr>Revenue, Billing & Supply</nobr><br/><nobr>Clinical Care & Orders</nobr><br/><nobr>Infrastructure & Integration</nobr><br/><nobr>Pharmacy & Diagnostics</nobr>"]
-        Facility["<nobr>Shared facility layer (new)</nobr><br/><nobr>FileMan print templates</nobr><br/><nobr>FileMan sort templates</nobr><br/><nobr>Kernel date prompts</nobr><br/><nobr>TaskMan queueing · List Manager</nobr><br/><nobr>ScreenMan · Device open</nobr>"]
-        Onboarding["<nobr>Facility onboarding (new)</nobr><br/><nobr>Facility version ingest</nobr><br/><nobr>Difference register</nobr><br/><nobr>Facility configuration</nobr><br/><nobr>Facility parity proof</nobr><br/><nobr>Facility rollout plan · Cut-over control</nobr>"]
+        Facility["<nobr>Shared facility layer (new)</nobr><br/><nobr>FileMan print templates</nobr><br/><nobr>FileMan sort templates</nobr><br/><nobr>Kernel date prompts</nobr><br/><nobr>TaskMan queueing ·</nobr><br/><nobr>List Manager</nobr><br/><nobr>ScreenMan · Device open</nobr>"]
+        Onboarding["<nobr>Facility onboarding (new)</nobr><br/><nobr>Facility version ingest</nobr><br/><nobr>Difference register</nobr><br/><nobr>Facility configuration</nobr><br/><nobr>Facility parity proof</nobr><br/><nobr>Facility rollout plan ·</nobr><br/><nobr>Cut-over control</nobr>"]
         Purchasing["<nobr>Process rule components (new)</nobr><br/><nobr>Common catalog entry</nobr><br/><nobr>Process step guards</nobr><br/><nobr>Split-purchase flag</nobr>"]
         Contracts["Module interface contracts (new)"]
         Inventory["Inventory status record (new)"]
-        Domains ~~~ Purchasing
-        Facility ~~~ Contracts
-        Onboarding ~~~ Inventory
+        Domains ~~~ Facility ~~~ Onboarding ~~~ Purchasing ~~~ Contracts ~~~ Inventory
     end
 
     subgraph Legacy["Remaining VistA (M)"]
         direction TB
         Routines["Remaining routines (M)"]
-        Interfaces["<nobr>Shared interface families (M)</nobr><br/><nobr>RPC Broker · HL7 · VistALink</nobr><br/><nobr>Web Services Client · MailMan</nobr><br/><nobr>Kernel TaskMan</nobr>"]
+        Interfaces["<nobr>Shared interface<br/>families (M)</nobr><br/><nobr>RPC Broker · HL7 ·</nobr><br/><nobr>VistALink</nobr><br/><nobr>Web Services Client ·</nobr><br/><nobr>MailMan</nobr><br/><nobr>Kernel TaskMan</nobr>"]
         Routines --- Interfaces
     end
 
     subgraph Writers[" "]
         direction TB
-        Writable["Writable globals adapter (new)"]
+        Writable["Writable globals<br/>adapter (new)"]
         Writer["FileMan writer (M)"]
         Globals["FileMan globals (M)"]
         Writable --> Writer --> Globals
     end
 
-    Store["Rust-owned store (Rust, new)"]
+    Store["Rust-owned store<br/>(Rust, new)"]
 
-    subgraph Engineering["Engineering comparison (Rust)"]
-        direction LR
+    subgraph Engineering["<nobr>Engineering comparison (Rust)</nobr>"]
+        direction TB
         Loopback["Loopback bridge<br/><nobr>(Rust, engineering only)</nobr>"]
         Inquiry["<nobr>IFCAP purchase-order</nobr><br/>inquiry (Rust)"]
         Runtime["<nobr>Shared read-only runtime (Rust)</nobr><br/><nobr>Session model · Read-only store</nobr><br/><nobr>Capture and corpus reader</nobr><br/><nobr>Harness and report writer</nobr>"]
@@ -250,10 +265,14 @@ flowchart TB
 
     Access -->|Rust-served paths| Application
     Access -->|M-served paths| Legacy
-    Application -->|"Before this file's authorised<br/>writer switch"| Writable
-    Application -->|"After this file's authorised<br/>writer switch"| Store
-    Routines -->|Writes to M-held files| Writer
+    Application -->|"Before this file's<br/>authorised writer<br/>switch"| Writable
+    Application -->|"After this file's<br/>authorised writer<br/>switch"| Store
+    Routines -->|"Writes to<br/>M-held files"| Writer
     Application ~~~ Engineering
+    Application ~~~ Legacy
+    Legacy ~~~ Store ~~~ Writable
+    Globals ~~~ Engineering
+    Interfaces ~~~ Store
 
     classDef sharedSide fill:#FFFFFF,stroke:#333333,color:#333333
     classDef mSide fill:#FFFFFF,stroke:#E69F00,color:#333333
@@ -324,13 +343,14 @@ Captures cannot override the fixed context. The local service and identity restr
 ```mermaid
 flowchart TB
     subgraph existing["IFCAP inquiry crate (Rust)"]
+        direction TB
         LIB["Crate root<br/>(Rust)"]
         INQ["Ported inquiry<br/>(Rust)"]
         SESS["Session model<br/>(Rust)"]
         STORE["Read-only store<br/>(Rust)"]
         GOLD["Capture and<br/>corpus reader<br/>(Rust)"]
         CORP["Corpus model<br/>and gate (Rust)"]
-        BRIDGE["Loopback bridge<br/><nobr>(Rust, engineering only)</nobr>"]
+        BRIDGE["Loopback bridge<br/>(Rust,<br/>engineering only)"]
         HARN["Harness and<br/>report writer<br/>(Rust)"]
 
         LIB -->|exposes store type| STORE
@@ -340,20 +360,27 @@ flowchart TB
         GOLD -.->|recorded inputs| INQ
         INQ --> SESS
         INQ --> STORE
+        BRIDGE ~~~ GOLD ~~~ CORP
+        SESS ~~~ STORE
     end
 
-    subgraph proposed["Proposed IFCAP components (Rust, new)"]
+    subgraph proposed["<nobr>Proposed IFCAP components (Rust, new)</nobr>"]
+        direction TB
         DIFF["Difference<br/>register (new)"]
         CONF["Facility<br/>configuration (new)"]
         CUT["Cut-over<br/>control (new)"]
         MIC["Module interface<br/>contracts (new)"]
         DIFF -->|local needs| CONF
 
-        subgraph writePaths["Future write-path option group (Rust, new)"]
+        subgraph writePaths["<nobr>Future write-path</nobr><br/><nobr>option group (Rust, new)</nobr>"]
+            direction TB
             CAT["Common catalog<br/>entry (new)"]
             GUARD["Process step<br/>guards (new)"]
             SPLIT["Split-purchase<br/>flag (new)"]
+            CAT ~~~ GUARD ~~~ SPLIT
         end
+
+        CONF ~~~ CUT ~~~ MIC ~~~ writePaths
     end
 
     existing ~~~ proposed
@@ -416,7 +443,7 @@ The inquiry uses the session model and read-only store. The reader supplies reco
 **Inquiry request and replay.** The option record supplies the entry contract but makes no runtime call. The loopback bridge and harness invoke the same public inquiry operation independently. The replay shown uses a usable golden capture.
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph SERVED["Served inquiry (read-only)"]
         direction TB
         MO["Menu option (M)<br/><nobr>Supplies the entry contract;</nobr><br/><nobr>makes no runtime call</nobr>"]
@@ -425,14 +452,14 @@ flowchart LR
         MO ~~~ BR
         BR --> WF
     end
-    subgraph PREP["Recorded replay: preparation"]
+    subgraph PREP["<nobr>Recorded replay: preparation</nobr>"]
         direction TB
         HA["<nobr>Harness and report writer (Rust)</nobr><br/><nobr>1. Load the golden capture</nobr>"]
         CR["<nobr>Capture reader (Rust)</nobr><br/><nobr>2. Supply recorded inputs, outputs,</nobr><br/><nobr>context and readiness</nobr>"]
         READY["<nobr>3. Check readiness; compare</nobr><br/><nobr>recorded and fixed contexts.</nobr><br/><nobr>Then clone the fixture store.</nobr>"]
         HA --> CR --> READY
     end
-    subgraph CHECK["Recorded replay: execution and checks"]
+    subgraph CHECK["<nobr>Recorded replay: execution and checks</nobr>"]
         direction TB
         RUN["<nobr>4. Replay recorded inputs over</nobr><br/><nobr>the fixture store through the same</nobr><br/><nobr>ported workflow. Collect the</nobr><br/><nobr>transcript and return value.</nobr>"]
         COMPARE["<nobr>5. Compare transcript bytes.</nobr><br/><nobr>Check the return value and</nobr><br/><nobr>confirm the store is unchanged</nobr><br/><nobr>from its clone.</nobr>"]
@@ -450,6 +477,12 @@ flowchart LR
     class BR,WF,HA,CR rustNode
     class READY,RUN,COMPARE,VERDICT,SERVED,PREP,CHECK neutral
     class MO,BR,WF,HA,CR,READY,RUN,COMPARE,VERDICT,SERVED,PREP,CHECK flat
+
+    classDef adaptiveSurface fill:Canvas,color:CanvasText
+    class MO,BR,WF,HA,CR,READY,RUN,COMPARE,VERDICT,SERVED,PREP,CHECK adaptiveSurface
+    classDef adaptiveNeutral stroke:CanvasText
+    class READY,RUN,COMPARE,VERDICT,SERVED,PREP,CHECK adaptiveNeutral
+    linkStyle 1,2,3,4,5,7 stroke:CanvasText
 ```
 
 *The loopback bridge serves the read-only inquiry; the harness separately replays one golden capture and checks parity.*
@@ -483,7 +516,7 @@ VistA's shared transports carry exchanges; package entry points implement them. 
 ```mermaid
 flowchart TB
     PARTIES["<nobr>External parties</nobr>"]
-    subgraph SHARED["Shared transports and registries (M)"]
+    subgraph SHARED["<nobr>Shared transports and registries (M)</nobr>"]
         direction TB
         RPC["<nobr>RPC Broker (M)</nobr><br/><nobr>Both directions</nobr>"]
         HL7["HL7 (M)<br/><nobr>Both directions</nobr>"]
@@ -491,13 +524,13 @@ flowchart TB
         WEB["<nobr>Web Services</nobr><br/>Client (M)<br/>Outbound"]
         MAIL["MailMan (M)<br/><nobr>Domain exchange</nobr>"]
         TASK["<nobr>Kernel TaskMan (M)</nobr><br/><nobr>Local queue only</nobr>"]
-        RPC & HL7 & LINK ~~~ WEB & MAIL & TASK
+        RPC ~~~ HL7 ~~~ LINK ~~~ WEB ~~~ MAIL ~~~ TASK
     end
-    ADAPTERS["<nobr>Coexistence bridge</nobr><br/><nobr>adapters (M and Rust, new)</nobr>"]
-    LEGACY["<nobr>M runtime entry points (M)</nobr><br/><nobr>Unswitched at the facility</nobr>"]
-    RUST_ENTRY["<nobr>Rust runtime entry points</nobr><br/>(Rust, new)<br/><nobr>Serve after the facility-</nobr><br/><nobr>authorised switch</nobr>"]
-    CONTRACTS["<nobr>Module interface contracts</nobr><br/>(Rust, new)<br/><nobr>FBR-11 contract published</nobr><br/><nobr>Contract tests pass</nobr><br/><nobr>Readiness only; <b>no switch</b></nobr>"]
-    APP["<nobr>Common application (Rust, new)</nobr><br/><nobr>Accepted inbound provider</nobr><br/><nobr>Accepted migrating</nobr><br/><nobr>outbound caller</nobr>"]
+    ADAPTERS["<nobr>Coexistence bridge</nobr><br/>adapters<br/><nobr>(M and Rust, new)</nobr>"]
+    LEGACY["<nobr>M runtime</nobr><br/><nobr>entry points (M)</nobr><br/><nobr>Unswitched at</nobr><br/>the facility"]
+    RUST_ENTRY["<nobr>Rust runtime</nobr><br/><nobr>entry points</nobr><br/>(Rust, new)<br/><nobr>Serve after the facility-</nobr><br/><nobr>authorised switch</nobr>"]
+    CONTRACTS["<nobr>Module interface</nobr><br/>contracts<br/>(Rust, new)<br/><nobr>FBR-11 contract</nobr><br/>published<br/><nobr>Contract tests pass</nobr><br/><nobr>Readiness only;</nobr><br/><b>no switch</b>"]
+    APP["<nobr>Common application</nobr><br/>(Rust, new)<br/><nobr>Accepted inbound</nobr><br/>provider<br/><nobr>Accepted migrating</nobr><br/><nobr>outbound caller</nobr>"]
 
     PARTIES <--> SHARED
     SHARED --- ADAPTERS
@@ -505,6 +538,9 @@ flowchart TB
     ADAPTERS <--> RUST_ENTRY
     APP <--> RUST_ENTRY
     RUST_ENTRY -. "<b>Requires contract evidence</b>" .-> CONTRACTS
+    SHARED ~~~ APP
+    SHARED ~~~ LEGACY
+    ADAPTERS ~~~ APP
 
     classDef neutral fill:#FFFFFF,stroke:#333333,color:#333333
     classDef mSide fill:#FFFFFF,stroke:#E69F00,color:#333333
@@ -518,6 +554,12 @@ flowchart TB
     class RUST_ENTRY,CONTRACTS,APP proposedRust
     class SHARED groupFrame
     class PARTIES,SHARED,RPC,HL7,LINK,WEB,MAIL,TASK,ADAPTERS,LEGACY,RUST_ENTRY,CONTRACTS,APP labelSize
+
+    classDef adaptiveSurface fill:Canvas,color:CanvasText
+    class PARTIES,SHARED,RPC,HL7,LINK,WEB,MAIL,TASK,ADAPTERS,LEGACY,RUST_ENTRY,CONTRACTS,APP adaptiveSurface
+    classDef adaptiveNeutral stroke:CanvasText
+    class PARTIES,ADAPTERS adaptiveNeutral
+    linkStyle 5,6,7,8,9,10 stroke:CanvasText
 ```
 
 *VistA’s shared transports and registries are separate from the entry points that each facility authorises the coexistence bridge to switch.*
@@ -605,6 +647,11 @@ flowchart TB
     class THIN,READ mSide
     class RETIRE rustNode
     class KEY,RPC,HL7,VLINK,WEB,MAIL,TASK,PILOT,WAVES,INTERFACES,DATA sharedSide
+
+    classDef adaptiveSurface fill:Canvas,color:CanvasText
+    class KEY,THIN,RPC,READ,HL7,PILOT,VLINK,WAVES,WEB,INTERFACES,MAIL,DATA,TASK,RETIRE adaptiveSurface
+    classDef adaptiveNeutral stroke:CanvasText
+    class KEY,RPC,HL7,VLINK,WEB,MAIL,TASK,PILOT,WAVES,INTERFACES,DATA adaptiveNeutral
 ```
 
 *At each facility, user routing, entry-point service and writer authority can move separately.*
@@ -696,11 +743,11 @@ The domain counts are derived from the export's package rows and the customer's 
 **Facility differences.** The common application treats each difference as a decision about behaviour, configuration, correction or retirement. The following proposed handling applies to every domain as a facility is onboarded.
 
 ```mermaid
-flowchart LR
+flowchart TB
     FOUND["A facility difference<br/>is found<br/>(M and Rust)"]
     REG{"Difference register<br/>(Rust, new)"}
-    C1["The same job done<br/>another way (Rust, new)"]
-    C2["A legitimate local<br/>need (Rust, new)"]
+    C1["The same job done<br/>another way<br/>(Rust, new)"]
+    C2["A legitimate local<br/>need<br/>(Rust, new)"]
     C3["A defect<br/>(Rust, new)"]
     C4["Obsolete<br/>(M and Rust, new)"]
     H1["Map it to the<br/>common behaviour<br/>(Rust, new)"]
@@ -708,7 +755,7 @@ flowchart LR
     H3["Fix it in the<br/>common application<br/>(Rust, new)"]
     H4["Retire it with<br/>the facility's sign-off<br/>(M and Rust, new)"]
 
-    FOUND -->|"Choose one class (FBR-04)"| REG
+    FOUND -->|"Choose one<br/>class (FBR-04)"| REG
     REG --> C1
     REG --> C2
     REG --> C3
@@ -718,12 +765,22 @@ flowchart LR
     C3 --> H3
     C4 --> H4
 
+    H1 ~~~ C2
+    H2 ~~~ C3
+    H3 ~~~ C4
+
     classDef sharedSide fill:#FFFFFF,stroke:#333333,color:#333333
     classDef proposedShared fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:6 4
     classDef proposedRust fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:6 4
     class FOUND sharedSide
     class C4,H4 proposedShared
     class REG,C1,C2,C3,H1,H2,H3 proposedRust
+
+    classDef adaptiveSurface fill:Canvas,color:CanvasText
+    class FOUND,REG,C1,C2,C3,C4,H1,H2,H3,H4 adaptiveSurface
+    classDef adaptiveNeutral stroke:CanvasText
+    class FOUND,C4,H4 adaptiveNeutral
+    linkStyle 0,1,2,3,4,5,6,7,8 stroke:CanvasText
 ```
 
 *Under FBR-04, each facility difference takes exactly one class and its corresponding handling.*
