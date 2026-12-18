@@ -4,12 +4,12 @@ stateDiagram-v2
     state "<b>Exported and loaded</b> (new)" as Loaded
     state "<b>Compared</b> (new)" as Compared
     state "<b>Rust store authoritative</b> (Rust)" as Rust
-    state "<nobr><b>Reconciled and rolled back to M globals</b> (M, new)</nobr>" as RolledBack
+    state "<b>Reconciled and rolled back</b><br/><b>to M globals</b> (M, new)" as RolledBack
 
     M --> Loaded: <b>Data-phase entry gate</b><br/>Code including writes and applicable interfaces accepted in Rust<br/>Follow-on data artefacts accepted, no residual M writer for the file<br/>Pause and drain writes, export from M and load into Rust
     Loaded --> Compared: Paired scoped exports match at the protected switch checkpoint
     Compared --> Rust: Prove residual M readers see authoritative data or defer the file<br/>Switch the sole writer while writes stay paused<br/>Open the rollback window
-    Rust --> [*]: <b>Data-phase exit gate</b><br/>Named reviewer accepts and closes the window<br/>Rust remains authoritative
+    Rust --> [*]: <b>Data-phase exit gate</b><br/>Named reviewer accepts<br/>and closes the window<br/>Rust remains authoritative
     Rust --> RolledBack: <b>Authorised rollback while the window is open</b><br/>Quiesce writes, export Rust-written records and load into M<br/>Reconcile and validate paired checkpoint exports<br/>Return writer, interface and routing authority together
     RolledBack --> M: M service confirmed
 
