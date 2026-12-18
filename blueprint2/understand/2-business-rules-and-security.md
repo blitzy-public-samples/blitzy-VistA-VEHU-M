@@ -42,8 +42,6 @@ The figure separates rules the inquiry preserves from rules on paths it does not
 | PRCHDP2 | 5 preserved; 4 not preserved | Business rules | 1 caller package, 1 caller routine. |
 | PRCFSITE | 4 preserved; 6 not preserved | Business rules | 6 caller packages, 161 caller routines. |
 
-[IFCAP business rules by routine (zoomable standalone chart)](charts/2-rules-preserved-by-routine.svg)
-
 **Caller reach.** PRCFSITE has the widest reach. Its callers include Accounts Receivable, Equipment Turn-In Request, Fee Basis and Prosthetics, as well as IFCAP and the unregistered Uncategorized group. Accounts Receivable also references PRCHPAT. PRCHRPT, PRCHDP1 and PRCHDP2 have only IFCAP callers. These counts are derived from the call graph and carry Medium confidence.
 
 **Rule kinds.** PRCH and PRCF are routine families within IFCAP. The split shows that the inquiry preserves the catalogued formatting rules but reproduces few validation decisions.
@@ -135,7 +133,13 @@ For BR-PRCH-040, the port preserves both exercised displays. Type S omits the it
 
 The classes separate common application obligations, rollout decisions and changes that need customer confirmation. The target enforcement points are design intent at Low confidence.
 
-![Future-state rules by class, distinguishing programme obligations, rollout rules and changes for customer confirmation.](charts/2-future-rules-by-class.png)
+```mermaid
+xychart-beta horizontal
+    title "Future-state rules by class"
+    x-axis "Class" ["Built in the programme", "Rollout rules", "New behaviour, customer to confirm"]
+    y-axis "Rules" 0 --> 10
+    bar [6, 3, 3]
+```
 
 *Future-state rules by class, distinguishing programme obligations, rollout rules and changes for customer confirmation.*
 
@@ -144,8 +148,6 @@ The classes separate common application obligations, rollout decisions and chang
 | Built in the programme | 6 | FBR-01, 03, 04, 05, 11 and the common record of FBR-12 only | The programme delivers the application behaviour and the common record. |
 | Rollout rules | 3 | FBR-02, 06, 07 | These rules govern how facilities are selected and adopted. |
 | New behaviour, customer to confirm | 3 | FBR-08, 09, 10 | These intended parity differences require customer confirmation. |
-
-[Future-state rules by class (zoomable standalone chart)](charts/2-future-rules-by-class.png)
 
 | ID | Future-state business rule | Why it exists | Where the target design enforces it |
 | --- | --- | --- | --- |
@@ -168,7 +170,13 @@ Facility versions other than the recorded VEHU image are design intent here. Dif
 
 This is a code-level review, not a penetration test. It starts with static patterns across VistA, then narrows to the recorded IFCAP and migrated-code findings. No exploit is reproduced.
 
-![Whole-export census of routines containing text that matches hard-to-port construct patterns.](charts/2-hard-construct-census.png)
+```mermaid
+xychart-beta horizontal
+    title "Hard constructs in the whole M export"
+    x-axis "Construct" ["Name indirection (24,079)", "XECUTE or X (15,495)", "Global KILL (12,985)", "Global SET (12,062)", "Proxy prefix reference (3,226)", "Device OPEN (2,657)", "Global M or MMERGE (1,105)", "XECUTE keyword (199)", "OS and special functions (65)"]
+    y-axis "routines with a match" 0 --> 25000
+    bar [24079, 15495, 12985, 12062, 3226, 2657, 1105, 199, 65]
+```
 
 *Whole-export census of routines containing text that matches hard-to-port construct patterns.*
 
@@ -184,8 +192,6 @@ This is a code-level review, not a penetration test. It starts with static patte
 | XECUTE keyword | 199 | 357 | The exact XECUTE text, including within a longer name. |
 | OS and special functions | 65 | 295 | The pattern finds `ZSYSTEM`, `$ZF`, `$ZSYSTEM` or `ZSY`. `ZSY` must end the line or be followed by a character other than an alphanumeric character or underscore. |
 
-[Whole-export census of hard constructs (zoomable standalone chart)](charts/2-hard-construct-census.png)
-
 Each routine can contribute to several rows. Each row counts routines with at least one matching line, alongside matching lines. Both XECUTE patterns include comments. Name indirection is the most widespread signal. The proxy row counts prefix references, not entry points that a session can reach. The patterns indicate where later ports may encounter dynamic code, global writes or devices. Whether a particular port reaches or enables those constructs is a separate question at Low confidence.
 
 | Measure | Routine files | Lines or line positions |
@@ -197,7 +203,13 @@ Each routine can contribute to several rows. Each row counts routines with at le
 
 The directive notice and hard-construct figures are export-wide, with no measured domain split. A pattern match is not a finding. The review grades findings only where it examines the affected code or control.
 
-![Security findings by severity for the reviewed IFCAP code and the Rust port.](charts/2-findings-by-severity.png)
+```mermaid
+xychart-beta horizontal
+    title "Security findings by severity"
+    x-axis "Severity" ["High", "Medium", "Low"]
+    y-axis "Findings" 0 --> 8
+    bar [3, 6, 4]
+```
 
 *Security findings by severity for the reviewed IFCAP code and the Rust port.*
 
