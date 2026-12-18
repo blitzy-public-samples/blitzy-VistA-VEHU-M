@@ -134,8 +134,8 @@ Ranked by rows that change behaviour, then rows a future rule changes; [data/4-p
 | PM-SESS-05 | A session transcript has a 1,048,576-byte output limit. A write beyond it ends the output after the last completed prompt without a process-exit newline. | None | Change | None |
 | PM-1901-24 | The original defaults to the station flagged as primary, or to the station with the lowest internal entry number only if none is flagged. The port uses the station fixed by its recorded context. | BR-PRCF-004 | Preserve | FBR-01 |
 | PM-1901-33 | Order creation requires a station, a signed-on user and a valid order type. | BR-PRCH-013 | Retire | FBR-08 and FBR-09 |
-| PM-1901-34 | The new-order lookup coerces the caller's supply status to a number before screening. | BR-PRCH-014 | Retire | FBR-08 and FBR-09 |
-| PM-1901-35 | The lookup offers only cost centres that belong to the station and match the caller's numeric supply status. | BR-PRCH-015 | Retire | FBR-08 and FBR-09 |
+| PM-1901-34 | The new-order lookup converts the caller's Using Section to a number. If omitted, the filter still applies with zero. | BR-PRCH-014 | Retire | FBR-08 and FBR-09 |
+| PM-1901-35 | The PAT numbering-series lookup in File 442.6 requires a station match. The stored and caller Using Section values must also match numerically. A caller screen can only narrow the results. | BR-PRCH-015 | Retire | FBR-08 and FBR-09 |
 | PM-1901-36 | The lookup accepts a six-character alphanumeric answer as a common numbering series only if its three-character key or two-character stem exists. | BR-PRCH-016 | Retire | FBR-08 and FBR-09 |
 | PM-1901-37 | The order number combines station and series, and the lookup refuses it if already indexed. | BR-PRCH-017 | Retire | FBR-08 and FBR-09 |
 | PM-1901-38 | A new order records the processing method, creating user and creation moment. The order is indexed by its method. | BR-PRCH-018 | Retire | FBR-08 and FBR-09 |

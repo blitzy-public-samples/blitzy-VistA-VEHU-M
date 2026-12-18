@@ -91,8 +91,8 @@ The rules below are ranked by reach: caller packages, then caller routines, then
 | BR-PRCF-009 | The routine requires a defined, positive user identifier to set person context. If the identifier fails that check, the message names the NEW PERSON file and directs the user to the site manager. | PRCFSITE, DUZ | No |
 | BR-PRCF-010 | The routine asks to replace the primary only if a different station is already primary. If approved, it asks whether to make the selected station primary. After both confirmations, it clears the previous primary flag before returning the new flag for FileMan to set on the selected station. | PRCFSITE, PRIMARY | No |
 | BR-PRCH-013 | A new order needs a defined station, a signed-on user, and a caller-supplied order type that exists. | PRCHPAT, EN | No |
-| BR-PRCH-014 | The caller's supply status is forced to a number, so only a numeric status narrows the new-order search. | PRCHPAT, EN | No |
-| BR-PRCH-015 | The cost-centre lookup offers only cost centres of the session's station whose supply status equals the caller's status. | PRCHPAT, ENPO | No |
+| BR-PRCH-014 | The routine converts the caller's Using Section value to a number. An omitted value becomes zero and still filters the lookup. | PRCHPAT, EN | No |
+| BR-PRCH-015 | The lookup requires a station match in File 442.6 (PAT numbering series). The stored Using Section must equal the caller's numerically. An optional caller screen supplements both tests. | PRCHPAT, ENPO | No |
 | BR-PRCH-016 | An answer of six alphanumeric characters triggers a common numbering series check. The routine looks up the answer's first three characters as the series key. It tries the key's first two characters (the two-character stem) only if the first lookup finds no match. If neither lookup finds a match, the prompt repeats. A match leads to the duplicate-order check in BR-PRCH-017. | PRCHPAT, EN2 | No |
 | BR-PRCH-017 | An order number built from the station and the series is refused when it already exists. | PRCHPAT, EN2 | No |
 | BR-PRCH-018 | A new order records its method of processing, its creating user and the creation moment, and is filed under its method in that index. | PRCHPAT, ENPO1 | No |
@@ -291,7 +291,8 @@ Dynamic analysis, fuzzing, dependency auditing and hostile-input testing are out
 | Security and vulnerability assessment | Whole-<wbr>export counts for directive notices and construct matches | <code>blueprint/<wbr>understand<wbr>/data/<wbr>notices<wbr>.csv:<wbr>2–14</code> (N-01 to N-13) | VERIFIED |
 | Security and vulnerability assessment | Proposed treatment of migrated-<wbr>code findings | <code>blueprint/<wbr>plan/<wbr>04-<wbr>current-<wbr>to-<wbr>future-<wbr>gap-<wbr>analysis<wbr>.md:<wbr>379–386</code> | NOT VERIFIED |
 | Executive summary; Assumptions and open questions | Whole-<wbr>export size, IFCAP package size and registered package count | <code>blueprint/<wbr>tools/<wbr>plan/<wbr>scope<wbr>.csv:<wbr>2–9</code> (S-01, S-02, S-04, S-06, S-07) | VERIFIED |
-| Current-state business rules | BR-PRCH-<wbr>016: common numbering series key, stem fallback and repeat prompt; BR-PRCH-<wbr>023: lookup status field and blank handling | <code>Packages/<wbr>IFCAP/<wbr>Routines/<wbr>PRCHPAT<wbr>.m:<wbr>19–22,<wbr>36–56,<wbr>83</code> | VERIFIED |
+| Current-state business rules | BR-PRCH-<wbr>014 and BR-PRCH-<wbr>015: Using Section conversion and lookup filters; BR-PRCH-<wbr>016: common numbering series key, stem fallback and repeat prompt; BR-PRCH-<wbr>023: lookup status field and blank handling | <code>Packages/<wbr>IFCAP/<wbr>Routines/<wbr>PRCHPAT<wbr>.m:<wbr>9,<wbr>12–14,<wbr>19–22,<wbr>36–56,<wbr>83</code> | VERIFIED |
+| Current-state business rules | BR-PRCH-<wbr>015: IFCAP PAT NUMBER file and stored Using Section field | <code>Packages/<wbr>VA FileMan/<wbr>Globals/<wbr>DD<wbr>.zwr:<wbr>518223,<wbr>518234,<wbr>518266</code> | VERIFIED |
 | Current-state business rules | BR-PRCH-<wbr>029: page-<wbr>one heading status field | <code>Packages/<wbr>IFCAP/<wbr>Routines/<wbr>PRCHDP1<wbr>.m:<wbr>15</code> | VERIFIED |
 | Current-state business rules | BR-PRCF-<wbr>009: person-<wbr>context guard and diagnostic | <code>Packages/<wbr>IFCAP/<wbr>Routines/<wbr>PRCFSITE<wbr>.m:<wbr>35–39</code> | VERIFIED |
 | Current-state business rules | BR-PRCH-<wbr>012: queued mail sender selection | <code>Packages/<wbr>IFCAP/<wbr>Routines/<wbr>PRCHRPT<wbr>.m:<wbr>127–130</code> | VERIFIED |
@@ -327,7 +328,7 @@ Dynamic analysis, fuzzing, dependency auditing and hostile-input testing are out
 
 - “Scale: 174 hospitals and about 1,300 clinics run on about 138 VistA instances. Some instances serve several hospitals. Each instance is customized, so front ends and back ends differ.”
 - “Hosting: the instances were moved to the VA's AWS cloud as a lift and shift, without standardization.”
-- “Scope: VistA has about 189 modules. The rest include supply chain, time and attendance, police, postal and fire services.”
+- Scope: VistA has about 189 modules. Beyond the health record, VistA covers supply chain, time and attendance, police, postal and fire services.
 - “IFCAP flow: a purchase request (form 2237) starts an order. The vendor sends a fulfilment and shipping notice. A discrepancy notice goes back for damaged, short or over deliveries. Over-deliveries must be reconciled because the VA cannot accept gifts.”
 - “Data quality: item and vendor descriptions are mostly free text, so the same product is described many ways. Past attempts to normalize the data across instances did not succeed.”
 - “Practice: some facilities buy through the system of record, others with purchase cards outside it. Small repeated purchases stay under card limits. Many supply cabinets are counted by hand, without barcode or RFID scanning.”
