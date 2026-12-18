@@ -102,7 +102,7 @@ The rules below are ranked by reach: caller packages, then caller routines, then
 | BR-PRCH-022 | The lookup offers only orders whose station part equals the session's station, with any further caller screen appended. | PRCHPAT, EN3 | Yes |
 | BR-PRCH-023 | Selection sets both order variables and reads the numeric supply-status order, not the name printed in the heading. It treats zero as blank. | PRCHPAT, EN3 | Yes |
 | BR-PRCH-024 | The station shown for a display is the part of the order number before its hyphen. | PRCHDP1, page-one entry | Yes |
-| BR-PRCH-025 | The facility supplying the ship-to rows is the order's substation when set, and the order number's station part otherwise. | PRCHDP1, page-one entry | Yes |
+| BR-PRCH-025 | The facility supplying the ship-to rows is the order's substation when set, and the order number's station part otherwise. The recorded path uses the station from the order number when the substation is empty. With the substation set, Rust halts at the later facility-type lookup before completing the display. | PRCHDP1, page-one entry | Yes |
 | BR-PRCH-026 | The ship-to address is the site's receiving location for that station, unless the method of processing is 4 or a patient is named. | PRCHDP1, page-one entry | Yes |
 | BR-PRCH-027 | A direct-delivery order takes its ship-to address from the patient record, with the first part replaced by the patient name's first 21 characters. | PRCHDP1, page-one entry | Yes |
 | BR-PRCH-028 | Page one prints PC ORDER for order types P or S and DELIVER ORDER for type D. Otherwise it prints REQUISITION if the requisition flag is set, or PURCHASE ORDER if not. | PRCHDP1, page-one entry | Yes |
@@ -125,9 +125,9 @@ The rules below are ranked by reach: caller packages, then caller routines, then
 | BR-PRCH-012 | For queued printing, the routine copies the user ID to an undefined mail sender only if the ID is defined and tests true. If the sender tests false, including when it is zero, the routine sets it to POSTMASTER. The routine does not set the queued task's user. | PRCHRPT, ZTSK | No |
 | BR-PRCH-034 to BR-PRCH-042 | Item-page rules cover the halt prompt, line-item numbers, shipping and handling, certifications, 2237 references, paging, type-dependent columns, financial line numbers and wrapping. | PRCHDP2, V, PT, ASK, ITEM and PIPECK | Mixed; see the routine breakdown |
 
-For BR-PRCH-040, the port preserves both exercised displays. Type S omits the item number, quantity, unit of issue and amount per unit, but retains the description and item total. Non-S orders show the full item row. See Requirements and acceptance, Functional parity matrix, for cases. For BR-PRCH-042, preservation covers only the exercised path with no match for the pipe sequence.
+For BR-PRCH-040, the port preserves both exercised displays. Type S omits the item number, quantity, unit of issue and amount per unit, but retains the description and item total. Non-S orders show the full item row. The case evidence appears in Requirements and acceptance, Functional parity matrix. For BR-PRCH-042, preservation covers only the exercised path with no match for the pipe sequence.
 
-**Coverage boundary.** Yes in the table and `yes` in the CSV mark preservation on the exercised path only. They do not imply that the port reproduces every branch of a rule. No identifies behaviour outside that path, not a defect in the inquiry. See Requirements and acceptance, Functional parity matrix, for branch coverage. Rules elsewhere in IFCAP or in other packages are unknown here, not absent.
+**Coverage boundary.** Yes in the table and `yes` in the CSV mark preservation on the exercised path only. They do not imply that the port reproduces every branch of a rule. No identifies behaviour outside that path, not a defect in the inquiry. Requirements and acceptance, Functional parity matrix, reports branch coverage. Rules elsewhere in IFCAP or in other packages are unknown here, not absent.
 
 **Intended changes to catalogued behaviour.** FBR-01 makes the station default in BR-PRCF-004 a configuration choice. FBR-08 and FBR-09 affect BR-PRCH-013 to BR-PRCH-020 by adding catalogue entry and a funds check to the order-creation write path.
 
@@ -162,7 +162,7 @@ The classes separate common application obligations, rollout decisions and chang
 | FBR-11 | Defined interfaces between modules. Modules exchange data only through defined interfaces, so one can be modernised without changing those it feeds or is fed by. | Contracts let one functional area move without changing its neighbours (context: VA supply chain stakeholder input, Evidence appendix). | Module interface contracts |
 | FBR-12 | Read-only visibility above the facility. Each facility can publish a common inventory status record for regional and national views. Building those views is a follow-on; the common record is in scope. | A common record makes wider views possible without building the views as part of delivery (context: VA supply chain stakeholder input, Evidence appendix). | Inventory status record |
 
-Facility versions other than the recorded VEHU image are design intent here. Differences supported by VA supply chain stakeholder input carry Medium confidence; other differences carry Low confidence. See Target design, High-level design, for the components, and Requirements and acceptance, Functional requirements, for the obligations they enforce.
+Facility versions other than the recorded VEHU image are design intent here. Differences supported by VA supply chain stakeholder input carry Medium confidence; other differences carry Low confidence. Target design, High-level design, defines the components; Requirements and acceptance, Functional requirements, states the obligations they enforce.
 
 ## Security and vulnerability assessment
 
@@ -300,8 +300,8 @@ Dynamic analysis, fuzzing, dependency auditing and hostile-input testing are out
 | Current-state business rules | BR-PRCH-<wbr>042: FileMan pipe-<wbr>window handling | `Packages/`<wbr>`VA FileMan/`<wbr>`Routines/`<wbr>`DIWP.m:`<wbr>`8–10` | VERIFIED |
 | Executive summary | Inquiry parity record and open acceptance | <code>rust/<wbr>ifcap-<wbr>po-<wbr>inquiry/<wbr>REPORT<wbr>.md:<wbr>2139–2146,<wbr>2685–2698</code> | VERIFIED |
 | Executive summary | Recording setup and open process decisions | <code>rust/<wbr>ifcap-<wbr>po-<wbr>inquiry/<wbr>readMe<wbr>ToRun<wbr>.md:<wbr>74–76</code> | VERIFIED |
-| Current-state business rules | BR-PRCH-<wbr>042: branches exercised or not ported | <code>rust/<wbr>ifcap-<wbr>po-<wbr>inquiry/<wbr>SPEC<wbr>.md:<wbr>1223–1225</code> | VERIFIED |
-| Current-state business rules | BR-PRCH-<wbr>040: Rust item-<wbr>column handling; BR-PRCH-<wbr>042: Rust match handling | <code>rust/<wbr>ifcap-<wbr>po-<wbr>inquiry/<wbr>src/<wbr>inquiry<wbr>.rs:<wbr>2295–2299,<wbr>2335–2374,<wbr>2491–2495</code> | VERIFIED |
+| Current-state business rules | BR-PRCH-<wbr>025: recorded and unexercised substation paths; BR-PRCH-<wbr>042: branches exercised or not ported | <code>rust/<wbr>ifcap-<wbr>po-<wbr>inquiry/<wbr>SPEC<wbr>.md:<wbr>1190–1191,<wbr>1223–1225,<wbr>1529</code> | VERIFIED |
+| Current-state business rules | BR-PRCH-<wbr>025: Rust halt at facility-<wbr>type lookup; BR-PRCH-<wbr>040: Rust item-<wbr>column handling; BR-PRCH-<wbr>042: Rust match handling | <code>rust/<wbr>ifcap-<wbr>po-<wbr>inquiry/<wbr>src/<wbr>inquiry<wbr>.rs:<wbr>1663–1667,<wbr>2295–2299,<wbr>2335–2374,<wbr>2491–2495</code> | VERIFIED |
 | Current-state business rules | BR-PRCH-<wbr>040: order types for the recorded item displays | <code>rust/<wbr>ifcap-<wbr>po-<wbr>inquiry/<wbr>tests/<wbr>golden/<wbr>ifcap/<wbr>corpus/<wbr>manifest<wbr>.tsv:<wbr>2–3</code> | VERIFIED |
 | Current-state business rules | BR-PRCH-<wbr>040: recorded ordinary item row | <code>rust/<wbr>ifcap-<wbr>po-<wbr>inquiry/<wbr>tests/<wbr>golden/<wbr>ifcap/<wbr>corpus/<wbr>CP-001/<wbr>transcript<wbr>.txt:<wbr>33–36</code> | VERIFIED |
 | Current-state business rules | BR-PRCH-<wbr>040: recorded type S item row | <code>rust/<wbr>ifcap-<wbr>po-<wbr>inquiry/<wbr>tests/<wbr>golden/<wbr>ifcap/<wbr>corpus/<wbr>CP-002/<wbr>transcript<wbr>.txt:<wbr>34–37</code> | VERIFIED |
@@ -322,7 +322,7 @@ Dynamic analysis, fuzzing, dependency auditing and hostile-input testing are out
 - **Census scope (Low).** A breakdown by domain and the reach of individual construct matches are not stated in the plan.
 - **Directive-notice discrepancy.** The Technical Specification states 5,860 routines with the third-line notice. The export census measures 8,084 for N-02 and controls the assessment.
 - **Finding reach (Low).** The reviewed transfer path's entry option, effective access to stored transfer credentials and access paths to item import are not stated in the plan.
-- **Deployment and facility evidence (Low).** Production controls and differences beyond the recorded facility context are not stated in the plan. The source review does not assess deployment. See Requirements and acceptance, Functional parity matrix, for the recording boundary.
+- **Deployment and facility evidence (Low).** Production controls and differences beyond the recorded facility context are not stated in the plan. The source review does not assess deployment. Requirements and acceptance, Functional parity matrix, describes the recording boundary.
 
 **VA supply chain stakeholder input, not verified.** These statements carry Medium confidence.
 
