@@ -10,7 +10,7 @@ The design uses one configurable Rust application for all VistA functions. It mo
 
 - **One code base, proof at each facility.** Legitimate local needs become configuration, not forks. Each facility's own proof governs adoption (Target design, Target-state architecture; FBR-01 and FBR-05).
 - **Coexistence preserves service.** The proposed coexistence bridge routes each facility's package paths to the authorised M or Rust side. M keeps serving packages awaiting their phase (Target design, Target-state architecture).
-- **Interface authority is separate.** Each entry point switches in the interface switch order. Inbound switches require an accepted Rust provider; outbound switches require an accepted migrating caller. IFCAP has an interface catalogue; the wider export has an inventory (Target design, Target integration architecture).
+- **Interface authority is separate.** Inbound entry points follow their Rust provider; outbound routes follow their migrating caller. Implementation plan, Implementation sequencing, defines the interface switch order. IFCAP has an interface catalogue; the wider export has an inventory (Target design, Target integration architecture).
 - **Recorded read-only proof.** The IFCAP purchase-order inquiry (OPTION 1901, EN3^PRCHRPT) is ported to Rust and matches 213 of 213 in-scope recorded cases on its read-only engineering path. The result appears in Requirements and acceptance, Functional parity matrix.
 - **The target needs shared capabilities.** The gaps are a Rust facility layer, the coexistence bridge and its adapters, the write-path parity method and a Rust-owned store. Target design, Current-to-future-state gap analysis, details the work still needed.
 
