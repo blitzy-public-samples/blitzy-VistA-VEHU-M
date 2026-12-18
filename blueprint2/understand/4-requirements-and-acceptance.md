@@ -25,7 +25,13 @@ The next technical decision is whether to accept the thin slice. That decision e
 
 A functional requirement states behaviour the application must exhibit. The future-state rules apply across VistA's domains and packages; class-wide requirements apply to each ported option.
 
-![Fourteen requirements trace to the future-state rules; FBR-09 has three.](charts/4-requirements-per-rule.png)
+```mermaid
+xychart-beta horizontal
+    title "Future-state requirements per rule"
+    x-axis "Rule" ["FBR-01 (1)", "FBR-02 (1)", "FBR-03 (1)", "FBR-04 (1)", "FBR-05 (1)", "FBR-06 (1)", "FBR-07 (1)", "FBR-08 (1)", "FBR-09 (3)", "FBR-10 (1)", "FBR-11 (1)", "FBR-12 (1)"]
+    y-axis "Requirements" 0 --> 3
+    bar [1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1]
+```
 
 *Fourteen requirements trace to the future-state rules; FBR-09 has three.*
 
@@ -150,7 +156,25 @@ FBR-08 to FBR-10 are intended parity differences subject to customer confirmatio
 
 The programme traces requirements across all VistA domains and packages. A trace links a source rule or option to a requirement. It identifies the work that implements the requirement, the evidence and the criterion the reviewer applies. In IFCAP, including GIP, option requirements trace to work-package criteria. The inquiry illustrates that chain.
 
-![The inquiry has recorded evidence; its IFCAP work package is not accepted.](charts/4-ifcap-requirement-trace.png)
+```mermaid
+flowchart TB
+    REQUIREMENT["<nobr>FR-1901-01 (M and Rust)</nobr><br/><nobr>One-item order displayed in full</nobr>"]:::sharedSide
+    EVIDENCE["<nobr>Golden capture GC-01 (M)</nobr>"]:::mSide
+    STORY["<nobr>ST-PRCH-1901 (Rust)</nobr><br/>Backlog story"]:::rustNode
+    CRITERION["<nobr>AC-WP-IFCAP-PRCH (Rust)</nobr><br/><nobr>NOT RUN for the package</nobr>"]:::rustNode
+    ACCEPTANCE["<nobr>Acceptance not taken (M and Rust)</nobr>"]:::sharedSide
+
+    REQUIREMENT --> EVIDENCE
+    EVIDENCE --> STORY
+    STORY --> CRITERION
+    CRITERION --> ACCEPTANCE
+
+    classDef sharedSide fill:#FFFFFF,stroke:#333333,color:#333333
+    classDef mSide fill:#FFFFFF,stroke:#E69F00,color:#333333
+    classDef rustNode fill:#FFFFFF,stroke:#0072B2,color:#333333
+    classDef traceLayout line-height:1
+    class REQUIREMENT,EVIDENCE,STORY,CRITERION,ACCEPTANCE traceLayout
+```
 
 *The inquiry has recorded evidence; its IFCAP work package is not accepted.*
 
@@ -205,7 +229,27 @@ The [data/4-traceability-matrix.csv](data/4-traceability-matrix.csv) extract hol
 
 A criterion states what evidence a named reviewer examines and what that evidence must establish. Programme criteria apply across domains and packages. IFCAP's rows make the work-package and option distinctions explicit.
 
-![A criterion is accepted only when the named reviewer records that decision.](charts/4-acceptance-lifecycle.png)
+```mermaid
+flowchart TB
+    Defined("Defined")
+    EvidenceRecorded("Evidence<br/>recorded")
+    Remediation("Remediation")
+    Reviewed("Reviewed")
+    Failed("Failed")
+    Accepted("Accepted")
+
+    Defined -- "Required evidence<br/>recorded" --> EvidenceRecorded
+    EvidenceRecorded -- "Named reviewer<br/>checks evidence" --> Reviewed
+    Reviewed -- "Named reviewer<br/>records acceptance" --> Accepted
+    Reviewed -- "Clause<br/>unmet" --> Failed
+    Failed -- "Failed criterion<br/>named" --> Remediation
+    Remediation -- "New evidence<br/>recorded" --> EvidenceRecorded
+
+    classDef sharedSide fill:#FFFFFF,stroke:#333333,color:#333333
+    classDef compactLabels line-height:1.1
+    class Defined,EvidenceRecorded,Reviewed,Accepted,Failed,Remediation sharedSide
+    class Defined,EvidenceRecorded,Reviewed,Accepted,Failed,Remediation compactLabels
+```
 
 *A criterion is accepted only when the named reviewer records that decision.*
 
