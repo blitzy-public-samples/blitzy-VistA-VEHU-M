@@ -198,7 +198,13 @@ IFCAP includes GIP and the work packages named in Work breakdown structure. It a
 
 An epic groups work with one delivery outcome. Package epics sit alongside the shared work that makes facility adoption possible.
 
-![The programme backlog groups work into package delivery, cross-cutting work, interfaces and M retirement.](charts/5-backlog-epics-by-area.png)
+```mermaid
+xychart-beta horizontal
+    title "Programme backlog epics by area"
+    x-axis "Epic area" ["Package epics", "Cross-cutting epics", "Interface epics", "Retirement epic"]
+    y-axis "Epic count" 0 --> 16
+    bar [16, 14, 6, 1]
+```
 
 *The programme backlog groups work into package delivery, cross-cutting work, interfaces and M retirement.*
 
@@ -276,7 +282,13 @@ Gate order; the CSV holds 623 stories ([data/5-backlog.csv](data/5-backlog.csv))
 
 Only IFCAP work packages receive a relative size class. Other packages have inventory sizes in Defined scope of delivery, not delivery size classes.
 
-![IFCAP work packages by size class.](charts/5-ifcap-size-classes.png)
+```mermaid
+xychart-beta horizontal
+    title "IFCAP work packages by size class"
+    x-axis "Size class" ["XL", "L", "M", "S"]
+    y-axis "IFCAP work packages" 0 --> 6
+    bar [3, 4, 5, 6]
+```
 
 *IFCAP work packages by size class.*
 
@@ -314,7 +326,36 @@ The bands are derived from the plan’s base ranking at Medium confidence, calib
 
 The work divides by domain and package. Interfaces, data, facility onboarding and retirement cross those package boundaries.
 
-![The programme groups ranked packages by domain, shows IFCAP as the sample and separates the work that crosses domains.](charts/5-wbs-programme.png)
+```mermaid
+flowchart LR
+    programme["<nobr>VistA modernisation<br/>programme (M→Rust)</nobr>"]
+    programme --- sample["<nobr>IFCAP sample (M→Rust)</nobr>"]
+    programme --- revenue["<nobr>Revenue, Billing & Supply<br/>(M→Rust)</nobr>"]
+    programme --- clinical["<nobr>Clinical Care & Orders<br/>(M→Rust)</nobr>"]
+    programme --- infrastructure["<nobr>Infrastructure & Integration<br/>(M→Rust)</nobr>"]
+    programme --- pharmacy["<nobr>Pharmacy & Diagnostics<br/>(M→Rust)</nobr>"]
+    programme --- unranked["<nobr>Packages outside the ranking (M)</nobr>"]
+    programme --- interfaces["<nobr>Interfaces (M→Rust)</nobr>"]
+    programme --- data["Data (M→Rust)"]
+    programme --- onboarding["<nobr>Facility onboarding (new)</nobr>"]
+    programme --- retirement["M retirement (M)"]
+
+    revenue --- revenuePackages["<nobr>Ranked revenue packages (M→Rust)<br/>IFCAP<br/>Accounts Receivable<br/>E Claims Management Engine<br/>Remote Order Entry System<br/>Generic Code Sheet</nobr>"]
+    clinical --- clinicalPackages["<nobr>Ranked clinical packages (M→Rust)<br/>Scheduling<br/>Order Entry / Results Reporting (CPRS)<br/>General Medical Record - Vitals<br/>Dental<br/>Occurrence Screen<br/>Problem List</nobr>"]
+    infrastructure --- infrastructurePackages["<nobr>Ranked integration packages (M→Rust)<br/>Patient Data Exchange<br/>Clinical Info Resource Network<br/>List Manager</nobr>"]
+    pharmacy --- pharmacyPackages["<nobr>Ranked pharmacy packages (M→Rust)<br/>CMOP<br/>Pharmacy Benefits Management</nobr>"]
+
+    classDef sharedSide fill:#FFFFFF,stroke:#333333,color:#333333
+    classDef mSide fill:#FFFFFF,stroke:#E69F00,color:#333333
+    classDef proposedShared fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:6 4
+    classDef proposedRust fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:6 4
+    classDef proposedM fill:#FFFFFF,stroke:#E69F00,color:#333333,stroke-dasharray:6 4
+    class programme,sample,revenue,clinical,infrastructure,pharmacy,revenuePackages,clinicalPackages,infrastructurePackages,pharmacyPackages sharedSide
+    class unranked mSide
+    class interfaces,data proposedShared
+    class onboarding proposedRust
+    class retirement proposedM
+```
 
 *The programme groups ranked packages by domain, shows IFCAP as the sample and separates the work that crosses domains.*
 
@@ -336,7 +377,44 @@ The work divides by domain and package. Interfaces, data, facility onboarding an
 | Ranked integration packages (M→Rust)| Package group| Patient Data Exchange; Clinical Info Resource Network; List Manager| M→Rust| Domain wave 3|
 | Ranked pharmacy packages (M→Rust)| Package group| CMOP; Pharmacy Benefits Management| M→Rust| Domain wave 4|
 
-![IFCAP work packages grouped by IFCAP waves 1 to 3.](charts/5-wbs-ifcap-waves-1-3.png)
+```mermaid
+flowchart LR
+    ifcap(["IFCAP (M→Rust)"])
+    wave1(["IFCAP wave 1 (M→Rust)"])
+    wave2(["IFCAP wave 2 (M→Rust)"])
+    wave3(["IFCAP wave 3 (M→Rust)"])
+    prch["WP-IFCAP-PRCH (M→Rust)"]
+    prcf["WP-IFCAP-PRCF (M→Rust)"]
+    prco["WP-IFCAP-PRCO (M→Rust)"]
+    prcs["WP-IFCAP-PRCS (M→Rust)"]
+    prcb["WP-IFCAP-PRCB (M→Rust)"]
+    prcp["WP-IFCAP-PRCP (includes GIP)<br/>(M→Rust)"]
+    prcv["WP-IFCAP-PRCV (M→Rust)"]
+    prce["WP-IFCAP-PRCE (M→Rust)"]
+    prcg["WP-IFCAP-PRCG (M→Rust)"]
+    prc5["WP-IFCAP-PRC5 (M→Rust)"]
+    prcd["WP-IFCAP-PRCD (M→Rust)"]
+
+    ifcap --- wave1
+    ifcap --- wave2
+    ifcap --- wave3
+    wave1 --- prch
+    wave2 --- prcf
+    wave2 --- prcs
+    wave2 --- prcp
+    wave3 --- prco
+    wave3 --- prcb
+    wave3 --- prcv
+    wave3 --- prce
+    wave3 --- prcg
+    wave3 --- prc5
+    wave3 --- prcd
+
+    classDef sharedSide fill:#FFFFFF,stroke:#333333,color:#333333;
+    classDef grouping stroke-width:2px,font-weight:bold;
+    class ifcap,wave1,wave2,wave3,prch,prcf,prco,prcs,prcb,prcp,prcv,prce,prcg,prc5,prcd sharedSide
+    class ifcap,wave1,wave2,wave3 grouping
+```
 
 *IFCAP work packages grouped by IFCAP waves 1 to 3.*
 
@@ -358,7 +436,34 @@ The work divides by domain and package. Interfaces, data, facility onboarding an
 | WP-IFCAP-PRC5 (M→Rust)| Option family| Consumer family| M→Rust| IFCAP wave 3|
 | WP-IFCAP-PRCD (M→Rust)| Option family| Consumer family| M→Rust| IFCAP wave 3|
 
-![IFCAP work packages grouped by IFCAP waves 4 and 5.](charts/5-wbs-ifcap-waves-4-5.png)
+```mermaid
+flowchart LR
+    ifcap["IFCAP (M→Rust)"]
+    wave4["IFCAP wave 4 (M→Rust)"]
+    wave5["IFCAP wave 5 (M→Rust)"]
+    prct["WP-IFCAP-PRCT (M→Rust)"]
+    prc1["WP-IFCAP-PRC1 (M→Rust)"]
+    prc2["WP-IFCAP-PRC2 (M→Rust)"]
+    prcr["WP-IFCAP-PRCR (M→Rust)"]
+    prca["WP-IFCAP-PRCA (M→Rust)"]
+    prcm["WP-IFCAP-PRCM (M→Rust)"]
+    prcn["WP-IFCAP-PRCN (M→Rust)"]
+
+    ifcap --- wave4
+    ifcap --- wave5
+    wave4 --- prct
+    wave4 --- prc1
+    wave4 --- prc2
+    wave4 --- prcr
+    wave5 --- prca
+    wave5 --- prcm
+    wave5 --- prcn
+
+    classDef sharedSide fill:#FFFFFF,stroke:#333333,color:#333333
+    classDef compactLabel font-size:14px
+    class ifcap,wave4,wave5,prct,prc1,prc2,prcr,prca,prcm,prcn sharedSide
+    class ifcap,wave4,wave5,prct,prc1,prc2,prcr,prca,prcm,prcn compactLabel
+```
 
 *IFCAP work packages grouped by IFCAP waves 4 and 5.*
 
@@ -404,7 +509,47 @@ The closure is the routine set attributed to a family. Each row counts its own c
 
 A static reference joins a caller to a routine its source names. Where an earlier package references a later one, the link informs coexistence, not order.
 
-![Thin arrows name links into later waves; heavier arrows group links outside the ranking. Labels count static references, not runtime calls.](charts/5-package-dependencies.png)
+```mermaid
+flowchart LR
+    scheduling["Scheduling (M)"]
+    orderEntry["Order Entry<br/>Results Reporting (M)"]
+    ifcap["IFCAP (M)"]
+    receivable["Accounts<br/>Receivable (M)"]
+    vitals["General Medical<br/>Record - Vitals (M)"]
+    claims["E Claims<br/>Management Engine (M)"]
+    cmop["CMOP (M)"]
+    problemList["Problem List (M)"]
+    codeSheet["Generic Code<br/>Sheet (M)"]
+    listManager["<br/><br/>List Manager (M)<br/><br/><br/>"]
+    otherRanked["Other ranked<br/>packages (M)"]
+    outsideRanking["<br/><br/><br/><br/>Packages outside<br/>the ranking (M)<br/><br/><br/><br/><br/>"]
+
+    scheduling -->|228| listManager
+    orderEntry -->|78| listManager
+    ifcap -->|44| listManager
+    ifcap -->|6| codeSheet
+    ifcap -->|2| orderEntry
+    receivable -->|159| listManager
+    claims -->|61| listManager
+    claims -->|1| cmop
+    claims -->|1| vitals
+    problemList -->|21| listManager
+
+    scheduling ==>|4,514| outsideRanking
+    orderEntry ==>|3,025| outsideRanking
+    ifcap ==>|4,164| outsideRanking
+    receivable ==>|2,230| outsideRanking
+    vitals ==>|424| outsideRanking
+    claims ==>|448| outsideRanking
+    cmop ==>|527| outsideRanking
+    problemList ==>|314| outsideRanking
+    codeSheet ==>|51| outsideRanking
+    listManager ==>|83| outsideRanking
+    otherRanked ==>|1,630| outsideRanking
+
+    classDef mSide fill:#FFFFFF,stroke:#E69F00,color:#333333
+    class scheduling,orderEntry,ifcap,receivable,vitals,claims,cmop,problemList,codeSheet,listManager,otherRanked,outsideRanking mSide
+```
 
 *Thin arrows name links into later waves; heavier arrows group links outside the ranking. Labels count static references, not runtime calls.*
 
@@ -518,7 +663,36 @@ Six work packages have no pair: `WP-IFCAP-PRC1`, `WP-IFCAP-PRC2`, `WP-IFCAP-PRCA
 
 The whole VistA export moves in phases to per-facility M retirement. Domain waves group packages; interfaces and data move per package and facility. The IFCAP pilot precedes those waves.
 
-![Package waves follow the IFCAP pilot, while each facility uses separate gates for interfaces, data and M retirement.](charts/5-phase-flow.png)
+```mermaid
+flowchart TB
+    THIN["<b>Thin slice (M / Rust)</b><br/>Accepted baseline: M-01"]
+    READ["<b>IFCAP sample, read paths (M / Rust)</b><br/>Entry: M-01 and IM-02<br/>Exit: M-02, Tier 1 clauses<br/>for accepted options"]
+    WAVES["<b>Domain waves (M / Rust)</b><br/>Wave 1 after M-05 and M-06<br/>Next wave after prior acceptance"]
+    REMAIN["<b>IFCAP sample, remaining tiers (M / Rust)</b><br/>Tier 3 rollout: M-03 and M-04<br/>M-05: contract proof, no switch<br/>M-06: pilot routing, then<br/>authorised entry-point switches"]
+    LATER["<b>Waves the later ranking sets (M)</b><br/>Conditional; same package gates"]
+    INTERFACES["<b>Interfaces (M / Rust)</b><br/>As each later package qualifies,<br/>per entry point and facility,<br/>in interface switch order"]
+    DATA["<b>Data off M (M / Rust)</b><br/>Per package and facility; IFCAP after M-06<br/>Data-phase entry gate:<br/>Code including writes and applicable<br/>interfaces accepted in Rust<br/>Follow-on data artefacts accepted<br/>No residual M writer for the file<br/>Prove residual M readers see<br/>authoritative data or defer the file"]
+    RETIRE["<b>M retirement (Rust)</b><br/>Every package the facility runs is in Rust<br/>with data moved, or has signed FBR-04<br/>retirement and data disposition<br/>Residual M scope empty;<br/>then record facility decision"]
+
+    THIN --> READ
+    READ --> REMAIN
+    REMAIN --> WAVES
+    REMAIN --> DATA
+    WAVES -.-> LATER
+    WAVES --> INTERFACES
+    LATER -.-> INTERFACES
+    INTERFACES --> DATA
+    DATA --> RETIRE
+
+    classDef sharedSide fill:#FFFFFF,stroke:#333333,color:#333333
+    classDef proposedShared fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:6 4
+    classDef proposedM fill:#FFFFFF,stroke:#E69F00,color:#333333,stroke-dasharray:6 4
+    classDef proposedRust fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:6 4
+    class THIN sharedSide
+    class READ,REMAIN,WAVES,INTERFACES,DATA proposedShared
+    class LATER proposedM
+    class RETIRE proposedRust
+```
 
 *Package waves follow the IFCAP pilot, while each facility uses separate gates for interfaces, data and M retirement.*
 
@@ -659,7 +833,35 @@ Milestones mark the evidence and decisions that unlock work. The shared gates re
 
 These Low-confidence configuration switches change authority per package and facility without reverting code.
 
-![A facility switches accepted options to Rust and restores M service through authorised rollback.](charts/5-package-cutover-states.png)
+```mermaid
+flowchart TB
+    MServes("M serves (M)")
+    Recorded("Recorded (M)")
+    RolledBack("Rolled back (M, new)<br/>Configuration restores<br/>user routing and all switched<br/>entry points to M")
+    Coexisting("Coexisting (M and Rust)")
+    RustServes("Rust serves (Rust)<br/>Accepted options (Rust)<br/>Residual paths (M)<br/>until moved or retired<br/>Entry points switch later<br/>in interface switch order")
+    Accepted("Accepted (new)<br/>Routing unchanged<br/>Per facility and package")
+
+    MServes -- "Original behaviour<br/>recorded" --> Recorded
+    Recorded -- "Capture published;<br/>Rust compared beside M" --> Coexisting
+    Coexisting -- "Option comparison passes<br/>the parity predicate;<br/>named reviewer accepts" --> Accepted
+    Accepted -- "1. Residual M scope<br/>approved<br/>2. Facility parity proof<br/>passes the parity predicate<br/>3. Pilot authorises cut-over<br/>4. User routing switches" --> RustServes
+    RustServes -- "Review-window rollback<br/>authorised; if writer switched,<br/>data-phase fallback first" --> RolledBack
+    RolledBack -- "M service confirmed" --> MServes
+
+    classDef mSide fill:#FFFFFF,stroke:#E69F00,color:#333333
+    classDef sharedSide fill:#FFFFFF,stroke:#333333,color:#333333
+    classDef proposedShared fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:6 4
+    classDef proposedRust fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:6 4
+    classDef proposedM fill:#FFFFFF,stroke:#E69F00,color:#333333,stroke-dasharray:6 4
+    classDef labelSpacing line-height:1.1
+    class MServes,Recorded mSide
+    class Coexisting sharedSide
+    class RustServes proposedRust
+    class Accepted proposedShared
+    class RolledBack proposedM
+    class MServes,Recorded,Coexisting,Accepted,RustServes,RolledBack labelSpacing
+```
 
 *A facility switches accepted options to Rust and restores M service through authorised rollback.*
 
@@ -672,7 +874,31 @@ These Low-confidence configuration switches change authority per package and fac
 | Rust serves (Rust)| Rust serves accepted options; M serves residual paths| Routing switches; pre-writer review opens| Authorised rollback; data-phase fallback first if writer switched|
 | Rolled back (M, new)| M regains routing and all switched entry points| Configuration restored| M service confirmed|
 
-![The data move changes the sole writer only after scoped checkpoint comparison; fallback reconciles changes before M resumes.](charts/5-data-phase-states.png)
+```mermaid
+stateDiagram-v2
+    direction TB
+    state "<nobr><b>M globals authoritative</b> (M)</nobr>" as M
+    state "<nobr><b>Exported and loaded</b> (new)</nobr>" as Loaded
+    state "<nobr><b>Compared</b> (new)</nobr>" as Compared
+    state "<nobr><b>Rust store authoritative</b> (Rust)</nobr>" as Rust
+    state "<nobr><b>Reconciled and rolled back</b><br/><b>to M globals</b> (M, new)</nobr>" as RolledBack
+
+    M --> Loaded: <nobr><b>Data-phase entry gate</b><br/>Code including writes and applicable interfaces accepted in Rust<br/>Follow-on data artefacts accepted, no residual M writer for the file<br/>Pause and drain writes, export from M and load into Rust</nobr>
+    Loaded --> Compared: <nobr>Paired scoped exports match at the protected switch checkpoint</nobr>
+    Compared --> Rust: <nobr>Prove residual M readers see authoritative data or defer the file<br/>Switch the sole writer while writes stay paused<br/>Open the rollback window</nobr>
+    Rust --> [*]: <nobr><b>Data-phase exit gate</b><br/>Named reviewer accepts<br/>and closes the window<br/>Rust remains authoritative</nobr>
+    Rust --> RolledBack: <nobr><b>Authorised rollback while the window is open</b><br/>Quiesce writes, export Rust-written records and load into M<br/>Reconcile and validate paired checkpoint exports<br/>Return writer, interface and routing authority together</nobr>
+    RolledBack --> M: <nobr>M service confirmed</nobr>
+
+    classDef mSide fill:#FFFFFF,stroke:#E69F00,color:#333333
+    classDef proposedShared fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:6 4
+    classDef proposedRust fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:6 4
+    classDef proposedM fill:#FFFFFF,stroke:#E69F00,color:#333333,stroke-dasharray:6 4
+    class M mSide
+    class Loaded,Compared proposedShared
+    class Rust proposedRust
+    class RolledBack proposedM
+```
 
 *The data move changes the sole writer only after scoped checkpoint comparison; fallback reconciles changes before M resumes.*
 
@@ -711,7 +937,37 @@ These Low-confidence configuration switches change authority per package and fac
 
 Read-only evidence does not prove writes or interface side effects.
 
-![The proposed write-path proof starts each case from equivalent state and compares outputs, store changes and outbound effects.](charts/5-write-path-capture.png)
+```mermaid
+flowchart TB
+    IMAGE["Pin the VistA image (M)"]
+    CASE["Isolate each case (new)<br/>Restore the same snapshot<br/>before each M recording"]
+    CAPTURE["Record the case twice (M)<br/>Transcript, return value,<br/>before and after exports,<br/>contracted outbound artefacts"]
+    RUN["Run from the equivalent<br/>before-state (Rust)"]
+    PUBLISH["Publish the digest list<br/>last (M)"]
+    GATE{{"Usable in-scope recording?<br/>Runs and exports<br/>identical? (M)"}}
+    BYTES["Compare byte for byte (new)<br/>Transcript, return value<br/>and after-state<br/>No normalisation"]
+    EFFECTS["Compare contracted<br/>outbound artefacts (new)<br/>Queued HL7 messages,<br/>TaskMan tasks, MailMan messages"]
+    VERDICT["Assign one verdict (new)"]
+    REPORT["Write the report once (new)<br/>Record signed differences<br/>separately under FR-CLASS-01"]
+
+    IMAGE --> CASE
+    CASE --> CAPTURE
+    CAPTURE --> GATE
+    GATE -- "<font size='5'><b>Yes</b></font>" --> PUBLISH
+    GATE -- "<font size='5'><b>No: not MATCH</b></font>" --> VERDICT
+    PUBLISH --> RUN
+    RUN --> BYTES
+    BYTES --> EFFECTS
+    EFFECTS --> VERDICT
+    VERDICT --> REPORT
+
+    classDef proposedM fill:#FFFFFF,stroke:#E69F00,color:#333333,stroke-dasharray:6 4
+    classDef proposedRust fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:6 4
+    classDef proposedShared fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:6 4
+    class IMAGE,CAPTURE,GATE,PUBLISH proposedM
+    class RUN proposedRust
+    class CASE,BYTES,EFFECTS,VERDICT,REPORT proposedShared
+```
 
 *The proposed write-path proof starts each case from equivalent state and compares outputs, store changes and outbound effects.*
 
@@ -756,7 +1012,27 @@ Read-only evidence does not prove writes or interface side effects.
 
 Likelihood describes evidence, not probability. High means evidence shows the condition. Medium means the condition is unobserved but not ruled out; confirmation needs further evidence. Low means a committed check enforces the condition's absence.
 
-![Impact and likelihood bands for R-01 to R-08. Positions within a band do not rank risks.](charts/5-risk-quadrant-1.png)
+```mermaid
+quadrantChart
+    title Risk impact and likelihood for R-01 to R-08
+    x-axis "Likelihood: Low (left), Medium (centre line), High (right)" -->
+    y-axis "Medium impact" --> "High impact"
+    quadrant-1 "High impact, high likelihood"
+    quadrant-2 "High impact, low likelihood"
+    quadrant-3 "Medium impact, low likelihood"
+    quadrant-4 "Medium impact, high likelihood"
+    "R-01":::risk: [0.69, 0.90]
+    " ":::risk: [0.50, 0.75]
+    "R-02":::label: [0.46, 0.75]
+    "R-03":::risk: [0.22, 0.90]
+    "R-04":::risk: [0.22, 0.75]
+    "R-05":::risk: [0.85, 0.90]
+    "R-06":::risk: [0.69, 0.75]
+    "R-07":::risk: [0.85, 0.75]
+    "R-08":::risk: [0.69, 0.60]
+    classDef risk color: #333333, radius: 3, stroke-color: #333333, stroke-width: 0px
+    classDef label radius: 0, stroke-width: 0px
+```
 
 *Impact and likelihood bands for R-01 to R-08. Positions within a band do not rank risks.*
 
@@ -771,7 +1047,26 @@ Likelihood describes evidence, not probability. High means evidence shows the co
 | R-07| Relative sizing rests on one measured calibration record.| Estimation| High| High| High| Use relative classes, state the calibration limit and revisit the classes as further options are recorded.| Blitzy engineering|
 | R-08| Without the increment recording, its cases cannot be compared.| Technical| High| High| High| Require usable evidence under the parity predicate.| Recording owner|
 
-![Impact and likelihood bands for the second group. The centre line marks Medium likelihood.](charts/5-risk-quadrant-2.png)
+```mermaid
+quadrantChart
+    title Risk impact and likelihood: second group
+    x-axis "Likelihood: Low (left), Medium (centre line), High (right)" -->
+    y-axis "Medium impact" --> "High impact"
+    quadrant-1 "High impact, high likelihood"
+    quadrant-2 "High impact, low likelihood"
+    quadrant-3 "Medium impact, low likelihood"
+    quadrant-4 "Medium impact, high likelihood"
+    "R-09":::risk: [0.22, 0.75]
+    "R-10":::risk: [0.69, 0.75]
+    "R-11":::risk: [0.69, 0.36]
+    "R-12":::risk: [0.85, 0.36]
+    "R-13":::risk: [0.69, 0.17]
+    "R-14":::risk: [0.85, 0.17]
+    " ":::risk: [0.50, 0.75]
+    "R-16":::label: [0.46, 0.75]
+    classDef risk color: #333333, radius: 3, stroke-color: #333333, stroke-width: 0px
+    classDef label radius: 0, stroke-width: 0px
+```
 
 *Impact and likelihood bands for the second group. The centre line marks Medium likelihood.*
 
@@ -785,7 +1080,30 @@ Likelihood describes evidence, not probability. High means evidence shows the co
 | R-14| Delivery evidence loses its audit trail, so a recording, verdict or acceptance cannot be traced to its basis.| Programme| Medium| High| Medium| Cite the committed recording and report for each verdict and acceptance.| Blitzy engineering|
 | R-16| Tier 2 and Tier 3 options need facilities the crate lacks.| Technical| High| Medium| High| M serves each option while Rust is proved beside it, and the size class is revisited.| Blitzy engineering|
 
-![Impact and likelihood bands for future-state and programme risks. Spacing within a band has no numerical meaning.](charts/5-risk-quadrant-3.png)
+```mermaid
+quadrantChart
+    title Future-state and programme risks
+    x-axis "Likelihood: Low (left), Medium (centre line), High (right)" -->
+    y-axis "Medium impact" --> "High impact"
+    quadrant-1 "High impact, high likelihood"
+    quadrant-2 "High impact, low likelihood"
+    quadrant-3 "Medium impact, low likelihood"
+    quadrant-4 "Medium impact, high likelihood"
+    "R-FS-01":::risk: [0.69, 0.90]
+    " ":::risk: [0.50, 0.90]
+    "R-FS-02":::label: [0.44, 0.90]
+    "R-FS-03":::risk: [0.85, 0.90]
+    "R-FS-04":::risk: [0.69, 0.36]
+    "R-FS-05":::risk: [0.85, 0.36]
+    "R-17":::risk: [0.69, 0.75]
+    "R-18":::risk: [0.69, 0.17]
+    " ":::risk: [0.50, 0.75]
+    "R-19":::label: [0.46, 0.75]
+    "R-20":::risk: [0.85, 0.75]
+    "R-21":::risk: [0.85, 0.17]
+    classDef risk color: #333333, radius: 3, stroke-color: #333333, stroke-width: 0px
+    classDef label radius: 0, stroke-width: 0px
+```
 
 *Impact and likelihood bands for future-state and programme risks. Spacing within a band has no numerical meaning.*
 
