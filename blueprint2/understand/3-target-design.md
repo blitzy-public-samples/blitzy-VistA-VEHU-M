@@ -22,7 +22,49 @@ The design uses one configurable Rust application for all VistA functions. It mo
 
 VistA functions remain available as their packages move into the common application. The proposed production boundary is design intent at Low confidence. The Technical Specification describes the existing system.
 
-![The coexistence bridge routes requests across VistA’s domains, with M retirement decided separately at each facility.](charts/3-system-context.png)
+```mermaid
+flowchart LR
+    users["Facility users (M and Rust)"]
+    external["`External systems
+    GUI clients via RPC Broker (inbound)
+    VistALink clients (inbound)
+    HL7 partners (both directions)
+    Remote MailMan domains (both directions)
+    Web-service servers (outbound)`"]
+    bridge["Coexistence bridge (M and Rust, new)"]
+    vista["`VistA packages (M)
+    Revenue, Billing & Supply
+    Clinical Care & Orders
+    Infrastructure & Integration
+    Pharmacy & Diagnostics`"]
+    app["`Common application (Rust, new)
+    Revenue, Billing & Supply
+    Clinical Care & Orders
+    Infrastructure & Integration
+    Pharmacy & Diagnostics`"]
+    store[("Rust-owned store (Rust, new)")]
+    retired(["M retired, per facility (Rust)"])
+
+    users --> bridge
+    external <--> bridge
+    bridge -->|M-served paths| vista
+    bridge -->|Authorised Rust paths| app
+    app -->|Writer switch| store
+    app -.->|M retirement entry gate| retired
+
+    classDef sharedSide fill:#FFFFFF,stroke:#333333,color:#333333
+    classDef neutral fill:#FFFFFF,stroke:#333333,color:#333333
+    classDef proposedShared fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:6 4
+    classDef mSide fill:#FFFFFF,stroke:#E69F00,color:#333333
+    classDef rustNode fill:#FFFFFF,stroke:#0072B2,color:#333333
+    classDef proposedRust fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:6 4
+    class users sharedSide
+    class external neutral
+    class bridge proposedShared
+    class vista mSide
+    class retired rustNode
+    class app,store proposedRust
+```
 
 *The coexistence bridge routes requests across VistA’s domains, with M retirement decided separately at each facility.*
 
@@ -40,7 +82,33 @@ A domain groups packages for delivery; it is not a service boundary. The custome
 
 **Facility onboarding.** The baseline defines the reference behaviour and settings for the proposed application. Ingest and comparison make local differences visible before the facility's proof is reviewed.
 
-![Facility onboarding requires accepted parity proof before user routing changes.](charts/3-facility-onboarding.png)
+```mermaid
+flowchart TB
+    ING["Facility version<br/>ingest (Rust, new)"]
+    CMP["Compare the facility<br/>version with the baseline<br/>(Rust, new)"]
+    BASE["Reference behaviour<br/>and settings (new)"]
+    CFG["Facility configuration<br/>(Rust, new)"]
+    REG["Difference register<br/>(Rust, new)"]
+    APP["Common application<br/>code base (Rust, new)"]
+    PROOF["Facility parity proof<br/>(Rust, new)"]
+    OK{{"Match or sign-off?<br/>(Rust, new)"}}
+    CUT["Cut-over control<br/>(Rust, new)"]
+
+    ING --> CMP
+    BASE --> CMP
+    CMP --> REG
+    REG --> CFG
+    CFG --> PROOF
+    PROOF -- "FBR-05: FR-CLASS-01<br/>or FR-CLASS-07" --> OK
+    OK -- "Proof passes;<br/>named reviewer accepts" --> CUT
+    OK -- "Proof does not pass" --> REG
+    CUT -- "Authorised user routing" --> APP
+
+    classDef designReference fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:6 4
+    classDef proposedRust fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:6 4
+    class BASE designReference
+    class ING,CMP,REG,CFG,PROOF,OK,CUT,APP proposedRust
+```
 
 *Facility onboarding requires accepted parity proof before user routing changes.*
 
@@ -60,7 +128,33 @@ A domain groups packages for delivery; it is not a service boundary. The custome
 
 **Facility authorities.** User routing decides which side answers the user. Interface authority decides which side serves an entry point. Writer authority decides which store may take changes to a file.
 
-![Facility states distinguish user routing, interface authority and writer authority. For coordinated restoration to M, see Implementation plan, Migration strategy.](charts/3-facility-states.png)
+```mermaid
+stateDiagram-v2
+    direction TB
+    state "<b>On VistA</b><br/><nobr>Users, entry points and writer (M)</nobr>" as OnVistA
+    state "<b>Coexisting</b><br/><nobr>Users, entry points and writer (M); common application compared (Rust)</nobr>" as Coexisting
+    state "<b>Package cut over</b><br/><nobr>User paths: accepted (Rust), residual (M) · Entry points and writer (M)</nobr>" as PackageCutOver
+    state "<nobr><b>Interfaces switched</b></nobr><br/><nobr>User paths: accepted (Rust), residual (M) · Writer (M)</nobr><br/><nobr>Entry points: switched (Rust), others (M)</nobr>" as InterfacesSwitched
+    state "<b>Data moved</b><br/><nobr>Accepted user paths and switched entry points (Rust); residual paths and other entry points (M)</nobr><br/><nobr>Writer: switched files in Rust-owned store (Rust); other files (M)</nobr>" as DataMoved
+    state "<b>M retired</b><br/><nobr>Users, entry points and writer (Rust) · Residual M scope is empty</nobr>" as MRetired
+
+    OnVistA --> Coexisting: <nobr>Facility version ingested and compared</nobr>
+    Coexisting --> PackageCutOver: <nobr>Residual scope approved and facility proof accepted, then user routing switches to Rust</nobr>
+    PackageCutOver --> InterfacesSwitched: <nobr>After the facility authorises each entry-point switch, the bridge switches service to Rust</nobr>
+    InterfacesSwitched --> DataMoved: <nobr>Writer switches under data-phase gate</nobr>
+    DataMoved --> MRetired: <nobr>Residual M scope is empty and the facility records retirement</nobr>
+
+    PackageCutOver --> Coexisting: <nobr>Checkpoint only</nobr>
+    InterfacesSwitched --> PackageCutOver: <nobr>Checkpoint only</nobr>
+    DataMoved --> InterfacesSwitched: <nobr>Checkpoint only</nobr><br/><nobr>Not a rollback to M</nobr>
+
+    classDef mSide fill:#FFFFFF,stroke:#E69F00,color:#333333
+    classDef sharedSide fill:#FFFFFF,stroke:#333333,color:#333333
+    classDef rustNode fill:#FFFFFF,stroke:#0072B2,color:#333333
+    class OnVistA mSide
+    class Coexisting,PackageCutOver,InterfacesSwitched,DataMoved sharedSide
+    class MRetired rustNode
+```
 
 *Facility states distinguish user routing, interface authority and writer authority. For coordinated restoration to M, see Implementation plan, Migration strategy.*
 
@@ -105,7 +199,75 @@ Other packages follow the applicable gates in their own waves. The design does n
 
 The proposed common application separates domain behaviour from facilities shared by packages. The production routing and data components are design intent at Low confidence. The read-only engineering path is separate.
 
-![The common Rust application serves accepted paths through the coexistence bridge, while the loopback bridge remains an engineering tool for the read-only IFCAP inquiry.](charts/3-target-containers.png)
+```mermaid
+flowchart TB
+    subgraph Access["Facility access"]
+        direction LR
+        Users["Users (M and Rust)"]
+        Bridge["Coexistence bridge (new)"]
+        Adapters["<nobr>Interface adapters (new)</nobr><br/><nobr>RPC Broker adapter · HL7 adapter</nobr><br/><nobr>VistALink adapter · web-services adapter</nobr><br/><nobr>MailMan adapter · TaskMan adapter</nobr>"]
+        Users --> Bridge
+        Bridge --- Adapters
+    end
+
+    subgraph Application["Common application code base (Rust, new)"]
+        direction TB
+        Domains["<nobr>Domain module groups (new)</nobr><br/><nobr>Revenue, Billing & Supply</nobr><br/><nobr>Clinical Care & Orders</nobr><br/><nobr>Infrastructure & Integration</nobr><br/><nobr>Pharmacy & Diagnostics</nobr>"]
+        Facility["<nobr>Shared facility layer (new)</nobr><br/><nobr>FileMan print templates</nobr><br/><nobr>FileMan sort templates</nobr><br/><nobr>Kernel date prompts</nobr><br/><nobr>TaskMan queueing · List Manager</nobr><br/><nobr>ScreenMan · Device open</nobr>"]
+        Onboarding["<nobr>Facility onboarding (new)</nobr><br/><nobr>Facility version ingest</nobr><br/><nobr>Difference register</nobr><br/><nobr>Facility configuration</nobr><br/><nobr>Facility parity proof</nobr><br/><nobr>Facility rollout plan · Cut-over control</nobr>"]
+        Purchasing["<nobr>Process rule components (new)</nobr><br/><nobr>Common catalog entry</nobr><br/><nobr>Process step guards</nobr><br/><nobr>Split-purchase flag</nobr>"]
+        Contracts["Module interface contracts (new)"]
+        Inventory["Inventory status record (new)"]
+        Domains ~~~ Purchasing
+        Facility ~~~ Contracts
+        Onboarding ~~~ Inventory
+    end
+
+    subgraph Legacy["Remaining VistA (M)"]
+        direction TB
+        Routines["Remaining routines (M)"]
+        Interfaces["<nobr>Shared interface families (M)</nobr><br/><nobr>RPC Broker · HL7 · VistALink</nobr><br/><nobr>Web Services Client · MailMan</nobr><br/><nobr>Kernel TaskMan</nobr>"]
+        Routines --- Interfaces
+    end
+
+    subgraph Writers[" "]
+        direction TB
+        Writable["Writable globals adapter (new)"]
+        Writer["FileMan writer (M)"]
+        Globals["FileMan globals (M)"]
+        Writable --> Writer --> Globals
+    end
+
+    Store["Rust-owned store (Rust, new)"]
+
+    subgraph Engineering["Engineering comparison (Rust)"]
+        direction LR
+        Loopback["Loopback bridge<br/><nobr>(Rust, engineering only)</nobr>"]
+        Inquiry["<nobr>IFCAP purchase-order</nobr><br/>inquiry (Rust)"]
+        Runtime["<nobr>Shared read-only runtime (Rust)</nobr><br/><nobr>Session model · Read-only store</nobr><br/><nobr>Capture and corpus reader</nobr><br/><nobr>Harness and report writer</nobr>"]
+        Loopback --> Inquiry --> Runtime
+    end
+
+    Access -->|Rust-served paths| Application
+    Access -->|M-served paths| Legacy
+    Application -->|"Before this file's authorised<br/>writer switch"| Writable
+    Application -->|"After this file's authorised<br/>writer switch"| Store
+    Routines -->|Writes to M-held files| Writer
+    Application ~~~ Engineering
+
+    classDef sharedSide fill:#FFFFFF,stroke:#333333,color:#333333
+    classDef mSide fill:#FFFFFF,stroke:#E69F00,color:#333333
+    classDef rustNode fill:#FFFFFF,stroke:#0072B2,color:#333333
+    classDef proposedRust fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:6 4
+    classDef proposedShared fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:6 4
+    classDef groupFrame stroke-width:3px,filter:none
+    class Access,Users,Writers sharedSide
+    class Legacy,Routines,Interfaces,Writer,Globals mSide
+    class Engineering,Loopback,Inquiry,Runtime rustNode
+    class Application,Domains,Facility,Onboarding,Purchasing,Contracts,Inventory,Store proposedRust
+    class Bridge,Adapters,Writable proposedShared
+    class Access,Engineering,Application,Legacy,Writers groupFrame
+```
 
 *The common Rust application serves accepted paths through the coexistence bridge, while the loopback bridge remains an engineering tool for the read-only IFCAP inquiry.*
 
@@ -159,7 +321,50 @@ Captures cannot override the fixed context. The local service and identity restr
 
 **IFCAP component example.** The inquiry crate and the proposed controls serve different paths. The dotted connection from the reader denotes recorded inputs, not a direct import by the inquiry.
 
-![The IFCAP inquiry uses existing Rust components; proposed process controls belong to the future write-path option group.](charts/3-ifcap-components.png)
+```mermaid
+flowchart TB
+    subgraph existing["IFCAP inquiry crate (Rust)"]
+        LIB["Crate root<br/>(Rust)"]
+        INQ["Ported inquiry<br/>(Rust)"]
+        SESS["Session model<br/>(Rust)"]
+        STORE["Read-only store<br/>(Rust)"]
+        GOLD["Capture and<br/>corpus reader<br/>(Rust)"]
+        CORP["Corpus model<br/>and gate (Rust)"]
+        BRIDGE["Loopback bridge<br/><nobr>(Rust, engineering only)</nobr>"]
+        HARN["Harness and<br/>report writer<br/>(Rust)"]
+
+        LIB -->|exposes store type| STORE
+        CORP -->|case model| HARN
+        BRIDGE --> INQ
+        HARN --> INQ
+        GOLD -.->|recorded inputs| INQ
+        INQ --> SESS
+        INQ --> STORE
+    end
+
+    subgraph proposed["Proposed IFCAP components (Rust, new)"]
+        DIFF["Difference<br/>register (new)"]
+        CONF["Facility<br/>configuration (new)"]
+        CUT["Cut-over<br/>control (new)"]
+        MIC["Module interface<br/>contracts (new)"]
+        DIFF -->|local needs| CONF
+
+        subgraph writePaths["Future write-path option group (Rust, new)"]
+            CAT["Common catalog<br/>entry (new)"]
+            GUARD["Process step<br/>guards (new)"]
+            SPLIT["Split-purchase<br/>flag (new)"]
+        end
+    end
+
+    existing ~~~ proposed
+    classDef rustNode fill:#FFFFFF,stroke:#0072B2,color:#333333
+    classDef proposedRust fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:6 4
+    classDef groupFrame stroke-width:2px,filter:none
+    class existing rustNode
+    class LIB,INQ,SESS,STORE,GOLD,CORP,BRIDGE,HARN rustNode
+    class proposed,DIFF,CONF,CUT,MIC,writePaths,CAT,GUARD,SPLIT proposedRust
+    class existing,proposed,writePaths groupFrame
+```
 
 *The IFCAP inquiry uses existing Rust components; proposed process controls belong to the future write-path option group.*
 
@@ -210,7 +415,42 @@ The inquiry uses the session model and read-only store. The reader supplies reco
 
 **Inquiry request and replay.** The option record supplies the entry contract but makes no runtime call. The loopback bridge and harness invoke the same public inquiry operation independently. The replay shown uses a usable golden capture.
 
-![The loopback bridge serves the read-only inquiry; the harness separately replays one golden capture and checks parity.](charts/3-ported-request-parity.png)
+```mermaid
+flowchart LR
+    subgraph SERVED["Served inquiry (read-only)"]
+        direction TB
+        MO["Menu option (M)<br/><nobr>Supplies the entry contract;</nobr><br/><nobr>makes no runtime call</nobr>"]
+        BR["<nobr>Loopback bridge (Rust)</nobr><br/><nobr>Sends the inquiry session request</nobr>"]
+        WF["<nobr>Ported workflow (Rust)</nobr><br/><nobr>Runs the inquiry and returns</nobr><br/><nobr>the transcript and return value</nobr><br/><nobr>to the loopback bridge</nobr>"]
+        MO ~~~ BR
+        BR --> WF
+    end
+    subgraph PREP["Recorded replay: preparation"]
+        direction TB
+        HA["<nobr>Harness and report writer (Rust)</nobr><br/><nobr>1. Load the golden capture</nobr>"]
+        CR["<nobr>Capture reader (Rust)</nobr><br/><nobr>2. Supply recorded inputs, outputs,</nobr><br/><nobr>context and readiness</nobr>"]
+        READY["<nobr>3. Check readiness; compare</nobr><br/><nobr>recorded and fixed contexts.</nobr><br/><nobr>Then clone the fixture store.</nobr>"]
+        HA --> CR --> READY
+    end
+    subgraph CHECK["Recorded replay: execution and checks"]
+        direction TB
+        RUN["<nobr>4. Replay recorded inputs over</nobr><br/><nobr>the fixture store through the same</nobr><br/><nobr>ported workflow. Collect the</nobr><br/><nobr>transcript and return value.</nobr>"]
+        COMPARE["<nobr>5. Compare transcript bytes.</nobr><br/><nobr>Check the return value and</nobr><br/><nobr>confirm the store is unchanged</nobr><br/><nobr>from its clone.</nobr>"]
+        VERDICT["<nobr>6. Record the case verdict.</nobr><br/><nobr>Write the outcome to</nobr><br/><nobr>the comparison report.</nobr><br/><nobr>See Requirements and acceptance,</nobr><br/><nobr>Functional requirements</nobr><br/><nobr>(FR-CLASS-01).</nobr>"]
+        RUN --> COMPARE --> VERDICT
+    end
+    SERVED ~~~ PREP
+    PREP --> CHECK
+
+    classDef mSide fill:#FFFFFF,stroke:#E69F00,color:#333333
+    classDef rustNode fill:#FFFFFF,stroke:#0072B2,color:#333333
+    classDef neutral fill:#FFFFFF,stroke:#333333,color:#333333
+    classDef flat filter:none
+    class MO mSide
+    class BR,WF,HA,CR rustNode
+    class READY,RUN,COMPARE,VERDICT,SERVED,PREP,CHECK neutral
+    class MO,BR,WF,HA,CR,READY,RUN,COMPARE,VERDICT,SERVED,PREP,CHECK flat
+```
 
 *The loopback bridge serves the read-only inquiry; the harness separately replays one golden capture and checks parity.*
 
@@ -240,7 +480,45 @@ Implementation plan, Master test strategy, defines the compared elements and ver
 
 VistA's shared transports carry exchanges; package entry points implement them. An entry point can change serving side without moving the shared transport, registry or data it uses. The adapter design is Low confidence.
 
-![VistA’s shared transports and registries are separate from the entry points that each facility authorises the coexistence bridge to switch.](charts/3-interface-map.png)
+```mermaid
+flowchart TB
+    PARTIES["<nobr>External parties</nobr>"]
+    subgraph SHARED["Shared transports and registries (M)"]
+        direction TB
+        RPC["<nobr>RPC Broker (M)</nobr><br/><nobr>Both directions</nobr>"]
+        HL7["HL7 (M)<br/><nobr>Both directions</nobr>"]
+        LINK["<nobr>VistALink (M)</nobr><br/>Inbound"]
+        WEB["<nobr>Web Services</nobr><br/>Client (M)<br/>Outbound"]
+        MAIL["MailMan (M)<br/><nobr>Domain exchange</nobr>"]
+        TASK["<nobr>Kernel TaskMan (M)</nobr><br/><nobr>Local queue only</nobr>"]
+        RPC & HL7 & LINK ~~~ WEB & MAIL & TASK
+    end
+    ADAPTERS["<nobr>Coexistence bridge</nobr><br/><nobr>adapters (M and Rust, new)</nobr>"]
+    LEGACY["<nobr>M runtime entry points (M)</nobr><br/><nobr>Unswitched at the facility</nobr>"]
+    RUST_ENTRY["<nobr>Rust runtime entry points</nobr><br/>(Rust, new)<br/><nobr>Serve after the facility-</nobr><br/><nobr>authorised switch</nobr>"]
+    CONTRACTS["<nobr>Module interface contracts</nobr><br/>(Rust, new)<br/><nobr>FBR-11 contract published</nobr><br/><nobr>Contract tests pass</nobr><br/><nobr>Readiness only; <b>no switch</b></nobr>"]
+    APP["<nobr>Common application (Rust, new)</nobr><br/><nobr>Accepted inbound provider</nobr><br/><nobr>Accepted migrating</nobr><br/><nobr>outbound caller</nobr>"]
+
+    PARTIES <--> SHARED
+    SHARED --- ADAPTERS
+    LEGACY <--> ADAPTERS
+    ADAPTERS <--> RUST_ENTRY
+    APP <--> RUST_ENTRY
+    RUST_ENTRY -. "<b>Requires contract evidence</b>" .-> CONTRACTS
+
+    classDef neutral fill:#FFFFFF,stroke:#333333,color:#333333
+    classDef mSide fill:#FFFFFF,stroke:#E69F00,color:#333333
+    classDef proposedShared fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:6 4
+    classDef proposedRust fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:6 4
+    classDef groupFrame stroke-width:2px,filter:none
+    classDef labelSize font-size:20px
+    class PARTIES neutral
+    class SHARED,RPC,HL7,LINK,WEB,MAIL,TASK,LEGACY mSide
+    class ADAPTERS proposedShared
+    class RUST_ENTRY,CONTRACTS,APP proposedRust
+    class SHARED groupFrame
+    class PARTIES,SHARED,RPC,HL7,LINK,WEB,MAIL,TASK,ADAPTERS,LEGACY,RUST_ENTRY,CONTRACTS,APP labelSize
+```
 
 *VistA’s shared transports and registries are separate from the entry points that each facility authorises the coexistence bridge to switch.*
 
@@ -301,7 +579,33 @@ The RPC rows are the inbound IFCAP catalogue; their registry entries do not move
 
 The TaskMan interface governs calls from IFCAP into Kernel and the effects of the tasks they queue. See Implementation plan, Master test strategy, for write-path parity. Rust facility-layer queueing is a separate Tier 2 capability for queued report options. Target design, Current-to-future-state gap analysis, records IFCAP's TaskMan reach.
 
-![At each facility, user routing, entry-point service and writer authority can move separately.](charts/3-coexistence-by-phase.png)
+```mermaid
+flowchart TB
+    KEY["<b>Authority key</b> · Read down: programme phases (left), interface families (right)<br/>R: user routing · I: entry-point service · W: writer of record<br/>M until each switch, then Rust · R and W follow phases for all families<br/>Shared owners: no assigned phase"]
+    THIN["<b>Thin slice (M)</b><br/>R, I, W: M · Rust inquiry comparison only"]
+    RPC["<b>RPC Broker (M)</b> · I: IFCAP inbound provider (Rust) at M-06<br/>RPC Broker gates: phase for transport,<br/>data for registry writer"]
+    READ["<b>IFCAP sample, read paths (M)</b><br/>R, I, W: M · Rust read-path comparison only"]
+    HL7["<b>HL7 (M)</b> · I: IFCAP outbound caller (Rust) at M-06<br/>Health Level Seven gates: phase for transport,<br/>data for M registry and data"]
+    PILOT["<b>IFCAP sample, remaining tiers</b><br/>M-05: contracts only, R, I, W: M<br/>M-06 per pilot: R then I to Rust (accepted options), W: M"]
+    VLINK["<b>VistALink (M)</b><br/>I: Inbound provider (Rust) at switch<br/>VistALink gates: phase for listener,<br/>data for registry writer"]
+    WAVES["<b>Domain waves</b> · R: Rust for cut-over user paths<br/>I and W switch separately<br/>Domain waves entry and exit gates"]
+    WEB["<b>Web services (M)</b><br/>I: Outbound caller (Rust) at switch<br/>Web Services Client gates: phase for client,<br/>data for registry writer"]
+    INTERFACES["<b>Interfaces</b> · I: Rust at each switch, R and W unchanged<br/>Gate: interface switch order"]
+    MAIL["<b>MailMan (M)</b><br/>I: Rust serves switched exchanges<br/>MailMan gates: phase for service,<br/>data for registry writer"]
+    DATA["<b>Data off M</b><br/>W: Rust for switched files · R and I: unchanged<br/>IFCAP first; other data by owner"]
+    TASK["<b>TaskMan (M)</b> · I: IFCAP outbound caller (Rust) at M-06<br/>Kernel gates: phase (scheduler), data (shared writer)<br/>Rust Tier 2 queueing is separate"]
+    RETIRE["<b>M retirement (Rust)</b><br/>R, I, W: Rust for retained paths<br/>Decision per facility"]
+
+    KEY ~~~ THIN ~~~ READ ~~~ PILOT ~~~ WAVES ~~~ INTERFACES ~~~ DATA ~~~ RETIRE
+    KEY ~~~ RPC ~~~ HL7 ~~~ VLINK ~~~ WEB ~~~ MAIL ~~~ TASK
+
+    classDef mSide fill:#FFFFFF,stroke:#E69F00,color:#333333
+    classDef rustNode fill:#FFFFFF,stroke:#0072B2,color:#333333
+    classDef sharedSide fill:#FFFFFF,stroke:#333333,color:#333333
+    class THIN,READ mSide
+    class RETIRE rustNode
+    class KEY,RPC,HL7,VLINK,WEB,MAIL,TASK,PILOT,WAVES,INTERFACES,DATA sharedSide
+```
 
 *At each facility, user routing, entry-point service and writer authority can move separately.*
 
@@ -391,7 +695,36 @@ The domain counts are derived from the export's package rows and the customer's 
 
 **Facility differences.** The common application treats each difference as a decision about behaviour, configuration, correction or retirement. The following proposed handling applies to every domain as a facility is onboarded.
 
-![Under FBR-04, each facility difference takes exactly one class and its corresponding handling.](charts/3-difference-classification.png)
+```mermaid
+flowchart LR
+    FOUND["A facility difference<br/>is found<br/>(M and Rust)"]
+    REG{"Difference register<br/>(Rust, new)"}
+    C1["The same job done<br/>another way (Rust, new)"]
+    C2["A legitimate local<br/>need (Rust, new)"]
+    C3["A defect<br/>(Rust, new)"]
+    C4["Obsolete<br/>(M and Rust, new)"]
+    H1["Map it to the<br/>common behaviour<br/>(Rust, new)"]
+    H2["Make it a<br/>configuration option<br/>(Rust, new)"]
+    H3["Fix it in the<br/>common application<br/>(Rust, new)"]
+    H4["Retire it with<br/>the facility's sign-off<br/>(M and Rust, new)"]
+
+    FOUND -->|"Choose one class (FBR-04)"| REG
+    REG --> C1
+    REG --> C2
+    REG --> C3
+    REG --> C4
+    C1 --> H1
+    C2 --> H2
+    C3 --> H3
+    C4 --> H4
+
+    classDef sharedSide fill:#FFFFFF,stroke:#333333,color:#333333
+    classDef proposedShared fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:6 4
+    classDef proposedRust fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:6 4
+    class FOUND sharedSide
+    class C4,H4 proposedShared
+    class REG,C1,C2,C3,H1,H2,H3 proposedRust
+```
 
 *Under FBR-04, each facility difference takes exactly one class and its corresponding handling.*
 
