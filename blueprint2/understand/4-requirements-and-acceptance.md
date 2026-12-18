@@ -46,7 +46,7 @@ Parity is agreement with recorded behaviour under FR-CLASS-01 and, for write pat
 
 | ID | Requirement | Source option or rule |
 |------------------|-----------------------------------------------------------|-----------------------|
-| FR-FBR-01-01 | Every facility runs the same Rust code base. A facility difference is a configuration value, never a per-facility code branch. | FBR-01 |
+| FR-FBR-01-01 | Every facility runs the same Rust code base. Only legitimate local needs classified under FR-FBR-04-01 become configuration values. No facility has a separate code branch. | FBR-01 |
 | FR-FBR-02-01 | Each facility has its own cut-over state, and its current VistA keeps serving until that facility's cut-over is accepted. | FBR-02 |
 | FR-FBR-03-01 | Before onboarding, the programme ingests a facility's routines and settings and reports every difference from the common baseline. | FBR-03 |
 | FR-FBR-04-01 | Every reported difference carries exactly one class: same job another way, local need, defect or obsolete. The register records the handling for that class against the difference. | FBR-04 |
@@ -78,8 +78,8 @@ Parity is agreement with recorded behaviour under FR-CLASS-01 and, for write pat
 | FR-1901-04 | The GC-03 class exhausts the search for a well-formed order number that no order holds, then repeats the order prompt. | OPTION 1901 |
 | FR-1901-05 | The GC-04 class rejects a malformed order number. | OPTION 1901 |
 | FR-1901-06 | The exit input ^ at the order prompt ends the session. It is the final answer in each golden capture. | OPTION 1901 |
-| FR-1901-07 | The CP corpus class covers generated orders. Functional parity matrix gives the item-count split. | OPTION 1901 |
-| FR-1901-08 | The IN corpus class covers edge inputs that the manifest classifies as invalid input. | OPTION 1901 |
+| FR-1901-07 | The common path class covers generated orders. Functional parity matrix gives the item-count split. | OPTION 1901 |
+| FR-1901-08 | The invalid input class covers the edge inputs listed for it in the manifest. | OPTION 1901 |
 | FR-1901-09 | The BOUNDARY corpus class ends at unimplemented branches after the last prompt, without inventing output. | OPTION 1901 |
 | FR-1901-10 | The CR corpus class replays the golden capture inputs on a second store. | OPTION 1901 |
 
@@ -87,7 +87,7 @@ Parity is agreement with recorded behaviour under FR-CLASS-01 and, for write pat
 
 ## Functional parity matrix
 
-Parity follows the behaviour being moved. Read paths use byte comparison under FR-CLASS-01. Write paths follow FR-CLASS-07, a design intent at Low confidence. Facility parity applies FBR-05 to the facility's configuration. Interface parity requires contract evidence under FBR-11; see Target design, Target integration architecture.
+Parity follows the behaviour being moved. Read paths use byte comparison under FR-CLASS-01. Write paths follow FR-CLASS-07, a design intent at Low confidence. Facility parity applies FBR-05 to the facility's configuration. Interface parity requires contract evidence under FBR-11; see Target design, Target integration architecture. A corpus is the collection of cases used for comparison. Its case classes include common path (CP) and invalid input (IN).
 
 ![Purchase-order inquiry cases by verdict. Only CP and IN are in scope.](charts/4-cases-by-class-and-verdict.svg)
 
@@ -100,7 +100,7 @@ Parity follows the behaviour being moved. Read paths use byte comparison under F
 | BOUNDARY | 13 | Corpus cases | BOUNDARY — outside equivalence |
 | CR | 5 | Corpus cases | MATCH counted apart — crash recovery |
 
-No recorded comparison establishes parity across a VistA domain or a whole package. IFCAP supplies the worked evidence through its read-only purchase-order inquiry. A golden capture records the original's output for a fixed input and starting store. A corpus is the collection of cases used for comparison.
+No recorded comparison establishes parity across a VistA domain or a whole package. IFCAP supplies the worked evidence through its read-only purchase-order inquiry. A golden capture records the original's output for a fixed input and starting store.
 
 | Evidence | What the record shows |
 |-----------------------|-----------------------------------------------------------------------------|
@@ -146,7 +146,7 @@ FBR-08 to FBR-10 are intended parity differences subject to customer confirmatio
 
 ## Requirements traceability matrix
 
-A trace links the source rule or option to a requirement, the work that implements it, the evidence and the criterion that uses that evidence. The inquiry illustrates the chain without closing a package criterion.
+The programme traces requirements across all VistA domains and packages. A trace links a source rule or option to a requirement. It identifies the work that implements the requirement, the evidence and the criterion the reviewer applies. In IFCAP, including GIP, option requirements trace to work-package criteria. The inquiry illustrates that chain.
 
 ![The inquiry has recorded evidence; its IFCAP work package is not accepted.](charts/4-ifcap-requirement-trace.png)
 
@@ -160,7 +160,7 @@ A trace links the source rule or option to a requirement, the work that implemen
 | AC-WP-IFCAP-PRCH (Rust) | NOT RUN for the package | Sets the work-package acceptance criterion | Rust | IFCAP sample, read paths; IFCAP sample, remaining tiers |
 | Acceptance not taken (M and Rust) | Customer decision | Records no sign-off | Both | Thin slice |
 
-Across all packages, the programme trace identifies what the application enforces and what the named reviewer checks. Target design, High-level design owns the components. Implementation plan, Engineering backlog owns the epics, which group the engineering work. The new epics and criteria are design intent at Low confidence.
+Target design, High-level design owns the components. Implementation plan, Engineering backlog owns the epics, which group the engineering work. The new epics and criteria are design intent at Low confidence.
 
 | Rule | Requirement | Enforcing component | Backlog epic | Acceptance evidence | Criterion |
 |---------|--------------|-----------------|----------|------------------------------------|--------------|
@@ -181,9 +181,7 @@ Across all packages, the programme trace identifies what the application enforce
 
 FR-CLASS-07 traces to EP-X-01 and the write-path comparison in Implementation plan, Master test strategy. Its criteria are the Tier 3 clauses of the applicable `AC-WP-IFCAP-*` rows.
 
-Increment 1 traces to a gate criterion, not to a delivery comparison or acceptance of OPTION 10270.
-
-Under the missing-source rule (Implementation plan, Implementation sequencing), the named reviewer records any set-aside and names the missing source. A set-aside satisfies only the dependent milestone's recording prerequisite; it does not open the build gate or confer acceptance. The option stays in IFCAP's population and in residual M scope, and its work-package clause remains NOT RUN.
+Increment 1 traces to a gate criterion, not to a delivery comparison or acceptance of OPTION 10270. The option disposition gate is in Implementation plan, Implementation sequencing.
 
 | Link | What it resolves to | State |
 |---------------------|----------------------------------------------------|---------------------------|
@@ -225,7 +223,7 @@ The table is grouped by gate order; [data/4-acceptance-criteria.csv](data/4-acce
 | Increment (14) | Gate baseline and delivery contracts: output, errors, fixture isolation, capture rejection, public interface, separate integration evidence and limits | `AC-INC-1-*`, SC-2 to SC-8 and SC-13 | Gate baseline recorded; delivery checks not run |
 | Crate (1) | The whole crate suite | SC-1 | Recorded suite evidence |
 | Limits (4) | Delivery-order latency, resource bounds, invalid-input handling and compatibility | LM-1 to LM-4 in the CSV | NOT RUN |
-| AC-FBR-01-01 | One Rust code base with facility differences handled through configuration. | Requirements traceability matrix: FR-FBR-01-01. | Defined |
+| AC-FBR-01-01 | Common Rust code base and facility configuration compliant with FR-FBR-01-01. | Requirements traceability matrix: FR-FBR-01-01. | Defined |
 | AC-FBR-02-01 | Independent cut-over and rollback for each facility. | Requirements traceability matrix: FR-FBR-02-01. | Defined |
 | AC-FBR-03-01 | Complete facility version ingest and comparison against the common baseline. | Requirements traceability matrix: FR-FBR-03-01. | Defined |
 | AC-FBR-04-01 | One classification and recorded handling per difference. | Requirements traceability matrix: FR-FBR-04-01. | Defined |
@@ -249,7 +247,7 @@ The table is grouped by gate order; [data/4-acceptance-criteria.csv](data/4-acce
 | AC-WP-IFCAP-PRCF | Tier 1: all options accepted under FR-CLASS-01. Tier 2 (Rust facility layer): all options accepted under FR-CLASS-01. Tier 3: all options accepted under FR-CLASS-07 by write-path parity. See Implementation plan, Master test strategy. | Per-option parity evidence and the named reviewer's acceptance. | NOT RUN: no ported option |
 | AC-WP-IFCAP-PRCG | Tier 1: all options accepted under FR-CLASS-01. Tier 2 (Rust facility layer): all options accepted under FR-CLASS-01. Tier 3: all options accepted under FR-CLASS-07 by write-path parity. See Implementation plan, Master test strategy. | Per-option parity evidence and the named reviewer's acceptance. | NOT RUN: no ported option |
 | AC-WP-IFCAP-PRCH | Tier 1: all options accepted under FR-CLASS-01. Tier 2 (Rust facility layer): all options accepted under FR-CLASS-01. Tier 3: all options accepted under FR-CLASS-07 by write-path parity. See Implementation plan, Master test strategy. | Functional parity matrix records comparison evidence for OPTION 1901 only. The option has no recorded acceptance. | NOT RUN for the package |
-| AC-WP-IFCAP-PRCM | Tier 1: all options accepted under FR-CLASS-01. | The option register gives the result: no entry point resolved. A later comparison requires the missing entry routines. Acceptance is a separate decision. An authorised set-aside requires the named reviewer's decision naming the missing source. It leaves the option clause NOT RUN and the path in residual M scope. | NOT RUN: no entry point resolved |
+| AC-WP-IFCAP-PRCM | Tier 1: all options accepted under FR-CLASS-01. | The option register gives the result: no entry point resolved. Comparison requires the missing entry routines. The evidence records a later accepted comparison or authorised set-aside separately from the register result. A set-aside leaves the option's clause NOT RUN. | NOT RUN: no entry point resolved |
 | AC-WP-IFCAP-PRCN | Tier 1: all options accepted under FR-CLASS-01. Tier 2 (Rust facility layer): all options accepted under FR-CLASS-01. Tier 3: all options accepted under FR-CLASS-07 by write-path parity. See Implementation plan, Master test strategy. | Per-option parity evidence and the named reviewer's acceptance. | NOT RUN: no ported option |
 | AC-WP-IFCAP-PRCO | Tier 2 (Rust facility layer): all options accepted under FR-CLASS-01. Tier 3: all options accepted under FR-CLASS-07 by write-path parity. See Implementation plan, Master test strategy. | Per-option parity evidence and the named reviewer's acceptance. | NOT RUN: no ported option |
 | AC-WP-IFCAP-PRCP | Tier 1: all options accepted under FR-CLASS-01. Tier 2 (Rust facility layer): all options accepted under FR-CLASS-01. Tier 3: all options accepted under FR-CLASS-07 by write-path parity. See Implementation plan, Master test strategy. | Per-option parity evidence and the named reviewer's acceptance. | NOT RUN: no ported option |
@@ -265,7 +263,7 @@ The table is grouped by gate order; [data/4-acceptance-criteria.csv](data/4-acce
 | AC-INC-1-06 | The Increment 1 row in Requirements and acceptance, Functional parity matrix, records the number of routines touched and lines of M newly covered. | Crate specification, Delivery order variant, increment size. See Functional parity matrix, Increment 1. | RUN: pinned image gate record |
 | SC-1 | The whole crate suite passes with no failures across the library, bridge, corpus and equivalence targets. Part 3 of the crate report contains exactly one MATCHED corpus result line, byte-identical to the line in Functional parity matrix. The baseline fixture remains at 29,874 nodes. | See Functional parity matrix for the suite and golden comparisons GC-01–GC-05. The crate specification, Data worlds, defines the baseline fixture. The suite does not confer acceptance. | RUN: recorded crate baseline |
 
-**Work-package decisions.** A work-package criterion is met only when every applicable clause is accepted for every option. Tier 2 uses the Rust facility layer; Tier 3 uses the method in Implementation plan, Master test strategy. A set-aside discharges only a recording prerequisite, not acceptance. The named decision belongs in the evidence; the option's clause stays NOT RUN and its path stays in residual M scope. See Implementation plan, Implementation sequencing for option disposition and missing-source rules.
+**Work-package decisions.** A work-package criterion is met only when every applicable clause is accepted for every option. Tier 2 uses the Rust facility layer; Tier 3 uses the method in Implementation plan, Master test strategy. The option disposition gate is in Implementation plan, Implementation sequencing.
 
 **Inquiry sign-off.** The acceptance record reads “Not accepted.” The named reviewer considers three process points. One is proceeding without a passing baseline. Another is making read-only queries of the container environment. The third is running recorder-script checks where only static inspection counts. The reviewer also considers the file-listing rule. The checksum list must include present transcripts, recording metadata, recording summary and the base record if present. The reader enforces the rule, but its checks do not replace human sign-off.
 
@@ -279,7 +277,7 @@ The table is grouped by gate order; [data/4-acceptance-criteria.csv](data/4-acce
 | Capture-reading guidance | The capture guide needs to correct its recording inventory, required context values, supporting fixture list and export scope. It also needs to align its comparison claims with the [Functional parity matrix](#functional-parity-matrix) and describe the full display and its pauses. |
 | Repeated no-match lookup | Determine how to bound the work of repeated unsuccessful lookups without changing bytes within the supported output range. |
 
-**Decision and remediation.** The named reviewer records acceptance against the criterion and its evidence. A passing comparison supports the decision; it does not take it. Individually signed intended differences follow FR-CLASS-01, not the MATCH tally. If a clause fails, retain the criterion ID, observed result and restore step. Keep the affected scope unaccepted and assign remediation against that criterion. Review fresh evidence without editing the recording or relaxing the test or pass bar.
+**Decision and remediation.** The named reviewer records acceptance against the criterion and its evidence. A passing comparison supports the decision; it does not take it. FR-CLASS-01 governs intended differences. If a clause fails, retain the criterion ID, observed result and restore step. Keep the affected scope unaccepted and assign remediation against that criterion. Review fresh evidence without editing the recording or relaxing the test or pass bar.
 
 ## Evidence appendix
 
