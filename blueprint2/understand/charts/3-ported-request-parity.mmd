@@ -17,7 +17,7 @@ flowchart LR
     subgraph CHECK["Recorded replay: execution and checks"]
         direction TB
         RUN["<nobr>4. Replay recorded inputs over</nobr><br/><nobr>the fixture store through the same</nobr><br/><nobr>ported workflow. Collect the</nobr><br/><nobr>transcript and return value.</nobr>"]
-        COMPARE["<nobr>5. Compare transcript bytes</nobr><br/><nobr>without normalisation. Check the</nobr><br/><nobr>return value and confirm the</nobr><br/><nobr>store is unchanged from its clone.</nobr>"]
+        COMPARE["<nobr>5. Compare transcript bytes.</nobr><br/><nobr>Check the return value and</nobr><br/><nobr>confirm the store is unchanged</nobr><br/><nobr>from its clone.</nobr>"]
         VERDICT["<nobr>6. Record the case verdict.</nobr><br/><nobr>Write the outcome to</nobr><br/><nobr>the comparison report.</nobr><br/><nobr>See Requirements and acceptance,</nobr><br/><nobr>Functional requirements</nobr><br/><nobr>(FR-CLASS-01).</nobr>"]
         RUN --> COMPARE --> VERDICT
     end

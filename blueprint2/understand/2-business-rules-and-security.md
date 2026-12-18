@@ -8,15 +8,15 @@ The project modernises all of VistA, about 4.2 million lines of M in 39,621 rout
 
 This document identifies which catalogued decisions Rust preserves, which future rules change behaviour, and which security findings gate migrated code.
 
-**The port reproduces the catalogued rules on the exercised paths of the routines it implements.** The enforcing routine with the widest reach has callers outside IFCAP. See [Current-state business rules](#current-state-business-rules).
+**The port reproduces the catalogued rules on the exercised paths of the routines it implements.** The enforcing routine with the widest reach has callers outside IFCAP ([Current-state business rules](#current-state-business-rules)).
 
-**Separate application rules from rollout and intended changes.** The classes distinguish what the programme builds from what governs adoption. FBR-08 to FBR-10 change behaviour only with customer confirmation. See [Future-state business rules](#future-state-business-rules).
+**The programme classifies FBR-01 to FBR-12 as application rules, rollout rules or intended changes.** FBR-08 to FBR-10 change behaviour only with customer confirmation ([Future-state business rules](#future-state-business-rules)).
 
-**Resolve findings at the affected boundary.** SEC-04, SEC-09 and SEC-01 gate the paths they affect. SEC-06, SEC-11, SEC-12 and SEC-13 govern migrated code. See [Security and vulnerability assessment](#security-and-vulnerability-assessment).
+**The programme requires security controls at the affected boundary.** The High findings SEC-04, SEC-09 and SEC-01 gate their affected paths. SEC-06, SEC-11, SEC-12 and SEC-13 gate acceptance of migrated code ([Security and vulnerability assessment](#security-and-vulnerability-assessment)).
 
-**Treat dynamic constructs as a migration risk.** The whole-export census identifies where a port may encounter dynamic code and global writes. See [Security and vulnerability assessment](#security-and-vulnerability-assessment).
+**The whole-export census signals a migration risk.** Its patterns indicate where a port may encounter dynamic code and global writes ([Security and vulnerability assessment](#security-and-vulnerability-assessment)).
 
-The IFCAP purchase-order inquiry (OPTION 1901, EN3^PRCHRPT) is ported to Rust and matches 213 of 213 in-scope recorded cases. See Requirements and acceptance, Functional parity matrix, for the recorded comparison.
+The IFCAP purchase-order inquiry (OPTION 1901, EN3^PRCHRPT) is ported to Rust and matches 213 of 213 in-scope recorded cases. The recorded comparison supports this result (Requirements and acceptance, Functional parity matrix).
 
 **Evidence limits.** The evidence covers one recorded corpus of one option, on one pinned image, recorded on one host; process sign-off items remain open, and it makes no claim about other VistA instances.
 
@@ -67,14 +67,14 @@ The figure separates rules the inquiry preserves from rules on paths it does not
 | Area | Routines | What the source establishes |
 | --- | --- | --- |
 | Status maintenance | PRCHSTAT | Setting a supply status on file 442 updates its order numbers and adds index entries. Clearing the status removes those entries. |
-| Report templates | PRCPRDIN, PRCPREME | Due-In and Emergency Stock reports use FileMan templates for selection, sorting and print columns. |
-| Date prompt and TaskMan | PRCPRSSR | Stock Status prompts for the reporting month and year, with a default and a range check. On the warehouse path, it queues the report through TaskMan when the operator selects a queued device. |
+| Report templates | PRCPRDIN, PRCPREME | Due-In and Emergency Stock reports use templates from FileMan (VistA's database manager) for selection, sorting and print columns. |
+| Date prompt and report queueing | PRCPRSSR | Stock Status prompts for the reporting month and year, with a default and a range check. On the warehouse path, it queues the report through TaskMan (VistA's task queue) when the operator selects a queued device. |
 | Card-holder access | PRCHINQ | The inquiry limits the card lookup to the signed-on holder and screens surrogate candidates by fund control point access. |
 | Control-point selection | PRCB1B | The routine uses a selected file 420 control point for year-end processing. |
 | FileMan filing | PRC0B, PRC229 | Updates go through FileMan validation and take a lock when requested by the caller. |
 | Patch data changes | PRC216P | The patch updates installed data through FileMan and reports each change. |
 
-The rules below are ranked by reach: caller packages, then caller routines, then rule count.
+The rules below are ranked by reach: caller packages, then caller routines, then rule count. In BR-PRCH-031, EDI means electronic data interchange.
 
 [data/2-current-business-rules.csv](data/2-current-business-rules.csv) holds 52 rows.
 
@@ -211,8 +211,8 @@ The bands are review judgements, not numerical severity scores. Common Weakness 
 
 | Class of weakness | Findings | IDs and CWE | Area | Defensive action |
 | --- | --- | --- | --- | --- |
-| Dynamic code execution | 3 | SEC-01 (CWE-<wbr>95), SEC-02 (CWE-<wbr>94), SEC-03 (CWE-<wbr>470) | IFCAP label printer | Dispatch only recognised operations and treat stored text as data. |
-| Device and file access | 2 | SEC-04 (CWE-<wbr>78), SEC-05 (CWE-<wbr>22) | IFCAP transfer and item import | Use a shell-free invocation and confine file access to an approved root. |
+| Dynamic code execution | 3 | SEC-01 (CWE-<wbr>95), SEC-02 (CWE-<wbr>94), SEC-03 (CWE-<wbr>470) | IFCAP label printer | The label printer must dispatch only recognised operations and treat stored text as data. |
+| Device and file access | 2 | SEC-04 (CWE-<wbr>78), SEC-05 (CWE-<wbr>22) | IFCAP transfer and item import | The transfer component must invoke programs without a shell, and the item importer must confine file access to an approved root. |
 | Privilege and access control | 2 | SEC-06 (CWE-<wbr>862), SEC-07 (CWE-<wbr>778) | IFCAP display and vendor editing | The entry point must check access rights and log denials. |
 | Credential handling | 3 | SEC-08 (CWE-<wbr>257), SEC-09 (CWE-<wbr>312), SEC-10 (CWE-<wbr>522) | IFCAP transfer and editing settings | The flow must use a protected credential provider and keep secrets out of generated files and transcripts. |
 | Data integrity | 2 | SEC-11 (CWE-<wbr>345), SEC-12 (CWE-<wbr>754) | Rust capture reader and store | The port must verify provenance independently and require complete store fixtures. |
@@ -223,18 +223,18 @@ The bands are review judgements, not numerical severity scores. Common Weakness 
 
 | Finding | Path affected | Weakness and impact | Required remediation |
 | --- | --- | --- | --- |
-| SEC-04 | IFCAP transfer | Command construction at the operating-system boundary risks unintended execution. | Invoke only approved programs with separate arguments and no shell. Acceptance requires evidence that the configured directory reaches the receiving program as one unchanged argument. |
-| SEC-09 | IFCAP transfer | Cleartext credentials in generated transfer artefacts can disclose reusable access. | Authenticate through a protected mechanism and keep reusable secrets out of generated files. Acceptance requires evidence that generated transfer artefacts contain none of the configured secret values. |
-| SEC-01 | IFCAP label printing | Treating stored text as executable can run unintended operations with the routine's authority. | Treat stored values as data and dispatch only recognised commands. Acceptance requires evidence that an unrecognised command is refused without execution. |
+| SEC-04 | IFCAP transfer | Command construction at the operating-system boundary risks unintended execution. | The transfer port invokes only approved programs with separate arguments and no shell. Acceptance requires evidence that the configured directory reaches the receiving program as one unchanged argument. |
+| SEC-09 | IFCAP transfer | Cleartext credentials in generated transfer artefacts can disclose reusable access. | The transfer port authenticates through a protected mechanism and keeps reusable secrets out of generated files. Acceptance requires evidence that generated transfer artefacts contain none of the configured secret values. |
+| SEC-01 | IFCAP label printing | Treating stored text as executable can run unintended operations with the routine's authority. | The label printer port treats stored values as data and dispatches only recognised commands. Acceptance requires evidence that an unrecognised command is refused without execution. |
 
 [data/2-security-findings.csv](data/2-security-findings.csv) records all 13 findings. Findings outside migrated code apply to the paths that encounter them; they do not establish wider exposure across VistA.
 
 | Finding | What it gates and why | Target verdict | Required control |
 | --- | --- | --- | --- |
-| SEC-06 | Display sessions: the inquiry uses a fixed identity and does not check display authorisation. | Modify | Require verified identity, a valid recorded facility context and display authorisation at the session boundary. Fail closed and do not trust a caller-supplied identity. Acceptance requires a typed refusal without a transcript when the verified identity lacks display authorisation. |
-| SEC-11 | Comparison evidence lacks independent authentication. Live mode also relies on recorded start-up inputs without independent checks on their provenance. | Modify | Verify the capture against an independent trust root before comparison or live use. Acceptance requires evidence that both paths refuse captures without independently established integrity and provenance. Agreement with the capture set's own integrity list is insufficient. |
-| SEC-12 | Fixture loading: an incomplete fixture can appear to hold blank values. | Modify | Check for all required store roots before starting a session. Acceptance requires a typed store error before any prompt if a required root is missing. Preserve empty values for individual absent nodes in a complete store. |
-| SEC-13 | Engineering use: the loopback bridge relies on local access controls rather than authentication. | Retain | Retain explicit loopback-only binding and keep the bridge out of production traffic. Acceptance requires regression evidence of local-only binding and refusal of non-local host authorities and foreign origins. |
+| SEC-06 | Display sessions: the inquiry uses a fixed identity and does not check display authorisation. | Modify | The session boundary requires a verified identity, a valid recorded facility context and display authorisation. It refuses access unless all prerequisites hold and does not trust caller-supplied identities. Acceptance requires a typed refusal without a transcript when the verified identity lacks display authorisation. |
+| SEC-11 | Comparison evidence lacks independent authentication. Live mode also relies on recorded start-up inputs without independent checks on their provenance. | Modify | The capture reader verifies captures against an independent trust root (an authoritative source separate from the capture set) before comparison or live use. Acceptance requires evidence that both paths refuse captures without independently established integrity and provenance. Agreement with the capture set's own integrity list is insufficient. |
+| SEC-12 | Fixture loading: an incomplete fixture can appear to hold blank values. | Modify | The inquiry checks for all required store roots before starting a session. Acceptance requires a typed store error before any prompt if a required root is missing. The store returns empty values for individual absent nodes when all required roots are present. |
+| SEC-13 | Engineering use: the loopback bridge relies on local access controls rather than authentication. | Retain | The bridge binds only to an explicit loopback address and stays out of production traffic. Acceptance requires regression evidence of local-only binding and refusal of non-local host authorities and foreign origins. |
 
 **Controls observed in the reviewed source.** These controls bound the engineering port. They do not establish production security for the common application.
 
@@ -250,7 +250,7 @@ The bands are review judgements, not numerical severity scores. Common Weakness 
 | Unsafe Rust prohibition | The crate rejects unsafe blocks at compilation. |
 | Read-only store | The inquiry cannot modify loaded records through the store. |
 | Transcript output limit | The session refuses a write that would exceed the output limit. The transcript ends at the last completed prompt. |
-| Recording required for a match | A missing or quarantined recording does not count as equivalent. See Requirements and acceptance, Functional requirements. |
+| Case classification and recording status | The corpus comparison checks case classification and recording status. FR-CLASS-01 defines the comparison rule in Requirements and acceptance, Functional requirements. |
 
 Dynamic analysis, fuzzing, dependency auditing and hostile-input testing are outside this evidence. The review does not assess Kernel authentication, HL7 traffic, network deployment or operational configuration. No order-level data is assessed. Outside the reviewed paths, the census describes source text, not vulnerability coverage.
 
@@ -335,7 +335,7 @@ Dynamic analysis, fuzzing, dependency auditing and hostile-input testing are out
 - “Visibility: inventory is visible only locally, which limits emergency response under the VA's fourth mission.”
 - “Patching: each facility applies national patches on its own schedule.”
 - “Direction: configure, do not customize. Modernize one functional area at a time, as separate applications connected by defined interfaces.”
-- “Facility types: joint DoD-VA hospitals, polytrauma hospitals, standard medical centers, community hospitals (about 60) and multi-campus health systems.”
+- The unverified VA supply chain stakeholder input distinguishes five facility types. “Facility types: joint DoD-VA hospitals, polytrauma hospitals, standard medical centers, community hospitals (about 60) and multi-campus health systems.”
 - “Candidate pilot sites: Augusta, with its own warehouse; Huntington, a community hospital supplied from another center's warehouse. Lebanon VA Medical Center in Pennsylvania was named the top performer, and Ann Arbor an innovation hub.”
 
 The customer's module count is not reconciled with the registry's 205 packages. The named sites are examples, not selections.
