@@ -133,7 +133,7 @@ Ranked by rows that change behaviour, then rows a future rule changes; [data/4-p
 | PM-SESS-03 | The read-only store does not reproduce the original's non-business writes, including lookup, device and display scratch data. | None | Change | None |
 | PM-SESS-05 | A session transcript has a 1,048,576-byte output limit. A write beyond it ends the output after the last completed prompt without a process-exit newline. | None | Change | None |
 | PM-1901-24 | The original defaults to the station flagged as primary, or to the station with the lowest internal entry number only if none is flagged. The port uses the station fixed by its recorded context. | BR-PRCF-004 | Preserve | FBR-01 |
-| PM-1901-33 | Order creation requires a station, a signed-on user and a valid order type. | BR-PRCH-013 | Retire | FBR-08 and FBR-09 |
+| PM-1901-33 | Order creation needs station, user ID and order type set; the numeric type must exist in file 442.5. | BR-PRCH-013 | Retire | FBR-08 and FBR-09 |
 | PM-1901-34 | The new-order lookup converts the caller's Using Section to a number. If omitted, the filter still applies with zero. | BR-PRCH-014 | Retire | FBR-08 and FBR-09 |
 | PM-1901-35 | The PAT numbering-series lookup in File 442.6 requires a station match. The stored and caller Using Section values must also match numerically. A caller screen can only narrow the results. | BR-PRCH-015 | Retire | FBR-08 and FBR-09 |
 | PM-1901-36 | The lookup accepts a six-character alphanumeric answer as a common numbering series only if its three-character key or two-character stem exists. | BR-PRCH-016 | Retire | FBR-08 and FBR-09 |
