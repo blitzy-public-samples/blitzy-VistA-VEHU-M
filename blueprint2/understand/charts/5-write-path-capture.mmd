@@ -11,8 +11,8 @@ block-beta
     IMAGE --> CASE
     CASE --> CAPTURE
     CAPTURE --> GATE
-    GATE -- "<b>Yes</b>" --> PUBLISH
-    GATE -- "<b>No: not MATCH</b>" --> VERDICT
+    GATE -- "<font size='5'><b>Yes</b></font>" --> PUBLISH
+    GATE -- "<font size='5'><b>No: not MATCH</b></font>" --> VERDICT
     PUBLISH --> RUN
     RUN --> BYTES
     BYTES --> EFFECTS
