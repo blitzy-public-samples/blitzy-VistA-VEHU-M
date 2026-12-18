@@ -60,9 +60,9 @@ A domain groups packages for delivery; it is not a service boundary. The custome
 
 **Facility authorities.** User routing decides which side answers the user. Interface authority decides which side serves an entry point. Writer authority decides which store may take changes to a file.
 
-![Facility states distinguish user routing, interface authority and writer authority. See Implementation plan, Migration strategy, for the conditions and scope of rollback.](charts/3-facility-states.png)
+![Facility states distinguish user routing, interface authority and writer authority. For coordinated restoration to M, see Implementation plan, Migration strategy.](charts/3-facility-states.png)
 
-*Facility states distinguish user routing, interface authority and writer authority. See Implementation plan, Migration strategy, for the conditions and scope of rollback.*
+*Facility states distinguish user routing, interface authority and writer authority. For coordinated restoration to M, see Implementation plan, Migration strategy.*
 
 </div>
 
@@ -70,12 +70,12 @@ A domain groups packages for delivery; it is not a service boundary. The custome
 |---|---|---|---|
 | On VistA | M holds all three authorities | The facility serves its current VistA | Its routines and settings are ingested and compared |
 | Coexisting | Rust is compared beside M; M holds all three authorities | The facility version is ingested and compared without a switch | User routing switches to Rust after residual M scope approval and facility proof acceptance |
-| Package cut over | Rust answers users for accepted options. Residual paths, interfaces and the writer stay with M | User routing switches for accepted options | The bridge performs authorised entry-point switches; the reverse arrow marks rollback |
-| Interfaces switched | Rust serves switched entry points and accepted user paths. M still serves unswitched paths and is the writer | The bridge switches the entry points to Rust after facility authorisation | The writer switches under the data-phase gate; the reverse arrow marks rollback |
-| Data moved | Rust serves accepted user paths and switched entry points; M serves the rest. The Rust-owned store writes switched files; M writes the rest | The writer switches for the applicable files under the data-phase gate | The facility records retirement after meeting its gate; the reverse arrow marks rollback |
+| Package cut over | Rust answers users for accepted options. Residual paths, interfaces and the writer stay with M | User routing switches for accepted options | The bridge performs authorised entry-point switches. The reverse arrow marks the Coexisting checkpoint only |
+| Interfaces switched | Rust serves switched entry points and accepted user paths. M still serves unswitched paths and is the writer | The bridge switches the entry points to Rust after facility authorisation | The writer switches under the data-phase gate. The reverse arrow marks the Package cut over checkpoint only |
+| Data moved | Rust serves accepted user paths and switched entry points; M serves the rest. The Rust-owned store writes switched files; M writes the rest | The writer switches for the applicable files under the data-phase gate | The facility records retirement after meeting its gate. The reverse arrow marks the Interfaces switched checkpoint only |
 | M retired | The residual M scope is empty; Rust holds the authorities for functions still in use | The facility records its retirement decision with no residual M scope | Terminal state |
 
-The entry column follows the forward path. Reverse arrows mark prior switch checkpoints. Implementation plan, Implementation sequencing, defines residual M scope and the applicable gates.
+The entry column follows the forward path. Implementation plan, Implementation sequencing, defines residual M scope and the applicable gates.
 
 **Coexistence by option class.** An option stays on M until its applicable gate is met. This is design intent for unported options; the tier populations are in Implementation plan, Defined scope of delivery.
 
@@ -260,7 +260,7 @@ VistA's shared transports carry exchanges; package entry points implement them. 
 | M runtime entry points | Unswitched callable operations | Serve exchanges on M until the entry point switches at the facility | M | Interfaces (before switch) |
 | Rust runtime entry points | Proposed callable operations | Carry exchanges for the accepted provider or caller after the facility-authorised switch | Rust, new | Interfaces (after switch) |
 | Module interface contracts | FBR-11 boundary definitions | Publication and passing tests establish readiness. Contracts carry no traffic and switch nothing | Rust, new | Interfaces (before switch) |
-| Common application | Accepted Rust code | Implements the inbound provider or runs the migrating outbound caller | Rust | Interfaces |
+| Common application | Proposed shared Rust code | Implements inbound providers and runs outbound callers. Each switch requires acceptance of its Rust provider (inbound) or migrating caller (outbound) | Rust, new | Interfaces |
 
 **Whole-export inventory.** The counts describe registry entries or static references, not calls in service. They do not establish which package uses each entry or whether a route is active. Each transport owner is outside the ranking (Implementation plan, Defined scope of delivery).
 
@@ -317,8 +317,8 @@ The TaskMan interface governs calls from IFCAP into Kernel and the effects of th
 | M retirement | Facility decision | Ends M service for that facility | R, I and W: Rust for retained paths | M retirement |
 | RPC Broker | Inbound IFCAP RPCs and shared Broker | IFCAP's Rust provider serves switched RPCs at M-06. The Broker transport follows RPC Broker's phase gate; its registry follows RPC Broker's data gate | Shared Broker: M until owner gates. Entry points: Rust after switch, M otherwise | Interfaces; shared owner unassigned |
 | HL7 | Outbound IFCAP routes and shared Health Level Seven transport | IFCAP switches as caller at M-06. The shared transport follows Health Level Seven's phase gate; its M-owned registry and message data follow its data gate | Shared transport and data: M until owner gates. Routes: Rust after switch, M otherwise | Interfaces; shared owner unassigned |
-| VistALink | Inbound listener and registry; not applicable to IFCAP | Other packages' inbound entry points follow their providers. The listener follows VistALink's phase gate; the registry follows VistALink's data gate | Shared listener and registry: M until owner gates. Entry points: Rust after switch, M otherwise | Interfaces; shared owner unassigned |
-| Web services | Outbound client and registry; not applicable to IFCAP | Other packages' outbound routes follow their callers. The client follows Web Services Client's phase gate; the registry follows its data gate | Shared client and registry: M until owner gates. Routes: Rust after switch, M otherwise | Interfaces; shared owner unassigned |
+| VistALink | Inbound listener and registry. See the IFCAP interface catalogue for applicability | Inbound entry points follow their providers. The listener follows VistALink's phase gate; the registry follows VistALink's data gate | Shared listener and registry: M until owner gates. Entry points: Rust after switch, M otherwise | Interfaces; shared owner unassigned |
+| Web services | Outbound client and registry. See the IFCAP interface catalogue for applicability | Outbound routes follow their callers. The client follows Web Services Client's phase gate; the registry follows its data gate | Shared client and registry: M until owner gates. Routes: Rust after switch, M otherwise | Interfaces; shared owner unassigned |
 | MailMan | Domain exchanges and shared messaging service | Entry points follow the interface switch order. The service follows MailMan's phase gate; the registry follows MailMan's data gate. For MailMan's applicability to the sample, see the IFCAP interface catalogue | Shared service and registry: M until owner gates. Entry points: Rust after switch, M otherwise | Interfaces; shared owner unassigned |
 | TaskMan | Outbound calls to Kernel's local scheduler | IFCAP switches as caller at M-06. The scheduler follows Kernel's phase gate; any shared data follows Kernel's data gate. Rust facility-layer queueing is separate | Shared scheduler and data: M until owner gates. Routes: Rust after switch, M otherwise | Interfaces; shared owner unassigned |
 

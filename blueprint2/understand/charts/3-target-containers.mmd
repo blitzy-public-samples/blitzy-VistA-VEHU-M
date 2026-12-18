@@ -59,9 +59,9 @@ flowchart TB
     classDef proposedRust fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:6 4
     classDef proposedShared fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:6 4
     classDef groupFrame stroke-width:3px,filter:none
-    class Access,Users,Engineering,Writers sharedSide
+    class Access,Users,Writers sharedSide
     class Legacy,Routines,Interfaces,Writer,Globals mSide
-    class Loopback,Inquiry,Runtime rustNode
+    class Engineering,Loopback,Inquiry,Runtime rustNode
     class Application,Domains,Facility,Onboarding,Purchasing,Contracts,Inventory,Store proposedRust
     class Bridge,Adapters,Writable proposedShared
     class Access,Engineering,Application,Legacy,Writers groupFrame

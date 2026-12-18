@@ -25,7 +25,7 @@ flowchart TB
         MIC["Module interface<br/>contracts (new)"]
         DIFF -->|local needs| CONF
 
-        subgraph writePaths["Future write-path option group (new)"]
+        subgraph writePaths["Future write-path option group (Rust, new)"]
             CAT["Common catalog<br/>entry (new)"]
             GUARD["Process step<br/>guards (new)"]
             SPLIT["Split-purchase<br/>flag (new)"]
@@ -35,10 +35,8 @@ flowchart TB
     existing ~~~ proposed
     classDef rustNode fill:#FFFFFF,stroke:#0072B2,color:#333333
     classDef proposedRust fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:6 4
-    classDef proposedShared fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:6 4
     classDef groupFrame stroke-width:2px,filter:none
     class existing rustNode
     class LIB,INQ,SESS,STORE,GOLD,CORP,BRIDGE,HARN rustNode
-    class proposed,DIFF,CONF,CUT,MIC,CAT,GUARD,SPLIT proposedRust
-    class writePaths proposedShared
+    class proposed,DIFF,CONF,CUT,MIC,writePaths,CAT,GUARD,SPLIT proposedRust
     class existing,proposed,writePaths groupFrame

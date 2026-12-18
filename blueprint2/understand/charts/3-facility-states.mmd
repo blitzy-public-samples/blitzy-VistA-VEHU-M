@@ -13,9 +13,9 @@ stateDiagram-v2
     InterfacesSwitched --> DataMoved: <nobr>Writer switches under data-phase gate</nobr>
     DataMoved --> MRetired: <nobr>Residual M scope is empty and the facility records retirement</nobr>
 
-    PackageCutOver --> Coexisting: <nobr>Rollback · Prior checkpoint</nobr>
-    InterfacesSwitched --> PackageCutOver: <nobr>Rollback · Prior checkpoint</nobr>
-    DataMoved --> InterfacesSwitched: <nobr>Rollback · Prior checkpoint</nobr>
+    PackageCutOver --> Coexisting: <nobr>Checkpoint only</nobr>
+    InterfacesSwitched --> PackageCutOver: <nobr>Checkpoint only</nobr>
+    DataMoved --> InterfacesSwitched: <nobr>Checkpoint only</nobr><br/><nobr>Not a rollback to M</nobr>
 
     classDef mSide fill:#FFFFFF,stroke:#E69F00,color:#333333
     classDef sharedSide fill:#FFFFFF,stroke:#333333,color:#333333

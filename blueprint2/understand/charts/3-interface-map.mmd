@@ -14,7 +14,7 @@ flowchart TB
     LEGACY["<nobr>M runtime entry points (M)</nobr><br/><nobr>Unswitched at the facility</nobr>"]
     RUST_ENTRY["<nobr>Rust runtime entry points</nobr><br/>(Rust, new)<br/><nobr>Serve after the facility-</nobr><br/><nobr>authorised switch</nobr>"]
     CONTRACTS["<nobr>Module interface contracts</nobr><br/>(Rust, new)<br/><nobr>FBR-11 contract published</nobr><br/><nobr>Contract tests pass</nobr><br/><nobr>Readiness only; <b>no switch</b></nobr>"]
-    APP["<nobr>Common application (Rust)</nobr><br/><nobr>Accepted inbound provider</nobr><br/><nobr>Accepted migrating</nobr><br/><nobr>outbound caller</nobr>"]
+    APP["<nobr>Common application (Rust, new)</nobr><br/><nobr>Accepted inbound provider</nobr><br/><nobr>Accepted migrating</nobr><br/><nobr>outbound caller</nobr>"]
 
     PARTIES <--> SHARED
     SHARED --- ADAPTERS
@@ -25,7 +25,6 @@ flowchart TB
 
     classDef neutral fill:#FFFFFF,stroke:#333333,color:#333333
     classDef mSide fill:#FFFFFF,stroke:#E69F00,color:#333333
-    classDef rustNode fill:#FFFFFF,stroke:#0072B2,color:#333333
     classDef proposedShared fill:#FFFFFF,stroke:#333333,color:#333333,stroke-dasharray:6 4
     classDef proposedRust fill:#FFFFFF,stroke:#0072B2,color:#333333,stroke-dasharray:6 4
     classDef groupFrame stroke-width:2px,filter:none
@@ -33,7 +32,6 @@ flowchart TB
     class PARTIES neutral
     class SHARED,RPC,HL7,LINK,WEB,MAIL,TASK,LEGACY mSide
     class ADAPTERS proposedShared
-    class RUST_ENTRY,CONTRACTS proposedRust
-    class APP rustNode
+    class RUST_ENTRY,CONTRACTS,APP proposedRust
     class SHARED groupFrame
     class PARTIES,SHARED,RPC,HL7,LINK,WEB,MAIL,TASK,ADAPTERS,LEGACY,RUST_ENTRY,CONTRACTS,APP labelSize

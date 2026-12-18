@@ -166,12 +166,13 @@ IFCAP includes GIP and the work packages named in Work breakdown structure. It a
 
 | Phase| What M keeps serving|
 | ---| ---|
-| Thin slice and IFCAP read paths| Live sessions that have not switched; every package awaiting its phase|
-| IFCAP remaining tiers| IFCAP paths and entry points awaiting switches, and the residual M scope after the pilot|
-| Domain waves| Packages waiting for their wave or the later ranking, including VA FileMan and Kernel; residual paths in each cut-over package|
-| Interfaces| Every entry point not yet switched in the interface switch order|
-| Data off M| Each package's data until its own writer switch|
-| M retirement| No path remains in M at a retired facility|
+| Thin slice| Live sessions, including the purchase-order inquiry. Comparison alone does not switch live routing.|
+| IFCAP sample, read paths| Tier 1 read paths, including GIP, until user routing switches.|
+| IFCAP sample, remaining tiers| IFCAP paths, including Tier 2 and Tier 3, until switched; residual M scope after pilot cut-over (Implementation sequencing).|
+| Domain waves| Via the coexistence bridge: packages awaiting waves; VA FileMan, Kernel and others awaiting ranking; each package's residual M scope.|
+| Interfaces| Unswitched entry points (Implementation sequencing, interface switch order).|
+| Data off M| Each package's data until its writer switch (Migration strategy).|
+| M retirement| None once the facility retires M.|
 
 ### Explicitly out of scope
 
@@ -397,7 +398,7 @@ The closure is the routine set attributed to a family. Each row counts its own c
 | WP-IFCAP-PRCM| 5| 4| 0| 0|
 | WP-IFCAP-PRCN| 5| 35| 35| 1,722|
 
-**Partition rule.** The first matching rule assigns the family. The registered entry routine supplies its first four characters for 574 options when they start with `PRC` or `PRX`. Otherwise, only the option name's first whitespace-delimited word is tested. If it starts with `PRC` or `PRX` and has at least four characters, its first four characters give the family (45 options). An identified option goes to `PRC-OTHER` if neither prefix test matches. A record without an identifier stays unassigned. Neither case occurs. For option rows outside the classification, see Defined scope of delivery.
+**Partition rule.** In the measured IFCAP population, a four-character prefix beginning `PRC` or `PRX` sets the family. The registered entry routine places 574 options. Where its prefix does not qualify, the option name's first whitespace-delimited word places the other 45. If the registry cannot supply an entry routine, the first routine in the closure list is tested before the name. No measured option uses this fallback. Unmatched identified options go to `PRC-OTHER`; records without identifiers stay unassigned. Neither occurs here. Defined scope of delivery describes the unclassified option rows.
 
 ## Work dependency matrix
 
@@ -429,8 +430,8 @@ A static reference joins a caller to a routine its source names. Where an earlie
 | Problem List → List Manager| Named link| 21 static references| M export| Later callee|
 | IFCAP → Generic Code Sheet| Named link| 6 static references| M export| Later callee|
 | IFCAP → Order Entry Results Reporting| Named link| 2 static references| M export| Later callee|
-| E Claims Management Engine → CMOP| Named link| 1 static references| M export| Later callee|
-| E Claims Management Engine → General Medical Record - Vitals| Named link| 1 static references| M export| Later callee|
+| E Claims Management Engine → CMOP| Named link| 1 static reference| M export| Later callee|
+| E Claims Management Engine → General Medical Record - Vitals| Named link| 1 static reference| M export| Later callee|
 
 `call-edges.csv` records 193,183 distinct static references across VistA, 84,570 within packages. The [package dependency extract](data/5-package-dependencies.csv) groups 85,284 cross-package references into 1,497 directed pairs. Grouped counts are derived at Medium confidence.
 
