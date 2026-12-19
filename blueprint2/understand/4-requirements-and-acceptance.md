@@ -29,7 +29,7 @@ A functional requirement states behaviour the application must exhibit. The futu
 xychart-beta horizontal
     title "Future-state requirements per rule"
     accTitle: Fourteen requirements trace to the future-state rules; FBR-09 has three.
-    x-axis "Rule" ["FBR-01 (1)", "FBR-02 (1)", "FBR-03 (1)", "FBR-04 (1)", "FBR-05 (1)", "FBR-06 (1)", "FBR-07 (1)", "FBR-08 (1)", "FBR-09 (3)", "FBR-10 (1)", "FBR-11 (1)", "FBR-12 (1)"]
+    x-axis "Rule" ["FBR-01 (1)", "FBR-02 (1)", "FBR-03 (1)", "FBR-04 (1)", "FBR-05 (1)", "FBR-06 (1)", "FBR-07 (1)", "FBR-08 (1)", "FBR-09 #40;3#41;", "FBR-10 (1)", "FBR-11 (1)", "FBR-12 (1)"]
     y-axis "Requirements" 0 --> 3
     bar [1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1]
 ```
