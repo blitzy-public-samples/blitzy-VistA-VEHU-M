@@ -28,6 +28,7 @@ A functional requirement states behaviour the application must exhibit. The futu
 ```mermaid
 xychart-beta horizontal
     title "Future-state requirements per rule"
+    accTitle: Fourteen requirements trace to the future-state rules; FBR-09 has three.
     x-axis "Rule" ["FBR-01 (1)", "FBR-02 (1)", "FBR-03 (1)", "FBR-04 (1)", "FBR-05 (1)", "FBR-06 (1)", "FBR-07 (1)", "FBR-08 (1)", "FBR-09 (3)", "FBR-10 (1)", "FBR-11 (1)", "FBR-12 (1)"]
     y-axis "Requirements" 0 --> 3
     bar [1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1]
@@ -231,6 +232,7 @@ A criterion states what evidence a named reviewer examines and what that evidenc
 
 ```mermaid
 flowchart TB
+    accTitle: A criterion is accepted only when the named reviewer records that decision.
     Defined("Defined")
     EvidenceRecorded("Evidence<br/>recorded")
     Remediation("Remediation")

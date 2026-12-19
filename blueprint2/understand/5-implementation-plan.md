@@ -201,6 +201,7 @@ An epic groups work with one delivery outcome. Package epics sit alongside the s
 ```mermaid
 xychart-beta horizontal
     title "Programme backlog epics by area"
+    accTitle: The programme backlog groups work into package delivery, cross-cutting work, interfaces and M retirement.
     x-axis "Epic area" ["Package epics (16)", "Cross-cutting epics (14)", "Interface epics (6)", "Retirement epic (1)"]
     y-axis "Epic count" 0 --> 16
     bar [16, 14, 6, 1]
@@ -285,6 +286,7 @@ Only IFCAP work packages receive a relative size class. Other packages have inve
 ```mermaid
 xychart-beta horizontal
     title "IFCAP work packages by size class"
+    accTitle: IFCAP work packages by size class.
     x-axis "Size class" ["XL (3)", "L (4)", "M (5)", "S (6)"]
     y-axis "IFCAP work packages" 0 --> 6
     bar [3, 4, 5, 6]
@@ -379,6 +381,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
+    accTitle: IFCAP work packages grouped by IFCAP waves 1 to 3.
     ifcap(["IFCAP (M→Rust)"])
     wave1(["IFCAP wave 1 (M→Rust)"])
     wave2(["IFCAP wave 2 (M→Rust)"])
@@ -667,6 +670,7 @@ The whole VistA export moves in phases to per-facility M retirement. Domain wave
 
 ```mermaid
 flowchart TB
+    accTitle: Package waves follow the IFCAP pilot, while each facility uses separate gates for interfaces, data and M retirement.
     THIN["<b>Thin slice (M / Rust)</b><br/>Accepted baseline: M-01"]
     READ["<b>IFCAP sample, read paths (M / Rust)</b><br/>Entry: M-01 and IM-02<br/>Exit: M-02, Tier 1 clauses<br/>for accepted options"]
     WAVES["<b>Domain waves (M / Rust)</b><br/>Wave 1 after M-05 and M-06<br/>Next wave after prior acceptance"]
@@ -837,6 +841,7 @@ These Low-confidence configuration switches change authority per package and fac
 
 ```mermaid
 flowchart TB
+    accTitle: A facility switches accepted options to Rust and restores M service through authorised rollback.
     MServes("M serves (M)")
     Recorded("Recorded (M)")
     RolledBack("Rolled back (M, new)<br/>Configuration restores<br/>user routing and all switched<br/>entry points to M")
@@ -941,6 +946,7 @@ Read-only evidence does not prove writes or interface side effects.
 
 ```mermaid
 flowchart TB
+    accTitle: The proposed write-path proof starts each case from equivalent state and compares outputs, store changes and outbound effects.
     IMAGE["Pin the VistA image (M)"]
     CASE["Isolate each case (new)<br/>Restore the same snapshot<br/>before each M recording"]
     CAPTURE["Record the case twice (M)<br/>Transcript, return value,<br/>before and after exports,<br/>contracted outbound artefacts"]
