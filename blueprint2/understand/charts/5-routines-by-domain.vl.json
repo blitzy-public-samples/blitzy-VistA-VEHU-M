@@ -1,0 +1,205 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Measured routines in the VistA export, by domain and ranked package, with packages outside the ranking grouped within each domain.",
+  "title": {"text": "Measured VistA routines by domain", "anchor": "start", "fontSize": 16, "offset": 10},
+  "background": "#FFFFFF",
+  "spacing": 18,
+  "data": {
+    "values": [
+      {"domain": "Revenue, Billing & Supply", "segment": "IFCAP", "routines": 1640, "position": 1},
+      {"domain": "Revenue, Billing & Supply", "segment": "Accounts Receivable", "routines": 789, "position": 2},
+      {"domain": "Revenue, Billing & Supply", "segment": "E Claims Management Engine", "routines": 220, "position": 3},
+      {"domain": "Revenue, Billing & Supply", "segment": "Remote Order Entry System", "routines": 140, "position": 4},
+      {"domain": "Revenue, Billing & Supply", "segment": "Generic Code Sheet", "routines": 50, "position": 5},
+      {"domain": "Revenue, Billing & Supply", "segment": "Outside the ranking", "routines": 8211, "position": 6},
+      {"domain": "Clinical Care & Orders", "segment": "Scheduling", "routines": 1830, "position": 1},
+      {"domain": "Clinical Care & Orders", "segment": "Order Entry / Results Reporting (CPRS)", "routines": 1433, "position": 2},
+      {"domain": "Clinical Care & Orders", "segment": "General Medical Record - Vitals", "routines": 287, "position": 3},
+      {"domain": "Clinical Care & Orders", "segment": "Dental", "routines": 147, "position": 4},
+      {"domain": "Clinical Care & Orders", "segment": "Occurrence Screen", "routines": 90, "position": 5},
+      {"domain": "Clinical Care & Orders", "segment": "Problem List", "routines": 95, "position": 6},
+      {"domain": "Clinical Care & Orders", "segment": "Outside the ranking", "routines": 9591, "position": 7},
+      {"domain": "Infrastructure & Integration", "segment": "Patient Data Exchange", "routines": 188, "position": 1},
+      {"domain": "Infrastructure & Integration", "segment": "Clinical Info Resource Network", "routines": 125, "position": 2},
+      {"domain": "Infrastructure & Integration", "segment": "List Manager", "routines": 48, "position": 3},
+      {"domain": "Infrastructure & Integration", "segment": "Outside the ranking", "routines": 8857, "position": 4},
+      {"domain": "Pharmacy & Diagnostics", "segment": "CMOP", "routines": 143, "position": 1},
+      {"domain": "Pharmacy & Diagnostics", "segment": "Pharmacy Benefits Management", "routines": 121, "position": 2},
+      {"domain": "Pharmacy & Diagnostics", "segment": "Outside the ranking", "routines": 5616, "position": 3}
+    ]
+  },
+  "vconcat": [
+    {
+      "width": 417,
+      "height": {"step": 32},
+      "mark": {"type": "bar", "size": 22, "style": "routine-segment"},
+      "encoding": {
+        "x": {
+          "field": "routines",
+          "type": "quantitative",
+          "title": "Routines",
+          "stack": "zero",
+          "scale": {"domain": [0, 14000], "nice": false},
+          "axis": {"format": ",d", "values": [0, 2000, 4000, 6000, 8000, 10000, 12000, 14000], "grid": false}
+        },
+        "y": {
+          "field": "domain",
+          "type": "nominal",
+          "title": "Domain",
+          "sort": ["Revenue, Billing & Supply", "Clinical Care & Orders", "Infrastructure & Integration", "Pharmacy & Diagnostics"],
+          "axis": {"labelLimit": 190, "labelPadding": 8, "ticks": false, "domain": false, "grid": false}
+        },
+        "detail": {"field": "segment", "type": "nominal"},
+        "order": {"field": "position", "type": "ordinal", "sort": "ascending"},
+        "tooltip": [
+          {"field": "domain", "type": "nominal", "title": "Domain"},
+          {"field": "segment", "type": "nominal", "title": "Package group"},
+          {"field": "routines", "type": "quantitative", "title": "Routines", "format": ",d"}
+        ]
+      }
+    },
+    {
+      "title": {"text": "Segments in each bar, from left to right", "anchor": "start", "fontSize": 13, "offset": 9},
+      "spacing": 10,
+      "vconcat": [
+        {
+          "spacing": 24,
+          "hconcat": [
+            {
+              "title": {"text": "Revenue, Billing & Supply", "anchor": "start", "fontSize": 12, "offset": 5},
+              "transform": [{"filter": {"field": "domain", "equal": "Revenue, Billing & Supply"}}],
+              "width": 265,
+              "height": {"step": 16},
+              "encoding": {
+                "y": {
+                  "field": "segment",
+                  "type": "nominal",
+                  "scale": {"domain": ["IFCAP", "Accounts Receivable", "E Claims Management Engine", "Remote Order Entry System", "Generic Code Sheet", "Outside the ranking"]},
+                  "axis": null
+                }
+              },
+              "layer": [
+                {
+                  "mark": {"type": "square", "size": 84, "opacity": 1, "aria": false, "style": "routine-segment"},
+                  "encoding": {"x": {"value": 5}}
+                },
+                {
+                  "mark": {"type": "text", "align": "left", "baseline": "middle", "fontSize": 11},
+                  "encoding": {"x": {"value": 15}, "text": {"field": "segment", "type": "nominal"}}
+                },
+                {
+                  "mark": {"type": "text", "align": "right", "baseline": "middle", "fontSize": 11},
+                  "encoding": {"x": {"value": 265}, "text": {"field": "routines", "type": "quantitative", "format": ",d"}}
+                }
+              ]
+            },
+            {
+              "title": {"text": "Clinical Care & Orders", "anchor": "start", "fontSize": 12, "offset": 5},
+              "transform": [{"filter": {"field": "domain", "equal": "Clinical Care & Orders"}}],
+              "width": 265,
+              "height": {"step": 16},
+              "encoding": {
+                "y": {
+                  "field": "segment",
+                  "type": "nominal",
+                  "scale": {"domain": ["Scheduling", "Order Entry / Results Reporting (CPRS)", "General Medical Record - Vitals", "Dental", "Occurrence Screen", "Problem List", "Outside the ranking"]},
+                  "axis": null
+                }
+              },
+              "layer": [
+                {
+                  "mark": {"type": "square", "size": 84, "opacity": 1, "aria": false, "style": "routine-segment"},
+                  "encoding": {"x": {"value": 5}}
+                },
+                {
+                  "mark": {"type": "text", "align": "left", "baseline": "middle", "fontSize": 11},
+                  "encoding": {"x": {"value": 15}, "text": {"field": "segment", "type": "nominal"}}
+                },
+                {
+                  "mark": {"type": "text", "align": "right", "baseline": "middle", "fontSize": 11},
+                  "encoding": {"x": {"value": 265}, "text": {"field": "routines", "type": "quantitative", "format": ",d"}}
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "spacing": 24,
+          "hconcat": [
+            {
+              "title": {"text": "Infrastructure & Integration", "anchor": "start", "fontSize": 12, "offset": 5},
+              "transform": [{"filter": {"field": "domain", "equal": "Infrastructure & Integration"}}],
+              "width": 265,
+              "height": {"step": 16},
+              "encoding": {
+                "y": {
+                  "field": "segment",
+                  "type": "nominal",
+                  "scale": {"domain": ["Patient Data Exchange", "Clinical Info Resource Network", "List Manager", "Outside the ranking"]},
+                  "axis": null
+                }
+              },
+              "layer": [
+                {
+                  "mark": {"type": "square", "size": 84, "opacity": 1, "aria": false, "style": "routine-segment"},
+                  "encoding": {"x": {"value": 5}}
+                },
+                {
+                  "mark": {"type": "text", "align": "left", "baseline": "middle", "fontSize": 11},
+                  "encoding": {"x": {"value": 15}, "text": {"field": "segment", "type": "nominal"}}
+                },
+                {
+                  "mark": {"type": "text", "align": "right", "baseline": "middle", "fontSize": 11},
+                  "encoding": {"x": {"value": 265}, "text": {"field": "routines", "type": "quantitative", "format": ",d"}}
+                }
+              ]
+            },
+            {
+              "title": {"text": "Pharmacy & Diagnostics", "anchor": "start", "fontSize": 12, "offset": 5},
+              "transform": [{"filter": {"field": "domain", "equal": "Pharmacy & Diagnostics"}}],
+              "width": 265,
+              "height": {"step": 16},
+              "encoding": {
+                "y": {
+                  "field": "segment",
+                  "type": "nominal",
+                  "scale": {"domain": ["CMOP", "Pharmacy Benefits Management", "Outside the ranking"]},
+                  "axis": null
+                }
+              },
+              "layer": [
+                {
+                  "mark": {"type": "square", "size": 84, "opacity": 1, "aria": false, "style": "routine-segment"},
+                  "encoding": {"x": {"value": 5}}
+                },
+                {
+                  "mark": {"type": "text", "align": "left", "baseline": "middle", "fontSize": 11},
+                  "encoding": {"x": {"value": 15}, "text": {"field": "segment", "type": "nominal"}}
+                },
+                {
+                  "mark": {"type": "text", "align": "right", "baseline": "middle", "fontSize": 11},
+                  "encoding": {"x": {"value": 265}, "text": {"field": "routines", "type": "quantitative", "format": ",d"}}
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "config": {
+    "font": "Liberation Sans",
+    "axis": {"labelColor": "#333333", "titleColor": "#333333", "labelFontSize": 11, "titleFontSize": 11, "tickColor": "#333333", "domainColor": "#333333"},
+    "style": {
+      "routine-segment": {
+        "color": "#E69F00",
+        "stroke": "#333333",
+        "strokeWidth": 0.7,
+        "strokeDash": {"expr": "datum.segment === 'Outside the ranking' ? [2.5, 1.5] : null"}
+      }
+    },
+    "text": {"color": "#333333"},
+    "title": {"color": "#333333"},
+    "view": {"stroke": null}
+  }
+}

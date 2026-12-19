@@ -1,0 +1,103 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": "IFCAP business rules by routine",
+  "description": "Each bar counts the catalogued rules of an IFCAP routine and separates rules the port preserves from those it does not.",
+  "width": 540,
+  "height": 240,
+  "data": {
+    "values": [
+      {"routine": "PRCHRPT", "disposition": "Preserved", "rules": 6},
+      {"routine": "PRCHRPT", "disposition": "Not preserved", "rules": 6},
+      {"routine": "PRCHPAT", "disposition": "Preserved", "rules": 3},
+      {"routine": "PRCHPAT", "disposition": "Not preserved", "rules": 8},
+      {"routine": "PRCHDP1", "disposition": "Preserved", "rules": 8},
+      {"routine": "PRCHDP1", "disposition": "Not preserved", "rules": 2},
+      {"routine": "PRCHDP2", "disposition": "Preserved", "rules": 5},
+      {"routine": "PRCHDP2", "disposition": "Not preserved", "rules": 4},
+      {"routine": "PRCFSITE", "disposition": "Preserved", "rules": 4},
+      {"routine": "PRCFSITE", "disposition": "Not preserved", "rules": 6}
+    ]
+  },
+  "transform": [
+    {
+      "stack": "rules",
+      "groupby": ["routine"],
+      "sort": [{"field": "disposition", "order": "descending"}],
+      "offset": "zero",
+      "as": ["segment_start", "segment_end"]
+    },
+    {"filter": "datum.rules > 0"}
+  ],
+  "encoding": {
+    "x": {
+      "field": "routine",
+      "type": "nominal",
+      "title": "Routine",
+      "scale": {"domain": ["PRCHRPT", "PRCHPAT", "PRCHDP1", "PRCHDP2", "PRCFSITE"]},
+      "axis": {"labelAngle": 0}
+    }
+  },
+  "layer": [
+    {
+      "transform": [
+        {"calculate": "'Routine: ' + datum.routine + '; Preserved by the port: ' + datum.disposition + '; Business rules: ' + datum.rules", "as": "segment_description"}
+      ],
+      "mark": {"type": "bar", "stroke": "#333333", "strokeWidth": 0.75},
+      "encoding": {
+        "description": {"field": "segment_description", "type": "nominal"},
+        "y": {
+          "field": "segment_end",
+          "type": "quantitative",
+          "title": "Business rules",
+          "scale": {"domain": {"unionWith": [0, 2]}},
+          "axis": {"values": [0, 2, 4, 6, 8, 10, 12], "format": "d"}
+        },
+        "y2": {"field": "segment_start"},
+        "color": {
+          "field": "disposition",
+          "type": "nominal",
+          "title": "Preserved by the port",
+          "scale": {"domain": ["Preserved", "Not preserved"], "range": ["#0072B2", "#E69F00"]},
+          "legend": {"orient": "bottom", "titleOrient": "left", "offset": 7}
+        },
+        "tooltip": [
+          {"field": "routine", "type": "nominal", "title": "Routine"},
+          {"field": "disposition", "type": "nominal", "title": "Preserved by the port"},
+          {"field": "rules", "type": "quantitative", "title": "Business rules"}
+        ]
+      }
+    },
+    {
+      "transform": [
+        {"calculate": "(datum.segment_start + datum.segment_end) / 2", "as": "segment_midpoint"},
+        {"calculate": "datum.rules + ' ' + lower(datum.disposition)", "as": "segment_label"}
+      ],
+      "mark": {"type": "text", "baseline": "middle", "fontSize": 13, "aria": false},
+      "encoding": {
+        "y": {
+          "field": "segment_midpoint",
+          "type": "quantitative",
+          "title": "Business rules",
+          "axis": {"values": [0, 2, 4, 6, 8, 10, 12], "format": "d"}
+        },
+        "text": {"field": "segment_label", "type": "nominal"},
+        "color": {
+          "condition": {"test": "datum.disposition === 'Preserved'", "value": "#ffffff"},
+          "value": "#333333"
+        }
+      }
+    }
+  ],
+  "config": {
+    "background": "#ffffff",
+    "font": "Liberation Sans",
+    "axis": {
+      "labelColor": "#333333", "titleColor": "#333333",
+      "gridColor": "#333333", "gridOpacity": 0.25, "tickColor": "#333333", "domainColor": "#333333",
+      "labelFontSize": 18, "titleFontSize": 16
+    },
+    "legend": {"labelColor": "#333333", "titleColor": "#333333", "labelFontSize": 18, "titleFontSize": 16},
+    "title": {"color": "#333333", "fontSize": 17},
+    "view": {"stroke": null}
+  }
+}
