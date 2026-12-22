@@ -1,0 +1,120 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "The ranked population comprises the IFCAP sample and domain-wave packages; packages waiting for ranking have no assigned phase.",
+  "title": {
+    "text": "VistA packages by domain and phase",
+    "subtitle": ["Only the IFCAP sample and packages in a", "domain wave have an assigned phase."],
+    "anchor": "start",
+    "fontSize": 18,
+    "subtitleFontSize": 14,
+    "offset": 12
+  },
+  "background": "#FFFFFF",
+  "width": 336,
+  "height": {"step": 62},
+  "padding": {"top": 5, "right": 12, "bottom": 5, "left": 5},
+  "data": {
+    "values": [
+      {"domain": "Revenue, Billing & Supply", "phase": "IFCAP sample", "packages": 1},
+      {"domain": "Revenue, Billing & Supply", "phase": "Ranked, in the domain’s wave", "packages": 4},
+      {"domain": "Revenue, Billing & Supply", "phase": "Waiting for ranking", "packages": 16},
+      {"domain": "Clinical Care & Orders", "phase": "IFCAP sample", "packages": 0},
+      {"domain": "Clinical Care & Orders", "phase": "Ranked, in the domain’s wave", "packages": 6},
+      {"domain": "Clinical Care & Orders", "phase": "Waiting for ranking", "packages": 49},
+      {"domain": "Infrastructure & Integration", "phase": "IFCAP sample", "packages": 0},
+      {"domain": "Infrastructure & Integration", "phase": "Ranked, in the domain’s wave", "packages": 3},
+      {"domain": "Infrastructure & Integration", "phase": "Waiting for ranking", "packages": 106},
+      {"domain": "Pharmacy & Diagnostics", "phase": "IFCAP sample", "packages": 0},
+      {"domain": "Pharmacy & Diagnostics", "phase": "Ranked, in the domain’s wave", "packages": 2},
+      {"domain": "Pharmacy & Diagnostics", "phase": "Waiting for ranking", "packages": 19}
+    ]
+  },
+  "encoding": {
+    "y": {
+      "field": "domain",
+      "type": "nominal",
+      "title": "Domain",
+      "sort": [
+        "Revenue, Billing & Supply",
+        "Clinical Care & Orders",
+        "Infrastructure & Integration",
+        "Pharmacy & Diagnostics"
+      ],
+      "axis": {
+        "labelAlign": "left",
+        "labelBaseline": "bottom",
+        "labelFontWeight": "bold",
+        "labelLimit": 320,
+        "labelOffset": -12,
+        "labelPadding": 0,
+        "titleAlign": "left",
+        "titleAngle": 0,
+        "titleX": 0,
+        "titleY": -6,
+        "ticks": false,
+        "domain": false
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {"type": "bar", "size": 14},
+      "encoding": {
+        "x": {
+          "field": "packages",
+          "type": "quantitative",
+          "title": "VistA packages",
+          "stack": "zero",
+          "axis": {"format": "d", "tickCount": 6, "tickMinStep": 1}
+        },
+        "color": {
+          "field": "phase",
+          "type": "nominal",
+          "title": "Phase assignment",
+          "scale": {
+            "domain": ["IFCAP sample", "Ranked, in the domain’s wave", "Waiting for ranking"],
+            "range": ["#0072B2", "#333333", "#E69F00"]
+          },
+          "legend": {
+            "orient": "bottom",
+            "direction": "horizontal",
+            "columns": 2,
+            "columnPadding": 12,
+            "rowPadding": 4,
+            "labelLimit": 220
+          }
+        },
+        "order": {"field": "phase", "type": "ordinal", "sort": "ascending"}
+      }
+    },
+    {
+      "transform": [
+        {"pivot": "phase", "value": "packages", "groupby": ["domain"]},
+        {
+          "calculate": "(datum['IFCAP sample'] > 0 ? datum['IFCAP sample'] + ' IFCAP sample  ·  ' : '') + datum['Ranked, in the domain’s wave'] + ' ranked in wave  ·  ' + datum['Waiting for ranking'] + ' waiting for ranking'",
+          "as": "phase_counts"
+        }
+      ],
+      "mark": {"type": "text", "align": "left", "baseline": "top", "dy": 12, "fontSize": 13, "color": "#333333"},
+      "encoding": {
+        "x": {"value": 0},
+        "text": {"field": "phase_counts", "type": "nominal"}
+      }
+    }
+  ],
+  "config": {
+    "font": "Liberation Sans",
+    "title": {"color": "#333333", "subtitleColor": "#333333"},
+    "axis": {
+      "labelColor": "#333333",
+      "titleColor": "#333333",
+      "domainColor": "#333333",
+      "tickColor": "#333333",
+      "grid": false,
+      "labelFontSize": 13,
+      "titleFontSize": 13
+    },
+    "legend": {"labelColor": "#333333", "titleColor": "#333333", "labelFontSize": 13, "titleFontSize": 13},
+    "view": {"stroke": null}
+  }
+}

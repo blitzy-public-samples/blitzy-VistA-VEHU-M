@@ -1,0 +1,1498 @@
+caller_package,callee_package,static_references,caller_phase,callee_phase,coexistence_link
+A1BF Response Time,Kernel,4,,,no
+A1BF Response Time,MailMan,6,,,no
+A1BF Response Time,VA FileMan,7,,,no
+A4AR Registration,Accounts Receivable,13,,wave 1,no
+A4AR Registration,Kernel,2,,,no
+A4AR Registration,MailMan,2,,,no
+A4AR Registration,VA FileMan,2,,,no
+Accounts Receivable,DRG Grouper,2,wave 1,,yes
+Accounts Receivable,E Claims Management Engine,4,wave 1,wave 1,no
+Accounts Receivable,Generic Code Sheet,9,wave 1,wave 1,no
+Accounts Receivable,Health Level Seven,12,wave 1,,yes
+Accounts Receivable,IFCAP,18,wave 1,IFCAP sample,no
+Accounts Receivable,Integrated Billing,85,wave 1,,yes
+Accounts Receivable,Kernel,557,wave 1,,yes
+Accounts Receivable,List Manager,159,wave 1,wave 3,yes
+Accounts Receivable,MailMan,89,wave 1,,yes
+Accounts Receivable,National Drug File,1,wave 1,,yes
+Accounts Receivable,Outpatient Pharmacy,5,wave 1,,yes
+Accounts Receivable,Registration,166,wave 1,,yes
+Accounts Receivable,Toolkit,3,wave 1,,yes
+Accounts Receivable,VA FileMan,1310,wave 1,,yes
+Advanced Medication Platform,Kernel,6,,,no
+Advanced Medication Platform,MailMan,2,,,no
+Advanced Medication Platform,Registration,1,,,no
+Advanced Medication Platform,VA FileMan,2,,,no
+Adverse Reaction Tracking,General Medical Record - Vitals,1,,wave 2,no
+Adverse Reaction Tracking,Health Data and Informatics,1,,,no
+Adverse Reaction Tracking,Inpatient Medications,1,,,no
+Adverse Reaction Tracking,Kernel,185,,,no
+Adverse Reaction Tracking,List Manager,12,,wave 3,no
+Adverse Reaction Tracking,MailMan,27,,,no
+Adverse Reaction Tracking,National Drug File,19,,,no
+Adverse Reaction Tracking,Order Entry Results Reporting,6,,wave 2,no
+Adverse Reaction Tracking,Outpatient Pharmacy,1,,,no
+Adverse Reaction Tracking,RPC Broker,4,,,no
+Adverse Reaction Tracking,Registration,64,,,no
+Adverse Reaction Tracking,Text Integration Utility,2,,,no
+Adverse Reaction Tracking,Toolkit,6,,,no
+Adverse Reaction Tracking,VA FileMan,235,,,no
+Adverse Reaction Tracking,VDEF,10,,,no
+Albany OIFO,MailMan,9,,,no
+Albany OIFO,Registration,38,,,no
+Albany OIFO,VA FileMan,91,,,no
+Asists,Kernel,41,,,no
+Asists,MailMan,10,,,no
+Asists,RPC Broker,1,,,no
+Asists,VA FileMan,195,,,no
+Authorization Subscription,Kernel,12,,,no
+Authorization Subscription,List Manager,21,,wave 3,no
+Authorization Subscription,MailMan,1,,,no
+Authorization Subscription,RPC Broker,1,,,no
+Authorization Subscription,Text Integration Utility,1,,,no
+Authorization Subscription,VA FileMan,32,,,no
+Auto Replenishment Ward Stock,Drug Accountability,1,,,no
+Auto Replenishment Ward Stock,MailMan,8,,,no
+Auto Replenishment Ward Stock,Toolkit,3,,,no
+Auto Replenishment Ward Stock,VA FileMan,128,,,no
+Automated Information Collection System,Accounts Receivable,1,,wave 1,no
+Automated Information Collection System,CPT HCPCS Codes,20,,,no
+Automated Information Collection System,DRG Grouper,17,,,no
+Automated Information Collection System,General Medical Record - Vitals,1,,wave 2,no
+Automated Information Collection System,Health Summary,2,,,no
+Automated Information Collection System,Integrated Billing,3,,,no
+Automated Information Collection System,Kernel,110,,,no
+Automated Information Collection System,Lexicon Utility,13,,,no
+Automated Information Collection System,List Manager,137,,wave 3,no
+Automated Information Collection System,MailMan,6,,,no
+Automated Information Collection System,Mental Health,1,,,no
+Automated Information Collection System,Order Entry Results Reporting,1,,wave 2,no
+Automated Information Collection System,Outpatient Pharmacy,1,,,no
+Automated Information Collection System,PCE Patient Care Encounter,6,,,no
+Automated Information Collection System,Registration,39,,,no
+Automated Information Collection System,Scheduling,26,,wave 2,no
+Automated Information Collection System,VA FileMan,1246,,,no
+Automated Lab Instruments,CPT HCPCS Codes,1,,,no
+Automated Lab Instruments,Health Data and Informatics,1,,,no
+Automated Lab Instruments,Health Level Seven,24,,,no
+Automated Lab Instruments,Kernel,277,,,no
+Automated Lab Instruments,Lab Service,147,,,no
+Automated Lab Instruments,Lexicon Utility,3,,,no
+Automated Lab Instruments,MailMan,11,,,no
+Automated Lab Instruments,Master Patient Index VistA,7,,,no
+Automated Lab Instruments,Registration,34,,,no
+Automated Lab Instruments,Toolkit,9,,,no
+Automated Lab Instruments,VA FileMan,286,,,no
+Automated Medical Information Exchange,Fee Basis,2,,,no
+Automated Medical Information Exchange,HINQ,9,,,no
+Automated Medical Information Exchange,Health Level Seven,12,,,no
+Automated Medical Information Exchange,Kernel,176,,,no
+Automated Medical Information Exchange,Lab Service,1,,,no
+Automated Medical Information Exchange,List Manager,15,,wave 3,no
+Automated Medical Information Exchange,MailMan,38,,,no
+Automated Medical Information Exchange,Master Patient Index VistA,3,,,no
+Automated Medical Information Exchange,ODS,4,,,no
+Automated Medical Information Exchange,Order Entry Results Reporting,1,,wave 2,no
+Automated Medical Information Exchange,RPC Broker,2,,,no
+Automated Medical Information Exchange,Radiology Nuclear Medicine,1,,,no
+Automated Medical Information Exchange,Registration,63,,,no
+Automated Medical Information Exchange,Scheduling,10,,wave 2,no
+Automated Medical Information Exchange,Surgery,1,,,no
+Automated Medical Information Exchange,Toolkit,10,,,no
+Automated Medical Information Exchange,VA FileMan,555,,,no
+Automated Medical Information Exchange,Web Services Client,4,,,no
+Barcode Medication Administration,Adverse Reaction Tracking,4,,,no
+Barcode Medication Administration,General Medical Record - Vitals,3,,wave 2,no
+Barcode Medication Administration,Health Level Seven,7,,,no
+Barcode Medication Administration,Inpatient Medications,3,,,no
+Barcode Medication Administration,Kernel,144,,,no
+Barcode Medication Administration,List Manager,2,,wave 3,no
+Barcode Medication Administration,MailMan,10,,,no
+Barcode Medication Administration,Master Patient Index VistA,2,,,no
+Barcode Medication Administration,Order Entry Results Reporting,3,,wave 2,no
+Barcode Medication Administration,PCE Patient Care Encounter,6,,,no
+Barcode Medication Administration,Pharmacy Data Management,4,,,no
+Barcode Medication Administration,Registration,42,,,no
+Barcode Medication Administration,Toolkit,40,,,no
+Barcode Medication Administration,VA FileMan,177,,,no
+Beneficiary Travel,Integrated Billing,2,,,no
+Beneficiary Travel,Kernel,42,,,no
+Beneficiary Travel,Lab Service,1,,,no
+Beneficiary Travel,List Manager,1,,wave 3,no
+Beneficiary Travel,MailMan,1,,,no
+Beneficiary Travel,Master Patient Index VistA,3,,,no
+Beneficiary Travel,Registration,57,,,no
+Beneficiary Travel,Scheduling,1,,wave 2,no
+Beneficiary Travel,VA FileMan,137,,,no
+Birmingham CIOFO,MailMan,2,,,no
+Birmingham CIOFO,VA FileMan,30,,,no
+CMOP,E Claims Management Engine,9,wave 4,wave 1,no
+CMOP,Health Level Seven,13,wave 4,,yes
+CMOP,Integrated Billing,1,wave 4,,yes
+CMOP,Kernel,126,wave 4,,yes
+CMOP,List Manager,1,wave 4,wave 3,no
+CMOP,MailMan,66,wave 4,,yes
+CMOP,Master Patient Index VistA,1,wave 4,,yes
+CMOP,National Drug File,12,wave 4,,yes
+CMOP,Outpatient Pharmacy,34,wave 4,,yes
+CMOP,Pharmacy Data Management,2,wave 4,,yes
+CMOP,Registration,14,wave 4,,yes
+CMOP,VA FileMan,258,wave 4,,yes
+CORBA Services,Kernel,1,,,no
+CORBA Services,VA FileMan,1,,,no
+CPT HCPCS Codes,Kernel,13,,,no
+CPT HCPCS Codes,VA FileMan,15,,,no
+CW GUIMAIL,Kernel,12,,,no
+CW GUIMAIL,MailMan,16,,,no
+CW GUIMAIL,Toolkit,2,,,no
+CW GUIMAIL,VA FileMan,3,,,no
+Capacity Management,Health Level Seven,18,,,no
+Capacity Management,Kernel,155,,,no
+Capacity Management,List Manager,1,,wave 3,no
+Capacity Management,MailMan,9,,,no
+Capacity Management,Registration,19,,,no
+Capacity Management,Toolkit,1,,,no
+Capacity Management,Uncategorized,1,,,no
+Capacity Management,VA FileMan,55,,,no
+Care Management,Authorization Subscription,1,,,no
+Care Management,Kernel,6,,,no
+Care Management,MailMan,1,,,no
+Care Management,Order Entry Results Reporting,2,,wave 2,no
+Care Management,Registration,1,,,no
+Care Management,Toolkit,1,,,no
+Care Management,VA FileMan,4,,,no
+Clinical Case Registries,Automated Lab Instruments,10,,,no
+Clinical Case Registries,CPT HCPCS Codes,9,,,no
+Clinical Case Registries,DRG Grouper,27,,,no
+Clinical Case Registries,General Medical Record - Vitals,3,,wave 2,no
+Clinical Case Registries,Health Level Seven,3,,,no
+Clinical Case Registries,Kernel,241,,,no
+Clinical Case Registries,Lexicon Utility,1,,,no
+Clinical Case Registries,M XML Parser,1,,,no
+Clinical Case Registries,MailMan,3,,,no
+Clinical Case Registries,Master Patient Index VistA,4,,,no
+Clinical Case Registries,National Drug File,1,,,no
+Clinical Case Registries,Outpatient Pharmacy,1,,,no
+Clinical Case Registries,PCE Patient Care Encounter,2,,,no
+Clinical Case Registries,Problem List,2,,wave 2,no
+Clinical Case Registries,RPC Broker,3,,,no
+Clinical Case Registries,Registration,26,,,no
+Clinical Case Registries,Scheduling,3,,wave 2,no
+Clinical Case Registries,VA FileMan,256,,,no
+Clinical Information Resource Network,CPT HCPCS Codes,1,wave 3,,yes
+Clinical Information Resource Network,Health Level Seven,18,wave 3,,yes
+Clinical Information Resource Network,Kernel,145,wave 3,,yes
+Clinical Information Resource Network,List Manager,17,wave 3,wave 3,no
+Clinical Information Resource Network,MailMan,13,wave 3,,yes
+Clinical Information Resource Network,Master Patient Index VistA,73,wave 3,,yes
+Clinical Information Resource Network,Registration,92,wave 3,,yes
+Clinical Information Resource Network,Run Time Library,29,wave 3,,yes
+Clinical Information Resource Network,Scheduling,1,wave 3,wave 2,no
+Clinical Information Resource Network,Toolkit,2,wave 3,,yes
+Clinical Information Resource Network,VA FileMan,125,wave 3,,yes
+Clinical Monitoring System,MailMan,2,,,no
+Clinical Monitoring System,Quality Assurance Integration,32,,,no
+Clinical Monitoring System,Registration,5,,,no
+Clinical Monitoring System,VA FileMan,86,,,no
+Clinical Procedures,Adverse Reaction Tracking,2,,,no
+Clinical Procedures,Automated Lab Instruments,1,,,no
+Clinical Procedures,CPT HCPCS Codes,5,,,no
+Clinical Procedures,Consult Request Tracking,7,,,no
+Clinical Procedures,DRG Grouper,7,,,no
+Clinical Procedures,Health Level Seven,11,,,no
+Clinical Procedures,Health Summary,3,,,no
+Clinical Procedures,Imaging,2,,,no
+Clinical Procedures,Kernel,81,,,no
+Clinical Procedures,Lexicon Utility,7,,,no
+Clinical Procedures,MailMan,4,,,no
+Clinical Procedures,Master Patient Index VistA,2,,,no
+Clinical Procedures,Medicine,14,,,no
+Clinical Procedures,Order Entry Results Reporting,1,,wave 2,no
+Clinical Procedures,PCE Patient Care Encounter,6,,,no
+Clinical Procedures,Registration,38,,,no
+Clinical Procedures,Scheduling,2,,wave 2,no
+Clinical Procedures,Toolkit,30,,,no
+Clinical Procedures,VA FileMan,192,,,no
+Clinical Reminders,Authorization Subscription,4,,,no
+Clinical Reminders,CPT HCPCS Codes,14,,,no
+Clinical Reminders,DRG Grouper,20,,,no
+Clinical Reminders,Enrollment Application System,1,,,no
+Clinical Reminders,Fee Basis,3,,,no
+Clinical Reminders,Health Data and Informatics,5,,,no
+Clinical Reminders,Health Level Seven,1,,,no
+Clinical Reminders,Kernel,444,,,no
+Clinical Reminders,Lexicon Utility,35,,,no
+Clinical Reminders,List Manager,86,,wave 3,no
+Clinical Reminders,MailMan,14,,,no
+Clinical Reminders,Mental Health,3,,,no
+Clinical Reminders,National Drug File,6,,,no
+Clinical Reminders,Order Entry Results Reporting,10,,wave 2,no
+Clinical Reminders,Outpatient Pharmacy,1,,,no
+Clinical Reminders,PCE Patient Care Encounter,6,,,no
+Clinical Reminders,Pharmacy Data Management,5,,,no
+Clinical Reminders,Registration,42,,,no
+Clinical Reminders,Scheduling,16,,wave 2,no
+Clinical Reminders,Text Integration Utility,4,,,no
+Clinical Reminders,Toolkit,10,,,no
+Clinical Reminders,VA FileMan,556,,,no
+Clinical Reminders,Womens Health,6,,,no
+Consult Request Tracking,Authorization Subscription,2,,,no
+Consult Request Tracking,Clinical Procedures,1,,,no
+Consult Request Tracking,DRG Grouper,4,,,no
+Consult Request Tracking,Electronic Health Modernization,1,,,no
+Consult Request Tracking,General Medical Record - Vitals,2,,wave 2,no
+Consult Request Tracking,Health Level Seven,12,,,no
+Consult Request Tracking,Imaging,1,,,no
+Consult Request Tracking,Kernel,280,,,no
+Consult Request Tracking,Lexicon Utility,1,,,no
+Consult Request Tracking,List Manager,37,,wave 3,no
+Consult Request Tracking,MailMan,23,,,no
+Consult Request Tracking,Master Patient Index VistA,16,,,no
+Consult Request Tracking,Medicine,5,,,no
+Consult Request Tracking,Order Entry Results Reporting,12,,wave 2,no
+Consult Request Tracking,Prosthetics,3,,,no
+Consult Request Tracking,Registration,60,,,no
+Consult Request Tracking,Scheduling,7,,wave 2,no
+Consult Request Tracking,Text Integration Utility,2,,,no
+Consult Request Tracking,Toolkit,15,,,no
+Consult Request Tracking,VA FileMan,291,,,no
+Consult Request Tracking,Web Services Client,6,,,no
+Controlled Substances,Health Level Seven,17,,,no
+Controlled Substances,IFCAP,3,,IFCAP sample,no
+Controlled Substances,Inpatient Medications,3,,,no
+Controlled Substances,Kernel,114,,,no
+Controlled Substances,List Manager,1,,wave 3,no
+Controlled Substances,MailMan,25,,,no
+Controlled Substances,Order Entry Results Reporting,5,,wave 2,no
+Controlled Substances,Outpatient Pharmacy,13,,,no
+Controlled Substances,Pharmacy Data Management,3,,,no
+Controlled Substances,Registration,49,,,no
+Controlled Substances,VA FileMan,709,,,no
+Credentials Tracking,VA FileMan,1,,,no
+DRG Grouper,Kernel,98,,,no
+DRG Grouper,Lexicon Utility,12,,,no
+DRG Grouper,MailMan,4,,,no
+DRG Grouper,Registration,1,,,no
+DRG Grouper,VA FileMan,209,,,no
+DSS Extracts,CPT HCPCS Codes,13,,,no
+DSS Extracts,DRG Grouper,5,,,no
+DSS Extracts,Enrollment Application System,1,,,no
+DSS Extracts,Event Capture,3,,,no
+DSS Extracts,Inpatient Medications,2,,,no
+DSS Extracts,Integrated Billing,2,,,no
+DSS Extracts,Kernel,246,,,no
+DSS Extracts,Lab Service,4,,,no
+DSS Extracts,MailMan,21,,,no
+DSS Extracts,Master Patient Index VistA,1,,,no
+DSS Extracts,National Drug File,5,,,no
+DSS Extracts,Quasar,1,,,no
+DSS Extracts,Registration,52,,,no
+DSS Extracts,Scheduling,7,,wave 2,no
+DSS Extracts,VA FileMan,433,,,no
+Dental,DRG Grouper,4,wave 2,,yes
+Dental,Kernel,81,wave 2,,yes
+Dental,Lexicon Utility,4,wave 2,,yes
+Dental,MailMan,9,wave 2,,yes
+Dental,Master Patient Index VistA,2,wave 2,,yes
+Dental,PCE Patient Care Encounter,4,wave 2,,yes
+Dental,Registration,41,wave 2,,yes
+Dental,VA Certified Components - DSSI,59,wave 2,,yes
+Dental,VA FileMan,165,wave 2,,yes
+Dietetics,Adverse Reaction Tracking,1,,,no
+Dietetics,General Medical Record - Vitals,5,,wave 2,no
+Dietetics,Kernel,193,,,no
+Dietetics,Lab Service,1,,,no
+Dietetics,MailMan,3,,,no
+Dietetics,Order Entry Results Reporting,5,,wave 2,no
+Dietetics,Registration,10,,,no
+Dietetics,VA FileMan,333,,,no
+Drug Accountability,IFCAP,46,,IFCAP sample,no
+Drug Accountability,Kernel,39,,,no
+Drug Accountability,List Manager,5,,wave 3,no
+Drug Accountability,MailMan,15,,,no
+Drug Accountability,National Drug File,2,,,no
+Drug Accountability,Pharmacy Data Management,2,,,no
+Drug Accountability,Toolkit,2,,,no
+Drug Accountability,VA FileMan,287,,,no
+E Claims Management Engine,Adverse Reaction Tracking,1,wave 1,,yes
+E Claims Management Engine,CMOP,1,wave 1,wave 4,yes
+E Claims Management Engine,General Medical Record - Vitals,1,wave 1,wave 2,yes
+E Claims Management Engine,Health Level Seven,3,wave 1,,yes
+E Claims Management Engine,Integrated Billing,43,wave 1,,yes
+E Claims Management Engine,Kernel,121,wave 1,,yes
+E Claims Management Engine,List Manager,61,wave 1,wave 3,yes
+E Claims Management Engine,MailMan,9,wave 1,,yes
+E Claims Management Engine,Outpatient Pharmacy,29,wave 1,,yes
+E Claims Management Engine,Pharmacy Data Management,2,wave 1,,yes
+E Claims Management Engine,Registration,19,wave 1,,yes
+E Claims Management Engine,Toolkit,1,wave 1,,yes
+E Claims Management Engine,VA FileMan,220,wave 1,,yes
+EEO Complaint Tracking,Kernel,4,,,no
+EEO Complaint Tracking,MailMan,4,,,no
+EEO Complaint Tracking,Quality Assurance Integration,1,,,no
+EEO Complaint Tracking,VA FileMan,36,,,no
+Electronic Health Modernization,Kernel,19,,,no
+Electronic Health Modernization,MailMan,1,,,no
+Electronic Health Modernization,Registration,48,,,no
+Electronic Health Modernization,Scheduling,4,,wave 2,no
+Electronic Health Modernization,VA FileMan,50,,,no
+Electronic Signature,Kernel,3,,,no
+Electronic Signature,VA FileMan,1,,,no
+Emergency Department Integration Software,Adverse Reaction Tracking,1,,,no
+Emergency Department Integration Software,DRG Grouper,6,,,no
+Emergency Department Integration Software,General Medical Record - Vitals,2,,wave 2,no
+Emergency Department Integration Software,Kernel,94,,,no
+Emergency Department Integration Software,Lexicon Utility,6,,,no
+Emergency Department Integration Software,List Manager,1,,wave 3,no
+Emergency Department Integration Software,Order Entry Results Reporting,10,,wave 2,no
+Emergency Department Integration Software,PCE Patient Care Encounter,2,,,no
+Emergency Department Integration Software,Registration,12,,,no
+Emergency Department Integration Software,Toolkit,8,,,no
+Emergency Department Integration Software,VA FileMan,42,,,no
+Engineering,IFCAP,2,,IFCAP sample,no
+Engineering,Kernel,122,,,no
+Engineering,MailMan,24,,,no
+Engineering,VA FileMan,724,,,no
+Enrollment Application System,Fee Basis,1,,,no
+Enrollment Application System,Health Level Seven,11,,,no
+Enrollment Application System,Income Verification Match,44,,,no
+Enrollment Application System,Integrated Billing,13,,,no
+Enrollment Application System,Kernel,122,,,no
+Enrollment Application System,List Manager,35,,wave 3,no
+Enrollment Application System,MailMan,12,,,no
+Enrollment Application System,Master Patient Index VistA,4,,,no
+Enrollment Application System,Registration,165,,,no
+Enrollment Application System,Scheduling,4,,wave 2,no
+Enrollment Application System,VA FileMan,219,,,no
+Enrollment Application System,VDEF,1,,,no
+Enterprise Health Management Platform,Adverse Reaction Tracking,2,,,no
+Enterprise Health Management Platform,CPT HCPCS Codes,11,,,no
+Enterprise Health Management Platform,Clinical Procedures,1,,,no
+Enterprise Health Management Platform,Consult Request Tracking,1,,,no
+Enterprise Health Management Platform,DRG Grouper,5,,,no
+Enterprise Health Management Platform,General Medical Record - Vitals,7,,wave 2,no
+Enterprise Health Management Platform,Integrated Billing,1,,,no
+Enterprise Health Management Platform,Kernel,151,,,no
+Enterprise Health Management Platform,Lab Service,1,,,no
+Enterprise Health Management Platform,List Manager,6,,wave 3,no
+Enterprise Health Management Platform,Master Patient Index VistA,14,,,no
+Enterprise Health Management Platform,National Drug File,2,,,no
+Enterprise Health Management Platform,Order Entry Results Reporting,15,,wave 2,no
+Enterprise Health Management Platform,Outpatient Pharmacy,1,,,no
+Enterprise Health Management Platform,PCE Patient Care Encounter,2,,,no
+Enterprise Health Management Platform,Pharmacy Data Management,1,,,no
+Enterprise Health Management Platform,Problem List,1,,wave 2,no
+Enterprise Health Management Platform,RPC Broker,1,,,no
+Enterprise Health Management Platform,Registration,37,,,no
+Enterprise Health Management Platform,Scheduling,14,,wave 2,no
+Enterprise Health Management Platform,Text Integration Utility,12,,,no
+Enterprise Health Management Platform,Toolkit,14,,,no
+Enterprise Health Management Platform,VA FileMan,94,,,no
+Enterprise Support Solution,Kernel,1,,,no
+Enterprise Support Solution,MailMan,2,,,no
+Enterprise Support Solution,VA FileMan,3,,,no
+Enterprise Terminology Services,Kernel,9,,,no
+Enterprise Terminology Services,VA FileMan,4,,,no
+Equipment Turn-In Request,Engineering,5,,,no
+Equipment Turn-In Request,IFCAP,7,,IFCAP sample,no
+Equipment Turn-In Request,Kernel,7,,,no
+Equipment Turn-In Request,MailMan,6,,,no
+Equipment Turn-In Request,VA FileMan,87,,,no
+Event Capture,CPT HCPCS Codes,50,,,no
+Event Capture,DRG Grouper,18,,,no
+Event Capture,Kernel,134,,,no
+Event Capture,Lexicon Utility,4,,,no
+Event Capture,List Manager,14,,wave 3,no
+Event Capture,MailMan,45,,,no
+Event Capture,PCE Patient Care Encounter,6,,,no
+Event Capture,Registration,8,,,no
+Event Capture,Scheduling,10,,wave 2,no
+Event Capture,Toolkit,3,,,no
+Event Capture,VA FileMan,551,,,no
+Event Driven Reporting,MailMan,1,,,no
+Event Driven Reporting,Order Entry Results Reporting,1,,wave 2,no
+Event Driven Reporting,VA FileMan,2,,,no
+Ext Rev Track,Kernel,2,,,no
+Ext Rev Track,MailMan,6,,,no
+Ext Rev Track,VA FileMan,43,,,no
+Fee Basis,CPT HCPCS Codes,25,,,no
+Fee Basis,DRG Grouper,19,,,no
+Fee Basis,Enrollment Application System,1,,,no
+Fee Basis,Generic Code Sheet,1,,wave 1,no
+Fee Basis,Health Level Seven,2,,,no
+Fee Basis,IFCAP,29,,IFCAP sample,no
+Fee Basis,Integrated Billing,3,,,no
+Fee Basis,Kernel,252,,,no
+Fee Basis,Lexicon Utility,8,,,no
+Fee Basis,List Manager,4,,wave 3,no
+Fee Basis,MailMan,25,,,no
+Fee Basis,Master Patient Index VistA,6,,,no
+Fee Basis,Order Entry Results Reporting,1,,wave 2,no
+Fee Basis,Registration,46,,,no
+Fee Basis,VA Certified Components - DSSI,2,,,no
+Fee Basis,VA FileMan,912,,,no
+Foundations,Kernel,7,,,no
+Foundations,List Manager,7,,wave 3,no
+Foundations,VA FileMan,12,,,no
+Foundations,VistALink,5,,,no
+Functional Independence,Consult Request Tracking,1,,,no
+Functional Independence,Health Level Seven,3,,,no
+Functional Independence,Kernel,4,,,no
+Functional Independence,MailMan,4,,,no
+Functional Independence,Registration,3,,,no
+Functional Independence,VA FileMan,7,,,no
+General Medical Record - Generator,Kernel,6,,,no
+General Medical Record - Generator,Registration,8,,,no
+General Medical Record - Generator,VA FileMan,39,,,no
+General Medical Record - IO,Kernel,6,,,no
+General Medical Record - IO,Registration,13,,,no
+General Medical Record - IO,VA FileMan,52,,,no
+General Medical Record - Vitals,Adverse Reaction Tracking,1,wave 2,,yes
+General Medical Record - Vitals,Clinical Procedures,1,wave 2,,yes
+General Medical Record - Vitals,General Medical Record - IO,16,wave 2,,yes
+General Medical Record - Vitals,Health Data and Informatics,2,wave 2,,yes
+General Medical Record - Vitals,Inpatient Medications,2,wave 2,,yes
+General Medical Record - Vitals,Kernel,142,wave 2,,yes
+General Medical Record - Vitals,MailMan,5,wave 2,,yes
+General Medical Record - Vitals,Nursing Service,2,wave 2,,yes
+General Medical Record - Vitals,Order Entry Results Reporting,9,wave 2,wave 2,no
+General Medical Record - Vitals,Registration,151,wave 2,,yes
+General Medical Record - Vitals,Toolkit,6,wave 2,,yes
+General Medical Record - Vitals,VA FileMan,92,wave 2,,yes
+General Medical Record - Vitals,VDEF,4,wave 2,,yes
+Generic Code Sheet,Kernel,2,wave 1,,yes
+Generic Code Sheet,MailMan,4,wave 1,,yes
+Generic Code Sheet,VA FileMan,45,wave 1,,yes
+Graphics,ODS,1,,,no
+Graphics,Registration,25,,,no
+Graphics,VA FileMan,67,,,no
+HINQ,Accounts Receivable,2,,wave 1,no
+HINQ,DRG Grouper,4,,,no
+HINQ,Inpatient Medications,1,,,no
+HINQ,Kernel,67,,,no
+HINQ,List Manager,1,,wave 3,no
+HINQ,MailMan,8,,,no
+HINQ,ODS,8,,,no
+HINQ,Order Entry Results Reporting,1,,wave 2,no
+HINQ,Registration,49,,,no
+HINQ,Toolkit,2,,,no
+HINQ,VA FileMan,279,,,no
+Health Data and Informatics,Kernel,62,,,no
+Health Data and Informatics,List Manager,2,,wave 3,no
+Health Data and Informatics,M XML Parser,1,,,no
+Health Data and Informatics,MailMan,2,,,no
+Health Data and Informatics,Registration,10,,,no
+Health Data and Informatics,Toolkit,10,,,no
+Health Data and Informatics,VA FileMan,43,,,no
+Health Data and Informatics,VistALink,2,,,no
+Health Level Seven,Kernel,395,,,no
+Health Level Seven,List Manager,46,,wave 3,no
+Health Level Seven,MailMan,16,,,no
+Health Level Seven,Registration,16,,,no
+Health Level Seven,VA FileMan,191,,,no
+Health Summary,Adverse Reaction Tracking,3,,,no
+Health Summary,Authorization Subscription,1,,,no
+Health Summary,CPT HCPCS Codes,6,,,no
+Health Summary,Clinical Reminders,1,,,no
+Health Summary,DRG Grouper,10,,,no
+Health Summary,Dietetics,1,,,no
+Health Summary,General Medical Record - Vitals,4,,wave 2,no
+Health Summary,Health Level Seven,4,,,no
+Health Summary,Inpatient Medications,6,,,no
+Health Summary,Kernel,149,,,no
+Health Summary,Lab Service,4,,,no
+Health Summary,Lexicon Utility,2,,,no
+Health Summary,MailMan,7,,,no
+Health Summary,Medicine,1,,,no
+Health Summary,National Drug File,1,,,no
+Health Summary,Order Entry Results Reporting,16,,wave 2,no
+Health Summary,Outpatient Pharmacy,14,,,no
+Health Summary,Patient Data Exchange,17,,wave 3,no
+Health Summary,Pharmacy Data Management,1,,,no
+Health Summary,RPC Broker,2,,,no
+Health Summary,Registration,50,,,no
+Health Summary,Scheduling,6,,wave 2,no
+Health Summary,Text Integration Utility,2,,,no
+Health Summary,Toolkit,7,,,no
+Health Summary,VA FileMan,303,,,no
+HealtheVet Desktop,Kernel,17,,,no
+HealtheVet Desktop,Registration,2,,,no
+HealtheVet Desktop,Text Integration Utility,1,,,no
+HealtheVet Desktop,Toolkit,7,,,no
+HealtheVet Desktop,VA FileMan,4,,,no
+Hines OIFO,Accounts Receivable,3,,wave 1,no
+Hines OIFO,Integrated Billing,1,,,no
+Hines OIFO,Kernel,1,,,no
+Hines OIFO,MailMan,1,,,no
+Hines OIFO,Registration,1,,,no
+Hines OIFO,VA FileMan,14,,,no
+Hospital Based Home Care,CPT HCPCS Codes,4,,,no
+Hospital Based Home Care,DRG Grouper,21,,,no
+Hospital Based Home Care,Kernel,10,,,no
+Hospital Based Home Care,Lexicon Utility,6,,,no
+Hospital Based Home Care,List Manager,2,,wave 3,no
+Hospital Based Home Care,MailMan,8,,,no
+Hospital Based Home Care,Registration,4,,,no
+Hospital Based Home Care,VA FileMan,81,,,no
+Houston VAMC,MailMan,6,,,no
+Houston VAMC,VA FileMan,18,,,no
+IFCAP,CPT HCPCS Codes,1,IFCAP sample,,yes
+IFCAP,Drug Accountability,8,IFCAP sample,,yes
+IFCAP,Engineering,4,IFCAP sample,,yes
+IFCAP,Fee Basis,1,IFCAP sample,,yes
+IFCAP,Generic Code Sheet,6,IFCAP sample,wave 1,yes
+IFCAP,Health Level Seven,29,IFCAP sample,,yes
+IFCAP,Kernel,221,IFCAP sample,,yes
+IFCAP,List Manager,44,IFCAP sample,wave 3,yes
+IFCAP,MailMan,122,IFCAP sample,,yes
+IFCAP,Order Entry Results Reporting,2,IFCAP sample,wave 2,yes
+IFCAP,Registration,5,IFCAP sample,,yes
+IFCAP,Surgery,1,IFCAP sample,,yes
+IFCAP,Toolkit,51,IFCAP sample,,yes
+IFCAP,VA FileMan,3721,IFCAP sample,,yes
+Imaging,Adverse Reaction Tracking,2,,,no
+Imaging,CPT HCPCS Codes,12,,,no
+Imaging,Clinical Procedures,1,,,no
+Imaging,Consult Request Tracking,2,,,no
+Imaging,General Medical Record - Vitals,2,,wave 2,no
+Imaging,Health Level Seven,12,,,no
+Imaging,Health Summary,3,,,no
+Imaging,Kernel,450,,,no
+Imaging,Lexicon Utility,1,,,no
+Imaging,M XML Parser,6,,,no
+Imaging,MailMan,18,,,no
+Imaging,Master Patient Index VistA,23,,,no
+Imaging,Medicine,2,,,no
+Imaging,RPC Broker,10,,,no
+Imaging,Radiology Nuclear Medicine,39,,,no
+Imaging,Registration,62,,,no
+Imaging,Surgery,1,,,no
+Imaging,Text Integration Utility,6,,,no
+Imaging,Toolkit,5,,,no
+Imaging,VA FileMan,472,,,no
+Imaging,Vendor - ISI,14,,,no
+Incident Reporting,Kernel,2,,,no
+Incident Reporting,MailMan,1,,,no
+Incident Reporting,VA FileMan,5,,,no
+Income Verification Match,Enrollment Application System,5,,,no
+Income Verification Match,Health Level Seven,49,,,no
+Income Verification Match,Integrated Billing,11,,,no
+Income Verification Match,Kernel,122,,,no
+Income Verification Match,List Manager,23,,wave 3,no
+Income Verification Match,MailMan,31,,,no
+Income Verification Match,Master Patient Index VistA,7,,,no
+Income Verification Match,Order Entry Results Reporting,1,,wave 2,no
+Income Verification Match,Pharmacy Data Management,1,,,no
+Income Verification Match,Registration,250,,,no
+Income Verification Match,Scheduling,3,,wave 2,no
+Income Verification Match,Toolkit,1,,,no
+Income Verification Match,VA FileMan,175,,,no
+Incomplete Records Tracking,Beneficiary Travel,1,,,no
+Incomplete Records Tracking,Kernel,7,,,no
+Incomplete Records Tracking,List Manager,24,,wave 3,no
+Incomplete Records Tracking,MailMan,1,,,no
+Incomplete Records Tracking,Record Tracking,4,,,no
+Incomplete Records Tracking,Registration,21,,,no
+Incomplete Records Tracking,VA FileMan,435,,,no
+Inpatient Medications,Adverse Reaction Tracking,8,,,no
+Inpatient Medications,Barcode Medication Administration,5,,,no
+Inpatient Medications,DSS Extracts,5,,,no
+Inpatient Medications,Dietetics,1,,,no
+Inpatient Medications,General Medical Record - Vitals,2,,wave 2,no
+Inpatient Medications,Health Level Seven,13,,,no
+Inpatient Medications,Kernel,215,,,no
+Inpatient Medications,List Manager,140,,wave 3,no
+Inpatient Medications,MailMan,44,,,no
+Inpatient Medications,Mental Health,9,,,no
+Inpatient Medications,National Drug File,11,,,no
+Inpatient Medications,Order Entry Results Reporting,35,,wave 2,no
+Inpatient Medications,Outpatient Pharmacy,6,,,no
+Inpatient Medications,Pharmacy Data Management,78,,,no
+Inpatient Medications,RPC Broker,1,,,no
+Inpatient Medications,Registration,122,,,no
+Inpatient Medications,Scheduling,4,,wave 2,no
+Inpatient Medications,Text Integration Utility,1,,,no
+Inpatient Medications,Toolkit,10,,,no
+Inpatient Medications,VA FileMan,610,,,no
+Insurance Capture Buffer,Integrated Billing,6,,,no
+Insurance Capture Buffer,Kernel,40,,,no
+Insurance Capture Buffer,RPC Broker,1,,,no
+Insurance Capture Buffer,Registration,6,,,no
+Insurance Capture Buffer,Toolkit,5,,,no
+Insurance Capture Buffer,VA Certified Components - DSSI,10,,,no
+Insurance Capture Buffer,VA FileMan,35,,,no
+Integrated Billing,Accounts Receivable,163,,wave 1,no
+Integrated Billing,Automated Information Collection System,17,,,no
+Integrated Billing,CPT HCPCS Codes,71,,,no
+Integrated Billing,DRG Grouper,13,,,no
+Integrated Billing,E Claims Management Engine,23,,wave 1,no
+Integrated Billing,Enrollment Application System,1,,,no
+Integrated Billing,Fee Basis,3,,,no
+Integrated Billing,HINQ,1,,,no
+Integrated Billing,Health Data and Informatics,2,,,no
+Integrated Billing,Health Level Seven,80,,,no
+Integrated Billing,Income Verification Match,2,,,no
+Integrated Billing,Kernel,1460,,,no
+Integrated Billing,Lexicon Utility,6,,,no
+Integrated Billing,List Manager,722,,wave 3,no
+Integrated Billing,MailMan,97,,,no
+Integrated Billing,Master Patient Index VistA,13,,,no
+Integrated Billing,National Drug File,1,,,no
+Integrated Billing,ODS,19,,,no
+Integrated Billing,Order Entry Results Reporting,5,,wave 2,no
+Integrated Billing,Outpatient Pharmacy,26,,,no
+Integrated Billing,PCE Patient Care Encounter,5,,,no
+Integrated Billing,Patient Data Exchange,9,,wave 3,no
+Integrated Billing,Pharmacy Data Management,3,,,no
+Integrated Billing,Registration,626,,,no
+Integrated Billing,Scheduling,22,,wave 2,no
+Integrated Billing,Surgery,1,,,no
+Integrated Billing,VA FileMan,5617,,,no
+Integrated Billing,VDEF,3,,,no
+Integrated Billing,Web Services Client,2,,,no
+Integrated Patient Fund,Kernel,7,,,no
+Integrated Patient Fund,MailMan,1,,,no
+Integrated Patient Fund,Master Patient Index VistA,2,,,no
+Integrated Patient Fund,Registration,3,,,no
+Integrated Patient Fund,VA FileMan,52,,,no
+Interim Management Support,VA FileMan,70,,,no
+Joint Legacy Viewer,Kernel,2,,,no
+Joint Legacy Viewer,VA FileMan,3,,,no
+Kernel,Capacity Management,1,,,no
+Kernel,Health Data and Informatics,2,,,no
+Kernel,Health Level Seven,50,,,no
+Kernel,Integrated Billing,9,,,no
+Kernel,List Manager,16,,wave 3,no
+Kernel,M XML Parser,7,,,no
+Kernel,MailMan,88,,,no
+Kernel,Order Entry Results Reporting,4,,wave 2,no
+Kernel,Outpatient Pharmacy,4,,,no
+Kernel,PAID,1,,,no
+Kernel,RPC Broker,24,,,no
+Kernel,Registration,29,,,no
+Kernel,Toolkit,28,,,no
+Kernel,Uncategorized,13,,,no
+Kernel,VA FileMan,867,,,no
+Kernel,Web Services Client,5,,,no
+Lab Service,Automated Lab Instruments,14,,,no
+Lab Service,CPT HCPCS Codes,17,,,no
+Lab Service,DRG Grouper,41,,,no
+Lab Service,General Medical Record - Vitals,1,,wave 2,no
+Lab Service,Health Data and Informatics,2,,,no
+Lab Service,Health Level Seven,6,,,no
+Lab Service,Imaging,7,,,no
+Lab Service,Inpatient Medications,2,,,no
+Lab Service,Integrated Billing,3,,,no
+Lab Service,Kernel,1016,,,no
+Lab Service,Lexicon Utility,11,,,no
+Lab Service,List Manager,13,,wave 3,no
+Lab Service,M XML Parser,1,,,no
+Lab Service,MailMan,46,,,no
+Lab Service,Master Patient Index VistA,1,,,no
+Lab Service,Order Entry Results Reporting,23,,wave 2,no
+Lab Service,PCE Patient Care Encounter,6,,,no
+Lab Service,Registration,123,,,no
+Lab Service,Scheduling,6,,wave 2,no
+Lab Service,Surgery,4,,,no
+Lab Service,Text Integration Utility,2,,,no
+Lab Service,Toolkit,50,,,no
+Lab Service,VA FileMan,1533,,,no
+Lab Service,VBECS,3,,,no
+Lexicon Utility,CPT HCPCS Codes,30,,,no
+Lexicon Utility,Clinical Reminders,1,,,no
+Lexicon Utility,DRG Grouper,155,,,no
+Lexicon Utility,Kernel,1017,,,no
+Lexicon Utility,MailMan,14,,,no
+Lexicon Utility,Order Entry Results Reporting,1,,wave 2,no
+Lexicon Utility,Registration,1,,,no
+Lexicon Utility,Toolkit,3,,,no
+Lexicon Utility,VA FileMan,627,,,no
+Library,Kernel,2,,,no
+Library,MailMan,1,,,no
+Library,VA FileMan,4,,,no
+Lighthouse,Kernel,1,,,no
+List Manager,Kernel,45,wave 3,,yes
+List Manager,MailMan,1,wave 3,,yes
+List Manager,Order Entry Results Reporting,5,wave 3,wave 2,no
+List Manager,VA FileMan,37,wave 3,,yes
+M XML Parser,Kernel,3,,,no
+MASH Utilities,VA FileMan,5,,,no
+MCCR Backbilling,Registration,3,,,no
+MCCR Backbilling,VA FileMan,3,,,no
+MailMan,Authorization Subscription,2,,,no
+MailMan,Imaging,1,,,no
+MailMan,Kernel,191,,,no
+MailMan,Toolkit,1,,,no
+MailMan,VA FileMan,361,,,no
+Master Patient Index VistA,Clinical Information Resource Network,2,,wave 3,no
+Master Patient Index VistA,Fee Basis,1,,,no
+Master Patient Index VistA,Health Level Seven,18,,,no
+Master Patient Index VistA,Kernel,106,,,no
+Master Patient Index VistA,List Manager,4,,wave 3,no
+Master Patient Index VistA,MailMan,7,,,no
+Master Patient Index VistA,PCE Patient Care Encounter,2,,,no
+Master Patient Index VistA,Registration,96,,,no
+Master Patient Index VistA,Scheduling,1,,wave 2,no
+Master Patient Index VistA,VA FileMan,77,,,no
+Master Patient Index VistA,Web Services Client,4,,,no
+Medical Health E-Screening,Kernel,1,,,no
+Medicine,Adverse Reaction Tracking,3,,,no
+Medicine,DRG Grouper,7,,,no
+Medicine,Health Level Seven,5,,,no
+Medicine,Inpatient Medications,1,,,no
+Medicine,Kernel,31,,,no
+Medicine,MailMan,11,,,no
+Medicine,Outpatient Pharmacy,3,,,no
+Medicine,Registration,46,,,no
+Medicine,Toolkit,2,,,no
+Medicine,VA FileMan,506,,,no
+Mental Health,DRG Grouper,14,,,no
+Mental Health,Health Level Seven,10,,,no
+Mental Health,Kernel,285,,,no
+Mental Health,Lexicon Utility,5,,,no
+Mental Health,List Manager,2,,wave 3,no
+Mental Health,MailMan,20,,,no
+Mental Health,Master Patient Index VistA,2,,,no
+Mental Health,Outpatient Pharmacy,1,,,no
+Mental Health,PCE Patient Care Encounter,2,,,no
+Mental Health,RPC Broker,1,,,no
+Mental Health,Registration,99,,,no
+Mental Health,Scheduling,3,,wave 2,no
+Mental Health,Text Integration Utility,11,,,no
+Mental Health,Toolkit,14,,,no
+Mental Health,VA FileMan,462,,,no
+Methicillin Resistant Staph Aurerus Initiative Reports,Kernel,31,,,no
+Methicillin Resistant Staph Aurerus Initiative Reports,Lab Service,5,,,no
+Methicillin Resistant Staph Aurerus Initiative Reports,MailMan,1,,,no
+Methicillin Resistant Staph Aurerus Initiative Reports,Registration,21,,,no
+Methicillin Resistant Staph Aurerus Initiative Reports,VA FileMan,25,,,no
+Micom,VA FileMan,14,,,no
+Mobile Mental Health Program,Kernel,1,,,no
+Mobile Scheduling Applications Suite,Consult Request Tracking,1,,,no
+Mobile Scheduling Applications Suite,Kernel,16,,,no
+Mobile Scheduling Applications Suite,List Manager,1,,wave 3,no
+Mobile Scheduling Applications Suite,Registration,6,,,no
+Mobile Scheduling Applications Suite,Scheduling,9,,wave 2,no
+Mobile Scheduling Applications Suite,VA FileMan,19,,,no
+My HealtheVet,Accounts Receivable,2,,wave 1,no
+My HealtheVet,CPT HCPCS Codes,1,,,no
+My HealtheVet,DRG Grouper,1,,,no
+My HealtheVet,General Medical Record - Vitals,1,,wave 2,no
+My HealtheVet,Health Level Seven,3,,,no
+My HealtheVet,Health Summary,5,,,no
+My HealtheVet,Kernel,73,,,no
+My HealtheVet,MailMan,3,,,no
+My HealtheVet,Master Patient Index VistA,9,,,no
+My HealtheVet,Outpatient Pharmacy,14,,,no
+My HealtheVet,PCE Patient Care Encounter,1,,,no
+My HealtheVet,Registration,21,,,no
+My HealtheVet,Scheduling,5,,wave 2,no
+My HealtheVet,VA FileMan,44,,,no
+NDBI,Kernel,1,,,no
+NDBI,Registration,1,,,no
+NDBI,VA FileMan,4,,,no
+National Drug File,Health Data and Informatics,1,,,no
+National Drug File,Kernel,58,,,no
+National Drug File,MailMan,15,,,no
+National Drug File,Pharmacy Data Management,1,,,no
+National Drug File,Registration,5,,,no
+National Drug File,VA FileMan,174,,,no
+National Drug File,Web Services Client,3,,,no
+National Health Information Network,Adverse Reaction Tracking,1,,,no
+National Health Information Network,CPT HCPCS Codes,6,,,no
+National Health Information Network,DRG Grouper,2,,,no
+National Health Information Network,General Medical Record - Vitals,1,,wave 2,no
+National Health Information Network,Health Summary,1,,,no
+National Health Information Network,Kernel,21,,,no
+National Health Information Network,Master Patient Index VistA,2,,,no
+National Health Information Network,National Drug File,1,,,no
+National Health Information Network,Order Entry Results Reporting,3,,wave 2,no
+National Health Information Network,PCE Patient Care Encounter,1,,,no
+National Health Information Network,Registration,11,,,no
+National Health Information Network,Scheduling,2,,wave 2,no
+National Health Information Network,Text Integration Utility,1,,,no
+National Health Information Network,VA FileMan,23,,,no
+National Laboratory Test,VA FileMan,6,,,no
+National Online Information Sharing,Kernel,103,,,no
+National Online Information Sharing,List Manager,27,,wave 3,no
+National Online Information Sharing,MailMan,8,,,no
+National Online Information Sharing,VA FileMan,155,,,no
+National VistA Support,Kernel,2,,,no
+National VistA Support,MailMan,2,,,no
+Network Health Exchange,Health Summary,1,,,no
+Network Health Exchange,Kernel,21,,,no
+Network Health Exchange,MailMan,20,,,no
+Network Health Exchange,Registration,1,,,no
+Network Health Exchange,VA FileMan,28,,,no
+Nursing Service,Adverse Reaction Tracking,1,,,no
+Nursing Service,Dietetics,1,,,no
+Nursing Service,General Medical Record - Generator,34,,,no
+Nursing Service,General Medical Record - IO,13,,,no
+Nursing Service,General Medical Record - Vitals,15,,wave 2,no
+Nursing Service,Health Summary,1,,,no
+Nursing Service,Kernel,99,,,no
+Nursing Service,MailMan,1,,,no
+Nursing Service,Registration,36,,,no
+Nursing Service,VA FileMan,275,,,no
+ODS,MailMan,3,,,no
+ODS,Registration,3,,,no
+ODS,VA FileMan,77,,,no
+Occurrence Screen,Clinical Monitoring System,2,wave 2,,yes
+Occurrence Screen,MailMan,5,wave 2,,yes
+Occurrence Screen,Quality Assurance Integration,64,wave 2,,yes
+Occurrence Screen,Registration,9,wave 2,,yes
+Occurrence Screen,VA FileMan,243,wave 2,,yes
+Old DMMS,VA FileMan,13,,,no
+Oncology,DRG Grouper,3,,,no
+Oncology,General Medical Record - Vitals,2,,wave 2,no
+Oncology,Kernel,63,,,no
+Oncology,M XML Parser,10,,,no
+Oncology,MailMan,6,,,no
+Oncology,Master Patient Index VistA,2,,,no
+Oncology,Registration,9,,,no
+Oncology,VA FileMan,753,,,no
+Oncology,Web Services Client,8,,,no
+Order Entry Results Reporting,Adverse Reaction Tracking,6,wave 2,,yes
+Order Entry Results Reporting,Authorization Subscription,6,wave 2,,yes
+Order Entry Results Reporting,CPT HCPCS Codes,7,wave 2,,yes
+Order Entry Results Reporting,Clinical Case Registries,4,wave 2,,yes
+Order Entry Results Reporting,Clinical Reminders,11,wave 2,,yes
+Order Entry Results Reporting,Consult Request Tracking,16,wave 2,,yes
+Order Entry Results Reporting,DRG Grouper,40,wave 2,,yes
+Order Entry Results Reporting,Dietetics,14,wave 2,,yes
+Order Entry Results Reporting,General Medical Record - Vitals,7,wave 2,wave 2,no
+Order Entry Results Reporting,Health Data and Informatics,1,wave 2,,yes
+Order Entry Results Reporting,Health Level Seven,3,wave 2,,yes
+Order Entry Results Reporting,Health Summary,8,wave 2,,yes
+Order Entry Results Reporting,Inpatient Medications,24,wave 2,,yes
+Order Entry Results Reporting,Integrated Billing,9,wave 2,,yes
+Order Entry Results Reporting,Kernel,1086,wave 2,,yes
+Order Entry Results Reporting,Lab Service,34,wave 2,,yes
+Order Entry Results Reporting,Lexicon Utility,32,wave 2,,yes
+Order Entry Results Reporting,List Manager,78,wave 2,wave 3,yes
+Order Entry Results Reporting,M XML Parser,1,wave 2,,yes
+Order Entry Results Reporting,MailMan,95,wave 2,,yes
+Order Entry Results Reporting,Master Patient Index VistA,8,wave 2,,yes
+Order Entry Results Reporting,Medicine,2,wave 2,,yes
+Order Entry Results Reporting,Mental Health,2,wave 2,,yes
+Order Entry Results Reporting,National Drug File,7,wave 2,,yes
+Order Entry Results Reporting,Outpatient Pharmacy,17,wave 2,,yes
+Order Entry Results Reporting,PCE Patient Care Encounter,24,wave 2,,yes
+Order Entry Results Reporting,Pharmacy Data Management,35,wave 2,,yes
+Order Entry Results Reporting,Problem List,18,wave 2,wave 2,no
+Order Entry Results Reporting,RPC Broker,2,wave 2,,yes
+Order Entry Results Reporting,Radiology Nuclear Medicine,5,wave 2,,yes
+Order Entry Results Reporting,Registration,175,wave 2,,yes
+Order Entry Results Reporting,Scheduling,48,wave 2,wave 2,no
+Order Entry Results Reporting,Surgery,2,wave 2,,yes
+Order Entry Results Reporting,Text Integration Utility,67,wave 2,,yes
+Order Entry Results Reporting,Toolkit,221,wave 2,,yes
+Order Entry Results Reporting,VA FileMan,1045,wave 2,,yes
+Order Entry Results Reporting,VBECS,6,wave 2,,yes
+Order Entry Results Reporting,Web Services Client,9,wave 2,,yes
+Order Entry Results Reporting,Womens Health,1,wave 2,,yes
+Outpatient Pharmacy,Adverse Reaction Tracking,26,,,no
+Outpatient Pharmacy,CMOP,10,,wave 4,no
+Outpatient Pharmacy,DRG Grouper,6,,,no
+Outpatient Pharmacy,E Claims Management Engine,61,,wave 1,no
+Outpatient Pharmacy,Fee Basis,1,,,no
+Outpatient Pharmacy,General Medical Record - Vitals,8,,wave 2,no
+Outpatient Pharmacy,Health Level Seven,26,,,no
+Outpatient Pharmacy,Health Summary,4,,,no
+Outpatient Pharmacy,Inpatient Medications,9,,,no
+Outpatient Pharmacy,Integrated Billing,61,,,no
+Outpatient Pharmacy,Kernel,765,,,no
+Outpatient Pharmacy,List Manager,203,,wave 3,no
+Outpatient Pharmacy,M XML Parser,20,,,no
+Outpatient Pharmacy,MailMan,76,,,no
+Outpatient Pharmacy,Master Patient Index VistA,8,,,no
+Outpatient Pharmacy,Mental Health,6,,,no
+Outpatient Pharmacy,National Drug File,38,,,no
+Outpatient Pharmacy,Order Entry Results Reporting,66,,wave 2,no
+Outpatient Pharmacy,Pharmacy Benefits Management,2,,wave 4,no
+Outpatient Pharmacy,Pharmacy Data Management,119,,,no
+Outpatient Pharmacy,Registration,303,,,no
+Outpatient Pharmacy,Scheduling,14,,wave 2,no
+Outpatient Pharmacy,Text Integration Utility,4,,,no
+Outpatient Pharmacy,Toolkit,15,,,no
+Outpatient Pharmacy,VA FileMan,1595,,,no
+Outpatient Pharmacy,VDEF,3,,,no
+Outpatient Pharmacy,Web Services Client,14,,,no
+Outpatient Pharmacy,Womens Health,4,,,no
+PAID,Health Level Seven,1,,,no
+PAID,Kernel,136,,,no
+PAID,List Manager,15,,wave 3,no
+PAID,MailMan,22,,,no
+PAID,Nursing Service,1,,,no
+PAID,Quality Assurance Integration,4,,,no
+PAID,Registration,5,,,no
+PAID,VA FileMan,478,,,no
+PCE Patient Care Encounter,CPT HCPCS Codes,40,,,no
+PCE Patient Care Encounter,Clinical Reminders,1,,,no
+PCE Patient Care Encounter,DRG Grouper,58,,,no
+PCE Patient Care Encounter,Health Data and Informatics,2,,,no
+PCE Patient Care Encounter,Health Level Seven,1,,,no
+PCE Patient Care Encounter,Integrated Billing,9,,,no
+PCE Patient Care Encounter,Kernel,287,,,no
+PCE Patient Care Encounter,Lexicon Utility,30,,,no
+PCE Patient Care Encounter,List Manager,40,,wave 3,no
+PCE Patient Care Encounter,MailMan,20,,,no
+PCE Patient Care Encounter,Master Patient Index VistA,2,,,no
+PCE Patient Care Encounter,National Drug File,1,,,no
+PCE Patient Care Encounter,Outpatient Pharmacy,1,,,no
+PCE Patient Care Encounter,Problem List,1,,wave 2,no
+PCE Patient Care Encounter,Registration,61,,,no
+PCE Patient Care Encounter,Scheduling,54,,wave 2,no
+PCE Patient Care Encounter,Toolkit,14,,,no
+PCE Patient Care Encounter,VA FileMan,463,,,no
+Palo Alto HCS,Authorization Subscription,1,,,no
+Palo Alto HCS,Dietetics,4,,,no
+Palo Alto HCS,Health Summary,4,,,no
+Palo Alto HCS,Inpatient Medications,3,,,no
+Palo Alto HCS,Kernel,3,,,no
+Palo Alto HCS,List Manager,4,,wave 3,no
+Palo Alto HCS,MailMan,6,,,no
+Palo Alto HCS,Outpatient Pharmacy,4,,,no
+Palo Alto HCS,Registration,4,,,no
+Palo Alto HCS,Text Integration Utility,13,,,no
+Palo Alto HCS,VA FileMan,12,,,no
+Patient Assessment Documentation,Adverse Reaction Tracking,1,,,no
+Patient Assessment Documentation,Authorization Subscription,1,,,no
+Patient Assessment Documentation,General Medical Record - Vitals,2,,wave 2,no
+Patient Assessment Documentation,Kernel,3,,,no
+Patient Assessment Documentation,Lab Service,3,,,no
+Patient Assessment Documentation,Scheduling,1,,wave 2,no
+Patient Assessment Documentation,VA FileMan,15,,,no
+Patient Data Exchange,Adverse Reaction Tracking,1,wave 3,,yes
+Patient Data Exchange,Health Summary,1,wave 3,,yes
+Patient Data Exchange,Integrated Billing,6,wave 3,,yes
+Patient Data Exchange,Kernel,8,wave 3,,yes
+Patient Data Exchange,List Manager,58,wave 3,wave 3,no
+Patient Data Exchange,MailMan,9,wave 3,,yes
+Patient Data Exchange,Order Entry Results Reporting,1,wave 3,wave 2,no
+Patient Data Exchange,Outpatient Pharmacy,1,wave 3,,yes
+Patient Data Exchange,Registration,31,wave 3,,yes
+Patient Data Exchange,Scheduling,1,wave 3,wave 2,no
+Patient Data Exchange,VA FileMan,83,wave 3,,yes
+Patient Representative,Kernel,2,,,no
+Patient Representative,MailMan,1,,,no
+Patient Representative,VA FileMan,4,,,no
+Pharmacy Benefits Management,Adverse Reaction Tracking,1,wave 4,,yes
+Pharmacy Benefits Management,DRG Grouper,4,wave 4,,yes
+Pharmacy Benefits Management,Health Level Seven,1,wave 4,,yes
+Pharmacy Benefits Management,Kernel,17,wave 4,,yes
+Pharmacy Benefits Management,Lab Service,1,wave 4,,yes
+Pharmacy Benefits Management,List Manager,5,wave 4,wave 3,no
+Pharmacy Benefits Management,MailMan,28,wave 4,,yes
+Pharmacy Benefits Management,Master Patient Index VistA,7,wave 4,,yes
+Pharmacy Benefits Management,National Drug File,10,wave 4,,yes
+Pharmacy Benefits Management,Registration,14,wave 4,,yes
+Pharmacy Benefits Management,Scheduling,1,wave 4,wave 2,no
+Pharmacy Benefits Management,VA FileMan,63,wave 4,,yes
+Pharmacy Data Management,General Medical Record - Vitals,2,,wave 2,no
+Pharmacy Data Management,Health Data and Informatics,3,,,no
+Pharmacy Data Management,Health Level Seven,4,,,no
+Pharmacy Data Management,IFCAP,2,,IFCAP sample,no
+Pharmacy Data Management,Inpatient Medications,18,,,no
+Pharmacy Data Management,Kernel,136,,,no
+Pharmacy Data Management,List Manager,4,,wave 3,no
+Pharmacy Data Management,M XML Parser,46,,,no
+Pharmacy Data Management,MailMan,41,,,no
+Pharmacy Data Management,Master Patient Index VistA,1,,,no
+Pharmacy Data Management,National Drug File,104,,,no
+Pharmacy Data Management,Order Entry Results Reporting,3,,wave 2,no
+Pharmacy Data Management,Outpatient Pharmacy,4,,,no
+Pharmacy Data Management,Registration,8,,,no
+Pharmacy Data Management,Toolkit,18,,,no
+Pharmacy Data Management,VA FileMan,427,,,no
+Pharmacy Data Management,Web Services Client,14,,,no
+Pharmacy Prescription Practice,Kernel,2,,,no
+Pharmacy Prescription Practice,MailMan,1,,,no
+Pharmacy Prescription Practice,VA FileMan,4,,,no
+Phoenix VAMC,Dietetics,1,,,no
+Phoenix VAMC,Outpatient Pharmacy,1,,,no
+Phoenix VAMC,Registration,3,,,no
+Phoenix VAMC,Text Integration Utility,2,,,no
+Phoenix VAMC,VA FileMan,3,,,no
+Police and Security,Kernel,8,,,no
+Police and Security,MailMan,7,,,no
+Police and Security,Registration,2,,,no
+Police and Security,VA FileMan,188,,,no
+Problem List,Automated Information Collection System,2,wave 2,,yes
+Problem List,DRG Grouper,82,wave 2,,yes
+Problem List,Health Summary,3,wave 2,,yes
+Problem List,Kernel,77,wave 2,,yes
+Problem List,Lexicon Utility,26,wave 2,,yes
+Problem List,List Manager,21,wave 2,wave 3,yes
+Problem List,MailMan,7,wave 2,,yes
+Problem List,Order Entry Results Reporting,2,wave 2,wave 2,no
+Problem List,PCE Patient Care Encounter,5,wave 2,,yes
+Problem List,Registration,18,wave 2,,yes
+Problem List,Scheduling,1,wave 2,wave 2,no
+Problem List,Toolkit,3,wave 2,,yes
+Problem List,VA FileMan,91,wave 2,,yes
+Progress Notes,VA FileMan,7,,,no
+Prosthetics,CPT HCPCS Codes,2,,,no
+Prosthetics,Consult Request Tracking,7,,,no
+Prosthetics,DRG Grouper,27,,,no
+Prosthetics,Health Level Seven,1,,,no
+Prosthetics,IFCAP,29,,IFCAP sample,no
+Prosthetics,Integrated Billing,15,,,no
+Prosthetics,Kernel,152,,,no
+Prosthetics,Lexicon Utility,4,,,no
+Prosthetics,List Manager,31,,wave 3,no
+Prosthetics,MailMan,20,,,no
+Prosthetics,Master Patient Index VistA,3,,,no
+Prosthetics,Order Entry Results Reporting,2,,wave 2,no
+Prosthetics,PCE Patient Care Encounter,2,,,no
+Prosthetics,Police and Security,1,,,no
+Prosthetics,Registration,190,,,no
+Prosthetics,Toolkit,1,,,no
+Prosthetics,VA FileMan,843,,,no
+Prosthetics Vision 4 Sight II,Kernel,9,,,no
+Prosthetics Vision 4 Sight II,List Manager,1,,wave 3,no
+Prosthetics Vision 4 Sight II,Prosthetics,54,,,no
+Prosthetics Vision 4 Sight II,Registration,12,,,no
+Prosthetics Vision 4 Sight II,VA FileMan,11,,,no
+Providence VAMC,CPT HCPCS Codes,2,,,no
+Providence VAMC,Health Summary,9,,,no
+Providence VAMC,List Manager,1,,wave 3,no
+Providence VAMC,Mental Health,1,,,no
+Providence VAMC,Registration,5,,,no
+Providence VAMC,Text Integration Utility,2,,,no
+Providence VAMC,VA FileMan,4,,,no
+Quality Assurance Integration,Kernel,1,,,no
+Quality Assurance Integration,VA FileMan,34,,,no
+Quasar,Automated Medical Information Exchange,4,,,no
+Quasar,CPT HCPCS Codes,9,,,no
+Quasar,DRG Grouper,20,,,no
+Quasar,Kernel,20,,,no
+Quasar,Lexicon Utility,2,,,no
+Quasar,MailMan,6,,,no
+Quasar,Master Patient Index VistA,2,,,no
+Quasar,PCE Patient Care Encounter,4,,,no
+Quasar,Registration,33,,,no
+Quasar,VA FileMan,326,,,no
+RPC Broker,Health Level Seven,3,,,no
+RPC Broker,Kernel,36,,,no
+RPC Broker,M XML Parser,3,,,no
+RPC Broker,Toolkit,3,,,no
+RPC Broker,VA FileMan,6,,,no
+Radiology Nuclear Medicine,Adverse Reaction Tracking,7,,,no
+Radiology Nuclear Medicine,CPT HCPCS Codes,7,,,no
+Radiology Nuclear Medicine,DRG Grouper,2,,,no
+Radiology Nuclear Medicine,Fee Basis,7,,,no
+Radiology Nuclear Medicine,General Medical Record - Vitals,3,,wave 2,no
+Radiology Nuclear Medicine,Health Data and Informatics,2,,,no
+Radiology Nuclear Medicine,Health Level Seven,31,,,no
+Radiology Nuclear Medicine,Imaging,5,,,no
+Radiology Nuclear Medicine,Integrated Billing,5,,,no
+Radiology Nuclear Medicine,Kernel,428,,,no
+Radiology Nuclear Medicine,List Manager,2,,wave 3,no
+Radiology Nuclear Medicine,M XML Parser,2,,,no
+Radiology Nuclear Medicine,MailMan,41,,,no
+Radiology Nuclear Medicine,Order Entry Results Reporting,6,,wave 2,no
+Radiology Nuclear Medicine,PCE Patient Care Encounter,3,,,no
+Radiology Nuclear Medicine,Pharmacy Data Management,1,,,no
+Radiology Nuclear Medicine,RPC Broker,1,,,no
+Radiology Nuclear Medicine,Record Tracking,4,,,no
+Radiology Nuclear Medicine,Registration,45,,,no
+Radiology Nuclear Medicine,Scheduling,9,,wave 2,no
+Radiology Nuclear Medicine,Toolkit,1,,,no
+Radiology Nuclear Medicine,VA FileMan,830,,,no
+Real Time Location System,IFCAP,1,,IFCAP sample,no
+Real Time Location System,Kernel,9,,,no
+Real Time Location System,VA FileMan,9,,,no
+Real Time Location System,Web Services Client,3,,,no
+Record Tracking,Kernel,10,,,no
+Record Tracking,MailMan,7,,,no
+Record Tracking,Registration,5,,,no
+Record Tracking,Scheduling,2,,wave 2,no
+Record Tracking,VA FileMan,480,,,no
+Registration,CPT HCPCS Codes,10,,,no
+Registration,Clinical Information Resource Network,1,,wave 3,no
+Registration,Clinical Reminders,1,,,no
+Registration,DRG Grouper,106,,,no
+Registration,Electronic Health Modernization,2,,,no
+Registration,Enrollment Application System,8,,,no
+Registration,Generic Code Sheet,2,,wave 1,no
+Registration,HINQ,7,,,no
+Registration,Health Data and Informatics,2,,,no
+Registration,Health Level Seven,144,,,no
+Registration,Health Summary,1,,,no
+Registration,Income Verification Match,20,,,no
+Registration,Inpatient Medications,1,,,no
+Registration,Integrated Billing,49,,,no
+Registration,Kernel,1219,,,no
+Registration,Lexicon Utility,10,,,no
+Registration,List Manager,245,,wave 3,no
+Registration,MailMan,181,,,no
+Registration,Master Patient Index VistA,103,,,no
+Registration,National Drug File,2,,,no
+Registration,ODS,40,,,no
+Registration,Order Entry Results Reporting,5,,wave 2,no
+Registration,Outpatient Pharmacy,1,,,no
+Registration,PCE Patient Care Encounter,28,,,no
+Registration,Pharmacy Data Management,1,,,no
+Registration,RPC Broker,1,,,no
+Registration,Radiology Nuclear Medicine,1,,,no
+Registration,Record Tracking,3,,,no
+Registration,Scheduling,70,,wave 2,no
+Registration,Text Integration Utility,3,,,no
+Registration,Toolkit,24,,,no
+Registration,Uncategorized,1,,,no
+Registration,VA FileMan,4496,,,no
+Registration,VistALink,3,,,no
+Registration,Web Services Client,9,,,no
+Release Of Information,Kernel,15,,,no
+Release Of Information,Master Patient Index VistA,1,,,no
+Release Of Information,Registration,1,,,no
+Release Of Information,Toolkit,3,,,no
+Release Of Information,VA FileMan,32,,,no
+Remote Order Entry System,Kernel,2,wave 1,,yes
+Remote Order Entry System,MailMan,6,wave 1,,yes
+Remote Order Entry System,Master Patient Index VistA,1,wave 1,,yes
+Remote Order Entry System,Registration,19,wave 1,,yes
+Remote Order Entry System,VA FileMan,126,wave 1,,yes
+Run Time Library,Clinical Information Resource Network,17,,wave 3,no
+Run Time Library,Kernel,22,,,no
+Run Time Library,MailMan,1,,,no
+Run Time Library,Registration,1,,,no
+Run Time Library,Toolkit,1,,,no
+Run Time Library,VA FileMan,11,,,no
+Salt Lake OIFO,Kernel,8,,,no
+Salt Lake OIFO,MailMan,1,,,no
+Salt Lake OIFO,Text Integration Utility,3,,,no
+Salt Lake OIFO,VA FileMan,7,,,no
+Scheduling,Accounts Receivable,1,wave 2,wave 1,no
+Scheduling,Authorization Subscription,2,wave 2,,yes
+Scheduling,Automated Medical Information Exchange,11,wave 2,,yes
+Scheduling,CPT HCPCS Codes,24,wave 2,,yes
+Scheduling,Consult Request Tracking,4,wave 2,,yes
+Scheduling,DRG Grouper,34,wave 2,,yes
+Scheduling,DSS Extracts,1,wave 2,,yes
+Scheduling,Enrollment Application System,6,wave 2,,yes
+Scheduling,Fee Basis,1,wave 2,,yes
+Scheduling,Health Level Seven,29,wave 2,,yes
+Scheduling,Integrated Billing,18,wave 2,,yes
+Scheduling,Kernel,1147,wave 2,,yes
+Scheduling,List Manager,228,wave 2,wave 3,yes
+Scheduling,M XML Parser,2,wave 2,,yes
+Scheduling,MailMan,179,wave 2,,yes
+Scheduling,Master Patient Index VistA,19,wave 2,,yes
+Scheduling,Mental Health,1,wave 2,,yes
+Scheduling,ODS,3,wave 2,,yes
+Scheduling,Order Entry Results Reporting,8,wave 2,wave 2,no
+Scheduling,Outpatient Pharmacy,1,wave 2,,yes
+Scheduling,PCE Patient Care Encounter,66,wave 2,,yes
+Scheduling,RPC Broker,1,wave 2,,yes
+Scheduling,Record Tracking,3,wave 2,,yes
+Scheduling,Registration,566,wave 2,,yes
+Scheduling,Text Integration Utility,1,wave 2,,yes
+Scheduling,Toolkit,13,wave 2,,yes
+Scheduling,VA FileMan,2374,wave 2,,yes
+Scheduling,Web Services Client,8,wave 2,,yes
+Screen Handler for Fileman,VA FileMan,25,,,no
+Shift Handoff Tool,Kernel,19,,,no
+Shift Handoff Tool,Order Entry Results Reporting,8,,wave 2,no
+Shift Handoff Tool,Registration,14,,,no
+Shift Handoff Tool,Scheduling,1,,wave 2,no
+Shift Handoff Tool,Toolkit,8,,,no
+Shift Handoff Tool,VA FileMan,20,,,no
+Silver Sprint OIFO Applications,Kernel,3,,,no
+Silver Sprint OIFO Applications,MailMan,1,,,no
+Silver Sprint OIFO Applications,VA FileMan,5,,,no
+Social Work,Kernel,2,,,no
+Social Work,MailMan,1,,,no
+Social Work,VA FileMan,4,,,no
+Spinal Cord Dysfunction,VA FileMan,2,,,no
+Suicide Hotline,Integrated Billing,1,,,no
+Suicide Hotline,Registration,2,,,no
+Suicide Hotline,VA FileMan,5,,,no
+Surgery,Adverse Reaction Tracking,2,,,no
+Surgery,Authorization Subscription,1,,,no
+Surgery,CPT HCPCS Codes,95,,,no
+Surgery,DRG Grouper,13,,,no
+Surgery,General Medical Record - Vitals,5,,wave 2,no
+Surgery,Health Level Seven,22,,,no
+Surgery,Inpatient Medications,1,,,no
+Surgery,Integrated Billing,5,,,no
+Surgery,Kernel,75,,,no
+Surgery,Lab Service,2,,,no
+Surgery,Lexicon Utility,5,,,no
+Surgery,MailMan,35,,,no
+Surgery,Master Patient Index VistA,1,,,no
+Surgery,Order Entry Results Reporting,5,,wave 2,no
+Surgery,PCE Patient Care Encounter,6,,,no
+Surgery,Pharmacy Data Management,2,,,no
+Surgery,Registration,247,,,no
+Surgery,Text Integration Utility,10,,,no
+Surgery,VA FileMan,901,,,no
+Survey Generator,Kernel,5,,,no
+Survey Generator,MailMan,5,,,no
+Survey Generator,Registration,3,,,no
+Survey Generator,VA FileMan,90,,,no
+Text Integration Utility,Adverse Reaction Tracking,2,,,no
+Text Integration Utility,Authorization Subscription,40,,,no
+Text Integration Utility,CPT HCPCS Codes,3,,,no
+Text Integration Utility,Clinical Procedures,3,,,no
+Text Integration Utility,Clinical Reminders,1,,,no
+Text Integration Utility,Consult Request Tracking,10,,,no
+Text Integration Utility,DRG Grouper,2,,,no
+Text Integration Utility,General Medical Record - Vitals,2,,wave 2,no
+Text Integration Utility,Health Data and Informatics,1,,,no
+Text Integration Utility,Health Level Seven,8,,,no
+Text Integration Utility,Health Summary,11,,,no
+Text Integration Utility,Kernel,401,,,no
+Text Integration Utility,Lexicon Utility,3,,,no
+Text Integration Utility,List Manager,166,,wave 3,no
+Text Integration Utility,MailMan,28,,,no
+Text Integration Utility,Master Patient Index VistA,1,,,no
+Text Integration Utility,Order Entry Results Reporting,2,,wave 2,no
+Text Integration Utility,Outpatient Pharmacy,2,,,no
+Text Integration Utility,PCE Patient Care Encounter,14,,,no
+Text Integration Utility,Problem List,1,,wave 2,no
+Text Integration Utility,RPC Broker,10,,,no
+Text Integration Utility,Registration,65,,,no
+Text Integration Utility,Scheduling,9,,wave 2,no
+Text Integration Utility,Toolkit,13,,,no
+Text Integration Utility,VA FileMan,682,,,no
+Text Integration Utility,Web Services Client,4,,,no
+Text Integration Utility,Womens Health,1,,,no
+Toolkit,Clinical Information Resource Network,2,,wave 3,no
+Toolkit,Health Data and Informatics,1,,,no
+Toolkit,Inpatient Medications,1,,,no
+Toolkit,Kernel,156,,,no
+Toolkit,List Manager,37,,wave 3,no
+Toolkit,MailMan,37,,,no
+Toolkit,Master Patient Index VistA,2,,,no
+Toolkit,RPC Broker,2,,,no
+Toolkit,Registration,9,,,no
+Toolkit,VA FileMan,261,,,no
+Toolkit,Web Services Client,1,,,no
+Uncategorized,A1BF Response Time,9,,,no
+Uncategorized,Accounts Receivable,6,,wave 1,no
+Uncategorized,Adverse Reaction Tracking,1,,,no
+Uncategorized,Authorization Subscription,2,,,no
+Uncategorized,Automated Lab Instruments,4,,,no
+Uncategorized,Birmingham CIOFO,4,,,no
+Uncategorized,DRG Grouper,2,,,no
+Uncategorized,Dietetics,3,,,no
+Uncategorized,Fee Basis,16,,,no
+Uncategorized,General Medical Record - Vitals,1,,wave 2,no
+Uncategorized,Health Level Seven,1,,,no
+Uncategorized,Health Summary,15,,,no
+Uncategorized,IFCAP,6,,IFCAP sample,no
+Uncategorized,Inpatient Medications,25,,,no
+Uncategorized,Integrated Billing,16,,,no
+Uncategorized,Kernel,164,,,no
+Uncategorized,Lab Service,15,,,no
+Uncategorized,List Manager,12,,wave 3,no
+Uncategorized,MailMan,28,,,no
+Uncategorized,Master Patient Index VistA,3,,,no
+Uncategorized,Medicine,1,,,no
+Uncategorized,Mental Health,2,,,no
+Uncategorized,Network Health Exchange,1,,,no
+Uncategorized,ODS,8,,,no
+Uncategorized,Oncology,3,,,no
+Uncategorized,Order Entry Results Reporting,11,,wave 2,no
+Uncategorized,Outpatient Pharmacy,11,,,no
+Uncategorized,Palo Alto HCS,1,,,no
+Uncategorized,Problem List,2,,wave 2,no
+Uncategorized,Radiology Nuclear Medicine,9,,,no
+Uncategorized,Record Tracking,3,,,no
+Uncategorized,Registration,50,,,no
+Uncategorized,Scheduling,33,,wave 2,no
+Uncategorized,Surgery,4,,,no
+Uncategorized,Text Integration Utility,5,,,no
+Uncategorized,Toolkit,3,,,no
+Uncategorized,VA FileMan,564,,,no
+Utilization Management Rollup,Integrated Billing,14,,,no
+Utilization Management Rollup,Kernel,1,,,no
+Utilization Management Rollup,List Manager,5,,wave 3,no
+Utilization Management Rollup,MailMan,3,,,no
+Utilization Management Rollup,Registration,4,,,no
+Utilization Management Rollup,VA FileMan,37,,,no
+Utilization Review,Registration,10,,,no
+Utilization Review,VA FileMan,274,,,no
+VA Certified Components - DSSI,CPT HCPCS Codes,5,,,no
+VA Certified Components - DSSI,DRG Grouper,4,,,no
+VA Certified Components - DSSI,Integrated Billing,1,,,no
+VA Certified Components - DSSI,Kernel,67,,,no
+VA Certified Components - DSSI,Lexicon Utility,1,,,no
+VA Certified Components - DSSI,Master Patient Index VistA,3,,,no
+VA Certified Components - DSSI,PCE Patient Care Encounter,3,,,no
+VA Certified Components - DSSI,RPC Broker,2,,,no
+VA Certified Components - DSSI,Registration,17,,,no
+VA Certified Components - DSSI,Scheduling,4,,wave 2,no
+VA Certified Components - DSSI,Toolkit,3,,,no
+VA Certified Components - DSSI,VA FileMan,59,,,no
+VA FileMan,Kernel,51,,,no
+VA FileMan,List Manager,4,,wave 3,no
+VA FileMan,MailMan,8,,,no
+VA FileMan,Master Patient Index VistA,1,,,no
+VA FileMan,RPC Broker,1,,,no
+VA FileMan,Toolkit,2,,,no
+VA Point of Service,Accounts Receivable,1,,wave 1,no
+VA Point of Service,Enrollment Application System,1,,,no
+VA Point of Service,General Medical Record - Vitals,3,,wave 2,no
+VA Point of Service,Health Level Seven,3,,,no
+VA Point of Service,Integrated Billing,2,,,no
+VA Point of Service,Kernel,34,,,no
+VA Point of Service,Master Patient Index VistA,4,,,no
+VA Point of Service,National Drug File,1,,,no
+VA Point of Service,Order Entry Results Reporting,1,,wave 2,no
+VA Point of Service,Registration,20,,,no
+VA Point of Service,Scheduling,9,,wave 2,no
+VA Point of Service,VA FileMan,36,,,no
+VBECS,CPT HCPCS Codes,2,,,no
+VBECS,Kernel,57,,,no
+VBECS,Lab Service,6,,,no
+VBECS,M XML Parser,1,,,no
+VBECS,MailMan,5,,,no
+VBECS,Master Patient Index VistA,3,,,no
+VBECS,Registration,8,,,no
+VBECS,Toolkit,1,,,no
+VBECS,VA FileMan,67,,,no
+VBECS,VistALink,21,,,no
+VDEF,Health Level Seven,4,,,no
+VDEF,Kernel,10,,,no
+VDEF,MailMan,1,,,no
+VDEF,VA FileMan,12,,,no
+VPE Shell,Kernel,16,,,no
+VPE Shell,MailMan,2,,,no
+VPE Shell,Toolkit,2,,,no
+VPE Shell,VA FileMan,86,,,no
+Vendor - Audiofax Inc,MailMan,1,,,no
+Vendor - Audiofax Inc,Outpatient Pharmacy,7,,,no
+Vendor - Audiofax Inc,VA FileMan,2,,,no
+Vendor - Document Storage Systems,Adverse Reaction Tracking,3,,,no
+Vendor - Document Storage Systems,CPT HCPCS Codes,2,,,no
+Vendor - Document Storage Systems,Consult Request Tracking,2,,,no
+Vendor - Document Storage Systems,DRG Grouper,3,,,no
+Vendor - Document Storage Systems,Dietetics,1,,,no
+Vendor - Document Storage Systems,General Medical Record - Vitals,2,,wave 2,no
+Vendor - Document Storage Systems,Income Verification Match,1,,,no
+Vendor - Document Storage Systems,Inpatient Medications,1,,,no
+Vendor - Document Storage Systems,Integrated Billing,7,,,no
+Vendor - Document Storage Systems,Kernel,66,,,no
+Vendor - Document Storage Systems,Lab Service,11,,,no
+Vendor - Document Storage Systems,List Manager,6,,wave 3,no
+Vendor - Document Storage Systems,MailMan,1,,,no
+Vendor - Document Storage Systems,Medicine,2,,,no
+Vendor - Document Storage Systems,Order Entry Results Reporting,7,,wave 2,no
+Vendor - Document Storage Systems,Outpatient Pharmacy,1,,,no
+Vendor - Document Storage Systems,PCE Patient Care Encounter,6,,,no
+Vendor - Document Storage Systems,Problem List,16,,wave 2,no
+Vendor - Document Storage Systems,Radiology Nuclear Medicine,2,,,no
+Vendor - Document Storage Systems,Record Tracking,2,,,no
+Vendor - Document Storage Systems,Registration,26,,,no
+Vendor - Document Storage Systems,Scheduling,12,,wave 2,no
+Vendor - Document Storage Systems,Surgery,1,,,no
+Vendor - Document Storage Systems,Text Integration Utility,13,,,no
+Vendor - Document Storage Systems,Toolkit,6,,,no
+Vendor - Document Storage Systems,VA Certified Components - DSSI,17,,,no
+Vendor - Document Storage Systems,VA FileMan,85,,,no
+Vendor - ISI,Automated Lab Instruments,1,,,no
+Vendor - ISI,Imaging,11,,,no
+Vendor - ISI,Kernel,30,,,no
+Vendor - ISI,Lab Service,51,,,no
+Vendor - ISI,Outpatient Pharmacy,1,,,no
+Vendor - ISI,Problem List,1,,wave 2,no
+Vendor - ISI,Radiology Nuclear Medicine,9,,,no
+Vendor - ISI,Scheduling,1,,wave 2,no
+Vendor - ISI,VA FileMan,34,,,no
+Vendor - Pioneer,VA FileMan,1,,,no
+Veterans Data Integration and Federation,Kernel,1,,,no
+Veterans Data Integration and Federation,VA FileMan,3,,,no
+Virtual Patient Record,Adverse Reaction Tracking,6,,,no
+Virtual Patient Record,CMOP,1,,wave 4,no
+Virtual Patient Record,CPT HCPCS Codes,13,,,no
+Virtual Patient Record,Clinical Procedures,1,,,no
+Virtual Patient Record,Clinical Reminders,1,,,no
+Virtual Patient Record,Consult Request Tracking,1,,,no
+Virtual Patient Record,DRG Grouper,13,,,no
+Virtual Patient Record,Enterprise Terminology Services,2,,,no
+Virtual Patient Record,General Medical Record - Vitals,14,,wave 2,no
+Virtual Patient Record,Integrated Billing,3,,,no
+Virtual Patient Record,Kernel,137,,,no
+Virtual Patient Record,Lab Service,7,,,no
+Virtual Patient Record,Lexicon Utility,2,,,no
+Virtual Patient Record,List Manager,1,,wave 3,no
+Virtual Patient Record,MailMan,2,,,no
+Virtual Patient Record,Master Patient Index VistA,12,,,no
+Virtual Patient Record,National Drug File,1,,,no
+Virtual Patient Record,Order Entry Results Reporting,21,,wave 2,no
+Virtual Patient Record,Outpatient Pharmacy,2,,,no
+Virtual Patient Record,PCE Patient Care Encounter,2,,,no
+Virtual Patient Record,Pharmacy Data Management,3,,,no
+Virtual Patient Record,Registration,43,,,no
+Virtual Patient Record,Scheduling,20,,wave 2,no
+Virtual Patient Record,Text Integration Utility,11,,,no
+Virtual Patient Record,Toolkit,5,,,no
+Virtual Patient Record,VA FileMan,111,,,no
+VistA Integration Adapter,CPT HCPCS Codes,4,,,no
+VistA Integration Adapter,Consult Request Tracking,2,,,no
+VistA Integration Adapter,DRG Grouper,3,,,no
+VistA Integration Adapter,Health Summary,1,,,no
+VistA Integration Adapter,Inpatient Medications,1,,,no
+VistA Integration Adapter,Kernel,18,,,no
+VistA Integration Adapter,Lab Service,1,,,no
+VistA Integration Adapter,Lexicon Utility,6,,,no
+VistA Integration Adapter,Order Entry Results Reporting,1,,wave 2,no
+VistA Integration Adapter,PCE Patient Care Encounter,3,,,no
+VistA Integration Adapter,Pharmacy Data Management,1,,,no
+VistA Integration Adapter,Problem List,2,,wave 2,no
+VistA Integration Adapter,Registration,8,,,no
+VistA Integration Adapter,Scheduling,3,,wave 2,no
+VistA Integration Adapter,Text Integration Utility,1,,,no
+VistA Integration Adapter,Toolkit,3,,,no
+VistA Integration Adapter,VA FileMan,12,,,no
+VistA Web,VA FileMan,1,,,no
+VistALink,Foundations,3,,,no
+VistALink,Kernel,25,,,no
+VistALink,M XML Parser,1,,,no
+VistALink,VA FileMan,14,,,no
+VistALink,VistALink Security,5,,,no
+VistALink Security,Kernel,31,,,no
+VistALink Security,VA FileMan,4,,,no
+VistALink Security,VistALink,10,,,no
+Visual Impairment Service Team,Kernel,3,,,no
+Visual Impairment Service Team,MailMan,3,,,no
+Visual Impairment Service Team,Master Patient Index VistA,1,,,no
+Visual Impairment Service Team,Registration,35,,,no
+Visual Impairment Service Team,Toolkit,2,,,no
+Visual Impairment Service Team,VA FileMan,51,,,no
+Voluntary Timekeeping,Kernel,2,,,no
+Voluntary Timekeeping,MailMan,1,,,no
+Voluntary Timekeeping,VA FileMan,5,,,no
+WEBVRAM,Kernel,3,,,no
+WEBVRAM,Toolkit,1,,,no
+WEBVRAM,VA FileMan,2,,,no
+Washington VAMC,Kernel,1,,,no
+Washington VAMC,VA FileMan,2,,,no
+Web Services Client,Kernel,17,,,no
+Web Services Client,List Manager,18,,wave 3,no
+Web Services Client,VA FileMan,27,,,no
+West Palm Beach VAMC,Kernel,18,,,no
+West Palm Beach VAMC,List Manager,1,,wave 3,no
+West Palm Beach VAMC,MailMan,9,,,no
+West Palm Beach VAMC,Registration,2,,,no
+West Palm Beach VAMC,VA FileMan,24,,,no
+Womens Health,Clinical Reminders,3,,,no
+Womens Health,Health Summary,7,,,no
+Womens Health,Kernel,122,,,no
+Womens Health,Lexicon Utility,1,,,no
+Womens Health,MailMan,14,,,no
+Womens Health,Order Entry Results Reporting,1,,wave 2,no
+Womens Health,PCE Patient Care Encounter,2,,,no
+Womens Health,Registration,11,,,no
+Womens Health,Scheduling,2,,wave 2,no
+Womens Health,Toolkit,2,,,no
+Womens Health,VA FileMan,131,,,no
+Wounded Injured and Ill Warriors,Kernel,7,,,no
+Wounded Injured and Ill Warriors,List Manager,12,,wave 3,no
+Wounded Injured and Ill Warriors,MailMan,4,,,no
+Wounded Injured and Ill Warriors,Registration,7,,,no
+Wounded Injured and Ill Warriors,VA FileMan,15,,,no

@@ -1,0 +1,17 @@
+rank,package,namespaces,domain,routines,lines_of_m,share_pct,ranking_routines,ranking_share_pct,ranking_data_status
+1,Scheduling,SD|SC,Clinical Care & Orders,1830,225049,4.62,1739,4.58,verified_exact
+2,Order Entry / Results Reporting (CPRS),OR|OCX,Clinical Care & Orders,1433,195629,3.62,1390,3.66,verified_exact
+3,IFCAP,PRC|PRX,"Revenue, Billing & Supply",1640,118645,4.14,1375,3.62,verified_exact
+4,Accounts Receivable,PRCA|RC,"Revenue, Billing & Supply",789,104356,1.99,751,1.98,verified_exact
+5,General Medical Record - Vitals,GMRV|GMV,Clinical Care & Orders,287,16700,0.72,286,0.75,verified_exact
+6,E Claims Management Engine,BPS,"Revenue, Billing & Supply",220,35964,0.56,228,0.60,verified_exact
+7,Patient Data Exchange,VAQ,Infrastructure & Integration,188,16372,0.47,182,0.48,verified_exact
+8,CMOP,PSX,Pharmacy & Diagnostics,143,11307,0.36,149,0.39,verified_exact
+9,Clinical Info Resource Network,RG,Infrastructure & Integration,125,11076,0.32,123,0.32,verified_exact
+10,Dental,DENT,Clinical Care & Orders,147,12561,0.37,116,0.31,verified_exact
+11,Pharmacy Benefits Management,PSU,Pharmacy & Diagnostics,121,14288,0.31,108,0.28,verified_exact
+12,Remote Order Entry System,RMPF,"Revenue, Billing & Supply",140,8332,0.35,92,0.24,verified_exact
+13,Occurrence Screen,QAO,Clinical Care & Orders,90,4884,0.23,86,0.23,verified_exact
+14,Problem List,GMPL,Clinical Care & Orders,95,10835,0.24,66,0.17,verified_exact
+15,Generic Code Sheet,GEC,"Revenue, Billing & Supply",50,2866,0.13,50,0.13,verified_exact
+16,List Manager,VALM,Infrastructure & Integration,48,3064,0.12,41,0.11,verified_exact
