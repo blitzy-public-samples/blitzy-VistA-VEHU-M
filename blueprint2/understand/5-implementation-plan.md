@@ -607,9 +607,9 @@ No adjacent phases are merged. Gates without recorded evidence are design intent
 
 **Markings.** Labeled assumptions make durations, finishes and effort hours illustrative.
 
-**Summary.** Variant B reaches M-13 in Quarter 42 if unsized windows hold (Implementation plan, Blitzy transformation roadmap). Contracts and acceptance bind. Sized work: 1,927,108 person-hours, excluding unsized controls, ports and interfaces. Closure capacity is uncertain. This schedule ends when the code modernization is complete (M-13). Moving data off M and retiring M follow as later program phases and are not scheduled here.
+**Summary.** Variant B: 1,927,108 person-hours for sized work (excludes unsized controls, ports, interfaces, set-asides). Acceptance and contracts bind; closure capacity remains uncertain. M-13: Quarter 42 if unsized windows hold (Implementation plan, Blitzy transformation roadmap). This schedule ends when the code modernization is complete (M-13). Moving data off M and retiring M follow as later program phases and are not scheduled here.
 
-**Execution model.** Experienced Variant A teams use developer-led AI. Variant B accelerators, agents and automated behavioral comparison overlap preparation, finishing sooner at equal effort. M, Rust and test specialists staff streams. Both credit documents 1 to 5, IFCAP plan, thin-slice port, harness and evidence.
+**Execution model.** Experienced Variant A uses developer-led AI. Variant B’s accelerators, agents and automated behavioral comparison overlap preparation, shortening delivery at equal effort. Both use M, Rust and test specialists, crediting documents 1 to 5, IFCAP plan, delivered port, harness and evidence.
 
 **Planning assumptions.** Milestones: Implementation plan, Blitzy transformation roadmap. 〃 repeats above.
 
@@ -619,27 +619,27 @@ No adjacent phases are merged. Gates without recorded evidence are design intent
 
 | Assumption | Value used | Basis | Confidence | Affected milestones | Who validates |
 | --- | --- | --- | --- | --- | --- |
-| IFCAP basis | Demanding IFCAP proxy | `blueprint/tools/plan/tiers.csv`: 330 of 619 options in Tier 3; no package comparison | Low | M-07 to M-13 | Customer |
-| IFCAP baseline | 31,133 gross, 30,867 net hours | Single effort-plan port; fixed across variants | Medium | M-02 to M-05 | 〃 |
-| Independent review | One tenth of net IFCAP hours | Unmeasured; equal effort | Low | 〃 | Customer/engineering |
+| IFCAP basis | Demanding proxy | `blueprint/tools/plan/tiers.csv`: 330/619 options in Tier 3; no package comparison | Low | M-07 to M-13 | Customer |
+| IFCAP baseline | Gross/net hours: 31,133/30,867 | One effort-plan port; fixed across variants | Medium | M-02 to M-05 | 〃 |
+| Independent review | One tenth of net IFCAP hours | Unmeasured; same effort | Low | 〃 | Customer/engineering |
 | Other packages | Net lines × (31,133 ÷ 66,894) | Demanding proxy supports this grade | Medium | M-07 to M-13 | Customer |
-| Recording | IFCAP: 1 host; later: 4; shared staff; 2 runs/case; Tier 1: 2 options/day; later: 6; 18,000 lines/host/day | Sequencing | Low | All from IM-03 | Operations |
-| Experts and governance | 2 experts, 42,000 lines/day each; 1 board | Assumed | 〃 | IM-03, IM-06, M-09/10/13 | Customer |
+| Recording | IFCAP/later: 1/4 hosts; shared staff; 2 runs/case; Tier 1/later: 2/6 options/day; 18,000 lines/host/day | Sequencing | Low | All from IM-03 | Operations |
+| Experts and governance | 2 experts (42,000 lines/day each); 1 board | Assumed | 〃 | IM-03/06, M-09/10/13 | Customer |
 | Acceptance | 1 IFCAP reviewer; separate security reviewer; 4 later lanes | Roles | 〃 | All scheduled | 〃 |
-| Decision windows | 5 or 10 working days; last-day decisions; 20 days/month; deadlines cover security reviews and non-IFCAP work | Evidence deadlines, not review times: checks/referrals (5), batches/ranking (10) | Low | 〃 | Customer |
-| Customer hours | Recording/experts 2,250; governance 80; reviews 4,330 |  | 〃 | 〃 | 〃 |
-| Source decisions | Month 2 APCD after one short supply window; five passing checks follow. IM-06 assumes four PRCM set-asides. | Sequencing; source availability open | 〃 | IM-03/04/06, M-13 | 〃 |
-| Later waves | Concurrent after M-10 and ranking, largest first. 31 unsized packages close by the last sized acceptance per wave. | Ranking | Low | M-09/10/13 | Customer |
-| Security stories | SEC-06/11: 1 month before M-01; SEC-12 alongside M-01/IM-02; SEC-13 alongside ports | Tests | 〃 | M-01, IM-02 to IM-08 | Security |
-| Write method and facility layer | 1 month each after M-02 | Adapter tests | 〃 | M-03, IM-07 | Engineering |
-| IFCAP remainder | 416 classifications beside Tiers 2/3; 962 ports after M-05 by Quarter 12; set-asides before M-13 | Parity | 〃 | M-02, M-05, IM-06, M-13 | Reviewer |
-| Interface proof | 5 working days/branch; final IFCAP: 10. Final Revenue reserves 2 proof engineers and 1 integration host. | Two-sided tests within reserved effort | 〃 | IM-08, M-13 | Integration |
-| Staffing | IFCAP: 1 stream of 24, 1 shared Rust host. Later: 24 staff/stream, 16 Rust hosts; 4 Revenue, 5 Clinical, 4 Infrastructure, 3 Pharmacy streams. 12 M specialist lanes. | Sequencing limits IFCAP; later hosts enable overlap | 〃 | M-02 to M-13 | Integrator |
-| Productivity | 6 productive hours/day; 15 working days ramp | Coordination | 〃 | IM-03 to M-13 | 〃 |
+| Decision windows | 5 or 10 workdays; last-day decisions; 20 workdays/month; includes security/non-IFCAP | Deadlines, not review times: checks/referrals (5), batches/ranking (10) | 〃 | 〃 | Customer |
+| Customer hours | Recording/experts 2,250; governance 80; reviews 4,330 | Workload estimate outside IFCAP plan | Low | 〃 | Customer |
+| Source decisions | Month 2 APCD, then five passing rechecks; four PRCM set-asides at IM-06 | Sequencing; source unconfirmed | 〃 | IM-03/04/06, M-13 | 〃 |
+| Later waves | Together after M-10 and ranking; largest first pending ranks. 31 unsized: wave start to last sized acceptance. | Recorded parity acceptance or signed customer confirmation of no code | 〃 | M-09/10/13 | Customer |
+| Security stories | From notice to proceed: SEC-06/11 serial, 1 month before M-01; SEC-12 alongside M-01/IM-02 precedes OPTION 10270’s fixture and each family’s first port; SEC-13 alongside porting precedes first bridge demonstration | Passing finding-linked tests prove fixes or retained controls | 〃 | M-01, IM-02 to IM-08 | 〃 |
+| Write method and facility layer | M-02 opens serial 1-month windows: EP-X-01 and writable globals adapter before M-03; EP-X-13 before first Tier 2 port | Identical evidence from two M runs on one restored snapshot; passing adapter and facility contract tests, including TaskMan queuing | 〃 | M-03, IM-07 | 〃 |
+| IFCAP remainder | M-02 opens 416 classifications alongside Tiers 2/3 before remainder ports; M-05 proceeds independently. After M-05 alongside domain waves: 962 ports by Quarter 12; port set-asides after source supply by M-13 (deferred OPTION 10270; four `WP-IFCAP-PRCM` options). | Recorded classifications and parity acceptance | 〃 | M-02/05/13, IM-06 | 〃 |
+| Interface proof | From provider/caller acceptance beside later packages; final proofs serial. 5 workdays/branch; final IFCAP 10; final Revenue: 2 proof engineers, 1 integration host. | Published FBR-11, passing two-sided tests: IFCAP before IM-08; others before M-13 | 〃 | IM-08, M-13 | 〃 |
+| Staffing | IFCAP: 1 stream of 24; 1 shared Rust host. Later 24-person streams: 4 Revenue, 5 Clinical, 4 Infrastructure, 3 Pharmacy; 16 Rust hosts. 12 M specialist lanes. | Sequencing limits IFCAP; later hosts enable overlap | 〃 | M-02 to M-13 | Integrator |
+| Productivity | 6 productive hours/day; 15-workday ramp | Coordination | 〃 | IM-03 to M-13 | 〃 |
 
 **Gantt chart.** Milestones: Implementation plan, Blitzy transformation roadmap.
 
-🟦 Active · 🟥 Critical path · ⬜ Waiting · 🟨 Conditional · 🔶 Milestone or gate · quarters; includes trace-only row
+🟦 Active · 🟥 Critical path · ⬜ Waiting · 🟨 Conditional · 🔶 Milestone or gate · quarters
 
 | Phase | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Q12 | Q13 | Q14 | Q15 | Q16 | Q17 | Q18 | Q19 | Q20 | Q21 | Q22 | Milestones |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | --- |
@@ -670,37 +670,37 @@ No adjacent phases are merged. Gates without recorded evidence are design intent
 
 | State | Phase span unless stated |
 | --- | --- |
-| Critical | Through domain wave 4 (IFCAP remaining tiers through Q10); later Revenue; Interfaces Q10, Q42; customer Q42 |
+| Critical | Through Wave 4 (IFCAP remaining tiers through Q10); later Revenue; Interfaces Q10, Q42; customer Q42 |
 | Active | IFCAP remaining tiers Q11 to Q12; Interfaces Q4 to Q9, Q14, Q23 to Q25, Q37 to Q41; customer Q1 to Q41 |
 | Waiting | Interfaces Q11 to Q13, Q15 to Q22, Q26 to Q36; customer Q42 |
-| Conditional | All four later waves |
-| Gate | Finishes in Milestones |
-| Trace only | M-06, M-11, M-12 |
+| Conditional | Four later waves |
+| Gate | Milestones |
+| Trace only | M-06/11/12 |
 
-**Phase table.** Milestones: Implementation plan, Blitzy transformation roadmap. Wave scope: net lines of M. Unsized hours are to be verified. Sizing: *estimate from the plan* (IFCAP), *count-based planning estimate* (ranked), *package-level count-based planning estimate* (later).
+**Phase table.** Milestones: Implementation plan, Blitzy transformation roadmap. Waves use net M lines. Unsized hours: to be verified. Basis: *estimate from the plan* (IFCAP), *count-based planning estimate* (ranked), *package-level count-based planning estimate* (later).
 
-*Integrator effort and closure dependencies.*
+*Integrator effort and gates.*
 
 **ILLUSTRATIVE PLANNING SCENARIO. These durations are dependent on unvalidated assumptions and do not constitute delivery commitments.**
 
 | Phase | Scope | Dependencies | Responsible parties | Person-hours | Platform machine-hours | Duration (finish unit) | Start | Finish | Parallelization | Milestones and gates | Estimation basis | Confidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Thin slice | Inquiry | SEC-06/11 | Security | to be verified | none | 2 | Month 1 | Month 2 | Parallel | M-01, IM-01 | | Low |
-| IFCAP sample, read paths | Tier 1; PRCM 3094, 3095, 3096, 3098 | IM-02/03 | Engineering | 3,726 | none | 10 | Month 1 | Month 10 | Preparation | IM-02 to IM-06; M-02 | PRCM lines and hours, SEC-12/13 hours: to be verified | Medium |
-| IFCAP sample, remaining tiers | 962 routines, 66,051 lines; 416 options | M-02 | 〃 | 27,141 | none | 9 | Month 10 | Quarter 12 | Overlap | M-03/04/05, IM-07/08 | Remainder, classifications, set-asides, EP-X-01, EP-X-13 and writable globals adapter: hours to be verified. IFCAP remainder: [Evidence appendix](#evidence-appendix). | 〃 |
-| Domain wave 1, Revenue, Billing & Supply | 138,940 | M-05 | 〃 | 64,664 | none | 4 | Quarter 10 | Quarter 14 | Ranked | M-07 | PRCA credit: 74 routines, 12,578 lines | 〃 |
-| Domain wave 2, Clinical Care & Orders | 465,658 | M-07 | 〃 | 216,721 | none | 9 | Quarter 14 | Quarter 23 | 〃 | M-08 |  | 〃 |
-| Domain wave 3, Infrastructure & Integration | 30,512 | M-08 | 〃 | 14,201 | none | 1 | Quarter 23 | Quarter 24 | 〃 | M-09 |  | 〃 |
-| Domain wave 4, Pharmacy & Diagnostics | 25,595 | M-09 | 〃 | 11,912 | none | 1 | Quarter 24 | Quarter 25 | 〃 | M-10 |  | 〃 |
-| Later wave, Revenue, Billing & Supply (conditional) | 953,651; 2 unsized | M-10, ranking | 〃 | 443,836 | none | 17 | Quarter 25 | Quarter 41 | Concurrent | M-13 | PRCN credit: 35 routines, 1,722 lines | 〃 |
-| Later wave, Clinical Care & Orders (conditional) | 950,003; 9 unsized | 〃 | 〃 | 442,139 | none | 13 | Quarter 25 | Quarter 37 | 〃 | 〃 |  | 〃 |
-| Later wave, Infrastructure & Integration (conditional) | 908,467; 16 unsized | 〃 | 〃 | 422,808 | none | 17 | Quarter 25 | Quarter 41 | 〃 | 〃 |  | 〃 |
-| Later wave, Pharmacy & Diagnostics (conditional) | 587,226; 4 unsized | 〃 | 〃 | 273,300 | none | 16 | Quarter 25 | Quarter 40 | 〃 | 〃 |  | 〃 |
-| Interfaces | Adapters, tests | Published FBR-11 contract; accepted provider or caller | 〃 | to be verified | none | 38 | Month 12 | Quarter 42 | Per-package | IFCAP before IM-08; others before M-13 |  | Low |
-| Customer review and acceptance (customer) | Decisions | Evidence | Customer | 6,660 | none | 42 | Month 1 | Quarter 42 if unsized windows hold | Limited | M-13 | Assumed | 〃 |
-| Outside the scheduled scope | Rollout, onboarding, cut-over, switches, migration, M retirement, production authorization |  |  |  |  |  |  |  |  | M-06/11/12 |  |  |
+| IFCAP sample, read paths | Tier 1; PRCM 3094, 3095, 3096, 3098 | IM-02/03 | Engineering | 3,726 | 〃 | 10 | 〃 | Month 10 | Preparation | IM-02 to IM-06; M-02 | To be verified: PRCM lines/hours, SEC-12/13 hours | Medium |
+| IFCAP sample, remaining tiers | 962 routines, 66,051 lines; 416 options; returned set-asides | M-02 | 〃 | 27,141 | 〃 | 9 | Month 10 | Quarter 12 | Overlap | M-03/04/05, IM-07/08 | Hours to be verified: remainder, classifications, set-asides, EP-X-01, EP-X-13 and writable globals adapter ([Evidence appendix](#evidence-appendix)) | 〃 |
+| Domain wave 1, Revenue, Billing & Supply | 138,940 | M-05 | 〃 | 64,664 | 〃 | 4 | Quarter 10 | Quarter 14 | Ranked | M-07 | PRCA credit: 74 routines, 12,578 lines | 〃 |
+| Domain wave 2, Clinical Care & Orders | 465,658 | M-07 | 〃 | 216,721 | 〃 | 9 | Quarter 14 | Quarter 23 | 〃 | M-08 |  | 〃 |
+| Domain wave 3, Infrastructure & Integration | 30,512 | M-08 | 〃 | 14,201 | 〃 | 1 | Quarter 23 | Quarter 24 | 〃 | M-09 |  | 〃 |
+| Domain wave 4, Pharmacy & Diagnostics | 25,595 | M-09 | 〃 | 11,912 | 〃 | 1 | Quarter 24 | Quarter 25 | 〃 | M-10 |  | 〃 |
+| Later wave, Revenue, Billing & Supply (conditional) | 953,651; 2 unsized | M-10, ranking | 〃 | 443,836 | 〃 | 17 | Quarter 25 | Quarter 41 | Concurrent | M-13 | PRCN credit: 35 routines, 1,722 lines | 〃 |
+| Later wave, Clinical Care & Orders (conditional) | 950,003; 9 unsized | 〃 | 〃 | 442,139 | 〃 | 13 | 〃 | Quarter 37 | 〃 | 〃 |  | 〃 |
+| Later wave, Infrastructure & Integration (conditional) | 908,467; 16 unsized | 〃 | 〃 | 422,808 | 〃 | 17 | 〃 | Quarter 41 | 〃 | 〃 |  | 〃 |
+| Later wave, Pharmacy & Diagnostics (conditional) | 587,226; 4 unsized | 〃 | 〃 | 273,300 | 〃 | 16 | 〃 | Quarter 40 | 〃 | 〃 |  | 〃 |
+| Interfaces | Adapters, tests | Published FBR-11 contract; accepted provider or caller | 〃 | to be verified | 〃 | 38 | Month 12 | Quarter 42 | Per-package | IFCAP before IM-08; others before M-13 |  | Low |
+| Customer review and acceptance (customer) | Decisions | Evidence | Customer | 6,660 | 〃 | 42 | Month 1 | Quarter 42 if unsized windows hold | Limited | M-13 | Assumed | 〃 |
+| Outside the scheduled scope | Rollout, onboarding, cut-over, switches, data migration, M retirement, production authorization |  |  |  |  |  |  |  |  | M-06/11/12 |  |  |
 
-**Milestones.** Evidence: Implementation plan, Blitzy transformation roadmap. M-07 follows M-05. Pilot cut-over gates the program end state.
+**Milestones.** Evidence: Implementation plan, Blitzy transformation roadmap. M-07 waits on M-05 because pilot cut-over belongs to the program end state.
 
 *Integrator milestone finishes.*
 
@@ -713,30 +713,30 @@ No adjacent phases are merged. Gates without recorded evidence are design intent
 | M-03 Write proof accepted | Parity | M-02, EP-X-01 | 〃 | Tier 3 | Month 12 [1] |
 | M-04 Tier 2 closed | Dispositions | IM-07 | 〃 | IM-08 | Month 19 [1] |
 | M-05 Tier 3 closed | Dispositions, proof | M-03/04, IM-08 | 〃 | M-07 | Quarter 10 [1] |
-| M-06 Pilot cut-over | Pilot proof | M-05 | 〃 | Rollout | Not scheduled |
-| M-07 Wave 1 accepted | Parity | 〃 | 〃 | M-08 | Quarter 14 [4] |
+| M-06 Pilot cut-over | Passing facility parity before routing | M-05 | Named customer reviewer (residual scope); pilots (cut-over and switches) | IFCAP data phase; wider rollout | Not scheduled |
+| M-07 Wave 1 accepted | Parity | M-05 | Customer reviewer | M-08 | Quarter 14 [4] |
 | M-08 Wave 2 accepted | 〃 | M-07 | 〃 | M-09 | Quarter 23 [9] |
 | M-09 Wave 3 accepted | 〃 | M-08 | 〃 | M-10 | Quarter 24 [1] |
 | M-10 Wave 4 accepted | 〃 | M-09 | 〃 | Later waves | Quarter 25 [1] |
 | M-11 Data authority moved | Writer switch | M-06 | 〃 | Migration | Not scheduled |
 | M-12 First M retirement | Decision | Retirement gate | Facility | Facilities | Not scheduled |
-| M-13 Code modernization complete | Rust parity | M-10; later-wave acceptance; published, tested contracts; unsized-item and set-aside closure | Reviewer | Later phases | Quarter 42 [1] if unsized windows hold |
+| M-13 Code modernization complete | Rust parity | M-10; later acceptance, contract proof, unsized/set-aside closure | Customer's named reviewer | Later phases | Quarter 42 [1] if unsized windows hold |
 | IM-01 Delivery-order gate | Closed |  | 〃 | IM-03 | Reached before notice to proceed |
 | IM-02 Baseline reconfirmed | Verdicts | M-01 | 〃 | Build, IM-04 | Month 2 [1] |
-| IM-03 OPTION 10270 resolved | Acceptance or authorized set-aside | Five passing checks, then distinct build and recording gates | 〃 | IM-04 | Month 3 [1] |
+| IM-03 OPTION 10270 resolved | Acceptance or set-aside | IM-01; build/recording (APCD, five passing rechecks) or reviewer set-aside | 〃 | IM-04 | Month 3 [1] |
 | IM-04 PRCH Tier 1 dispositions | Dispositions | IM-02/03, SEC-12 | 〃 | IM-05 | Month 4 [2] |
 | IM-05 Foundation dispositions | 〃 | IM-04 | 〃 | IM-06 | Month 7 [3] |
-| IM-06 Tier 1 dispositions complete | PRCM set-asides | IM-05 | 〃 | M-02; PRCM ports before M-13 | Month 10 [1] |
+| IM-06 Tier 1 dispositions complete | Every applicable Tier 1 disposition; separate PRCM result | IM-05 | 〃 | M-02; PRCM ports before M-13 | Month 10 [1] |
 | IM-07 Tier 2 dispositions | Facility tests | M-02, EP-X-13 | 〃 | M-04 | Month 19 [8] |
-| IM-08 Tier 3 proof | Contract proof | M-03/04, IM-07 | 〃 | M-05 | Quarter 10 [1] |
+| IM-08 Tier 3 proof | Every applicable Tier 3 disposition; FR-CLASS-07 and two-sided proof | M-03/04, IM-07 | 〃 | M-05 | Quarter 10 [1] |
 
-**Critical path and schedule drivers.** Security, source and shared IFCAP capacity delay ranked acceptance. Later Infrastructure precedes Revenue acceptance, contract proof and program review.
+**Critical path and schedule drivers.** Security, source and IFCAP capacity constrain ranked acceptance. Later Revenue engineering and acceptance, not parallel Infrastructure, drive serial contract proof and program review.
 
-**Customer dependencies and levers.** Earlier access, recordings, environments, experts and test data release work. Scope, ranking, parallel acceptance and shorter governance cut waits. The customer confirms FBR-08 to FBR-10 before evidence use ([Business rules and security, Future-state business rules](2-business-rules-and-security.md#future-state-business-rules)).
+**Customer dependencies and levers.** Earlier access, recordings, environments, experts and test data unblock work. Ranking, scope decisions and faster governance cut waits. More reviewers could clear ready IFCAP/package queues. Parallel reviews respect rank; readiness, evidence, serial proof and sign-off bind. The customer confirms FBR-08 to FBR-10 before evidence use ([Business rules and security, Future-state business rules](2-business-rules-and-security.md#future-state-business-rules)).
 
-**Outside-view check.** GAO counts three abandoned VistA modernizations. The planned 170-site commercial replacement lacks a complete integrated master schedule and differs from porting. METR finds early AI slows 16 experienced open-source developers on 246 tasks in one setting. Neither validates Quarter 42.
+**Outside-view check.** GAO: three abandoned VistA efforts; planned 170-site commercial rollout without a complete integrated master schedule. METR: early AI slows work on average (16 experienced open-source developers, 246 tasks). Neither times resource-leveled, parity-gated port waves.
 
-**Uncertainties.** Source, recording and review need validation first. Unsized overruns delay completion by an amount not stated in the plan.
+**Uncertainties.** Source, recordings and reviews need validation first. Unsized overrun delays are not stated in the plan.
 
 ## Blitzy transformation roadmap
 
@@ -744,9 +744,9 @@ No adjacent phases are merged. Gates without recorded evidence are design intent
 
 **Markings.** Labeled assumptions make durations, finishes and effort hours illustrative.
 
-**Summary.** Engineers complete Blitzy candidates. M-13 finishes in Quarter 41 if unsized windows hold. Sized work: 1,447,696 person-hours, excluding unsized controls, ports and interfaces. Revenue review binds. Validation targets rework, review throughput and unsized closure. This schedule ends when the code modernization is complete (M-13). Moving data off M and retiring M follow as later program phases and are not scheduled here.
+**Summary.** Engineers complete Blitzy candidates. Revenue review governs the Quarter 41 finish if unsized windows hold. Sized work: 1,447,696 person-hours (excludes unsized controls, ports, interfaces, set-asides). Rework, review throughput and unsized closure need validation. This schedule ends when the code modernization is complete (M-13). Moving data off M and retiring M follow as later program phases and are not scheduled here.
 
-**Execution model.** Platform, M, Rust and test staff share assets (Without Blitzy roadmap, Execution model).
+**Execution model.** Platform, M, Rust and test staff share baseline artifacts.
 
 | Activity class | Activities |
 | --- | --- |
@@ -756,7 +756,7 @@ No adjacent phases are merged. Gates without recorded evidence are design intent
 | Customer-controlled | Source, environments, data, recordings, expertise, access, governance, security sign-off, acceptance |
 | External | Potential source custodian |
 
-**Planning assumptions.** Blanks follow [Without Blitzy roadmap](#without-blitzy-roadmap), Planning assumptions. 〃 repeats above.
+**Planning assumptions.** Blanks and shared windows follow [baseline assumptions](#without-blitzy-roadmap). 〃 repeats above.
 
 *Base assumptions.*
 
@@ -764,26 +764,26 @@ No adjacent phases are merged. Gates without recorded evidence are design intent
 
 | Assumption | Value used | Basis | Confidence | Affected milestones | Who validates |
 | --- | --- | --- | --- | --- | --- |
-| IFCAP basis | Demanding IFCAP proxy | Tier register: 330 of 619 options in Tier 3; no package comparison | Low | M-07 to M-13 | Customer |
-| IFCAP baseline | 31,133 gross, 30,867 net hours |  | Medium |  |  |
+| IFCAP basis | Demanding proxy | Tier register: 330/619 options in Tier 3; no package comparison | Low |  | Customer |
+| IFCAP baseline | Gross/net hours: 31,133/30,867 |  | Medium |  |  |
 | Independent review | One tenth of net IFCAP hours |  | Low |  |  |
-| Other packages | Net lines × (31,133 ÷ 66,894) | Demanding proxy supports this grade | Medium |  |  |
+| Other packages | Net lines × (31,133 ÷ 66,894) |  | Medium |  |  |
 | Recording | IFCAP/later: 1/4 hosts; shared staff; 2 runs/case; Tier 1/later: 2/6 options/day; 18,000 lines/host/day |  | Low |  |  |
-| Experts and governance | 2 experts, 42,000 lines/day each; 1 board |  | 〃 |  |  |
+| Experts and governance | 2 experts (42,000 lines/day each); 1 board |  | 〃 |  |  |
 | Acceptance | 1 IFCAP reviewer; separate security reviewer; 4 later lanes |  | 〃 |  |  |
-| Decision windows | 5 or 10 working days; last-day decisions; 20 days/month; deadlines apply to security reviews and non-IFCAP work |  | Low |  | Customer |
-| Customer hours | Recording/experts 2,250; governance 80; reviews 4,330 |  | 〃 |  |  |
-| Source decisions | Month 2 APCD after one short supply window, then five passing checks; four PRCM set-asides at IM-06 |  | 〃 |  |  |
-| Later waves | Concurrent after M-10 and ranking, largest first. Each wave closes unsized packages by the last sized acceptance (31 total). |  | Low |  | Customer |
-| Security stories | SEC-06/11: 1 month before M-01; SEC-12 alongside M-01/IM-02; SEC-13 alongside ports |  | 〃 |  |  |
-| Write method and facility layer | 1 month each after M-02 |  | 〃 |  |  |
-| IFCAP remainder | 416 classifications alongside Tiers 2/3; 962 ports after M-05 by Quarter 12; set-asides before M-13 |  | 〃 |  |  |
-| Interface proof | Branch: 5 working days; final IFCAP: 10. Final Revenue reserves 2 proof engineers and 1 integration host. |  | 〃 |  |  |
-| Staffing | IFCAP: 1 stream of 24, 1 shared Rust host. Later: 16 streams of 20, each with a Rust host. 12 M specialist lanes. | Shared domain split; less porting, integration remains | 〃 | M-02 to M-13 | Delivery |
-| Productivity | 6 productive hours/day; 15 working days ramp |  | 〃 |  | Engineering |
+| Decision windows | 5 or 10 workdays; last-day decisions; 20 workdays/month; includes security/non-IFCAP |  | 〃 |  | Customer |
+| Customer hours | Recording/experts 2,250; governance 80; reviews 4,330 | Baseline workload | Low |  | Customer |
+| Source decisions | Month 2 APCD; four PRCM set-asides at IM-06 |  | 〃 |  |  |
+| Later waves | Together after M-10 and ranking; largest first; 31 unsized |  | 〃 |  |  |
+| Security stories | SEC-06/11: 1 month before M-01; SEC-12/13 shared |  | 〃 |  |  |
+| Write method and facility layer | Serial 1-month windows after M-02 |  | 〃 |  |  |
+| IFCAP remainder | 416 classifications; 962 ports by Quarter 12; set-aside returns |  | 〃 |  |  |
+| Interface proof | 5 workdays/branch; final IFCAP 10; final Revenue: 2 proof engineers, 1 integration host |  | 〃 |  |  |
+| Staffing | IFCAP: 1 stream, 24 staff, 1 shared Rust host. Later: 16 20-person streams, dedicated Rust hosts. 12 M specialist lanes. | Shared domain split; less porting, integration remains | 〃 | M-02 to M-13 | Delivery |
+| Productivity | 6 productive hours/day; 15-workday ramp |  | 〃 |  | Engineering |
 | Platform | 12 slots; 6 machine-hours/1,000 lines including reruns | Unmeasured | 〃 | IM-03 to M-13 | Platform |
-| Activity shares | Baseline/retained per 100 adjustable hours: contract 10/8, fixture 12/8.4, port 30/15, write-path proof 14/11.2, comparison 10/6, remediation 12/8.4, merge 12/10.8 | Unmeasured; Platform effort and capacity: [Evidence appendix](#evidence-appendix) | 〃 | IM-03 to M-05 | Engineering/test/integration |
-| Intake and reruns | 4 hours/100 baseline hours | Assisted jobs, not repairs/merge | 〃 | 〃 | Platform |
+| Activity shares | Baseline/retained per 100 adjustable hours: contract 10/8, fixture 12/8.4, port 30/15, write-path proof 14/11.2, comparison 10/6, remediation 12/8.4, merge 12/10.8 | Unmeasured; [Evidence appendix](#evidence-appendix), Platform effort and capacity | 〃 | IM-03 to M-05 | Engineering/test/integration |
+| Intake and reruns | 4 hours/100 baseline hours | Excludes repairs/merge | 〃 | 〃 | Platform |
 | Setup and authorization | 320 hours once | Approved access | 〃 | IM-03 to M-02 | 〃 |
 | Savings transfer | Repeatable saving ÷ 66,322 × net owner lines | Demanding IFCAP proxy | Medium | M-07 to M-13 | Customer/engineering |
 
@@ -820,14 +820,14 @@ No adjacent phases are merged. Gates without recorded evidence are design intent
 
 | State | Phases and quarters |
 | --- | --- |
-| Critical | As in [Without Blitzy roadmap](#without-blitzy-roadmap), Gantt chart, except Interfaces Q10, Q41; customer Q41 |
-| Active | IFCAP remaining tiers Q11 to Q12; Interfaces Q4 to Q9, Q14, Q23 to Q24, Q36 to Q40; customer Q1 to Q40 |
-| Waiting | Interfaces Q11 to Q13, Q15 to Q22, Q25 to Q35 |
-| Conditional | All four later waves |
-| Gate | Finishes in Milestones |
-| Trace only | M-06, M-11, M-12 |
+| Critical | [Baseline](#without-blitzy-roadmap) critical path except Wave 4 Q24; later Revenue Q24 to Q41; Interfaces Q10, Q41; customer Q41 |
+| Active | Baseline through Q22; Interfaces Q23 to Q24, Q36 to Q40; customer Q1 to Q40 |
+| Waiting | Baseline through Q22; Interfaces Q25 to Q35 |
+| Conditional | Four later waves |
+| Gate | Milestones |
+| Trace only | M-06/11/12 |
 
-**Phase table.** Blanks and exclusions: Without Blitzy roadmap, Phase table. Unsized hours are to be verified. Wave savings are extrapolated from the IFCAP module.
+**Phase table.** Blanks inherit the baseline (unscheduled: scope only); 〃 repeats above. Savings: extrapolated from the IFCAP module.
 
 *Phase timing and effort.*
 
@@ -835,22 +835,22 @@ No adjacent phases are merged. Gates without recorded evidence are design intent
 
 | Phase | Scope | Dependencies | Responsible parties | Person-hours | Platform machine-hours | Duration (finish unit) | Start | Finish | Parallelization | Milestones and gates | Estimation basis | Confidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Thin slice |  |  |  | to be verified | none | 2 |  | Month 2 |  |  |  | Low |
-| IFCAP sample, read paths |  |  |  | 3,082 | 59 | 10 |  | Month 10 | Early setup and recording |  | 320 setup hours; PRCM and SEC-12/13 hours to be verified | 〃 |
-| IFCAP sample, remaining tiers |  |  |  | 20,394 | 339 | 9 |  | Quarter 12 |  |  |  | 〃 |
-| Domain wave 1, Revenue, Billing & Supply |  |  |  | 48,511 | 834 | 4 |  | Quarter 14 |  |  |  | Medium |
-| Domain wave 2, Clinical Care & Orders |  |  |  | 162,584 | 2,794 | 9 |  | Quarter 23 |  |  |  | 〃 |
-| Domain wave 3, Infrastructure & Integration |  |  |  | 10,653 | 183 | 1 |  | Quarter 24 |  |  |  | 〃 |
-| Domain wave 4, Pharmacy & Diagnostics |  |  |  | 8,936 | 154 | 1 | Quarter 24 | Quarter 24 |  |  |  | 〃 |
-| Later wave, Revenue, Billing & Supply (conditional) |  |  |  | 332,965 | 5,721 | 17 | Quarter 24 | Quarter 41 |  |  |  | 〃 |
-| Later wave, Clinical Care & Orders (conditional) |  |  |  | 331,692 | 5,700 | 13 | Quarter 24 | Quarter 36 |  |  |  | 〃 |
-| Later wave, Infrastructure & Integration (conditional) |  |  |  | 317,190 | 5,451 | 16 | Quarter 24 | Quarter 40 |  |  |  | 〃 |
-| Later wave, Pharmacy & Diagnostics (conditional) |  |  |  | 205,029 | 3,523 | 14 | Quarter 24 | Quarter 38 |  |  |  | 〃 |
-| Interfaces | Adapters, tests; no switch | Published FBR-11; accepted inbound provider or outbound caller |  | to be verified | to be verified | 37 |  | Quarter 41 | No wave waits | Two-sided tests: before IM-08 (IFCAP), M-13 (others) |  | Low |
-| Customer review and acceptance (customer) |  |  |  | 6,660 | none | 41 |  | Quarter 41 if unsized windows hold |  |  |  | 〃 |
+| Thin slice |  |  |  | to be verified |  |  |  |  |  |  |  | Low |
+| IFCAP sample, read paths |  |  |  | 3,082 | 59 |  |  |  | Early setup/recording |  | 320 setup hours; PRCM lines/hours, SEC-12/13 hours to be verified | Low |
+| IFCAP sample, remaining tiers |  |  |  | 20,394 | 339 |  |  |  |  |  |  | Low |
+| Domain wave 1, Revenue, Billing & Supply |  |  |  | 48,511 | 834 |  |  |  |  |  |  | Medium |
+| Domain wave 2, Clinical Care & Orders |  |  |  | 162,584 | 2,794 |  |  |  |  |  |  | 〃 |
+| Domain wave 3, Infrastructure & Integration |  |  |  | 10,653 | 183 |  |  |  |  |  |  | 〃 |
+| Domain wave 4, Pharmacy & Diagnostics |  |  |  | 8,936 | 154 |  |  | Quarter 24 |  |  |  | 〃 |
+| Later wave, Revenue, Billing & Supply (conditional) |  |  |  | 332,965 | 5,721 |  | Quarter 24 | Quarter 41 |  |  |  | 〃 |
+| Later wave, Clinical Care & Orders (conditional) |  |  |  | 331,692 | 5,700 |  | 〃 | Quarter 36 |  |  |  | 〃 |
+| Later wave, Infrastructure & Integration (conditional) |  |  |  | 317,190 | 5,451 | 16 | 〃 | Quarter 40 |  |  |  | 〃 |
+| Later wave, Pharmacy & Diagnostics (conditional) |  |  |  | 205,029 | 3,523 | 14 | 〃 | Quarter 38 |  |  |  | 〃 |
+| Interfaces |  | Published FBR-11; accepted inbound provider or outbound caller |  | to be verified | to be verified | 37 |  | Quarter 41 | No wave waits | Two-sided tests: IFCAP before IM-08, others before M-13 |  | Low |
+| Customer review and acceptance (customer) |  |  |  |  |  | 41 |  | Quarter 41 if unsized windows hold |  |  |  | 〃 |
 | Outside the scheduled scope |  |  |  |  |  |  |  |  |  | M-06/11/12 |  |  |
 
-**Milestones.** M-07 follows M-05. Pilot cut-over belongs to the program end state.
+**Milestones.** M-07 waits on M-05 because pilot cut-over belongs to the program end state.
 
 🟦 Active · 🟨 Conditional · 🔶 Milestone or gate · sequence-step columns
 
@@ -907,45 +907,45 @@ Criterion states: [Requirements and acceptance](4-requirements-and-acceptance.md
 
 | ID and milestone | Evidence that completes it | Waits on | Accepting review | Unlocks | Finish [duration, same unit] |
 | --- | --- | --- | --- | --- | --- |
-| M-01 Thin slice accepted | OPTION 1901 acceptance record | Three signed process points, signed checksum-list rule; SEC-06/11 closure | Reviewer | IM-02; IFCAP read paths | Month 2 [1] |
-| M-02 IFCAP Tier 1 read paths closed, including GIP | The record distinguishes every Tier 1 acceptance and set-aside. `AC-WP-IFCAP-*` Tier 1 clauses require acceptance. Set-aside clauses stay NOT RUN. | M-01; IM-06 | Reviewer for accepted options | Tier 2; write-path proof | Month 10 [1] |
-| M-03 IFCAP Tier 3 write-path proof accepted (one option) | Per-case transcript, return-value and after-state parity under FR-CLASS-07 | M-02; EP-X-01; passing writable globals adapter contract tests | Reviewer, on technical findings | Tier 3 rollout with M-04; scope decision | Month 12 [1] |
-| M-04 IFCAP Tier 2 closed | All Tier 2 options need dispositions. Acceptance requires Rust facility-layer FR-CLASS-01 parity. | M-02; IM-07 | Reviewer | Tier 3 rollout with M-03 | Month 19 [1] |
-| M-05 IFCAP Tier 3 closed; interface contracts proven | All Tier 3 options need dispositions. Acceptance requires FR-CLASS-07 parity and named sign-off. Set-asides stay NOT RUN. IFCAP entry-point contract acceptance confirms readiness, not switching. | M-03, M-04; IM-08 | 〃 | M-06; Wave 1 | Quarter 10 [1] |
-| M-06 IFCAP cut-over at one pilot per facility type | Each pilot reviewer approves residual M scope before facility parity proof. Routing switches first. Authorized entry points follow interface order. IFCAP is Rust inbound provider and migrating outbound caller. Only accepted options move. Package acceptance stays separate. | M-05 | Reviewer: residual scope; each pilot: cut-over and interface switches | IFCAP data phase; wider IFCAP rollout | Not scheduled |
-| M-07 Wave 1, Revenue, Billing & Supply, accepted | Accepted on recorded parity | M-05 | Reviewer | Wave 2 | Quarter 14 [4] |
+| M-01 Thin slice accepted | OPTION 1901 sign-off | SEC-06/11; three signed process points and signed checksum list | Customer's named reviewer | IM-02; read paths | Month 2 [1] |
+| M-02 IFCAP Tier 1 read paths closed, including GIP | Separate Tier 1 acceptances and set-asides (NOT RUN). `AC-WP-IFCAP-*` Tier 1 clauses require acceptance. | M-01; IM-06 | Reviewer for accepted options | Tier 2; write-path proof | Month 10 [1] |
+| M-03 IFCAP Tier 3 write-path proof accepted (one option) | FR-CLASS-07 parity per case: transcript, return value, after-state | M-02; EP-X-01; passing writable globals adapter contract tests | Reviewer on technical findings | Tier 3 rollout with M-04; scope decision | Month 12 [1] |
+| M-04 IFCAP Tier 2 closed | All Tier 2 dispositions; acceptance requires Rust facility-layer FR-CLASS-01 parity | M-02; IM-07 | Reviewer | Tier 3 rollout with M-03 | Month 19 [1] |
+| M-05 IFCAP Tier 3 closed; interface proof | Every Tier 3 option needs a disposition: acceptance (FR-CLASS-07 pass, named sign-off) or NOT RUN set-aside. Accepted entry-point contracts show readiness, not switching. | M-03/04; IM-08 | 〃 | M-06; Wave 1 | Quarter 10 [1] |
+| M-06 IFCAP cut-over, one pilot per facility type | Residual M scope approval → passing facility parity → user routing → authorized entry-point switches (interface switch order). IFCAP: Rust inbound provider, migrating outbound caller. Only accepted options move; separate package acceptance. | M-05 | Customer's named reviewer (per-pilot approval); pilots sign cut-over and switches | IFCAP data phase; wider rollout | Not scheduled |
+| M-07 Wave 1, Revenue, Billing & Supply, accepted | Recorded parity | M-05 | Reviewer | Wave 2 | Quarter 14 [4] |
 | M-08 Wave 2, Clinical Care & Orders, accepted | 〃 | M-07 | 〃 | Wave 3 | Quarter 23 [9] |
 | M-09 Wave 3, Infrastructure & Integration, accepted | 〃 | M-08 | 〃 | Wave 4 | Quarter 24 [1] |
 | M-10 Wave 4, Pharmacy & Diagnostics, accepted | 〃 | M-09 | 〃 | Later ranked waves | Quarter 24 [1] |
-| M-11 IFCAP pilots serve data from the Rust-owned store | Data-phase exit requires writer switch under Migration strategy and rollback-window closure. | M-06; data-phase entry gate with residual writer check | 〃 | Later packages’ data phases | Not scheduled |
-| M-12 First facility retires M | Recorded facility retirement decision | M retirement entry gate: no residual M scope | Facility retirement decision | Further facility retirements | Not scheduled |
-| M-13 Code modernization complete | All 39,621 routines and 4,192,997 lines of M earn Rust acceptance on recorded FR-CLASS-01 and FR-CLASS-07 parity. Signed intended differences stay separate, never MATCH. | M-10; accepted later waves; every package’s published, tested contracts; closed unsized items and set-asides | Reviewer | Later program phases, unscheduled | Quarter 41 [1] if unsized windows hold |
-| IM-01 Delivery-order gate recorded: OPTION 10270 not started (reached) | Five gate checks and record | Nothing | 〃 | IM-03 | Reached before notice to proceed |
+| M-11 IFCAP pilots serve data from the Rust-owned store | Migration strategy: writer switch, closed rollback window | M-06; entry check for residual writers | 〃 | Later packages’ data phases | Not scheduled |
+| M-12 First facility retires M | Recorded facility retirement decision | Retirement gate: no residual M scope | Facility retirement decision | Further facility retirements | Not scheduled |
+| M-13 Code modernization complete | All 39,621 routines and 4,192,997 M lines ported to Rust and accepted on recorded FR-CLASS-01 and FR-CLASS-07 parity. Signed intended differences: separate, never MATCH. | M-10; later wave acceptance; published and tested contracts per package; unsized and set-aside closure | Customer's named reviewer | Later program phases, unscheduled | Quarter 41 [1] if unsized windows hold |
+| IM-01 Delivery-order gate recorded: OPTION 10270 not started | Five recorded gate checks | Nothing | 〃 | IM-03 | Reached before notice to proceed |
 | IM-02 Baseline reconfirmed | Unchanged crate suite, five capture verdicts, corpus verdict line | M-01 | 〃 | IM-04 | Month 2 [1] |
-| IM-03 OPTION 10270 resolved | The file-442 cross-reference enables usable original recording. Acceptance requires comparison parity. An authorized set-aside satisfies the disposition gate. | IM-01; both branches: APCD, five passing rechecks; build: IM-02, SEC-06/12, platform authorization; recording: SEC-11 | 〃 | IM-04 | Month 3 [1] |
-| IM-04 WP-IFCAP-PRCH Tier 1 dispositions (family step 5) | Each option’s disposition | IM-02, IM-03 and SEC-12 | 〃 | IM-05 | Month 4 [2] |
+| IM-03 OPTION 10270 resolved | Parity sign-off or set-aside (NOT RUN) | IM-01; FP-04 build/recording after APCD supply and five passing rechecks, or named reviewer set-aside | 〃 | IM-04; set-aside port returns before M-13 | Month 3 [1] |
+| IM-04 WP-IFCAP-PRCH Tier 1 dispositions (family step 5) | Each option’s disposition | IM-02/03, SEC-12 | 〃 | IM-05 | Month 4 [2] |
 | IM-05 Foundation Tier 1 dispositions: PRCF, PRCS and PRCP including GIP (family steps 6 to 8) | 〃 | IM-04 | 〃 | IM-06 | Month 7 [3] |
-| IM-06 All Tier 1 dispositions (family steps 9 to 14) | PRCM comparison acceptance after source supply or authorized set-aside stays separate from the register result. | IM-05 | 〃 | M-02; PRCM ports before M-13 | Month 10 [1] |
-| IM-07 IFCAP Tier 2 dispositions over Rust facility layer | Dispositions and passing facility contracts, including TaskMan queuing | M-02; EP-X-13 | 〃 | M-04 | Month 19 [8] |
-| IM-08 IFCAP Tier 3 dispositions and interface evidence | FR-CLASS-07 applies to accepted options only. Set-aside clauses stay NOT RUN. Published IFCAP entry-point contracts pass two-sided tests. | M-03, M-04, IM-07; final IFCAP proof | 〃 | M-05 | Quarter 10 [1] |
+| IM-06 All Tier 1 dispositions (family steps 9 to 14) | Disposition per applicable Tier 1 option. PRCM register results, set-asides and source-backed acceptances stay distinct. | IM-05 | 〃 | M-02; PRCM ports before M-13 | Month 10 [1] |
+| IM-07 IFCAP Tier 2 dispositions over Rust facility layer | Dispositions; passing facility contracts including TaskMan queuing | M-02; EP-X-13 | 〃 | M-04 | Month 19 [8] |
+| IM-08 IFCAP Tier 3 dispositions and interface evidence | Disposition per applicable Tier 3 option: FR-CLASS-07 pass for acceptance, NOT RUN for set-asides. Published IFCAP entry-point contracts pass two-sided tests. | M-03/04, IM-07; final IFCAP proof | 〃 | M-05 | Quarter 10 [1] |
 
-**Critical path and schedule drivers.** IFCAP host and review queues govern M-02 and M-05. After M-10 and ranking, engineered MCCR Backbilling awaits higher-ranked Revenue reviews. Serial proof precedes program review.
+**Critical path and schedule drivers.** IFCAP host and review queues govern M-02/M-05. After M-10 and ranking, built MCCR Backbilling awaits higher-ranked Revenue reviews, then serial proof and program review.
 
-**Customer dependencies and levers.** Early access releases intake. Shared levers: [Without Blitzy roadmap](#without-blitzy-roadmap), Customer dependencies and levers. Before evidence use, the customer confirms FBR-08 to FBR-10 ([Business rules and security, Future-state business rules](2-business-rules-and-security.md#future-state-business-rules)).
+**Customer dependencies and levers.** Early access opens intake. [Baseline levers and confirmations](#without-blitzy-roadmap) apply. Added reviewers could advance Revenue reviews before MCCR Backbilling. Parallel acceptance respects rank; evidence, serial proof and sign-off bind.
 
-**Outside-view check.** Airbnb Tech reports nearly 3,500 framework test files in six weeks versus 1.5 estimated manual engineering years. Google reports narrow single-codebase changes without comparing methods. Neither validates Quarter 41.
+**Outside-view check.** Airbnb Tech: six weeks migrating nearly 3,500 framework test files, versus 1.5 estimated manual engineering years. Google: narrow single-codebase changes without comparators. Neither times parity-gated package waves.
 
-**Uncertainties.** Unsized overruns delay M-13. The delay is not stated in the plan.
+**Uncertainties.** Unsized window overruns delay M-13 by an amount not stated in the plan.
 
-**What autonomous execution changes.** Blitzy generates concurrent candidates within rank and capacity limits. Repair or reruns precede recomparison, independent review, merge and integration.
+**What autonomous execution changes.** After intake and partitioning, Blitzy would generate ports and tests concurrently within rank and capacity. Engineers triage batches, repair or rerun, then recompare. Both approaches require passing comparisons before independent review, merge, integration and customer acceptance.
 
-**Demonstrated against planned.** [Parity](../../rust/ifcap-po-inquiry/REPORT.md#parity-corpus) covers only read-only OPTION 1901 on `worldvista/vehu:202609`. All 200 generated-order (CP) and 13 in-scope edge (IN) cases MATCH. Five expanded-corpus fixture golden replays (CR) MATCH separately. Parity excludes 13 BOUNDARY cases. GC-01 to GC-05 PASS separately. Customer [acceptance](../../rust/ifcap-po-inquiry/REPORT.md#acceptance-record) remains open. Generation, partitioning, throughput, writes and interfaces remain planned.
+**Demonstrated against planned.** Sole [run](../../rust/ifcap-po-inquiry/REPORT.md#parity-corpus): read-only OPTION 1901 (`worldvista/vehu:202609`). MATCH: 200 generated-order (CP), 13 in-scope edge (IN); separately, five expanded-corpus golden fixture replays (CR). Excludes 13 BOUNDARY cases. Separate GC-01 to GC-05 PASS. No customer [acceptance](../../rust/ifcap-po-inquiry/REPORT.md#acceptance-record). Planned: generation, partitioning, throughput, writes and interfaces.
 
 *IFCAP activity basis.*
 
 **ILLUSTRATIVE PLANNING SCENARIO. These durations are dependent on unvalidated assumptions and do not constitute delivery commitments.**
 
-| Activity (person-hours) | Without Blitzy | With Blitzy | Source (Activity shares unless shown) |
+| Activity (person-hours) | Without Blitzy | With Blitzy | Source (default: Activity shares) |
 | --- | ---: | ---: | --- |
 | Gross | 31,133 | Same | IFCAP effort plan |
 | Delivered OPTION 1901 | 266 | Same | IFCAP and comparison savings |
@@ -965,13 +965,13 @@ Criterion states: [Requirements and acceptance](4-requirements-and-acceptance.md
 | Net saving | | 7,391 | Post-setup |
 | Customer work | 6,660 | 6,660 | Customer hours |
 
-Baseline: 0.3342 hours/line, averaging 0.1072 and 0.5612 (321 ÷ 572); blended contingency: 1.3926.
-Tier 1: 3,992 less 266 hours. Tiers 2 and 3 share 31,133 less 3,992 hours. Blitzy cuts Tier 2 from 8,957 to 6,548 hours. Tier 3 falls from 18,184 to 13,846.
-Extrapolation holds repeatable savings per net line constant outside IFCAP.
+Baseline: 0.3342 hours/line, averaging 0.1072 and 0.5612 (321 ÷ 572); blended contingency 1.3926.
+Tier 1 hours: 3,992 − 266; remaining tiers: 31,133 − 3,992. Illustrative, unmeasured hours: Tier 2, 8,957 to 6,548; Tier 3, 18,184 to 13,846.
+Extrapolation assumes repeatable savings proportional to net lines outside IFCAP.
 
 **Comparison.**
 
-🟧 Active without Blitzy · 🟦 Active with Blitzy · 🟥 Critical path · ⬜ Waiting · 🟨 Conditional · 🔶 Milestone or gate · quarters; unlisted With Blitzy gates match Without Blitzy
+🟧 Active without Blitzy · 🟦 Active with Blitzy · 🟥 Critical path · ⬜ Waiting · 🟨 Conditional · 🔶 Milestone or gate · quarters; unlisted assisted gates match baseline
 
 | Phase | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Q12 | Q13 | Q14 | Q15 | Q16 | Q17 | Q18 | Q19 | Q20 | Q21 | Q22 | Milestones |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | --- |
@@ -1062,22 +1062,47 @@ Extrapolation holds repeatable savings per net line constant outside IFCAP.
 
 **ILLUSTRATIVE PLANNING SCENARIO. These durations are dependent on unvalidated assumptions and do not constitute delivery commitments.**
 
+| Milestone | Blitzy | Finish |
+| --- | --- | --- |
+| M-01 | Without | Month 2 |
+| M-01 | With | Month 2 |
+| M-02 | Without | Month 10 |
+| M-02 | With | Month 10 |
+| M-03 | Without | Month 12 |
+| M-03 | With | Month 12 |
+| M-04 | Without | Month 19 |
+| M-04 | With | Month 19 |
+| M-05 | Without | Quarter 10 |
+| M-05 | With | Quarter 10 |
+| M-07 | Without | Quarter 14 |
+| M-07 | With | Quarter 14 |
+| M-08 | Without | Quarter 23 |
+| M-08 | With | Quarter 23 |
+| M-09 | Without | Quarter 24 |
+| M-09 | With | Quarter 24 |
+| M-10 | Without | Quarter 25 |
+| M-10 | With | Quarter 24 |
+| M-13 | Without | Quarter 42 if unsized windows hold |
+| M-13 | With | Quarter 41 if unsized windows hold |
+
+*Major milestone analysis (without / with Blitzy; single values are shared).*
+
+**ILLUSTRATIVE PLANNING SCENARIO. These durations are dependent on unvalidated assumptions and do not constitute delivery commitments.**
+
 | Milestone | Finish | Cumulative person-hours for sized work | Of which customer | Binding constraint | Changes | Unchanged | Confidence |
 | --- | --- | ---: | ---: | --- | --- | --- | --- |
 | M-01 | Month 2 | 90 | 90 | Security review | None | Everything | Low |
-| M-02 | Month 10 | 4,296 / 3,652 | 570 | Family evidence | Effort | Finish, evidence | Low |
-| M-03 | Month 12 | 6,491 / 5,310 | 648 | Write proof | Effort | Finish, proof | Low |
-| M-04 | Month 19 | 13,818 / 10,753 | 1,080 | Facility proof | Effort | Finish, proof | Low |
-| M-05 | Quarter 10 | 32,403 / 25,012 | 1,536 | Engineering, contracts / contracts, review | Effort, constraint | Finish, contracts | Low |
-| M-07 | Quarter 14 | 97,731 / 74,187 | 2,200 | Port capacity | Effort | Finish | Low |
-| M-08 | Quarter 23 | 315,424 / 237,743 | 3,172 | Port capacity | Effort | Finish | Low |
-| M-09 | Quarter 24 | 329,798 / 248,570 | 3,346 | Port capacity | Effort | Finish | Low |
-| M-10 | Quarter 25 / Quarter 24 | 341,846 / 257,642 | 3,482 | Ranked acceptance | Finish, effort | Rank order | Low |
-| M-13 | If unsized windows hold: Quarter 42 / Quarter 41 | 1,927,108 / 1,447,696 | 6,660 | Acceptance, contracts | Finish, effort | Closure rule | Low |
+| M-02 | Month 10 | 4,296 / 3,652 | 570 | Family evidence | Effort | Finish, evidence | 〃 |
+| M-03 | Month 12 | 6,491 / 5,310 | 648 | Write proof | 〃 | Finish, proof | 〃 |
+| M-04 | Month 19 | 13,818 / 10,753 | 1,080 | Facility proof | 〃 | 〃 | 〃 |
+| M-05 | Quarter 10 | 32,403 / 25,012 | 1,536 | Engineering, contracts / contracts, review | Effort, constraint | Finish, contracts | 〃 |
+| M-07 | Quarter 14 | 97,731 / 74,187 | 2,200 | Port capacity | Effort | Finish | 〃 |
+| M-08 | Quarter 23 | 315,424 / 237,743 | 3,172 | 〃 | 〃 | 〃 | 〃 |
+| M-09 | Quarter 24 | 329,798 / 248,570 | 3,346 | 〃 | 〃 | 〃 | 〃 |
+| M-10 | Quarter 25 / Quarter 24 | 341,846 / 257,642 | 3,482 | Ranked acceptance | Finish, effort | Rank order | 〃 |
+| M-13 | If unsized windows hold: Quarter 42 / Quarter 41 | 1,927,108 / 1,447,696 | 6,660 | Later Revenue engineering and acceptance / Higher-ranked Revenue reviews before built MCCR Backbilling acceptance | Finish, effort, constraint | Closure rule; serial proof before program review | Low |
 
-Without Blitzy / with Blitzy; single values are shared.
-
-Floor constraints: review queues, except M-01 security, IM-02/03 customer path and IM-04 recording.
+Floors: review queues except M-01 security, IM-02/03 customer path, IM-04 recording.
 
 *Gate-bound floors.*
 
@@ -1087,14 +1112,14 @@ Floor constraints: review queues, except M-01 security, IM-02/03 customer path a
 | --- | --- |
 | M-01 | Month 1 |
 | M-02 | Month 8 |
-| M-03 | Month 8 |
+| M-03 | 〃 |
 | M-04 | Month 15 |
 | M-05 | Month 24 |
-| M-07 | Month 24 |
-| M-08 | Month 24 |
-| M-09 | Month 24 |
-| M-10 | Month 24 |
-| M-13 | Month 24 |
+| M-07 | 〃 |
+| M-08 | 〃 |
+| M-09 | 〃 |
+| M-10 | 〃 |
+| M-13 | 〃 |
 | IM-02 | Month 1 |
 | IM-03 | Month 2 |
 | IM-04 | Month 3 |
@@ -1148,21 +1173,19 @@ Floor constraints: review queues, except M-01 security, IM-02/03 customer path a
 | Person-hours for sized work | 1,927,108 | 1,447,696 | 479,412 |
 | Platform machine-hours | none | 24,758 | Separate unit |
 
-Totals exclude unsized work and set-asides.
-
-**Mechanisms.** Activity savings exceed intake, reruns and setup. Lower port effort advances M-10. Revenue review and serial proof limit M-13’s gain to one quarter.
+**Mechanisms.** Modeled within-wave overlap grows; rank and wave order hold. Bundling cuts handoffs, not human review. Estimated remediation falls; failures need correction. Lower port effort advances M-10. Ranked Revenue review, serial contract proof and program sign-off limit M-13.
 
 ## First project scope
 
 **DRAFT: Durations require human validation before customer release.**
 
-**Markings.** Labeled assumptions make durations, finishes and effort hours illustrative.
+**Markings.** Durations, finishes and effort hours follow illustrative assumptions.
 
-**Objective.** Accepted Rust ports replace PRCH Tier 1 reads. Signed dispositions unlock foundation families.
+**Objective.** Accepted PRCH Tier 1 Rust ports leave routing unchanged. Signed dispositions unlock foundation families.
 
-**Starting state.** Assets: redacted VEHU training export, Rust inquiry port, comparison artifacts. Inquiry evidence: Implementation plan, Blitzy transformation roadmap, Demonstrated against planned. OPTION 10270 lacks a port and comparison.
+**Starting state.** Redacted VEHU training export; OPTION 1901 Rust port and comparison artifacts (Implementation plan, Blitzy transformation roadmap, Demonstrated against planned). OPTION 10270 lacks both.
 
-**In-scope work.** Scope covers 14 Tier 1 `WP-IFCAP-PRCH` options. OPTION 1901 awaits sign-off. OPTION 10270 is conditional.
+**In-scope work.** 14 Tier 1 `WP-IFCAP-PRCH` options.
 
 | Option |
 | --- |
@@ -1183,9 +1206,9 @@ Totals exclude unsized work and set-asides.
 
 **Exclusions.** Tiers 2 and 3, other families, live routing, unscheduled phases.
 
-**Technical approach.** Rust comparison requires two matching M runs.
+**Technical approach.** Two matching M runs anchor Rust comparison.
 
-**Work packages.** Work follows Implementation plan, Blitzy transformation roadmap.
+**Work packages.** Gates: Implementation plan, Blitzy transformation roadmap.
 
 *Tier 1 responsibilities.*
 
@@ -1193,11 +1216,11 @@ Totals exclude unsized work and set-asides.
 
 | ID | Objective | Activities | Deliverables | Owner | Dependencies | Duration | Completion evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| FP-01 | Security prerequisites | SEC-06: inquiry acceptance, 10270 build; SEC-11: inquiry evidence, 10270 recording; SEC-12: 10270 fixture, each family’s first port; SEC-13: bridge demonstrations | Control evidence | Blitzy, security | Access | 2 months | Security sign-off |
-| FP-02 | Inquiry acceptance | Sign-off, then baseline reconfirmation | Verdicts | Reviewer | SEC-06/11 | 1 month | M-01, IM-02 |
-| FP-03 | Gate reopening | Month 2 file-442 APCD supply, then five rechecks | Record | Operations | Cross-reference | 2 months | Passing checks |
-| FP-04 | 10270 disposition | Separate build and recording precede comparison and decision; 75 person-hours | Disposition | Blitzy, recorders, reviewer | IM-01, FP-03 pass; build: IM-02, SEC-06/12, platform authorization; recording: SEC-11 | 1 month | Verdict or set-aside |
-| FP-05 | Twelve ports | Recording and comparison; 475 person-hours | Comparisons | Blitzy, customer engineers | IM-02, SEC-12, IM-03 disposition | 1 month | Review evidence |
+| FP-01 | Security controls | SEC-06/11/12/13 (Security stories; FP-04 gates) | Control evidence | Blitzy, security | Access | 2 months | Security sign-off |
+| FP-02 | Inquiry acceptance | Sign-off, then reconfirmation | Verdicts | Reviewer | SEC-06/11 | 1 month | M-01, IM-02 |
+| FP-03 | Gate reopening | Month 2: file-442 APCD, then five rechecks | Record | Operations | Cross-reference | 2 months | Passing checks |
+| FP-04 | 10270 disposition | Build, record, compare (75 person-hours) | Disposition | Blitzy, recorders, reviewer | IM-01; FP-03 pass (build/recording) or named reviewer set-aside. Build: IM-02, SEC-06/12, platform authorization. Recording: SEC-11. | 1 month | IM-03 |
+| FP-05 | Twelve ports | Record and compare (475 person-hours) | Comparisons | Blitzy, customer engineers | IM-02, SEC-12, IM-03 disposition | 1 month | Review evidence |
 | FP-06 | Closure | Criterion-based review | Verdicts | Reviewer | FP-05 | 1 month | IM-04 dispositions |
 
 *Person-hours by activity.*
@@ -1215,27 +1238,19 @@ Totals exclude unsized work and set-asides.
 | Independent review | 10 | 64 |
 | Intake and reruns | 5 | 31 |
 
-**Customer prerequisites.** Inputs: read-only source, pinned Rust and VEHU hosts, C linker, approved data, separate acceptance and security reviewers. Gaps: Evidence appendix, Assumptions and open questions.
+**Customer prerequisites.** Read-only source; pinned Rust/VEHU hosts; C linker; approved data; separate acceptance/security reviewers. Gaps: Evidence appendix.
 
-The named reviewer decides:
+Named reviewer decisions: proceeding without passing baseline, read-only container environment queries, static-only recorder-script checks. Signed checksum list: present transcripts, recording metadata and summary, any base record.
 
-- Proceeding without a passing baseline.
-- Read-only container environment queries.
-- Recorder-script checks limited to static inspection.
-
-The reviewer signs the checksum-list rule: present transcripts, recording metadata, recording summary and any base record.
-
-**Responsibilities.** Blitzy ports. Customer engineers record. Business validates workflows. Security approves controls. Operations provisions hosts. Third-party duties are not stated in the plan.
+**Responsibilities.** Blitzy ports; customer engineers record. Business validates workflows; security approves controls; operations provisions hosts. Third-party duties: not stated in the plan.
 
 **Deliverables.** Rust ports, contracts, fixtures and evidence.
 
-**Acceptance criteria.** [FR-CLASS-01](4-requirements-and-acceptance.md#functional-requirements) requires byte-identical, unnormalized transcripts for each usable in-scope recorded case. The named reviewer signs each intended difference and records it outside MATCH.
+**Acceptance criteria.** No option passes without usable in-scope recordings. [FR-CLASS-01](4-requirements-and-acceptance.md#functional-requirements) requires unnormalized, byte-identical transcripts for every such recording. The customer’s named reviewer signs and logs each intended difference outside MATCH. Parity excludes unrecorded, unusable, quarantined and BOUNDARY cases.
 
-Unusable, quarantined and BOUNDARY cases are excluded. Acceptance needs usable in-scope cases.
+IM-04: 14 dispositions (Implementation plan, Blitzy transformation roadmap). Authorized OPTION 10270 set-aside remains in scope: NOT RUN, unaccepted, no FP-04 hours. `AC-WP-IFCAP-PRCH` Tier 1 requires every option’s FR-CLASS-01 acceptance. The full criterion adds all Tier 2 (FR-CLASS-01) and Tier 3 (FR-CLASS-07) acceptances.
 
-All 14 dispositions close the project. An authorized 10270 set-aside removes FP-04 hours and stays NOT RUN. `AC-WP-IFCAP-PRCH` Tier 1 requires every option’s acceptance.
-
-The reviewer logs failed criterion IDs, observed results and restore steps. Scope remains unaccepted during Blitzy remediation. The reviewer reassesses fresh evidence against unchanged recordings, tests and pass criteria.
+The reviewer logs failed criterion IDs, results and restore steps. Acceptance requires Blitzy remediation and fresh evidence under unchanged recordings, tests and thresholds.
 
 **Project Gantt chart.** Milestones: Implementation plan, Blitzy transformation roadmap.
 
@@ -1265,20 +1280,20 @@ The reviewer logs failed criterion IDs, observed results and restore steps. Scop
 | FP-06 | M4 |  |  | M4 |
 | Outside the scheduled scope |  |  |  |  |
 
-**Risks and dependencies.**
+**Risks and dependencies.** Gates: Implementation plan, Blitzy transformation roadmap.
 
 | Blocker | What waits | Owner, recovery |
 | --- | --- | --- |
-| Missing APCD | Disposition | Operations supplies source; reviewer may authorize set-aside |
+| Missing APCD | 10270 build/recording | Operations: source; reviewer: set-aside clears IM-03 for FP-05 |
 | Failed control | FP-01 | Blitzy fixes; security signs retest |
 | Unusable recording | Comparison, acceptance | Recorders recapture |
 | Missing reviewer | Sign-off | Governance restores coverage |
 
-**Calibration plan.** Updates are shared unless named.
+**Calibration plan.** Shared updates unless specified.
 
 | Measure | Method | Updates |
 | --- | --- | --- |
-| Engineering hours per option by activity | Blitzy time tags | Review and Blitzy activity shares |
+| Engineering hours per option by activity | Blitzy time tags | Review and activity shares |
 | Human completion and remediation hours | Separate Blitzy logs | Blitzy retained effort |
 | Platform machine-hours | Blitzy logs, including reruns | Blitzy capacity |
 | First-pass acceptance | Reviewer verdicts | Repeat review |
@@ -1286,7 +1301,7 @@ The reviewer logs failed criterion IDs, observed results and restore steps. Scop
 | Reviewer hours per option | Reviewer logs | Reviewer capacity |
 | Elapsed review time | Governance evidence-to-verdict timestamps | Review queues |
 
-**Progression criteria.** Signed dispositions and passing controls let the named reviewer release families. Failed controls, unusable evidence or missing decisions pause work. Governance signs scope changes. Measured effort or throughput outside assumptions triggers reconsideration by governance and Blitzy.
+**Progression criteria.** The named reviewer releases families on signed dispositions and passing controls. Failed controls, unusable evidence or missing decisions pause work. Customer governance decides scope changes on reviewer confirmation that missing source or unusable evidence blocks every in-scope path. Governance and Blitzy reconsider when measured effort or throughput misses assumptions.
 
 ## Migration strategy
 
@@ -1488,9 +1503,9 @@ Milestone references use Implementation plan, Blitzy transformation roadmap.
 | Scope and Migration strategy| Delivered inquiry module and existing crate runtime owners| `blueprint/plan/01-target-state-architecture.md`, lines 75 to 77, 85 and 149 to 157| VERIFIED|
 | Scope and Migration strategy| Planned IFCAP family modules and shared runtime use| `blueprint/plan/01-target-state-architecture.md`, lines 75, 83 to 103 and 159| NOT VERIFIED|
 | Scope and Migration strategy| Proposed whole-system runtime and integration| Target design, Target-state architecture and Target integration architecture| NOT VERIFIED|
-| Engineering backlog| IFCAP story identities, Increment 1 gate and security work| `blueprint/plan/09-engineering-backlog.md`, lines 80 to 178, 243 to 348| VERIFIED|
-| Effort estimation| Package base-rank input and measured calibration| `blueprint/plan/10-effort-estimation.md`, lines 124 to 138, 245 to 263| INFERRED|
-| Work breakdown structure| Family partition and counts| `blueprint/plan/11-work-breakdown-structure.md`, lines 98 to 172| VERIFIED|
+| Engineering backlog and first project| IFCAP story identities, Increment 1 gate, security work and documented first-project security prerequisites| `blueprint/plan/09-engineering-backlog.md`, lines 80 to 178, 222 to 233, 243 to 348| VERIFIED|
+| Effort estimation and roadmap sizing| Package base-rank input and measured calibration; IFCAP closure estimates that count shared routines once and anchor the remaining-effort calculation| `blueprint/plan/10-effort-estimation.md`, lines 124 to 194, 228 to 291| INFERRED|
+| Work breakdown structure and roadmap sizing| Family partition and counts; routine ownership and measured overlap behind the IFCAP credits| `blueprint/plan/11-work-breakdown-structure.md`, lines 98 to 172 (overlap at line 167)| VERIFIED|
 | Work dependency matrix| IFCAP references, in-degree and shared utility ownership| `blueprint/plan/12-work-dependency-matrix.md`, lines 116 to 209, 313 to 321| INFERRED|
 | Implementation sequencing| IFCAP family order and starting prerequisites| `blueprint/plan/13-implementation-sequencing.md`, lines 102 to 115, 255 to 268| INFERRED|
 | Implementation plan, Blitzy transformation roadmap| Recorded delivery-order gate and IFCAP completion evidence| `blueprint/plan/14-transformation-roadmap.md`, lines 64 to 117| INFERRED|
@@ -1507,18 +1522,16 @@ Milestone references use Implementation plan, Blitzy transformation roadmap.
 | Master test strategy| Original recording and export equality| `rust/ifcap-po-inquiry/tests/golden/ifcap/corpus/run-summary.txt`, lines 1 to 3| VERIFIED|
 | Project and representative sample| Supplied package ranking, not a measured census| `data/5-vista-package-ranking.csv`, customer-supplied ranking columns| INFERRED|
 | Rollout and risk context| Facility practice and adoption inputs| Business rules and security, Evidence appendix, VA supply chain stakeholder input| NOT VERIFIED|
-| Thin slice and acceptance gates| Recorded comparison and open acceptance| Requirements and acceptance, Functional parity matrix and Acceptance criteria you sign off on| VERIFIED|
+| Thin slice, acceptance gates and first project| Recorded comparison and open acceptance; requirements for clause acceptance, inquiry sign-off and remediation| `blueprint2/understand/4-requirements-and-acceptance.md`, Functional parity matrix and Acceptance criteria you sign off on (first-project rules at lines 316 to 330)| VERIFIED|
 | Phases, gates and milestones| Prescribed delivery designs, not an operating result| Implementation sequencing and Implementation plan, Blitzy transformation roadmap| NOT VERIFIED|
-| Roadmap sizing| IFCAP closure basis; overlap and remaining effort | `blueprint/plan/10-effort-estimation.md`, lines 124 to 194, 228 to 291; `blueprint/plan/11-work-breakdown-structure.md`, line 167 | INFERRED |
 | Roadmap decisions| Build and recording prerequisites, gate rerun and shared IFCAP hosts | `blueprint/plan/13-implementation-sequencing.md`, lines 102 to 143 and 192 to 200 | INFERRED |
 | Roadmap decisions and first project| Reviewer roles, recording prerequisites, APCD and the target YottaDB decision | `blueprint/plan/22-customer-responsibilities.md`, lines 83 to 100 | INFERRED |
 | Roadmap decisions| Evidence-triggered decision deadlines and no acceptance by silence | `blueprint/plan/23-validation-and-acceptance-framework.md`, lines 193 to 210 | VERIFIED |
-| First project| Security gates, acceptance clauses, inquiry sign-off and remediation | `blueprint/plan/09-engineering-backlog.md`, lines 222 to 233; Requirements and acceptance, Functional parity matrix and Acceptance criteria you sign off on, lines 316 to 330 | VERIFIED |
 | First project and Master test strategy| PRCH and delivery-order criteria; planned two-sided interface proof | `data/4-acceptance-criteria.csv`, lines 14, 25 and 38 | NOT VERIFIED |
 | Thin slice and first project| Redacted VEHU VistA export | `README.rst`, lines 7 to 10 | VERIFIED |
-| Thin slice and first project| Read-only scope of the delivered inquiry | `rust/ifcap-po-inquiry/SPEC.md`, Scope statement | VERIFIED |
+| Thin slice and first project| Read-only scope of the delivered inquiry and specified corpus classes | `rust/ifcap-po-inquiry/SPEC.md`, Scope statement and lines 1,293 to 1,299 | VERIFIED |
 | Thin slice| Recorded corpus and golden verdicts; no recorded acceptance | `rust/ifcap-po-inquiry/REPORT.md`, Parity corpus and Acceptance record | VERIFIED |
-| Thin slice| Recorded case classes | `rust/ifcap-po-inquiry/SPEC.md`, lines 1,293 to 1,299; `rust/ifcap-po-inquiry/tests/golden/ifcap/corpus/manifest.tsv`, class column | VERIFIED |
+| Thin slice| Recorded corpus case classifications | `rust/ifcap-po-inquiry/tests/golden/ifcap/corpus/manifest.tsv`, class column | VERIFIED |
 | Outside view| VistA replacement planning, not a language port | U.S. Government Accountability Office, *VA Electronic Health Record Modernization*, [GAO-27-109529](https://files.gao.gov/reports/GAO-27-109529/index.html) | INFERRED |
 | Outside view| Framework test migration | Airbnb Tech, [Accelerating large-scale test migration with LLMs](https://airbnb.tech/uncategorized/accelerating-large-scale-test-migration-with-llms/) | INFERRED |
 | Outside view| Internal experience report without comparator | Google, [How is Google using AI for internal code migrations?](https://arxiv.org/abs/2501.06972), arXiv:2501.06972 | INFERRED |
@@ -1583,9 +1596,9 @@ The affected gates below refer to Implementation plan, Blitzy transformation roa
 | Unclassified IFCAP options: to be verified | The option inventory leaves these options unclassified. The business reviewer confirms their tiers before the remaining ports. | M-13; business reviewer |
 | Unmeasured packages: to be verified | The package census distinguishes missing folders from globals-only packages. The customer confirms which packages have source to port. | M-13; customer |
 | Security, writable adapter, EP-X-01, EP-X-13 and interfaces: to be verified | The IFCAP effort plan sizes option porting and proof, not these items. Engineering backlog, Master test strategy and the roadmap Phase tables identify the controls and gates. | M-01, M-03, IM-07, IM-08, M-13; security, engineering and integration |
-| Source supply and disposition: base illustrative assumptions | IFCAP sequencing sets distinct build and recording gates. The tier register identifies the PRCM gaps. Source decisions in Planning assumptions state the adopted dispositions; First project scope, Acceptance criteria distinguishes disposition from acceptance. Deferred ports still need source and accepted recorded parity before M-13. | IM-03, IM-04, IM-06, M-13; customer |
+| Source supply and disposition: base illustrative assumptions | IFCAP sequencing sets distinct build and recording gates. The tier register identifies the PRCM gaps. Without Blitzy roadmap, Planning assumptions (Source decisions and IFCAP remainder), gives the shared return window for deferred OPTION 10270 and four `WP-IFCAP-PRCM` options. First project scope, Acceptance criteria, distinguishes disposition from acceptance. | IM-03, IM-04, IM-06, M-05, M-13; customer |
 | Later-wave overlap and order: base illustrative assumptions | Implementation sequencing, Sequence steps, defines inter-wave gates and overlap across ranks. Pending customer ranking, the model orders by full measured lines and sizes by net line share. Later waves and Staffing in Planning assumptions give the scenario inputs. In Revenue, Clinical, Infrastructure and Pharmacy order, ranked waves contain 4/6/3/2 packages and 1,125/3,882/361/264 net routines. Later waves contain 16/49/106/19 packages and 8,176/9,591/8,857/5,616 net routines. MCCR Backbilling, with 92 lines, is the final Revenue package in the modeled order. | M-09, M-10, M-13; customer |
-| Unsized windows: base illustrative assumptions | The IFCAP effort plan excludes the unsized work. The roadmap Phase tables identify effort gaps. Security stories, Write method and facility layer, IFCAP remainder, Later waves and Interface proof in Planning assumptions give modeled windows. Classification follows M-02 and precedes remainder porting without gating M-05. Package closure requires recorded parity or the customer's signed confirmation that no code exists to port. The first eligible IFCAP branch opens Interfaces. The roadmap milestone tables identify the contract and program gates. | M-01, M-03, M-05, IM-07, IM-08, M-13; security, engineering, integration and the named reviewer |
+| Unsized windows: base illustrative assumptions | The IFCAP effort plan excludes this work. The engineering backlog and Master test strategy define closure evidence. Without Blitzy roadmap, Planning assumptions, gives both approaches the same gates and evidence, including finding-linked security tests and TaskMan queuing tests. The first eligible IFCAP branch opens Interfaces. | M-01, M-02, M-03, M-05, IM-07, IM-08, M-13; customer, with security, engineering, integration and the named reviewer |
 | Shared calendars and capacity: base illustrative assumptions | IFCAP sequencing identifies shared hosts. The IFCAP validation framework gives decision deadlines, not measured review times. Planning assumptions gives the adopted capacity, calendars and decision timing. Security decisions need complete finding-linked packets. Inquiry, reconfirmation, condition and remediation decisions need fresh evidence. Family and package reviews need complete recordings and comparisons. IFCAP reviews batch by family. Later reviews follow rank. The board needs complete source and scope referrals. Milestone effort and floors gives the ranking and final approval prerequisites. Neither silence nor a scheduled slot confers acceptance. | M-01 to M-05, M-07 to M-10, M-13, IM-02 to IM-08; customer, operations and recording lead |
 | Customer workload and independent review: base illustrative assumptions | The IFCAP effort plan excludes customer effort and bases engineering effort on one port. AI changes the activity split and eligible overlap rather than total integrator effort. Customer workload gives the counting method; IFCAP baseline, Customer hours and Independent review in Planning assumptions give the inputs. | All accepting reviews; customer and engineering |
 | Staffing and productive time: base illustrative assumptions | IFCAP sequencing fixes the shared toolchain host, not staffing. A second host increases eligible overlap without shortening the family chain. Ramp-up, knowledge transfer and coordination reduce productive time, not effort. Staffing and Productivity in Planning assumptions give the crew and host assumptions. | IM-03 to IM-08, M-02 to M-05, M-07 to M-10, M-13; integrator and Blitzy delivery leads |
