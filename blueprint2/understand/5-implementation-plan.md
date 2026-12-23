@@ -30,10 +30,10 @@ The boundary is all VistA functions and their data, with migration or signed ret
 
 | Domain | Bar | Routines |
 | --- | --- | ---: |
-| Revenue, Billing & Supply | 🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧 | 1,640+789+220+140+50+8,211 = **11,050** |
-| Clinical Care & Orders | 🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧 | 1,830+1,433+287+147+90+95+9,591 = **13,473** |
-| Infrastructure & Integration | 🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧 | 188+125+48+8,857 = **9,218** |
-| Pharmacy & Diagnostics | 🟧🟧🟧🟧🟧🟧🟧🟧 | 143+121+5,616 = **5,880** |
+| Revenue, Billing & Supply | 🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧 | 1,640+789+220+140+50+8,211 = **11,050** |
+| Clinical Care & Orders | 🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧 | 1,830+1,433+287+147+90+95+9,591 = **13,473** |
+| Infrastructure & Integration | 🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧 | 188+125+48+8,857 = **9,218** |
+| Pharmacy & Diagnostics | 🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧 | 143+121+5,616 = **5,880** |
 
 *The bars show measured VistA routines by domain and ranked package, with unranked packages grouped by domain.*
 
@@ -696,7 +696,7 @@ No adjacent phases are merged. Gates without recorded evidence are design intent
 | Later wave, Clinical Care & Orders (conditional) | 950,003; 9 unsized | 〃 | 〃 | 442,139 | 〃 | 13 | 〃 | Quarter 37 | 〃 | 〃 |  | 〃 |
 | Later wave, Infrastructure & Integration (conditional) | 908,467; 16 unsized | 〃 | 〃 | 422,808 | 〃 | 17 | 〃 | Quarter 41 | 〃 | 〃 |  | 〃 |
 | Later wave, Pharmacy & Diagnostics (conditional) | 587,226; 4 unsized | 〃 | 〃 | 273,300 | 〃 | 16 | 〃 | Quarter 40 | 〃 | 〃 |  | 〃 |
-| Interfaces | Adapters, tests | Published FBR-11 contract; accepted provider or caller | 〃 | to be verified | 〃 | 38 | Month 12 | Quarter 42 | Per-package | IFCAP before IM-08; others before M-13 |  | Low |
+| Interfaces | Adapters, tests | Published FBR-11 contract; accepted inbound provider or outbound caller | 〃 | to be verified | 〃 | 38 | Month 12 | Quarter 42 | Per-package | IFCAP before IM-08; others before M-13 |  | Low |
 | Customer review and acceptance (customer) | Decisions | Evidence | Customer | 6,660 | 〃 | 42 | Month 1 | Quarter 42 if unsized windows hold | Limited | M-13 | Assumed | 〃 |
 | Outside the scheduled scope | Rollout, onboarding, cut-over, switches, data migration, M retirement, production authorization |  |  |  |  |  |  |  |  | M-06/11/12 |  |  |
 
@@ -846,7 +846,7 @@ No adjacent phases are merged. Gates without recorded evidence are design intent
 | Later wave, Clinical Care & Orders (conditional) |  |  |  | 331,692 | 5,700 |  | 〃 | Quarter 36 |  |  |  | 〃 |
 | Later wave, Infrastructure & Integration (conditional) |  |  |  | 317,190 | 5,451 | 16 | 〃 | Quarter 40 |  |  |  | 〃 |
 | Later wave, Pharmacy & Diagnostics (conditional) |  |  |  | 205,029 | 3,523 | 14 | 〃 | Quarter 38 |  |  |  | 〃 |
-| Interfaces |  | Published FBR-11; accepted inbound provider or outbound caller |  | to be verified | to be verified | 37 |  | Quarter 41 | No wave waits | Two-sided tests: IFCAP before IM-08, others before M-13 |  | Low |
+| Interfaces |  |  |  | to be verified | to be verified | 37 |  | Quarter 41 | No wave waits |  |  | Low |
 | Customer review and acceptance (customer) |  |  |  |  |  | 41 |  | Quarter 41 if unsized windows hold |  |  |  | 〃 |
 | Outside the scheduled scope |  |  |  |  |  |  |  |  |  | M-06/11/12 |  |  |
 
@@ -931,7 +931,7 @@ Criterion states: [Requirements and acceptance](4-requirements-and-acceptance.md
 
 **Critical path and schedule drivers.** IFCAP host and review queues govern M-02/M-05. After M-10 and ranking, built MCCR Backbilling awaits higher-ranked Revenue reviews, then serial proof and program review.
 
-**Customer dependencies and levers.** Early access opens intake. [Baseline levers and confirmations](#without-blitzy-roadmap) apply. Added reviewers could advance Revenue reviews before MCCR Backbilling. Parallel acceptance respects rank; evidence, serial proof and sign-off bind.
+**Customer dependencies and levers.** Early access opens intake. More reviewers could advance Revenue reviews. The [Without Blitzy roadmap](#without-blitzy-roadmap)'s *Customer dependencies and levers* apply. Rank, evidence, serial proof and sign-off limit parallel acceptance.
 
 **Outside-view check.** Airbnb Tech: six weeks migrating nearly 3,500 framework test files, versus 1.5 estimated manual engineering years. Google: narrow single-codebase changes without comparators. Neither times parity-gated package waves.
 
@@ -971,31 +971,31 @@ Extrapolation assumes repeatable savings proportional to net lines outside IFCAP
 
 **Comparison.**
 
-🟧 Active without Blitzy · 🟦 Active with Blitzy · 🟥 Critical path · ⬜ Waiting · 🟨 Conditional · 🔶 Milestone or gate · quarters; unlisted assisted gates match baseline
+🟧 Active without Blitzy · 🟦 Active with Blitzy · 🟥 Critical path · ⬜ Waiting · 🟨 Conditional · 🔶 Milestone or gate · quarters
 
 | Phase | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Q12 | Q13 | Q14 | Q15 | Q16 | Q17 | Q18 | Q19 | Q20 | Q21 | Q22 | Milestones |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | --- |
 | Without Blitzy: Thin slice | 🔶 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | IM-01 (reached); M-01 (Q1) |
-| With Blitzy: Thin slice | 🔶 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| With Blitzy: Thin slice | 🔶 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | IM-01(reached); M-01(Q1) |
 | Without Blitzy: IFCAP sample, read paths | 🔶 | 🔶 | 🔶 | 🔶 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | IM-02, IM-03 (Q1); IM-04 (Q2); IM-05 (Q3); IM-06, M-02 (Q4) |
-| With Blitzy: IFCAP sample, read paths | 🔶 | 🔶 | 🔶 | 🔶 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| With Blitzy: IFCAP sample, read paths | 🔶 | 🔶 | 🔶 | 🔶 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | IM-02/IM-03(Q1); IM-04(Q2); IM-05(Q3); IM-06/M-02(Q4) |
 | Without Blitzy: IFCAP sample, remaining tiers |  |  |  | 🔶 | 🟥 | 🟥 | 🔶 | 🟥 | 🟥 | 🔶 | 🟧 | 🟧 |  |  |  |  |  |  |  |  |  |  | M-03 (Q4); IM-07, M-04 (Q7); IM-08, M-05 (Q10) |
-| With Blitzy: IFCAP sample, remaining tiers |  |  |  | 🔶 | 🟥 | 🟥 | 🔶 | 🟥 | 🟥 | 🔶 | 🟦 | 🟦 |  |  |  |  |  |  |  |  |  |  |  |
+| With Blitzy: IFCAP sample, remaining tiers |  |  |  | 🔶 | 🟥 | 🟥 | 🔶 | 🟥 | 🟥 | 🔶 | 🟦 | 🟦 |  |  |  |  |  |  |  |  |  |  | M-03(Q4); IM-07/M-04(Q7); IM-08/M-05(Q10) |
 | Without Blitzy: Domain wave 1, Revenue, Billing & Supply |  |  |  |  |  |  |  |  |  | 🟥 | 🟥 | 🟥 | 🟥 | 🔶 |  |  |  |  |  |  |  |  | M-07 (Q14) |
-| With Blitzy: Domain wave 1, Revenue, Billing & Supply |  |  |  |  |  |  |  |  |  | 🟥 | 🟥 | 🟥 | 🟥 | 🔶 |  |  |  |  |  |  |  |  |  |
+| With Blitzy: Domain wave 1, Revenue, Billing & Supply |  |  |  |  |  |  |  |  |  | 🟥 | 🟥 | 🟥 | 🟥 | 🔶 |  |  |  |  |  |  |  |  | M-07(Q14) |
 | Without Blitzy: Domain wave 2, Clinical Care & Orders |  |  |  |  |  |  |  |  |  |  |  |  |  | 🟥 | 🟥 | 🟥 | 🟥 | 🟥 | 🟥 | 🟥 | 🟥 | 🟥 |  |
 | With Blitzy: Domain wave 2, Clinical Care & Orders |  |  |  |  |  |  |  |  |  |  |  |  |  | 🟥 | 🟥 | 🟥 | 🟥 | 🟥 | 🟥 | 🟥 | 🟥 | 🟥 |  |
 | Without Blitzy: Interfaces |  |  |  | 🟧 | 🟧 | 🟧 | 🟧 | 🟧 | 🟧 | 🔶 | ⬜ | ⬜ | ⬜ | 🟧 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | IFCAP proof (Q10) |
-| With Blitzy: Interfaces |  |  |  | 🟦 | 🟦 | 🟦 | 🟦 | 🟦 | 🟦 | 🔶 | ⬜ | ⬜ | ⬜ | 🟦 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |
+| With Blitzy: Interfaces |  |  |  | 🟦 | 🟦 | 🟦 | 🟦 | 🟦 | 🟦 | 🔶 | ⬜ | ⬜ | ⬜ | 🟦 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | IFCAP proof(Q10) |
 | Without Blitzy: Customer review and acceptance (customer) | 🔶 | 🔶 | 🔶 | 🔶 | 🟧 | 🟧 | 🔶 | 🟧 | 🟧 | 🔶 | 🟧 | 🟧 | 🟧 | 🔶 | 🟧 | 🟧 | 🟧 | 🟧 | 🟧 | 🟧 | 🟧 | 🟧 | M-01, IM-02, IM-03 (Q1); IM-04 (Q2); IM-05 (Q3); IM-06, M-02, M-03 (Q4); IM-07, M-04 (Q7); IM-08, M-05 (Q10); M-07 (Q14) |
-| With Blitzy: Customer review and acceptance (customer) | 🔶 | 🔶 | 🔶 | 🔶 | 🟦 | 🟦 | 🔶 | 🟦 | 🟦 | 🔶 | 🟦 | 🟦 | 🟦 | 🔶 | 🟦 | 🟦 | 🟦 | 🟦 | 🟦 | 🟦 | 🟦 | 🟦 | Same gates |
+| With Blitzy: Customer review and acceptance (customer) | 🔶 | 🔶 | 🔶 | 🔶 | 🟦 | 🟦 | 🔶 | 🟦 | 🟦 | 🔶 | 🟦 | 🟦 | 🟦 | 🔶 | 🟦 | 🟦 | 🟦 | 🟦 | 🟦 | 🟦 | 🟦 | 🟦 | M-01/IM-02/IM-03(Q1); IM-04(Q2); IM-05(Q3); IM-06/M-02/M-03(Q4); IM-07/M-04(Q7); IM-08/M-05(Q10); M-07(Q14) |
 
 | Phase | Q23 | Q24 | Q25 | Q26 | Q27 | Q28 | Q29 | Q30 | Q31 | Q32 | Q33 | Q34 | Q35 | Q36 | Q37 | Q38 | Q39 | Q40 | Q41 | Q42 | Milestones |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | --- |
 | Without Blitzy: Domain wave 2, Clinical Care & Orders | 🔶 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | M-08 (Q23) |
-| With Blitzy: Domain wave 2, Clinical Care & Orders | 🔶 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| With Blitzy: Domain wave 2, Clinical Care & Orders | 🔶 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | M-08(Q23) |
 | Without Blitzy: Domain wave 3, Infrastructure & Integration | 🟥 | 🔶 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | M-09 (Q24) |
-| With Blitzy: Domain wave 3, Infrastructure & Integration | 🟥 | 🔶 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| With Blitzy: Domain wave 3, Infrastructure & Integration | 🟥 | 🔶 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | M-09(Q24) |
 | Without Blitzy: Domain wave 4, Pharmacy & Diagnostics |  | 🟥 | 🔶 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | M-10 (Q25) |
 | With Blitzy: Domain wave 4, Pharmacy & Diagnostics |  | 🔶 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | M-10 (Q24) |
 | Without Blitzy: Later wave, Revenue, Billing & Supply (conditional) |  |  | 🟥 | 🟥 | 🟥 | 🟥 | 🟥 | 🟥 | 🟥 | 🟥 | 🟥 | 🟥 | 🟥 | 🟥 | 🟥 | 🟥 | 🟥 | 🟥 | 🟥 |  |  |
@@ -1039,24 +1039,24 @@ Extrapolation assumes repeatable savings proportional to net lines outside IFCAP
 | --- | --- | ---: |
 | M-01, without | 🟧 | **Month 2** |
 | M-01, with | 🟦 | **Month 2** |
-| M-02, without | 🟧🟧 | **Month 10** |
-| M-02, with | 🟦🟦 | **Month 10** |
-| M-03, without | 🟧🟧 | **Month 12** |
-| M-03, with | 🟦🟦 | **Month 12** |
-| M-04, without | 🟧🟧🟧🟧 | **Month 19** |
-| M-04, with | 🟦🟦🟦🟦 | **Month 19** |
-| M-05, without | 🟧🟧🟧🟧🟧 | **Quarter 10** |
-| M-05, with | 🟦🟦🟦🟦🟦 | **Quarter 10** |
-| M-07, without | 🟧🟧🟧🟧🟧🟧🟧 | **Quarter 14** |
-| M-07, with | 🟦🟦🟦🟦🟦🟦🟦 | **Quarter 14** |
-| M-08, without | 🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧 | **Quarter 23** |
-| M-08, with | 🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦 | **Quarter 23** |
-| M-09, without | 🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧 | **Quarter 24** |
-| M-09, with | 🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦 | **Quarter 24** |
-| M-10, without | 🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧 | **Quarter 25** |
-| M-10, with | 🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦 | **Quarter 24** |
-| M-13, without | 🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧 | **Quarter 42 if unsized windows hold** |
-| M-13, with | 🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦 | **Quarter 41 if unsized windows hold** |
+| M-02, without | 🟧⁠🟧 | **Month 10** |
+| M-02, with | 🟦⁠🟦 | **Month 10** |
+| M-03, without | 🟧⁠🟧 | **Month 12** |
+| M-03, with | 🟦⁠🟦 | **Month 12** |
+| M-04, without | 🟧⁠🟧⁠🟧⁠🟧 | **Month 19** |
+| M-04, with | 🟦⁠🟦⁠🟦⁠🟦 | **Month 19** |
+| M-05, without | 🟧⁠🟧⁠🟧⁠🟧⁠🟧 | **Quarter 10** |
+| M-05, with | 🟦⁠🟦⁠🟦⁠🟦⁠🟦 | **Quarter 10** |
+| M-07, without | 🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧 | **Quarter 14** |
+| M-07, with | 🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦 | **Quarter 14** |
+| M-08, without | 🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧 | **Quarter 23** |
+| M-08, with | 🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦 | **Quarter 23** |
+| M-09, without | 🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧 | **Quarter 24** |
+| M-09, with | 🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦 | **Quarter 24** |
+| M-10, without | 🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧 | **Quarter 25** |
+| M-10, with | 🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦 | **Quarter 24** |
+| M-13, without | 🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧 | **Quarter 42 if unsized windows hold** |
+| M-13, with | 🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦 | **Quarter 41 if unsized windows hold** |
 
 *Finish of each major milestone under each approach.*
 
@@ -1133,20 +1133,20 @@ Floors: review queues except M-01 security, IM-02/03 customer path, IM-04 record
 | Phase or activity | Bar | Hours |
 | --- | --- | ---: |
 | Thin slice |  | to be verified |
-| IFCAP read paths | 🟧🟦 | 3,726 + 3,082 = **6,808** |
-| IFCAP remaining tiers | 🟧🟦 | 27,141 + 20,394 = **47,535** |
-| Wave 1 | 🟧🟧🟦 | 64,664 + 48,511 = **113,175** |
-| Wave 2 | 🟧🟧🟧🟧🟧🟦🟦🟦🟦 | 216,721 + 162,584 = **379,305** |
-| Wave 3 | 🟧🟦 | 14,201 + 10,653 = **24,854** |
-| Wave 4 | 🟧🟦 | 11,912 + 8,936 = **20,848** |
-| Later Revenue | 🟧🟧🟧🟧🟧🟧🟧🟧🟧🟦🟦🟦🟦🟦🟦🟦 | 443,836 + 332,965 = **776,801** |
-| Later Clinical | 🟧🟧🟧🟧🟧🟧🟧🟧🟧🟦🟦🟦🟦🟦🟦🟦 | 442,139 + 331,692 = **773,831** |
-| Later Infrastructure | 🟧🟧🟧🟧🟧🟧🟧🟧🟧🟦🟦🟦🟦🟦🟦🟦 | 422,808 + 317,190 = **739,998** |
-| Later Pharmacy | 🟧🟧🟧🟧🟧🟧🟦🟦🟦🟦🟦 | 273,300 + 205,029 = **478,329** |
+| IFCAP read paths | 🟧⁠🟦 | 3,726 + 3,082 = **6,808** |
+| IFCAP remaining tiers | 🟧⁠🟦 | 27,141 + 20,394 = **47,535** |
+| Wave 1 | 🟧⁠🟧⁠🟦 | 64,664 + 48,511 = **113,175** |
+| Wave 2 | 🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟦⁠🟦⁠🟦⁠🟦 | 216,721 + 162,584 = **379,305** |
+| Wave 3 | 🟧⁠🟦 | 14,201 + 10,653 = **24,854** |
+| Wave 4 | 🟧⁠🟦 | 11,912 + 8,936 = **20,848** |
+| Later Revenue | 🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦 | 443,836 + 332,965 = **776,801** |
+| Later Clinical | 🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦 | 442,139 + 331,692 = **773,831** |
+| Later Infrastructure | 🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦 | 422,808 + 317,190 = **739,998** |
+| Later Pharmacy | 🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟧⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦 | 273,300 + 205,029 = **478,329** |
 | Interfaces |  | to be verified |
-| Recording and expert input | 🟧🟦 | 2,250 + 2,250 = **4,500** |
-| Governance | 🟧🟦 | 80 + 80 = **160** |
-| Review and acceptance | 🟧🟦 | 4,330 + 4,330 = **8,660** |
+| Recording and expert input | 🟧⁠🟦 | 2,250 + 2,250 = **4,500** |
+| Governance | 🟧⁠🟦 | 80 + 80 = **160** |
+| Review and acceptance | 🟧⁠🟦 | 4,330 + 4,330 = **8,660** |
 
 *Person-hours per phase under each approach.*
 
